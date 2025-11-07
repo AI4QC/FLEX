@@ -29,7 +29,8 @@ def generate_formulas(output_file="formulas_2.txt"):
     
     print(f"Generated {len(formulas)} valid formulas in {output_file}")
     print(f"符合条件：所有分子都包含C、H、O、F四种元素")
-    print(f"碳氧原子总数≤10 ({a}+{c}≤10)，氟原子≤6 ({d}≤4)")
+    print(f"碳氧原子总数≤10 ({a}+{c}≤10)，氟原子≤4 ({d}≤4)")
 
 if __name__ == "__main__":
+
     generate_formulas()
