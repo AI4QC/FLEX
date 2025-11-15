@@ -1,6 +1,6 @@
-# Upload 目录（发布到 GitHub 用）
+# LLM_RAG模块
 
-本目录整理了项目运行所需的“最小可用代码”，用于快速上传到 GitHub 或其他代码托管平台。包含：
+使用LLM(Ollama_Qwen2.5_7B)进行数据挖掘
 
 - `LLM/`：本地 LLM 生成相关脚本
   - `generate_ollama.py`：使用 Ollama 调用 Qwen 等本地模型，按约束生成候选分子（严格 JSON），并内置 RDKit 即时校验、分子量限制与 F/C、F/O 比值计算。支持 `--threads` 固定 CPU 线程。
