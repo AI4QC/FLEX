@@ -127,7 +127,7 @@ def build_messages(snippets: List[str], n: int) -> List[Dict[str, str]]:
     ctx = "\n\n".join(snippets)
     usr = (
         f"基于下面文献摘要片段（已去噪，仅供参考）生成{n}个含氟候选分子。"
-        f"总体偏好：低黏度、较高介电、在 Na 负极易形成稳定 SEI（更低 LUMO 倾向）。"
+        f"总体偏好：符合化学规则，符合电解液分子化学直觉。"
         f"只给严格 JSON 数组，不要自然语言解释。\n---\n{ctx}\n---\n"
     )
     return [{"role": "system", "content": sys}, {"role": "user", "content": usr}]
