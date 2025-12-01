@@ -1,69 +1,99 @@
 # Electrolyte_ML_Project
 
-基于检索增强生成（RAG）的电解液候选分子挖掘项目。当前线上可运行代码全部集中在 `LLM_RAG/`，其它目录仅保留历史脚本。该模块通过三步流程——文献检索 → LLM 生成 → RDKit 验证/3D 构象——快速筛选含氟溶剂体系，用于钠金属电池等场景的初步探索。
+基于检索增强生成（RAG）的电解液候选分子挖掘项目。
 
-## 仓库结构
-
-```
-Electrolyte_ML_Project/
-├── LLM_RAG/                # 实际使用的流水线
-│   ├── LLM/                # 本地 LLM 请求封装与生成脚本
-│   ├── scripts/            # 文献检索、清洗与一键脚本
-│   └── README.md           # 模块级使用说明（命令、规则详述）
-└── old_unused/             # 早期分子生成/高斯输入脚本（仅存档）
-```
-
-> 若只想跑通当前版本，请直接参考 `LLM_RAG/README.md`；本顶层 README 旨在概览项目并提供最小操作步骤。
-
-## 依赖与准备
-- Python ≥ 3.9，建议使用 Conda 虚拟环境（示例环境 `dig`）。
-- `rdkit`, `pandas`, `pyarrow`, `requests`, `tqdm` 等科学计算依赖（按 `LLM_RAG/README.md` 安装）。
-- 本地 LLM 推理服务：Ollama + Qwen2.5 Instruct (7B) 量化模型，或使用 `llm_generate_stub.py` 提供占位输出。
-- Windows 环境下建议将模型/缓存定位到 H 盘（`OLLAMA_MODELS`, `HF_HOME`, `TRANSFORMERS_CACHE` 等）。
-
-## 快速开始
-1. **拉取文献上下文**  
-   ```powershell
-   & 'H:\Anaconda\condabin\conda.bat' run -n dig python LLM_RAG\scripts\retrieval_crossref.py
-   ```
-   输出 `data/raw/papers_crossref.jsonl`，作为 LLM 的检索 Context。
-
-2. **启动 Ollama 并确保模型就绪**  
-   ```powershell
-   $env:OLLAMA_MODELS='H:\Ollama\Models'
-   Start-Process 'H:\Scoop\shims\ollama.exe' 'serve' -WindowStyle Hidden
-   ollama pull qwen2.5:7b-instruct-q4_K_M
-   ```
-
-3. **运行生成脚本（可选：使用占位脚本）**  
-   ```powershell
-   & 'H:\Anaconda\condabin\conda.bat' run -n dig `
-     python LLM_RAG\LLM\generate_ollama.py --n 40 --attempts 6 --threads 10
-   ```
-   - 输入：`data/raw/papers_crossref.jsonl`（若不存在会跳过上下文）
-   - 输出：`data/raw/candidates_llm.jsonl`，包含 `name/family/subfamily/smiles/...` 等字段并带 RDKit 校验。
-   - 无法访问 LLM 时，可改跑 `LLM_RAG\LLM\llm_generate_stub.py` 生成若干示例 JSON。
-
-4. **清洗、去重并生成 3D 构象**  
-   ```powershell
-   & 'H:\Anaconda\condabin\conda.bat' run -n dig python LLM_RAG\scripts\clean_validate.py
-   ```
-   - 输出 `data/clean/validated.parquet`（含有效性标签、InChIKey）与 `data/clean/valid_3d.sdf`。
-
-5. **一键串行（可选）**  
-   ```powershell
-   ./LLM_RAG/scripts/run_pipeline.ps1
-   ```
-   脚本会按“检索 → 生成 → 清洗”的顺序执行，并自动探测本地 Ollama 服务，失败时回退到占位生成器。
-
-## 数据输出约定
-- 所有脚本默认写入仓库根下的 `data/raw/` 与 `data/clean/`，如不存在会自动创建。
-- JSON/Parquet/SDF 均为本地临时产物；需要长期保存时请手动同步到对象存储或数据库。
-- 生成结果字段包括：`name`, `family`, `subfamily`, `smiles`, `fluorine_pattern`, `rationale`, `source`, `mw`, `fc_ratio`, `fo_ratio`，可在后续可视化或下游建模中使用。
-
-## 旧脚本
-`old_unused/` 保留了早期的高斯任务生成脚本、批量 SMILES 处理工具等，仅供历史参考，对当前 RAG 流水线没有依赖。
+当前线上主要维护的代码集中在 `LLM_RAG_V2/`，用于从期刊文献中系统挖掘含氟电解液分子及其性质；`old_unused/` 只保留早期脚本（SMILES 生成、高斯输入等），不再参与现有流水线。
 
 ---
 
-更多模型参数、过滤规则、以及脚本内部细节请查阅 `LLM_RAG/README.md` 与对应源码。
+## 仓库结构
+
+```text
+Electrolyte_ML_Project/
+├── LLM_RAG_V2/            # 新版文献挖掘流水线（当前推荐使用）
+│   ├── config.py          # Key 管理与全局配置
+│   ├── publisher_tdm.py   # 三大出版商 TDM 全文下载
+│   ├── parsers.py         # XML/PDF 解析为统一 JSON
+│   ├── chunking.py        # 文本/表格/图注切片
+│   ├── llm_siliconflow.py # SiliconFlow + Qwen-VL 封装
+│   ├── extractors.py      # 含氟电解液分子与性质抽取
+│   ├── doi_discovery.py   # 基于 Crossref 的 DOI 自动发现
+│   ├── pipeline_test.py   # 小规模测试管道
+│   ├── pipeline_full.py   # 全量挖掘管道
+│   ├── requirements.txt   # 本模块依赖
+│   └── README.md          # 模块级详细说明（推荐重点阅读）
+├── old_unused/            # 早期分子生成/高斯输入脚本（仅存档）
+└── .gitignore             # 常规 Python / IDE 排除配置
+```
+
+> 若只想跑通当前版本的文献挖掘，请直接参考 `LLM_RAG_V2/README.md`，下面只给出顶层的最小操作说明。
+
+---
+
+## 依赖与准备
+
+- Python ≥ 3.9，建议使用 Conda 虚拟环境。
+- 安装依赖（在仓库根目录）：
+  ```bash
+  pip install -r LLM_RAG_V2/requirements.txt
+  ```
+- 在仓库根目录创建本地 `API.txt`（**不要提交到 GitHub**），示例：
+  ```text
+  elsevier:YOUR_ELSEVIER_KEY
+  spring nature:YOUR_SPRINGER_NATURE_KEY
+  wiley:YOUR_WILEY_KEY
+  siliconflow:YOUR_SILICONFLOW_API_KEY
+  ```
+- 在 SiliconFlow 控制台选择要使用的 Qwen-VL 模型（如 `Qwen/Qwen-VL-Chat`），并设置环境变量：
+  ```bash
+  # 以 PowerShell 为例
+  $env:QWEN_VL_MODEL = "Qwen/Qwen-VL-Chat"
+  ```
+- 运行 TDM 相关脚本时，需要在具备三大出版商订阅权限的机构 IP 或 VPN 环境下。
+
+---
+
+## 快速开始（LLM_RAG_V2）
+
+以下命令均在仓库根目录执行：
+
+1. **自动发现含氟电解液相关 DOI**
+
+   ```bash
+   python LLM_RAG_V2/doi_discovery.py
+   ```
+
+   - 使用一组关键词在 Crossref 上检索电解液/含氟溶剂文献；
+   - 过滤出 2000 年以来、出版商为 Elsevier/Wiley/Springer 的期刊文章；
+   - 将结果写入或追加到 `data/doi_list_seed.csv`（自动去重）。
+
+2. **小规模流程测试（建议先跑）**
+
+   ```bash
+   python LLM_RAG_V2/pipeline_test.py
+   ```
+
+   - 对 `pipeline_test.py` 内置的少量 DOI（可自行修改）执行：下载 → 解析 → chunk → Qwen-VL 抽取；
+   - 每篇文章最多处理 10 个 chunk；
+   - 输出：`data/literature_testset_molecules_test.jsonl`。
+
+3. **全量文献挖掘**
+
+   ```bash
+   python LLM_RAG_V2/pipeline_full.py
+   ```
+
+   - 遍历 `data/doi_list_seed.csv` 中的所有 DOI；
+   - 调用三大出版商 TDM API 下载全文，并解析为统一 JSON；
+   - 对文本/表格/图注进行切片并调用 Qwen-VL 抽取含氟电解液分子与性质；
+   - 聚合后输出：`data/literature_testset_molecules_full.jsonl`。
+
+生成的 JSONL 可以进一步转存为 Parquet/CSV，并结合 RDKit 等工具补充 SMILES/InChI、F/C、F/O 等结构特征，再对接 UNIMOL 或其它建模流程。
+
+---
+
+## 旧脚本说明
+
+`old_unused/` 目录保留了早期的分子生成、高斯任务输入生成、SMILES 批处理等脚本，仅作历史备份和参考。  
+这些脚本对 `LLM_RAG_V2` 流水线没有依赖，也不是当前推荐的使用入口。
+
