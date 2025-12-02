@@ -1,0 +1,260 @@
+import csv
+import logging
+import os
+import time
+from typing import Any, Dict, List, Optional, Set
+
+import requests
+
+from .config import USER_AGENT
+
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",
+)
+logger = logging.getLogger("doi_discovery")
+
+
+CROSSREF_API_URL = "https://api.crossref.org/works"
+YEAR_FROM = 2000
+MAX_ITEMS_PER_QUERY = 500
+ROWS_PER_PAGE = 100
+REQUEST_INTERVAL = 1.0
+
+
+KEYWORD_QUERIES: List[str] = [
+    "fluorinated electrolyte",
+    "\"fluorinated electrolyte\"",
+    "\"fluorine-containing electrolyte\"",
+    "\"F-containing electrolyte\"",
+    "\"fluoroethylene carbonate\"",
+    "\"FEC\" electrolyte",
+    "\"fluorinated carbonate\" electrolyte",
+    "\"fluorinated carbonate solvent\"",
+    "\"fluorinated ether\" electrolyte",
+    "\"hydrofluoroether\" electrolyte",
+    "\"HFE\" electrolyte",
+    "BTFE electrolyte",
+    "TTE electrolyte",
+    "TFFE electrolyte",
+    "\"fluorinated additive\" electrolyte",
+    "\"LiFSI\" electrolyte",
+    "\"LiTFSI\" electrolyte",
+    "\"LiPF6\" electrolyte",
+    "\"FEC-based electrolyte\"",
+    "\"fluorinated solvent\" lithium",
+    "\"fluorinated\" \"solid electrolyte interphase\"",
+    "\"fluorinated\" \"high-voltage electrolyte\"",
+]
+
+
+HIGH_PRIORITY_JOURNALS: List[str] = [
+    "Energy Storage Materials",
+    "Advanced Energy Materials",
+    "Joule",
+    "Nature Energy",
+    "Nature Communications",
+    "Nature",
+    "Energy & Environmental Science",
+    "Energy and Environmental Science",
+    "Chem",
+    "Advanced Functional Materials",
+    "Advanced Materials",
+    "Angewandte Chemie International Edition",
+    "Angewandte Chemie",
+    "Journal of The Electrochemical Society",
+    "Journal of the Electrochemical Society",
+    "Chemical Engineering Journal",
+    "Electrochimica Acta",
+    "Journal of Power Sources",
+]
+
+
+def is_high_priority_journal(journal: str) -> bool:
+    j_lower = journal.lower()
+    for name in HIGH_PRIORITY_JOURNALS:
+        if name.lower() in j_lower:
+            return True
+    return False
+
+
+def normalize_publisher_name(crossref_publisher: str) -> Optional[str]:
+    lower = crossref_publisher.lower()
+    if "elsevier" in lower:
+        return "Elsevier"
+    if "wiley" in lower:
+        return "Wiley"
+    if "springer" in lower or "springer nature" in lower:
+        return "Springer"
+    return None
+
+
+def get_year_from_item(item: Dict[str, Any]) -> Optional[int]:
+    def extract_year(block: Optional[Dict[str, Any]]) -> Optional[int]:
+        if not block:
+            return None
+        date_parts = block.get("date-parts")
+        if not date_parts:
+            return None
+        try:
+            return int(date_parts[0][0])
+        except Exception:
+            return None
+
+    year = extract_year(item.get("published-print"))
+    if year is None:
+        year = extract_year(item.get("published-online"))
+    if year is None:
+        year = extract_year(item.get("created"))
+    return year
+
+
+def crossref_fetch_for_query(
+    query: str,
+    max_items: int = MAX_ITEMS_PER_QUERY,
+    rows: int = ROWS_PER_PAGE,
+) -> List[Dict[str, Any]]:
+    items: List[Dict[str, Any]] = []
+    cursor = "*"
+
+    while True:
+        params = {
+            "query": query,
+            "filter": f"from-pub-date:{YEAR_FROM}-01-01,type:journal-article",
+            "rows": rows,
+            "cursor": cursor,
+        }
+        headers = {
+            "User-Agent": USER_AGENT,
+            "Accept": "application/json",
+        }
+        resp = requests.get(CROSSREF_API_URL, params=params, headers=headers, timeout=30)
+        if resp.status_code != 200:
+            logger.warning(
+                "Crossref query failed (%s): %s %s",
+                query,
+                resp.status_code,
+                resp.text[:200],
+            )
+            break
+
+        data = resp.json().get("message", {})
+        batch = data.get("items", [])
+        if not batch:
+            break
+
+        for item in batch:
+            year = get_year_from_item(item)
+            if year is None or year < YEAR_FROM:
+                continue
+            items.append(item)
+            if len(items) >= max_items:
+                break
+
+        logger.info(
+            "Crossref query '%s': fetched %d/%d items",
+            query,
+            len(items),
+            max_items,
+        )
+
+        if len(items) >= max_items:
+            break
+
+        next_cursor = data.get("next-cursor")
+        if not next_cursor or next_cursor == cursor:
+            break
+        cursor = next_cursor
+
+        time.sleep(REQUEST_INTERVAL)
+
+    return items
+
+
+def discover_dois() -> List[Dict[str, Any]]:
+    all_records: Dict[str, Dict[str, Any]] = {}
+
+    for query in KEYWORD_QUERIES:
+        logger.info("Running Crossref query: %s", query)
+        items = crossref_fetch_for_query(query)
+        for item in items:
+            doi = item.get("DOI")
+            if not doi:
+                continue
+            doi = doi.lower().strip()
+            publisher_raw = item.get("publisher") or ""
+            publisher = normalize_publisher_name(publisher_raw)
+            if not publisher:
+                continue
+
+            year = get_year_from_item(item)
+            journal = ""
+            container_titles = item.get("container-title") or []
+            if container_titles:
+                journal = container_titles[0]
+
+            priority = "medium"
+            if is_high_priority_journal(journal) or (year and year >= 2015):
+                priority = "high"
+
+            rec = all_records.get(doi)
+            if rec is None:
+                all_records[doi] = {
+                    "doi": doi,
+                    "publisher": publisher,
+                    "priority": priority,
+                    "year": year,
+                    "journal": journal,
+                    "source_query": query,
+                }
+            else:
+                if rec["priority"] == "medium" and priority == "high":
+                    rec["priority"] = "high"
+
+    logger.info("Total discovered DOIs (three big publishers): %d", len(all_records))
+    return list(all_records.values())
+
+
+def load_existing_dois(csv_path: str) -> Set[str]:
+    if not os.path.exists(csv_path):
+        return set()
+    existing: Set[str] = set()
+    with open(csv_path, "r", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            doi = (row.get("doi") or "").lower().strip()
+            if doi:
+                existing.add(doi)
+    return existing
+
+
+def append_to_csv(records: List[Dict[str, Any]], csv_path: str) -> None:
+    os.makedirs(os.path.dirname(csv_path), exist_ok=True)
+
+    file_exists = os.path.exists(csv_path)
+    existing_dois = load_existing_dois(csv_path)
+
+    with open(csv_path, "a", encoding="utf-8", newline="") as f:
+        fieldnames = ["doi", "publisher", "priority", "year", "journal", "source_query"]
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        if not file_exists:
+            writer.writeheader()
+
+        added = 0
+        for rec in records:
+            doi = rec["doi"]
+            if doi in existing_dois:
+                continue
+            writer.writerow(rec)
+            existing_dois.add(doi)
+            added += 1
+
+    logger.info("Appended %d new DOIs to %s", added, csv_path)
+
+
+def main() -> None:
+    out_csv = os.environ.get("DOI_CSV_PATH", "data/doi_list_seed.csv")
+    records = discover_dois()
+    append_to_csv(records, out_csv)
+
