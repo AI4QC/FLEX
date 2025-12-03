@@ -28,7 +28,7 @@ ROOT_DIR = os.path.dirname(SCRIPT_DIR)
 if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
-from src.pipeline_core import TEST_DOIS, load_doi_list, run_pipeline  # type: ignore  # noqa: E402
+    from src.pipeline_core import TEST_DOIS, load_doi_list, run_pipeline  # type: ignore  # noqa: E402
 
 
 logging.basicConfig(
@@ -78,13 +78,15 @@ def main() -> None:
     if args.mode == "test":
         doi_items: List[Dict[str, str]] = TEST_DOIS.copy()
         parsed_dir = "processed_test"
-        output_path = "data/literature_testset_molecules_test.jsonl"
+        mol_out = "data/literature_testset_molecules_test.jsonl"
+        prop_out = "data/literature_testset_properties_test.jsonl"
         default_max_chunks = 10
         request_interval = 3.0
     else:
         doi_items = load_doi_list(args.doi_csv)
         parsed_dir = "processed"
-        output_path = "data/literature_testset_molecules_full.jsonl"
+        mol_out = "data/literature_testset_molecules_full.jsonl"
+        prop_out = "data/literature_testset_properties_full.jsonl"
         default_max_chunks = 50
         request_interval = 2.0
 
@@ -103,7 +105,8 @@ def main() -> None:
     run_pipeline(
         doi_items=doi_items,
         parsed_dir=parsed_dir,
-        output_path=output_path,
+        molecules_output_path=mol_out,
+        properties_output_path=prop_out,
         max_chunks_per_paper=max_chunks,
         request_interval=request_interval,
     )
@@ -111,4 +114,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

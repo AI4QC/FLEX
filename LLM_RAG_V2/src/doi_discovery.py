@@ -24,28 +24,39 @@ REQUEST_INTERVAL = 1.0
 
 
 KEYWORD_QUERIES: List[str] = [
-    "fluorinated electrolyte",
-    "\"fluorinated electrolyte\"",
-    "\"fluorine-containing electrolyte\"",
-    "\"F-containing electrolyte\"",
-    "\"fluoroethylene carbonate\"",
-    "\"FEC\" electrolyte",
+    # general fluorinated electrolyte / solvent phrases (focus on liquid, not solid)
+    "\"fluorinated electrolyte\" \"lithium-ion\"",
+    "\"fluorinated electrolyte\" \"sodium-ion\"",
+    "\"fluorinated liquid electrolyte\"",
+    "\"fluorine-containing electrolyte\" \"carbonate\"",
+    "\"F-containing electrolyte\" \"carbonate\"",
+
+    # fluorinated carbonates (solvents / additives)
+    "\"fluoroethylene carbonate\" electrolyte",
+    "\"fluoroethylene carbonate\" \"lithium-ion battery\"",
+    "\"FEC\" carbonate electrolyte",
     "\"fluorinated carbonate\" electrolyte",
     "\"fluorinated carbonate solvent\"",
+    "\"fluorinated cyclic carbonate\" electrolyte",
+    "\"fluorinated linear carbonate\" electrolyte",
+
+    # fluorinated ethers / HFE-type solvents
     "\"fluorinated ether\" electrolyte",
+    "\"fluorinated ether solvent\"",
     "\"hydrofluoroether\" electrolyte",
-    "\"HFE\" electrolyte",
+    "\"HFE\" electrolyte solvent",
     "BTFE electrolyte",
     "TTE electrolyte",
     "TFFE electrolyte",
-    "\"fluorinated additive\" electrolyte",
-    "\"LiFSI\" electrolyte",
-    "\"LiTFSI\" electrolyte",
-    "\"LiPF6\" electrolyte",
-    "\"FEC-based electrolyte\"",
-    "\"fluorinated solvent\" lithium",
-    "\"fluorinated\" \"solid electrolyte interphase\"",
-    "\"fluorinated\" \"high-voltage electrolyte\"",
+
+    # fluorinated additives (excluding salts in the query wording)
+    "\"fluorinated additive\" electrolyte solvent",
+    "\"fluorinated solvent additive\" lithium-ion",
+    "\"fluorinated co-solvent\" electrolyte",
+
+    # battery-context constraints
+    "\"fluorinated solvent\" \"lithium-ion battery\"",
+    "\"fluorinated solvent\" \"sodium-ion battery\"",
 ]
 
 
@@ -194,6 +205,22 @@ def discover_dois() -> List[Dict[str, Any]]:
             if container_titles:
                 journal = container_titles[0]
 
+            # Filter out solid/solid-state/polymer electrolyte papers
+            title_list = item.get("title") or []
+            title = title_list[0] if title_list else ""
+            t_lower = title.lower()
+            if any(
+                bad in t_lower
+                for bad in [
+                    "solid electrolyte",
+                    "solid-state electrolyte",
+                    "solid state electrolyte",
+                    "polymer electrolyte",
+                    "solid polymer electrolyte",
+                ]
+            ):
+                continue
+
             priority = "medium"
             if is_high_priority_journal(journal) or (year and year >= 2015):
                 priority = "high"
@@ -257,4 +284,3 @@ def main() -> None:
     out_csv = os.environ.get("DOI_CSV_PATH", "data/doi_list_seed.csv")
     records = discover_dois()
     append_to_csv(records, out_csv)
-
