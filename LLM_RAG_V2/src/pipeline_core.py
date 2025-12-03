@@ -121,9 +121,13 @@ def aggregate_records(records: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]
     grouped: Dict[tuple, Dict[str, Any]] = {}
 
     for rec in records:
+        name_for_key = (
+            (rec.get("molecule_name_full") or "").strip()
+            or (rec.get("molecule_name_raw") or "").strip()
+        )
         key = (
             rec.get("paper_doi"),
-            (rec.get("molecule_name_raw") or "").strip(),
+            name_for_key,
             rec.get("role"),
         )
         if key not in grouped:
@@ -157,7 +161,8 @@ def aggregate_records(records: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]
 def run_pipeline(
     doi_items: List[Dict[str, str]],
     parsed_dir: str,
-    output_path: str,
+    molecules_output_path: str,
+    properties_output_path: str,
     max_chunks_per_paper: int,
     request_interval: float = 2.0,
 ) -> None:
@@ -181,7 +186,8 @@ def run_pipeline(
             "(for example Qwen/Qwen-VL-Chat)."
         )
 
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    os.makedirs(os.path.dirname(molecules_output_path), exist_ok=True)
+    os.makedirs(os.path.dirname(properties_output_path), exist_ok=True)
 
     all_records: List[Dict[str, Any]] = []
 
@@ -212,9 +218,49 @@ def run_pipeline(
     aggregated = aggregate_records(all_records)
     logger.info("After aggregation: %d unique molecule records", len(aggregated))
 
-    with open(output_path, "w", encoding="utf-8") as f:
+    # Split into a simple molecule file (names + SMILES) and a properties file.
+    id_fields = [
+        "paper_doi",
+        "molecule_name_raw",
+        "molecule_name_full",
+        "role",
+    ]
+    prop_fields = [
+        "homo_eV",
+        "lumo_eV",
+        "band_gap_eV",
+        "esp_description",
+        "melting_point_C",
+        "boiling_point_C",
+        "flash_point_C",
+        "viscosity_cP",
+        "conductivity_mS_cm",
+        "dielectric_constant",
+        "density_g_cm3",
+    ]
+
+    with open(molecules_output_path, "w", encoding="utf-8") as f_mol, open(
+        properties_output_path, "w", encoding="utf-8"
+    ) as f_prop:
         for rec in aggregated:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            # Basic molecule entry: full name + SMILES
+            mol_entry = {
+                "paper_doi": rec.get("paper_doi"),
+                "molecule_name_full": rec.get("molecule_name_full")
+                or rec.get("molecule_name_raw"),
+                "molecule_name_raw": rec.get("molecule_name_raw"),
+                "smiles": rec.get("smiles"),
+                "role": rec.get("role"),
+            }
+            f_mol.write(json.dumps(mol_entry, ensure_ascii=False) + "\n")
 
-    logger.info("Saved molecules dataset to %s", output_path)
+            # Properties entry: keep ID fields + property fields
+            prop_entry: Dict[str, Any] = {}
+            for field in id_fields:
+                prop_entry[field] = rec.get(field)
+            for field in prop_fields:
+                prop_entry[field] = rec.get(field)
+            f_prop.write(json.dumps(prop_entry, ensure_ascii=False) + "\n")
 
+    logger.info("Saved molecule list to %s", molecules_output_path)
+    logger.info("Saved properties dataset to %s", properties_output_path)

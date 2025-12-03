@@ -125,24 +125,36 @@ class PublisherTDMDownloader:
     ) -> Optional[str]:
         """
         Download Wiley full text as PDF via their TDM interface.
+
+        The reference implementation in WileyAPI.ipynb uses:
+            http://api.wiley.com/onlinelibrary/tdm/v1/articles/{encoded_doi}
+        with a header:
+            Wiley-TDM-Client-Token: <token>
+
+        Here I follow the same pattern and expect the Wiley token to be stored
+        in api_keys under the key 'wiley'.
         """
-        api_key = self.api_keys.get("wiley")
-        if not api_key:
-            logger.error("Wiley API key not found in api_keys.")
+        token = self.api_keys.get("wiley")
+        if not token:
+            logger.error("Wiley TDM token not found in api_keys (key 'wiley').")
             return None
 
         self._ensure_dir(out_dir)
-        safe_doi = self._sanitize_doi(doi)
-        out_path = os.path.join(out_dir, f"{safe_doi}.pdf")
+        safe_name = self._sanitize_doi(doi)
+        out_path = os.path.join(out_dir, f"{safe_name}.pdf")
         if os.path.exists(out_path):
             logger.info("Wiley PDF already exists for %s -> %s", doi, out_path)
             return out_path
 
-        url = f"https://api.wiley.com/onlinelibrary/tdm/v1/articles/{doi}"
+        # Encode DOI for URL path component, matching the notebook implementation.
+        import urllib.parse
+
+        encoded_doi = urllib.parse.quote(doi, safe="")
+        url = f"http://api.wiley.com/onlinelibrary/tdm/v1/articles/{encoded_doi}"
         headers = {
             "User-Agent": USER_AGENT,
             "Accept": "application/pdf",
-            "Wiley-TDM-Client-Id": api_key,
+            "Wiley-TDM-Client-Token": token,
         }
         resp = self._get(url, headers)
         if not resp:
@@ -152,4 +164,3 @@ class PublisherTDMDownloader:
             f.write(resp.content)
         logger.info("Saved Wiley PDF for %s -> %s", doi, out_path)
         return out_path
-
