@@ -1,0 +1,23 @@
+{
+  "source": "springer",
+  "path": "raw/springer/xml\\10.1038_s41467-022-29199-3.xml",
+  "sections": [
+    {
+      "name": "Body",
+      "paragraphs": [
+        {
+          "id": "Body_p1",
+          "text": "The development of lithium-metal batteries is limited by the low thermodynamic and/or low voltage stability of conventional electrolytes. Here, the authors combined the high voltage stability of fluorinated ethers with high Li^+ solvation ability of ethers in a single molecule and realized highly stable lithium-metal batteries."
+        },
+        {
+          "id": "Body_p2",
+          "text": "The development of new solvents is imperative in lithium metal batteries due to the incompatibility of conventional carbonate and narrow electrochemical windows of ether-based electrolytes. Whereas the fluorinated ethers showed improved electrochemical stabilities, they can hardly solvate lithium ions. Thus, the challenge in electrolyte chemistry is to combine the high voltage stability of fluorinated ethers with high lithium ion solvation ability of ethers in a single molecule. Herein, we report a new solvent, 2,2-dimethoxy-4-(trifluoromethyl)-1,3-dioxolane (DTDL), combining a cyclic fluorinated ether with a linear ether segment to simultaneously achieve high voltage stability and tune lithium ion solvation ability and structure. High oxidation stability up to 5.5 V, large lithium ion transference number of 0.75 and stable Coulombic efficiency of 99.2% after 500 cycles proved the potential of DTDL in high-voltage lithium metal batteries. Furthermore, 20 μm thick lithium paired LiNi_0.8Co_0.1Mn_0.1O_2 full cell incorporating 2 M LiFSI-DTDL electrolyte retained 84% of the original capacity after 200 cycles at 0.5 C."
+        }
+      ]
+    }
+  ],
+  "tables": [],
+  "figures": [],
+  "doi": "10.1038/s41467-022-29199-3",
+  "publisher": "Springer"
+}
