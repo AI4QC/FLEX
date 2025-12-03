@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<?xml-stylesheet type="text/xsl" href="/resources/spdi-meta-v2-pam.xsl"?>
+<!DOCTYPE response PUBLIC "-//Springer-Nature//DTD PAM V2.0//EN" "https://spdi.public.springernature.app/resources/PAMV2.0.dtd"><response><apiMessage>This XML was provided by Springer Nature</apiMessage><query>doi:10.1038/s41467-022-29199-3</query><result><total>1</total><start>1</start><pageLength>10</pageLength><recordsDisplayed>1</recordsDisplayed></result><records><record><pam:message xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:pam="http://prismstandard.org/namespaces/pam/2.2/" xmlns:prism="http://prismstandard.org/namespaces/basic/2.2/" xmlns:xhtml="http://www.w3.org/1999/xhtml"><pam:article><xhtml:head>
+	    <dc:identifier>doi:10.1038/s41467-022-29199-3</dc:identifier>
+	    <dc:language>en</dc:language>
+	    <dc:title>Fluorinated ether electrolyte with controlled solvation structure for high voltage lithium metal batteries</dc:title>
+	    <dc:creator>Zhao, Yan</dc:creator>
+	    <dc:creator>Zhou, Tianhong</dc:creator>
+	    <dc:creator>Ashirov, Timur</dc:creator>
+	    <dc:creator>Kazzi, Mario El</dc:creator>
+	    <dc:creator>Cancellieri, Claudia</dc:creator>
+	    <dc:creator>Jeurgens, Lars P. H.</dc:creator>
+	    <dc:creator>Choi, Jang Wook</dc:creator>
+	    <dc:creator>Coskun, Ali</dc:creator>
+	    <prism:publicationName>Nature Communications</prism:publicationName>
+	    <prism:issn/>
+	    <prism:eIssn>2041-1723</prism:eIssn>
+	    <prism:doi>10.1038/s41467-022-29199-3</prism:doi>
+	    <dc:publisher>Nature</dc:publisher>
+	    <dc:publisher>Nature Publishing Group UK</dc:publisher>
+	    <prism:coverDate>2022-12</prism:coverDate>
+	    <prism:publicationDate>2022-05-06</prism:publicationDate>
+	    <prism:volume>13</prism:volume>
+	    <prism:number>1</prism:number>
+	    <prism:startingPage>1</prism:startingPage>
+	    <prism:endingPage>9</prism:endingPage>
+	    <prism:url>http://dx.doi.org/10.1038/s41467-022-29199-3</prism:url>
+	    <prism:url prism:platform="web">https://www.nature.com/articles/s41467-022-29199-3</prism:url>
+	    <prism:url prism:platform="web">https://www.nature.com/articles/s41467-022-29199-3.pdf</prism:url>
+	    <prism:genre>OriginalPaper</prism:genre>
+	    <prism:genre>Article</prism:genre>
+	    <prism:copyright>©2022 The Author(s)</prism:copyright>
+	    <dc:subject>Science, Humanities and Social Sciences, multidisciplinary</dc:subject>
+	    <dc:subject>Science, Humanities and Social Sciences, multidisciplinary</dc:subject>
+	    <dc:subject>Science, multidisciplinary</dc:subject>
+	  </xhtml:head><xhtml:body><xhtml:p>The development of lithium-metal batteries is limited by the low thermodynamic and/or low voltage stability of conventional electrolytes. Here, the authors combined the high voltage stability of fluorinated ethers with high Li^+ solvation ability of ethers in a single molecule and realized highly stable lithium-metal batteries.</xhtml:p><xhtml:h1>Abstract</xhtml:h1><xhtml:p>The development of new solvents is imperative in lithium metal batteries due to the incompatibility of conventional carbonate and narrow electrochemical windows of ether-based electrolytes. Whereas the fluorinated ethers showed improved electrochemical stabilities, they can hardly solvate lithium ions. Thus, the challenge in electrolyte chemistry is to combine the high voltage stability of fluorinated ethers with high lithium ion solvation ability of ethers in a single molecule. Herein, we report a new solvent, 2,2-dimethoxy-4-(trifluoromethyl)-1,3-dioxolane (DTDL), combining a cyclic fluorinated ether with a linear ether segment to simultaneously achieve high voltage stability and tune lithium ion solvation ability and structure. High oxidation stability up to 5.5 V, large lithium ion transference number of 0.75 and stable Coulombic efficiency of 99.2% after 500 cycles proved the potential of DTDL in high-voltage lithium metal batteries. Furthermore, 20 μm thick lithium paired LiNi_0.8Co_0.1Mn_0.1O_2 full cell incorporating 2 M LiFSI-DTDL electrolyte retained 84% of the original capacity after 200 cycles at 0.5 C.</xhtml:p></xhtml:body></pam:article></pam:message><extendedMeta><contentType>Article</contentType><journalId>41467</journalId><issueType>Regular</issueType><article-number>2575</article-number><topicalCollection/><openAccess>true</openAccess><onlineDate>2022-05-06</onlineDate><authors><author>Zhao, Yan</author><author>Zhou, Tianhong</author><author ORCID="0000-0002-7832-5716">Ashirov, Timur</author><author ORCID="0000-0003-2975-0481">Kazzi, Mario El</author><author>Cancellieri, Claudia</author><author ORCID="0000-0002-0264-9220">Jeurgens, Lars P. H.</author><author ORCID="0000-0001-8783-0901">Choi, Jang Wook</author><author ORCID="0000-0002-4760-1546">Coskun, Ali</author></authors><disciplines><discipline id="2883" term="Humanities and Social Sciences"/></disciplines></extendedMeta></record></records><facets><facet name="subject"><facet-value count="1">Science, Humanities and Social Sciences, multidisciplinary</facet-value><facet-value count="1">Science, multidisciplinary</facet-value></facet><facet name="keyword"/><facet name="pub"><facet-value count="1">Nature Communications</facet-value></facet><facet name="year"><facet-value count="1">2022</facet-value></facet><facet name="country"><facet-value count="1">South Korea</facet-value><facet-value count="1">Switzerland</facet-value></facet><facet name="type"><facet-value count="1">Journal</facet-value></facet></facets></response>

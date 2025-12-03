@@ -1,0 +1,15 @@
+{
+  "source": "elsevier",
+  "path": "raw/elsevier/xml\\10.1016_j.joule.2019.09.022.xml",
+  "sections": [],
+  "tables": [
+    {
+      "id": "table1",
+      "caption": "Cycling Performance of High-Voltage Li-Metal Batteries with Fluorinated SEI",
+      "content_text": "Table 1 Cycling Performance of High-Voltage Li-Metal Batteries with Fluorinated SEI Li (μm) | Cathode (mAh cm −2 ) Electrolyte Cycling Performance Reference Coin Cells Pouch Cells Li (250) | LiCoPO 4 (2) 1.0 M LiPF 6 in FEC/FEMC/HFE 1,000 cycles, 93% – Fan et al. 50 Li (250) | NMC811 (2) 450 cycles, 90% Li (~10) | NMC811 (2) 120 cycles, ~100% Li (50) | NMC622 (3.3) 1.0 M LiPF 6 in FEC/DMC 90 cycles, 90.9% – Markevich et al. 57 Li (200) | NMC622 (1.8) 1.0 M LiPF 6 in FEC/EMC 500 cycles, 65% 100 cycles, 88%, 25 mAh Park et al. 97 Li (200) | NMC751510 (4.1) 1.0 M LiPF 6 in FEC/EMC with 0.05 M LiDFOB 300 cycles, 88% – Hwang et al. 101 Li (200) | NMC751510 (2.0) – 500 cycles, 90%, 30 mAh Li (13) | LiNi 0.5 Mn 1.5 O 4 (1.8) 7.0 M LiFSI in FEC 130 cycles, 80% – Suo et al. 49 Li (450) | NMC111 (2.0) 1.2 M LiFSI in DMC/BTFE 700 cycles, 80% – Chen et al. 102 Li (250) | NMC111 (3.8) 1.2 M LiFSI in EC/EMC/BTFE with 0.15 M LiDFOB 100 cycles, 84% – Tang et al. 103 Li (50) | NMC811 (4.2) 1.7 M LiFSI in DME/TTE 150 cycles, 80% – Ren et al. 17 Li (-) | NMC622 (2.5) 10.0 M LiFSI in EC/DMC 100 cycles, 86% – Fan et al. 104 Li (50) | LFP (2.3) 1.0 M LiPF 6 in FEC/DMC/DME with 1.0 wt % LiNO 3 – 120 cycles, 90%, 250 mAh Zhang et al. 100 Li (50) | NMC622 (3.8) 1.2 M LiFSI in TEP/BTFE – 200 cycles, 86%, 1.0 Ah (with 10 psi external pressure) Niu et al. 11 Li (0) | NMC532 (2.4) 1.2 LiDFOB/LiBF 4 in FEC/DEC – 90 cycles, 80%, 250 mAh (with 75 kPa external pressure) Weber et al. 105"
+    }
+  ],
+  "figures": [],
+  "doi": "10.1016/j.joule.2019.09.022",
+  "publisher": "Elsevier"
+}
