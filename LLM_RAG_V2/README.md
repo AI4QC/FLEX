@@ -1,138 +1,174 @@
 ## Electrolyte_ML_Project / LLM_RAG_V2
 
-基于检索增强生成（RAG）的电解液候选分子挖掘模块。  
-本目录对应新版的 **LLM_RAG_V2**，主要负责：
+RAG-based mining pipeline for fluorinated liquid electrolytes (Li/Na batteries).  
+This folder is a self-contained version of **LLM_RAG_V2** intended to be easily copied to
+other machines (including its own `API.txt`).
 
-- 从 Elsevier / Springer / Wiley 等出版商的文献中系统挖掘含氟电解液分子；
-- 借助 Crossref + 出版商 TDM API 获取全文 XML / PDF；
-- 使用 SiliconFlow 的 Qwen-VL 模型，从文本 / 图注中抽取分子和性质；
-- 生成可直接用于 UNIMOL 与下游建模的「文献测试集」。
-
-旧版的 SMILES 生成和高斯任务脚本仍保存在仓库的 `old_unused/` 中，不再被当前流水线依赖。  
-> 如果只想跑通当前版本，只需要按本 README 的依赖与「快速开始」步骤操作即可。
+Main responsibilities:
+- Discover DOIs of liquid electrolyte papers (with emphasis on fluorinated solvents/additives)
+  from top chemistry/materials journals.
+- Download full text via Crossref/OpenAlex + publisher TDM APIs (XML/PDF).
+- Use SiliconFlow (Qwen‑VL) to extract fluorinated electrolyte molecules and reported properties.
+- Produce molecule/SMILES lists and property tables for downstream RDKit/UNIMOL workflows.
 
 ---
 
-## 模块结构
+## Layout
 
 - `project.md`  
-  - 设计与方法论说明：项目目标、数据 Schema、整体流程。
+  - High-level design: goals, data schema, overall pipeline.
 
-- `src/`（库代码）  
-  - `config.py`：读取 `API.txt`、定义统一的 `USER_AGENT` 和 SiliconFlow 相关配置。  
-  - `publisher_tdm.py`：`PublisherTDMDownloader`，封装 Elsevier / Springer / Wiley 的 TDM 下载逻辑。  
-  - `parsers.py`：将 XML / PDF 解析为统一 JSON 结构（`sections`/`tables`/`figures`）。  
-  - `chunking.py`：把解析后的文档切片成 chunk，便于 LLM/RAG 使用。  
-  - `llm_siliconflow.py`：创建 SiliconFlow 客户端，封装 Qwen-VL 文本/多模态调用与 JSON 解析。  
-  - `extractors.py`：定义含氟电解液抽取的 prompt，并在 chunk 上批量调用 LLM。  
-  - `doi_discovery.py`：实现基于 Crossref 的 DOI 自动发现逻辑。  
-  - `pipeline_core.py`：实现下载 → 解析 → chunk → 抽取 → 聚合的核心管道函数 `run_pipeline(...)`，供脚本复用。
+- `src/` (library code)  
+  - `config.py`  
+    - Reads `API.txt` (kept in this folder) and defines a unified `USER_AGENT` and SiliconFlow
+      configuration.
+  - `publisher_tdm.py`  
+    - `PublisherTDMDownloader`: TDM downloader for Elsevier, Springer, Wiley, RSC, ACS, AAAS,
+      PNAS, MDPI, Hindawi and others. Uses:
+      - official TDM/meta APIs where available (Elsevier/Springer/Wiley);
+      - OpenAlex `best_oa_location` / `primary_location` for MDPI/Hindawi OA PDFs;
+      - Crossref text‑mining links + `curl_cffi` (Chrome impersonation + browser headers) for
+        ACS/AAAS/PNAS/RSC/other hosts.
+  - `parsers.py`  
+    - Normalize XML/PDF into a common JSON structure (`sections` / `tables` / `figures`).  
+  - `chunking.py`  
+    - Split parsed documents into text chunks for RAG/LLM.  
+  - `llm_siliconflow.py`  
+    - Create a SiliconFlow client, wrap Qwen‑VL calls and JSON parsing.  
+  - `extractors.py`  
+    - Define prompts for fluorinated electrolyte extraction and run batched LLM calls over chunks.  
+  - `doi_discovery.py`  
+    - Crossref/OpenAlex DOI discovery utilities:
+      - `main_openalex()` – OpenAlex-based discovery from the journal whitelist.  
+      - `main_crossref()` – Crossref-based discovery from the same whitelist.  
+      - `TDM_TEST_DOIS` – small multi-publisher DOI set for manual TDM smoke tests.  
+  - `pipeline_core.py`  
+    - Core pipeline `run_pipeline(...)`: download → parse → chunk → extract → aggregate.
 
-- `scripts/`（运行脚本）  
-  - `doi_discovery.py`：命令行入口，调用 `src.doi_discovery.main()` 更新 `data/doi_list_seed.csv`。  
-  - `run_pipeline.py`：统一入口脚本，替代原来的 `pipeline_test.py` 和 `pipeline_full.py`：  
-    - `--mode test`：小规模测试，默认使用内置的 3 篇示例 DOI，输出 `data/literature_testset_molecules_test.jsonl`；  
-    - `--mode full`：全量挖掘，遍历 `data/doi_list_seed.csv`，输出 `data/literature_testset_molecules_full.jsonl`；  
-    - `--doi_csv PATH`：指定 DOI 列表 CSV（仅 full 模式使用）；  
-    - `--max_papers N`：可选，限制本次处理的文献数量；  
-    - `--max_chunks_per_paper N` / `--cap_size N`：控制每篇文献最多处理多少个 chunk。
+- `scripts/` (entrypoint scripts)  
+  - `doi_discovery.py`  
+    - CLI wrapper calling `src.doi_discovery.main_openalex` to perform DOI discovery via OpenAlex.  
+  - `fetch_ooir_journals.py` / `build_journal_whitelist.py`  
+    - Helper scripts to prepare and refine the OOIR-based journal whitelist.  
+  - `analyze_doi_distribution.py`  
+    - Analyze DOI distribution in `data/doi_list_seed.csv` by publisher/journal/year and a
+      few coarse categories (Li vs Na, carbonate vs ether/FEC).  
+  - `run_pipeline.py`  
+    - Uniform pipeline entry:
+      - `--mode test` – use a small built-in DOI list (`src.pipeline_core.TEST_DOIS`).  
+      - `--mode full` – process all DOIs from a given CSV.  
+      - `--doi_csv PATH` – DOI CSV path (full mode).  
+      - `--max_papers N` – optional cap on number of papers.  
+      - `--max_chunks_per_paper N` / `--cap_size N` – cap chunks per paper.  
 
-- `requirements.txt`  
-  - 依赖：`requests`, `beautifulsoup4`, `lxml`, `tqdm`, `PyMuPDF`, `openai`。
+- `requirements.txt` – Python dependencies for this subproject.
+- `results/`  
+  - Example outputs from the DOI discovery stage, including:  
+    - curated journal whitelist CSVs (e.g. `journal_whitelist_ooir_filtered.csv`);
+    - DOI lists (e.g. `doi_list_seed.csv`); 
+    - simple DOI distribution statistics (e.g. `doi_dist_publishers.csv`, `doi_dist_journals.csv`).
 
 ---
 
-## 依赖与准备
+## Dependencies & Setup
 
-1. **API.txt（本地，不提交仓库）**  
-   在仓库根目录创建 `API.txt`，示例格式：
+1. **API keys (`API.txt`, local only)**  
+   In `LLM_RAG_V2`, create `API.txt`:
    ```text
    elsevier:YOUR_ELSEVIER_KEY
    spring nature:YOUR_SPRINGER_NATURE_KEY
    wiley:YOUR_WILEY_KEY
    siliconflow:YOUR_SILICONFLOW_API_KEY
    ```
-   线上仓库只保留这一模板，不包含任何真实 key。
+   (You may add more keys, e.g. for RSC, as needed. Do not commit real keys to Git.)  
 
-2. **安装依赖**
-   在仓库根目录执行：
+2. **Install dependencies**
+
+   From the repository root:
    ```bash
    pip install -r LLM_RAG_V2/requirements.txt
+   pip install curl_cffi
    ```
 
-3. **配置 Qwen-VL 模型（SiliconFlow）**  
-   在 SiliconFlow 控制台选择要使用的 Qwen-VL 模型（例如 `Qwen/Qwen-VL-Chat`），然后设置环境变量：
+3. **Configure Qwen‑VL (SiliconFlow)**
+
+   Choose a Qwen‑VL model on SiliconFlow (e.g. `Qwen/Qwen-VL-Chat`) and set:
    ```bash
-   # 以 PowerShell 为例
+   # PowerShell example
    $env:QWEN_VL_MODEL = "Qwen/Qwen-VL-Chat"
    ```
 
-4. **网络与合规**  
-   - 运行 TDM 相关脚本时，需要在具备三大出版商订阅权限的机构 IP 或 VPN 环境下；  
-   - 所有请求统一使用 `src.config.USER_AGENT`，其中包含联系邮箱 `2019141230195@stu.scu.edu.cn`。
+4. **Network & access**
+
+   - TDM downloads should be run from an environment with valid institutional access (IP/VPN)
+     to the relevant publishers.  
+   - All HTTP calls use `src.config.USER_AGENT`, which includes a contact email and should be
+     kept up to date.
 
 ---
 
-## 快速开始
+## Recommended Workflow
 
-以下命令均在仓库根目录执行。
+### 1. Journal whitelist (OOIR + manual curation)
 
-### 1. 自动发现含氟电解液相关 DOI
+- Build and review `data/journal_whitelist_ooir.csv` /
+  `data/journal_whitelist_ooir_filtered.csv` based on:
+  - OOIR Chemistry / Materials Science rankings;  
+  - removal of obviously unrelated journals (medicine, food, pure polymer, etc.);  
+  - manual addition of key battery/electrolyte journals (e.g. Science (AAAS), PNAS, Chem,
+    Chemical Reviews, Chemical Science, Joule, Energy & Environmental Science, etc.).  
+
+These CSVs are then used by both OpenAlex and Crossref DOI discovery.
+
+### 2. DOI discovery via OpenAlex + Crossref
+
+**DOI discovery via OpenAlex**  
+```bash
+cd LLM_RAG_V2
+python scripts/doi_discovery.py
+```
+Output: `data/doi_list_seed.csv`  
+
+Characteristics:
+- Restricts to whitelisted journals (by ISSN).  
+- Requires `has_abstract=true`, `publication_year >= 2000`.  
+- Uses broad + fluorinated electrolyte queries.  
+- Classifies each work as `liquid`, `solid_or_polymer`, `electrocatalysis` or `unknown`, and
+  keeps only `liquid` and `unknown`.  
+
+The resulting CSV can be used directly as the DOI seed list for TDM + LLM extraction.
+
+### 3. DOI distribution analysis (optional)
 
 ```bash
-python LLM_RAG_V2/scripts/doi_discovery.py
+python scripts/analyze_doi_distribution.py
 ```
 
-脚本会：
-- 使用一组与含氟电解液相关的关键词在 Crossref 上检索；  
-- 保留 2000 年之后、出版商为 Elsevier/Wiley/Springer 的期刊论文；  
-- 根据期刊与年份设定 `priority`；  
-- 将新 DOI 追加写入 `data/doi_list_seed.csv`（自动去重）。
+Use this to get a quick view of:
+- DOI counts by publisher, journal and year;
+- approximate breakdown of Li vs Na systems and carbonate vs ether/FEC systems.
 
-### 2. 小规模测试（建议先跑）
+### 4. Run the LLM extraction pipeline
 
+**Small test run**
 ```bash
-python LLM_RAG_V2/scripts/run_pipeline.py --mode test --cap_size 10
+python scripts/run_pipeline.py --mode test --cap_size 10
 ```
 
-脚本会：
-- 使用内置的少量 DOI（可以在 `src.pipeline_core.TEST_DOIS` 中修改）执行下载 → 解析 → chunk → LLM 抽取；  
-- 每篇文章最多处理 `--cap_size`（或 `--max_chunks_per_paper`）设定数量的 chunk；  
-- 将抽取到的分子与性质写入：`data/literature_testset_molecules_test.jsonl`。
+- Uses `src.pipeline_core.TEST_DOIS` as a small built-in test set.  
+- Performs download → parse → chunk → LLM extraction on a few papers, writing results to
+  `data/literature_testset_molecules_test.jsonl` (and corresponding properties files).
 
-如果输出 JSON 中能看到 FEC/氟化溶剂等信息，并且与原文相符，就可以继续进行大规模挖掘。
-
-### 3. 全量文献挖掘
-
+**Full run**
 ```bash
-python LLM_RAG_V2/scripts/run_pipeline.py --mode full
+python scripts/run_pipeline.py --mode full --doi_csv data/doi_list_seed.csv
 ```
 
-运行前确保：
-- `data/doi_list_seed.csv` 中已有足量 DOI（来自 `doi_discovery.py` 或手工补充）；  
-- SiliconFlow key 与 `QWEN_VL_MODEL` 已正确配置。
+- Iterates over the DOIs in `doi_list_seed.csv`.  
+- For each DOI, `PublisherTDMDownloader` downloads XML/PDF; parsers convert to JSON; chunks are
+  fed into Qwen‑VL to extract fluorinated electrolyte molecules and properties.  
+- Aggregated results are written to full JSONL files under `data/` (molecule + SMILES list,
+  property list), ready for RDKit/UNIMOL and further analysis.
 
-脚本会遍历所有 DOI，执行：
-- 调用 TDM API 下载全文；  
-- XML/PDF 解析与中间 JSON 存储到 `processed/...`；  
-- 文本 / 表格 / 图注切片；  
-- 调用 Qwen-VL 抽取含氟电解液分子与性质；  
-- 聚合后输出到 `data/literature_testset_molecules_full.jsonl`。
-
-后续我会将该 JSONL 转存为 Parquet/CSV，并结合 RDKit 进一步补充结构（SMILES/InChI、F/C、F/O 等），再接入 UNIMOL 做计算与结构–性质分析。
-
----
-
-## 注意事项
-
-- **速率与成本**  
-  - Crossref 请求在 `src.doi_discovery` 中设置了请求间隔和单次最大条数；  
-  - LLM 抽取阶段可以通过 `--max_chunks_per_paper` / `--cap_size` 控制每篇文献的调用次数。
-
-- **接口更新**  
-  - `src.publisher_tdm` 中的 API 端点和 Header 可能随出版商更新而变化，需要不定期对照官方文档调整。
-
-- **数据目录**  
-  - 默认输出位于仓库下的 `data/`、`raw/`、`processed/`、`processed_test/` 等目录；  
-  - 这些产物仅为本地中间数据，如需长期保存建议同步到对象存储或数据库。
-
+Downstream RDKit cleaning, feature computation and UNIMOL modeling can then be applied on top of
+these JSONL/Parquet/CSV outputs.
