@@ -1,8 +1,12 @@
 import os
+from pathlib import Path
 from typing import Dict
 
 
-API_TXT_PATH = os.environ.get("API_TXT_PATH", "API.txt")
+# Default location of API.txt is alongside this LLM_RAG_V2 package,
+# so that the folder can be copied to another machine and still work.
+_ROOT = Path(__file__).resolve().parents[1]
+API_TXT_PATH = os.environ.get("API_TXT_PATH", str(_ROOT / "API.txt"))
 
 # Contact email used in User-Agent
 CONTACT_EMAIL = "2019141230195@stu.scu.edu.cn"
@@ -24,6 +28,7 @@ def load_api_keys(path: str = API_TXT_PATH) -> Dict[str, str]:
         elsevier:YOUR_ELSEVIER_KEY
         spring nature:YOUR_SPRINGER_NATURE_KEY
         wiley:YOUR_WILEY_KEY
+        rsc:YOUR_RSC_API_KEY
         siliconflow:YOUR_SILICONFLOW_API_KEY
     """
     keys: Dict[str, str] = {}
@@ -52,4 +57,3 @@ def get_siliconflow_api_key(keys: Dict[str, str]) -> str:
             "or set the SILICONFLOW_API_KEY environment variable."
         )
     return key
-
