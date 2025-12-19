@@ -28,6 +28,8 @@ from typing import Dict, List, Optional
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+DOI_DIR = DATA_DIR / "doi"
+STATS_DIR = DATA_DIR / "doi_stats"
 
 
 @dataclass
@@ -143,22 +145,22 @@ def summarize_categories(rows: List[DoiRow], out_path: Path) -> None:
 
 
 def main() -> None:
-    src = DATA_DIR / "doi_list_seed.csv"
+    src = DOI_DIR / "doi_list_seed.csv"
     rows = load_doi_rows(src)
     print(f"[INFO] Loaded {len(rows)} DOI rows from {src}")
 
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    STATS_DIR.mkdir(parents=True, exist_ok=True)
 
-    summarize_publishers(rows, DATA_DIR / "doi_dist_publishers.csv")
+    summarize_publishers(rows, STATS_DIR / "doi_dist_publishers.csv")
     print("[INFO] Wrote publisher distribution.")
 
-    summarize_journals(rows, DATA_DIR / "doi_dist_journals.csv")
+    summarize_journals(rows, STATS_DIR / "doi_dist_journals.csv")
     print("[INFO] Wrote journal distribution (top 200).")
 
-    summarize_years(rows, DATA_DIR / "doi_dist_years.csv")
+    summarize_years(rows, STATS_DIR / "doi_dist_years.csv")
     print("[INFO] Wrote year distribution.")
 
-    summarize_categories(rows, DATA_DIR / "doi_dist_categories.csv")
+    summarize_categories(rows, STATS_DIR / "doi_dist_categories.csv")
     print("[INFO] Wrote coarse category distribution (Li/Na, carbonate/ether).")
 
 

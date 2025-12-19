@@ -45,6 +45,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+JOURNAL_DIR = DATA_DIR / "journals"
 
 CROSSREF_JOURNALS_URL = "https://api.crossref.org/journals"
 CROSSREF_WORKS_URL = "https://api.crossref.org/works"
@@ -161,6 +162,7 @@ def infer_publisher_from_crossref_journal(entry: JournalEntry) -> Optional[str]:
 
 def build_whitelist() -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+    JOURNAL_DIR.mkdir(parents=True, exist_ok=True)
 
     chem_path = DATA_DIR / "ooir_chemistry.html"
     mat_path = DATA_DIR / "ooir_materials.html"
@@ -210,7 +212,7 @@ def build_whitelist() -> None:
         # small delay to be polite to Crossref
         time.sleep(0.3)
 
-    out_path = DATA_DIR / "journal_whitelist_ooir.csv"
+    out_path = JOURNAL_DIR / "journal_whitelist_ooir.csv"
     with out_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["journal_name", "issn", "field", "publisher", "selected"])

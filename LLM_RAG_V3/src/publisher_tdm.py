@@ -35,7 +35,7 @@ class PublisherTDMDownloader:
         self,
         api_keys: Dict[str, str],
         request_interval: float = 3.0,
-        timeout: float = 60.0,
+        timeout: float = 180.0,
     ) -> None:
         self.api_keys = api_keys
         self.request_interval = request_interval
@@ -304,6 +304,63 @@ class PublisherTDMDownloader:
         return None
 
     # ------------------------------------------------------------------
+    # Image Download Helpers (Elsevier & Generic)
+    # ------------------------------------------------------------------
+
+    def download_image_generic(self, url: str, out_path: str) -> bool:
+        """
+        Generic image downloader for Springer or direct URLs.
+        """
+        if os.path.exists(out_path):
+            return True
+
+        try:
+            resp = self._get(url, extra_headers={"Accept": "image/*"})
+            if resp and resp.status_code == 200:
+                with open(out_path, "wb") as f:
+                    f.write(resp.content)
+                logger.debug("Downloaded image generic: %s -> %s", url, out_path)
+                return True
+        except Exception as exc:
+            logger.error("Failed to download image %s: %s", url, exc)
+        return False
+
+    def download_elsevier_image(self, doi: str, image_ref: str, out_path: str) -> bool:
+        """
+        Download an image object from Elsevier using the Object Retrieval API.
+
+        image_ref: The internal reference ID from the XML (e.g., 'gr1').
+        """
+        if os.path.exists(out_path):
+            return True
+
+        api_key = self.api_keys.get("elsevier")
+        if not api_key:
+            return False
+
+        # Elsevier Object API format:
+        #   https://api.elsevier.com/content/object/doi/{doi}/{ref}
+        url = f"https://api.elsevier.com/content/object/doi/{doi}/{image_ref}"
+
+        headers = {
+            "X-ELS-APIKey": api_key,
+            "Accept": "image/jpeg,image/png,image/*",
+            "User-Agent": USER_AGENT,
+        }
+
+        try:
+            resp = requests.get(url, headers=headers, timeout=30)
+            if resp.status_code == 200:
+                with open(out_path, "wb") as f:
+                    f.write(resp.content)
+                logger.debug("Downloaded Elsevier image: %s -> %s", image_ref, out_path)
+                return True
+            logger.warning("Elsevier Image API %s returned %s", url, resp.status_code)
+        except Exception as exc:
+            logger.error("Elsevier Image download error for %s/%s: %s", doi, image_ref, exc)
+        return False
+
+    # ------------------------------------------------------------------
     # Generic Crossref-based downloader
     # ------------------------------------------------------------------
 
@@ -376,6 +433,28 @@ class PublisherTDMDownloader:
             return out_path
 
         return None
+
+    def download_elsevier_pdf_via_crossref(
+        self, doi: str, out_dir: str = "raw/elsevier/pdf"
+    ) -> Optional[str]:
+        """
+        Convenience wrapper: try to obtain an Elsevier PDF via Crossref TDM.
+        """
+        preferred_hosts = ["elsevier.com", "sciencedirect.com"]
+        return self.download_via_crossref_tdm(
+            doi, out_dir=out_dir, preferred_hosts=preferred_hosts, publisher_key=None
+        )
+
+    def download_springer_pdf_via_crossref(
+        self, doi: str, out_dir: str = "raw/springer/pdf"
+    ) -> Optional[str]:
+        """
+        Convenience wrapper: try to obtain a Springer PDF via Crossref TDM.
+        """
+        preferred_hosts = ["springer.com", "springernature.com", "link.springer.com"]
+        return self.download_via_crossref_tdm(
+            doi, out_dir=out_dir, preferred_hosts=preferred_hosts, publisher_key=None
+        )
 
     # ------------------------------------------------------------------
     # OpenAlex-based OA downloader (MDPI / Hindawi and other OA)
@@ -450,7 +529,9 @@ class PublisherTDMDownloader:
         if "elsevier" in pub:
             return self.download_elsevier_xml(doi)
         if "springer" in pub or "springer nature" in pub or jname.startswith("nature "):
-            return self.download_springer_xml(doi)
+            # Springer PAM XML is often metadata-only; prefer PDF via Crossref
+            # so downstream parsing matches Wiley / RSC / ACS behavior.
+            return self.download_springer_pdf_via_crossref(doi, out_dir="raw/springer/pdf")
         if "wiley" in pub:
             return self.download_wiley_pdf(doi)
 
@@ -503,4 +584,3 @@ class PublisherTDMDownloader:
             preferred_hosts=preferred_hosts,
             publisher_key=pub_key,
         )
-

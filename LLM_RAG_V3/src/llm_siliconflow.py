@@ -48,6 +48,7 @@ def call_qwen_vl_for_image(
     client: OpenAI,
     model: str,
     system_prompt: str,
+    user_prompt: str,
     image_url: str,
     temperature: float = 0.1,
     max_tokens: int = 2048,
@@ -55,22 +56,16 @@ def call_qwen_vl_for_image(
     """
     Call a Qwen-VL model in multimodal (text + image) mode.
 
-    The image URL format must follow SiliconFlow's documentation; this function
-    only sketches the expected message structure.
+    The `image_url` can be an HTTP(S) URL or a `data:` URL containing
+    base64-encoded image data, depending on the SiliconFlow model's
+    capabilities.
     """
     messages: List[Dict[str, Any]] = [
         {"role": "system", "content": system_prompt},
         {
             "role": "user",
             "content": [
-                {
-                    "type": "text",
-                    "text": (
-                        "From this figure, extract the molecule names, "
-                        "HOMO/LUMO energy levels, ESP information and any other "
-                        "relevant properties, and return them as JSON."
-                    ),
-                },
+                {"type": "text", "text": user_prompt},
                 {"type": "image_url", "image_url": {"url": image_url}},
             ],
         },
@@ -86,57 +81,44 @@ def call_qwen_vl_for_image(
 
 def safe_parse_json_array(text: str) -> List[Dict[str, Any]]:
     """
-    Parse a model output into a JSON array.
+    Robustly parse LLM output into a list of JSON objects.
 
-    This helper is tolerant of markdown code fences and can handle both
-    array and single-object JSON. It also tries to recover from minor
-    formatting issues (e.g. extra text around the JSON payload). As a
-    last resort, it will attempt to parse individual JSON objects and
-    return the subset that successfully parses.
+    Strategies:
+    1. Strip Markdown code fences (```json ... ```).
+    2. Try parsing as a standard JSON list or single object.
+    3. Try parsing as "JSON Lines" (multiple objects separated by newlines/spaces).
+    4. Fallback: extract valid JSON objects using regex.
     """
     raw = text.strip()
 
-    # 1) Try to parse fenced code blocks if present.
+    # Strategy 1: clean Markdown code blocks like ```json ... ``` or ``` ... ```.
     if "```" in raw:
-        parts = raw.split("```")
-        for part in parts:
-            candidate = part.strip()
-            if not candidate:
-                continue
-            try:
-                obj = json.loads(candidate)
-                if isinstance(obj, list):
-                    return obj
-                if isinstance(obj, dict):
-                    return [obj]
-            except Exception:
-                continue
+        pattern = r"```(?:\w+)?\s+(.*?)```"
+        match = re.search(pattern, raw, re.DOTALL)
+        if match:
+            raw = match.group(1).strip()
 
-    # 2) Try direct parse on the full string.
+    # Strategy 2: direct parse (standard array or single object).
     try:
         obj = json.loads(raw)
         if isinstance(obj, list):
             return obj
         if isinstance(obj, dict):
             return [obj]
-    except Exception:
-        # 3) Best-effort recovery: extract the first [...] block and parse that.
-        start = raw.find("[")
-        end = raw.rfind("]")
-        if start != -1 and end != -1 and end > start:
-            candidate = raw[start : end + 1]
-            try:
-                obj = json.loads(candidate)
-                if isinstance(obj, list):
-                    return obj
-                if isinstance(obj, dict):
-                    return [obj]
-            except Exception as exc:
-                logger.warning("Failed to parse JSON from LLM output (trimmed): %s", exc)
-        else:
-            logger.warning("Failed to parse JSON from LLM output (no array found).")
+    except json.JSONDecodeError:
+        pass
 
-    # 4) Fallback: try to salvage individual JSON objects.
+    # Strategy 3: handle "JSON Lines" or "comma-missing list".
+    # E.g. {"a":1}\n{"b":2}  ->  [{"a":1},{"b":2}]
+    try:
+        fixed_raw = "[" + raw.replace("}\n{", "},{").replace("}{", "},{") + "]"
+        obj = json.loads(fixed_raw)
+        if isinstance(obj, list):
+            return obj
+    except json.JSONDecodeError:
+        pass
+
+    # Strategy 4: regex extraction of individual objects.
     objs: List[Dict[str, Any]] = []
     for match in re.finditer(r"\{.*?\}", raw, flags=re.DOTALL):
         candidate = match.group(0)
@@ -148,11 +130,18 @@ def safe_parse_json_array(text: str) -> List[Dict[str, Any]]:
             continue
 
     if objs:
-        logger.warning(
-            "Recovered %d JSON object(s) from malformed LLM output; "
-            "some trailing objects may have been discarded.",
-            len(objs),
-        )
+        if len(objs) > 1:
+            logger.debug(
+                "Parsed %d objects via regex extraction (likely JSON-lines style output).",
+                len(objs),
+            )
         return objs
+
+    # Strategy 5: total failure – only warn when nothing at all could be parsed.
+    if raw:
+        logger.warning(
+            "Failed to parse any JSON from LLM output. Raw text snippet: %s...",
+            raw[:100].replace("\n", " "),
+        )
 
     return []

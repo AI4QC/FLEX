@@ -26,6 +26,7 @@ from typing import List
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+JOURNAL_DIR = DATA_DIR / "journals"
 
 
 def load_journals(path: Path) -> List[dict]:
@@ -51,7 +52,8 @@ def main() -> None:
     top_n = 120
     journals = journals[:top_n]
 
-    out_path = DATA_DIR / "journal_whitelist.csv"
+    JOURNAL_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = JOURNAL_DIR / "journal_whitelist.csv"
     with out_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         writer.writerow(["journal_name", "count", "median_year", "selected"])

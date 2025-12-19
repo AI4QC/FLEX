@@ -75,18 +75,23 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
+    # Ensure all output paths live under the LLM_RAG_V2 folder, even when
+    # this script is invoked from the repository root.
+    def _abs(path: str) -> str:
+        return os.path.join(ROOT_DIR, path)
+
     if args.mode == "test":
         doi_items: List[Dict[str, str]] = TEST_DOIS.copy()
-        parsed_dir = "processed_test"
-        mol_out = "data/literature_testset_molecules_test.jsonl"
-        prop_out = "data/literature_testset_properties_test.jsonl"
+        parsed_dir = _abs("processed_test")
+        mol_out = _abs("data/llm/literature_testset_molecules_test.jsonl")
+        prop_out = _abs("data/llm/literature_testset_properties_test.jsonl")
         default_max_chunks = 10
         request_interval = 3.0
     else:
         doi_items = load_doi_list(args.doi_csv)
-        parsed_dir = "processed"
-        mol_out = "data/literature_testset_molecules_full.jsonl"
-        prop_out = "data/literature_testset_properties_full.jsonl"
+        parsed_dir = _abs("processed")
+        mol_out = _abs("data/llm/literature_testset_molecules_full.jsonl")
+        prop_out = _abs("data/llm/literature_testset_properties_full.jsonl")
         default_max_chunks = 50
         request_interval = 2.0
 

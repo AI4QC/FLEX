@@ -11,6 +11,11 @@ import logging
 import os
 from typing import Any, Dict, Iterable, List
 
+try:
+    from tqdm import tqdm
+except Exception:  # pragma: no cover - optional dependency
+    tqdm = None
+
 from .chunking import build_text_chunks
 from .config import load_api_keys
 from .extractors import extract_molecules_from_chunks
@@ -36,6 +41,29 @@ TEST_DOIS: List[Dict[str, str]] = [
 ]
 
 
+def _normalize_doi(doi: str) -> str:
+    """
+    Normalize DOI strings to a canonical form, stripping common URL/prefix
+    wrappers such as 'https://doi.org/' or 'doi:'.
+    """
+    if not doi:
+        return ""
+    d = doi.strip()
+    prefixes = [
+        "https://doi.org/",
+        "http://doi.org/",
+        "https://dx.doi.org/",
+        "http://dx.doi.org/",
+    ]
+    for p in prefixes:
+        if d.lower().startswith(p):
+            d = d[len(p) :]
+            break
+    if d.lower().startswith("doi:"):
+        d = d[4:]
+    return d.strip()
+
+
 def load_doi_list(path: str) -> List[Dict[str, str]]:
     """
     Load DOIs and publisher information from a CSV file.
@@ -48,10 +76,73 @@ def load_doi_list(path: str) -> List[Dict[str, str]]:
     with open(path, "r", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            if not row.get("doi"):
+            raw_doi = (row.get("doi") or "").strip()
+            doi_norm = _normalize_doi(raw_doi)
+            if not doi_norm:
                 continue
+            row["doi"] = doi_norm
             items.append(row)
     return items
+
+
+def process_xml_images(
+    parsed_doc: Dict[str, Any],
+    downloader: PublisherTDMDownloader,
+    base_dir: str,
+) -> None:
+    """
+    For XML-based documents (Elsevier/Springer), iterate over figures,
+    download missing images via the appropriate API/URL, and attach a
+    local image_path so downstream components can perform multimodal
+    analysis.
+    """
+    doi = parsed_doc.get("doi")
+    if not doi:
+        return
+
+    publisher = (parsed_doc.get("publisher") or "").lower()
+    figures = parsed_doc.get("figures") or []
+    if not figures:
+        return
+
+    safe_doi = doi.replace("/", "_").replace(":", "_")
+    image_dir = os.path.join(base_dir, "images", safe_doi)
+    os.makedirs(image_dir, exist_ok=True)
+
+    updated_count = 0
+    for fig in figures:
+        # Skip if we already have a valid local image path.
+        existing_path = fig.get("image_path")
+        if isinstance(existing_path, str) and os.path.exists(existing_path):
+            continue
+
+        fig_id = fig.get("id", "fig")
+        local_filename = f"{fig_id}.jpg"
+        local_path = os.path.join(image_dir, local_filename)
+        success = False
+
+        # 1) Elsevier: use image_ref with the Object API.
+        if "elsevier" in publisher and fig.get("image_ref"):
+            success = downloader.download_elsevier_image(
+                doi=doi,
+                image_ref=fig["image_ref"],
+                out_path=local_path,
+            )
+
+        # 2) Springer (or any XML with image_url)
+        elif fig.get("image_url"):
+            success = downloader.download_image_generic(
+                url=fig["image_url"],
+                out_path=local_path,
+            )
+
+        if success:
+            fig["image_path"] = local_path
+            fig.setdefault("context_type", "figure")
+            updated_count += 1
+
+    if updated_count > 0:
+        logger.info("Retrieved %d images for XML DOI %s", updated_count, doi)
 
 
 def get_parsed_path(base_dir: str, publisher: str, doi: str) -> str:
@@ -80,8 +171,11 @@ def download_and_parse_one(
         logger.info("Parsed JSON already exists for %s (%s)", doi, publisher)
         return parsed_path
 
-    raw_path = None
+    raw_path: str | None = None
     if "elsevier" in pub_lower:
+        # For Elsevier, rely on the official XML TDM API.
+        # Crossref TDM links often point back to the XML endpoint
+        # (not a true PDF), which is not suitable for PDF parsing.
         raw_path = downloader.download_elsevier_xml(doi)
         if raw_path:
             parsed = parse_elsevier_xml(raw_path)
@@ -89,9 +183,12 @@ def download_and_parse_one(
             parsed["publisher"] = publisher
             save_parsed_document(parsed, parsed_path)
     elif "spring" in pub_lower:
-        raw_path = downloader.download_springer_xml(doi)
+        # For Springer, many PAM XML records do not contain full body text.
+        # To keep behavior consistent with Wiley / RSC / ACS, prefer the
+        # Crossref TDM PDF route and parse text from the PDF.
+        raw_path = downloader.download_springer_pdf_via_crossref(doi)
         if raw_path:
-            parsed = parse_springer_xml(raw_path)
+            parsed = parse_wiley_pdf(raw_path)
             parsed["doi"] = doi
             parsed["publisher"] = publisher
             save_parsed_document(parsed, parsed_path)
@@ -103,7 +200,15 @@ def download_and_parse_one(
             parsed["publisher"] = publisher
             save_parsed_document(parsed, parsed_path)
     else:
-        raise ValueError(f"Unknown publisher: {publisher} (doi={doi})")
+        # Fallback: use the generic fulltext downloader and parse PDF text.
+        raw_path = downloader.download_fulltext(doi, publisher)
+        if raw_path and raw_path.lower().endswith(".pdf"):
+            parsed = parse_wiley_pdf(raw_path)
+            parsed["doi"] = doi
+            parsed["publisher"] = publisher
+            # Override generic source label for clarity
+            parsed["source"] = pub_lower or "unknown"
+            save_parsed_document(parsed, parsed_path)
 
     if not os.path.exists(parsed_path):
         raise RuntimeError(f"Failed to parse and save document for {doi} ({publisher})")
@@ -140,19 +245,22 @@ def aggregate_records(records: Iterable[Dict[str, Any]]) -> List[Dict[str, Any]]
         if ev2 and ev2 not in ev1:
             base["evidence_text"] = (ev1 + "\n" + ev2).strip()
 
-        for field in [
-            "homo_eV",
-            "lumo_eV",
-            "band_gap_eV",
-            "melting_point_C",
-            "boiling_point_C",
-            "flash_point_C",
-            "viscosity_cP",
-            "conductivity_mS_cm",
-            "dielectric_constant",
-            "density_g_cm3",
-        ]:
+        # Merge simple numeric fields conservatively: keep the first non-empty value.
+        for field in ["homo_eV", "lumo_eV", "band_gap_eV"]:
             if base.get(field) in (None, "", 0) and rec.get(field) not in (None, "", 0):
+                base[field] = rec[field]
+
+        # Merge structured physical-property objects (value/unit/condition).
+        for field in [
+            "melting_point",
+            "boiling_point",
+            "flash_point",
+            "viscosity",
+            "conductivity",
+            "dielectric_constant",
+            "density",
+        ]:
+            if not base.get(field) and rec.get(field):
                 base[field] = rec[field]
 
     return list(grouped.values())
@@ -191,16 +299,30 @@ def run_pipeline(
 
     all_records: List[Dict[str, Any]] = []
 
-    for item in doi_items:
+    iterator: Iterable[Dict[str, str]]
+    if tqdm is not None:
+        iterator = tqdm(doi_items, desc="LLM extraction", unit="paper")
+    else:
+        iterator = doi_items
+
+    for item in iterator:
         doi = item["doi"]
         publisher = item.get("publisher", "")
-        logger.info("Processing paper: %s (%s)", doi, publisher)
+        logger.debug("Processing paper: %s (%s)", doi, publisher)
 
         try:
             parsed_path = download_and_parse_one(downloader, item, parsed_dir)
             parsed_doc = load_parsed_document(parsed_path)
+
+            # For Elsevier XML-based sources, attempt to retrieve
+            # associated figure images and attach local paths before
+            # chunking.
+            if "elsevier" in publisher.lower():
+                process_xml_images(parsed_doc, downloader, parsed_dir)
+                save_parsed_document(parsed_doc, parsed_path)
+
             chunks = build_text_chunks(parsed_doc)
-            logger.info("Built %d chunks for %s", len(chunks), doi)
+            logger.debug("Built %d chunks for %s", len(chunks), doi)
 
             records = extract_molecules_from_chunks(
                 client=client,
@@ -208,7 +330,7 @@ def run_pipeline(
                 chunks=chunks,
                 max_chunks=max_chunks_per_paper,
             )
-            logger.info("LLM extracted %d records from %s", len(records), doi)
+            logger.debug("LLM extracted %d records from %s", len(records), doi)
             all_records.extend(records)
 
         except Exception as exc:
@@ -230,13 +352,13 @@ def run_pipeline(
         "lumo_eV",
         "band_gap_eV",
         "esp_description",
-        "melting_point_C",
-        "boiling_point_C",
-        "flash_point_C",
-        "viscosity_cP",
-        "conductivity_mS_cm",
+        "melting_point",
+        "boiling_point",
+        "flash_point",
+        "viscosity",
+        "conductivity",
         "dielectric_constant",
-        "density_g_cm3",
+        "density",
     ]
 
     with open(molecules_output_path, "w", encoding="utf-8") as f_mol, open(

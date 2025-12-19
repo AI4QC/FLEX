@@ -30,6 +30,8 @@ except Exception:  # pragma: no cover - tqdm is optional
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
+JOURNAL_DIR = DATA_DIR / "journals"
+DOI_DIR = DATA_DIR / "doi"
 
 
 SOLID_KEYWORDS = [
@@ -551,14 +553,27 @@ def discover_dois_openalex_from_whitelist(
                     if category not in ("target_fluorinated", "target_general"):
                         continue
 
-                    host_venue = work.get("host_venue") or {}
-                    journal_name = host_venue.get("display_name") or jname
-                    # Try host_venue.publisher first, then fall back to primary_location.source.publisher
-                    publisher = host_venue.get("publisher") or ""
+                    # --- Publisher and journal name extraction (OpenAlex V2) ---
+                    primary_loc = work.get("primary_location") or {}
+                    source = primary_loc.get("source") or {}
+
+                    # Prefer host_organization_name (current OpenAlex field for publisher)
+                    publisher = source.get("host_organization_name")
+
+                    # Fallbacks: explicit publisher field, then legacy host_venue.publisher
                     if not publisher:
-                        primary = work.get("primary_location") or {}
-                        source = primary.get("source") or {}
-                        publisher = source.get("publisher") or ""
+                        publisher = source.get("publisher")
+                    if not publisher:
+                        host_venue = work.get("host_venue") or {}
+                        publisher = host_venue.get("publisher")
+
+                    # Normalize to string (host_organization_name can be a list)
+                    if isinstance(publisher, list):
+                        publisher = "; ".join([str(p).strip() for p in publisher if p])
+                    publisher = publisher or ""
+
+                    # Journal name: prefer API display_name, fall back to whitelist name
+                    journal_name = source.get("display_name") or jname
 
                     year = work.get("publication_year")
                     work_type = work.get("type")
@@ -625,9 +640,9 @@ def main_openalex() -> None:
     """
     CLI entry for OpenAlex-based discovery.
     """
-    whitelist_path = DATA_DIR / "journal_whitelist_ooir_filtered.csv"
+    whitelist_path = JOURNAL_DIR / "journal_whitelist_ooir_filtered.csv"
     records = discover_dois_openalex_from_whitelist(whitelist_path)
-    out_path = DATA_DIR / "doi_list_seed.csv"
+    out_path = DOI_DIR / "doi_list_seed.csv"
     save_openalex_records(records, out_path)
     print(f"[INFO] Saved OpenAlex DOI seed list to {out_path}")
 
@@ -649,9 +664,10 @@ TDM_TEST_DOIS: List[Dict[str, str]] = [
     # ACS (ACS Energy Letters)
     {"doi": "10.1021/acsenergylett.4c01999", "publisher": "American Chemical Society"},
     {"doi": "10.1021/acsenergylett.4c00790", "publisher": "American Chemical Society"},
-    # RSC (Natural Product Reports)
+    # RSC (Natural Product Reports / Chem. Soc. Rev.)
     {"doi": "10.1039/a707503k", "publisher": "Royal Society of Chemistry"},
     {"doi": "10.1039/b612600f", "publisher": "Royal Society of Chemistry"},
+    {"doi": "10.1039/d2cs00873d", "publisher": "Royal Society of Chemistry"},
     # MDPI (Antioxidants)
     {
         "doi": "10.3390/antiox9040336",
