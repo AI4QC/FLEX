@@ -1,5 +1,5 @@
 """
-DOI discovery utilities for LLM_RAG_V2.
+DOI discovery utilities for LLM_RAG_V3.
 
 This module contains:
     - OpenAlex-based DOI discovery helpers (called from scripts/doi_discovery.py)
@@ -553,7 +553,7 @@ def discover_dois_openalex_from_whitelist(
                     if category not in ("target_fluorinated", "target_general"):
                         continue
 
-                    # --- Publisher and journal name extraction (OpenAlex V2) ---
+                    # --- Publisher and journal name extraction (OpenAlex metadata) ---
                     primary_loc = work.get("primary_location") or {}
                     source = primary_loc.get("source") or {}
 

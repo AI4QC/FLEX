@@ -1,6 +1,6 @@
 """
 Fetch top chemistry and materials-science journals from OOIR rankings
-and build a journal whitelist for the LLM_RAG_V2 pipeline.
+and build a journal whitelist for the LLM_RAG_V3 pipeline.
 
 Sources (provided by user):
 - Chemistry: https://ooir.org/journals.php?field=chemistry
@@ -11,8 +11,8 @@ download the pages itself. Instead, you should:
 
 1. Open the two URLs in a browser.
 2. Save each page as an HTML file into this module's data directory, e.g.:
-     LLM_RAG_V2/data/ooir_chemistry.html
-     LLM_RAG_V2/data/ooir_materials.html
+     LLM_RAG_V3/data/ooir_chemistry.html
+     LLM_RAG_V3/data/ooir_materials.html
 3. Then run this script.
 
 The script will:

@@ -1,5 +1,5 @@
 """
-Build an initial journal whitelist for the LLM_RAG_V2 pipeline.
+Build an initial journal whitelist for the LLM_RAG_V3 pipeline.
 
 This script reads the OpenAlex venue statistics produced by
 `analyze_openalex_electrolytes.py` and writes a draft whitelist:

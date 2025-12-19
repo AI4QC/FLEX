@@ -1,7 +1,7 @@
 """
 CLI wrapper for DOI discovery via OpenAlex.
 
-Run from the LLM_RAG_V2 directory:
+Run from the LLM_RAG_V3 directory:
     python scripts/doi_discovery.py
 """
 

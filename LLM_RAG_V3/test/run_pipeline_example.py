@@ -4,7 +4,7 @@ download a small multi-publisher TDM test set and run the LLM pipeline.
 
 Usage (from repository root):
 
-    python LLM_RAG_V2/test/run_pipeline_example.py
+    python LLM_RAG_V3/test/run_pipeline_example.py
 """
 
 import logging
@@ -36,7 +36,7 @@ def main() -> None:
     """
     doi_items: List[Dict[str, str]] = TDM_TEST_DOIS.copy()
 
-    # Ensure outputs are written under the LLM_RAG_V2 folder
+    # Ensure outputs are written under the LLM_RAG_V3 folder
     parsed_dir = os.path.join(ROOT_DIR, "processed_example")
     mol_out = os.path.join(ROOT_DIR, "data", "llm", "literature_testset_molecules_example.jsonl")
     prop_out = os.path.join(

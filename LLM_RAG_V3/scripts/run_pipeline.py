@@ -4,10 +4,10 @@ CLI entrypoint for both test and full pipelines.
 Usage examples (from repository root):
 
     # small test run
-    python LLM_RAG_V2/scripts/run_pipeline.py --mode test --cap_size 10
+    python LLM_RAG_V3/scripts/run_pipeline.py --mode test --cap_size 10
 
     # full run with default settings
-    python LLM_RAG_V2/scripts/run_pipeline.py --mode full
+    python LLM_RAG_V3/scripts/run_pipeline.py --mode full
 
 Arguments:
     --mode {test,full}          choose between test or full pipeline
@@ -75,7 +75,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
 
-    # Ensure all output paths live under the LLM_RAG_V2 folder, even when
+    # Ensure all output paths live under the LLM_RAG_V3 folder, even when
     # this script is invoked from the repository root.
     def _abs(path: str) -> str:
         return os.path.join(ROOT_DIR, path)

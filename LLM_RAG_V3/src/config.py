@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Dict
 
 
-# Default location of API.txt is alongside this LLM_RAG_V2 package,
+# Default location of API.txt is alongside this LLM_RAG_V3 package,
 # so that the folder can be copied to another machine and still work.
 _ROOT = Path(__file__).resolve().parents[1]
 API_TXT_PATH = os.environ.get("API_TXT_PATH", str(_ROOT / "API.txt"))
