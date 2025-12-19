@@ -1,7 +1,7 @@
 import json
 import pandas as pd
 import pubchempy as pcp
-import requests  # 新增：用于调用 OPSIN 和 CIR API，丰富PubChem查询
+import requests  # Added for OPSIN and CIR API calls to supplement PubChem lookups
 from rdkit import Chem
 from rdkit import RDLogger
 from rdkit.Chem import rdMolDescriptors 
@@ -10,25 +10,25 @@ from tqdm import tqdm
 import os
 import time
 
-# 静音 RDKit 报错
+# Silence RDKit warnings
 RDLogger.DisableLog('rdApp.*') 
 
 class ElectrolyteCleaner:
     def __init__(self):
         self.remover = SaltRemover()
         self.name_cache = {}
-        # 请求头，防止被 API 屏蔽
+        # Request headers to reduce the chance of being blocked
         self.headers = {'User-Agent': 'Mozilla/5.0 (Scientific Research Data Cleaning)'}
         
     def _clean_text_name(self, name):
-        """简单的名称预处理，修正 LLM 的常见 Typos"""
+        """Lightweight name cleaning to fix common LLM typos."""
         n = name.strip()
-        # 修正常见的氟拼写错误
+        # Fix common fluorine spelling mistakes
         n = n.replace("flouro", "fluoro").replace("Flouro", "Fluoro")
         return n
 
     def query_opsin(self, name):
-        """使用 OPSIN API 解析 IUPAC 名称 (非常适合磷酸酯类)"""
+        """Use the OPSIN API to parse IUPAC names (works well for phosphates)."""
         try:
             url = f"https://opsin.ch.cam.ac.uk/opsin/{name}.json"
             response = requests.get(url, headers=self.headers, timeout=5)
@@ -40,9 +40,9 @@ class ElectrolyteCleaner:
         return None
 
     def query_cir(self, name):
-        """使用 NCI/CADD Resolver (Cactus)"""
+        """Use the NCI/CADD Resolver (Cactus)."""
         try:
-            # 必须对特殊字符进行 URL 编码，这里简单处理
+            # Basic URL encoding for special characters
             url = f"https://cactus.nci.nih.gov/chemical/structure/{name}/smiles"
             response = requests.get(url, headers=self.headers, timeout=5)
             if response.status_code == 200:
@@ -52,7 +52,7 @@ class ElectrolyteCleaner:
         return None
 
     def query_pubchem(self, name):
-        """原有的 PubChem 查询"""
+        """Fallback PubChem query."""
         try:
             compounds = pcp.get_compounds(name, 'name')
             if compounds:
@@ -65,31 +65,31 @@ class ElectrolyteCleaner:
         clean_name = self._clean_text_name(raw_name)
         if not clean_name: return None, "Empty Name"
         
-        # 0. 查缓存
+        # 0. Check the local cache
         if clean_name in self.name_cache:
             return self.name_cache[clean_name], "Cache"
 
-        # --- 多源级联查询 ---
+        # --- Multi-source cascading lookup ---
         
-        # 1. OPSIN (最快且最准确用于 IUPAC)
+        # 1. OPSIN (fastest and most accurate for IUPAC)
         smiles = self.query_opsin(clean_name)
         if smiles:
             self.name_cache[clean_name] = smiles
             return smiles, "OPSIN"
             
-        # 2. PubChem (最全的数据库)
+        # 2. PubChem (widest coverage)
         smiles = self.query_pubchem(clean_name)
         if smiles:
             self.name_cache[clean_name] = smiles
             return smiles, "PubChem"
 
-        # 3. CIR (补充来源)
+        # 3. CIR (supplemental source)
         smiles = self.query_cir(clean_name)
         if smiles:
             self.name_cache[clean_name] = smiles
             return smiles, "CIR_NCI"
         
-        # 4. 如果都失败
+        # 4. Fallback if all lookups fail
         self.name_cache[clean_name] = None
         return None, "Lookup Failed"
 
@@ -98,16 +98,16 @@ class ElectrolyteCleaner:
         source = "LLM_Raw"
         lookup_source = None
         
-        # A. 优先尝试多源名字解析
+        # A. Prefer multi-source name resolution
         resolved_smiles, method = self.resolve_name_to_smiles(name)
         if resolved_smiles:
             try:
                 mol = Chem.MolFromSmiles(resolved_smiles)
-                source = method # 记录是由 OPSIN 还是 PubChem 找到的
+                source = method # Track which upstream lookup succeeded
             except:
                 pass
         
-        # B. 如果名字全军覆没，回退到原始 SMILES
+        # B. Fall back to the original SMILES if names cannot be resolved
         if mol is None and smiles:
             try:
                 mol = Chem.MolFromSmiles(smiles)
@@ -118,7 +118,7 @@ class ElectrolyteCleaner:
         if mol is None:
             return None, None, None, "Invalid Structure"
 
-        # C. 去盐和标准化
+        # C. Strip salts and normalize
         try:
             stripped_mol = self.remover.StripMol(mol)
             frags = Chem.GetMolFrags(stripped_mol, asMols=True)
@@ -140,7 +140,7 @@ class ElectrolyteCleaner:
             metals = {'Li', 'Na', 'K', 'Mg', 'Ca', 'Al', 'Zn', 'Cu', 'Fe', 'Ni', 'Co', 'Mn'}
             if set(atoms).intersection(metals): return False, "Has Metal"
             if 'C' not in atoms: return False, "No Carbon"
-            # 补充：磷酸酯通常含 P，这里不做强制要求，但可以作为 sanity check
+            # Phosphates usually contain P; optional sanity check
         except:
             return False, "Check Error"
         return True, "Valid"
@@ -151,7 +151,7 @@ def process_files(file_list, jsonl_out, csv_out, failed_file):
     failed_records = [] 
     raw_data = []
     
-    print("正在读取文件...")
+    print("Loading files...")
     for f_path in file_list:
         if os.path.exists(f_path):
             with open(f_path, 'r', encoding='utf-8') as f:
@@ -159,7 +159,7 @@ def process_files(file_list, jsonl_out, csv_out, failed_file):
                     try: raw_data.append(json.loads(line))
                     except: continue
     
-    print(f"共 {len(raw_data)} 条记录，启用 [OPSIN + PubChem + CIR] 联合验证...")
+    print(f"Loaded {len(raw_data)} records; running combined [OPSIN + PubChem + CIR] validation...")
     
     for entry in tqdm(raw_data):
         full_name = entry.get('molecule_name_full', '')
@@ -191,7 +191,7 @@ def process_files(file_list, jsonl_out, csv_out, failed_file):
                 "standardized": can_smiles, "reason": reject_reason
             })
 
-    # --- 导出阶段 ---
+    # --- Export phase ---
     output_data = []
     for smiles, data in unique_molecules.items():
         output_data.append({
@@ -199,41 +199,41 @@ def process_files(file_list, jsonl_out, csv_out, failed_file):
             "smiles": smiles,
             "formula": data["formula"],
             "doi_count": len(data["papers"]),
-            "dois": list(data["papers"]),  # 转为列表以便 JSON 序列化
+            "dois": list(data["papers"]),  # Convert sets to lists for JSON serialization
             "roles": list(data["roles"]),
             "verified_by": data["source_method"]
         })
     
-    # 1. 显式保存 CSV
-    print(f"正在保存 CSV 至: {csv_out}")
+    # 1. Save CSV output
+    print(f"Saving CSV to: {csv_out}")
     df = pd.DataFrame(output_data)
-    # 将列表列转换为字符串，防止 Excel 显示格式问题
+    # Convert list columns to delimited strings so Excel renders them correctly
     df['dois'] = df['dois'].apply(lambda x: '; '.join(x))
     df['roles'] = df['roles'].apply(lambda x: '; '.join(x))
-    df.to_csv(csv_out, index=False, encoding='utf-8-sig') # utf-8-sig 防止 Excel 打开中文乱码
+    df.to_csv(csv_out, index=False, encoding='utf-8-sig') # utf-8-sig keeps Excel from garbling UTF-8
 
-    # 2. 显式保存 JSONL
-    print(f"正在保存 JSONL 至: {jsonl_out}")
+    # 2. Save JSONL output
+    print(f"Saving JSONL to: {jsonl_out}")
     with open(jsonl_out, 'w', encoding='utf-8') as f:
         for item in output_data: 
             f.write(json.dumps(item) + '\n')
 
-    # 3. 保存失败日志
+    # 3. Save failure log
     if failed_records:
         pd.DataFrame(failed_records).to_csv(failed_file, index=False, encoding='utf-8-sig')
-        print(f"已生成失败日志: {failed_file}")
+        print(f"Wrote failure log: {failed_file}")
 
-    print(f"处理完成！最终提取有效分子: {len(unique_molecules)} 个")
+    print(f"Processing complete. Final valid molecules: {len(unique_molecules)}")
 
-# --- 最终配置区域 ---
+# --- Final configuration ---
 input_files = [
     'literature_testset_molecules_full_V1.jsonl', 
     'literature_testset_molecules_full_V2.jsonl'
 ]
 
-# 在这里明确定义你的输出文件名
+# Define the output filenames explicitly here
 output_jsonl = 'fluorinated_electrolytes_final.jsonl'
-output_csv   = 'fluorinated_electrolytes_final_with_stats.csv'  # <--- 明确的 CSV 输出
+output_csv   = 'fluorinated_electrolytes_final_with_stats.csv'  # Explicit CSV output
 failed_log   = 'failed_molecules_log.csv'
 
 if __name__ == "__main__":
