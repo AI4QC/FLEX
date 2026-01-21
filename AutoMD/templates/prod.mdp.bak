@@ -1,0 +1,28 @@
+title       = Production Run
+integrator  = md
+nsteps      = 25000000  ; 50 ns
+dt          = 0.002
+
+; 输出控制 (粘度计算关键)
+nstxout-compressed  = 5000  ; 轨迹每 10ps 保存一次即可
+nstenergy           = 500   ; 能量/压力每 1ps 保存一次 (用于 Green-Kubo)
+nstlog              = 5000
+
+coulombtype = PME
+rcoulomb    = 1.0
+rvdw        = 1.0
+
+; 温控
+tcoupl      = Nose-Hoover
+tc-grps     = System
+tau_t       = 1.0       ; 生产期增大 tau_t
+ref_t       = 298.15
+
+; 压控
+pcoupl      = Parrinello-Rahman
+pcoupltype  = isotropic
+tau_p       = 5.0
+ref_p       = 1.0
+compressibility = 4.5e-5
+
+; 介电常数不需要特殊设置，保存轨迹或能量中的偶极项即可
