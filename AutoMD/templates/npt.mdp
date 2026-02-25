@@ -15,7 +15,7 @@ tc-grps     = System
 tau_t       = 0.1
 ref_t       = 298.15
 
-pcoupl      = Berendsen  ; 平衡阶段使用 Berendsen 收敛快
+pcoupl      = Berendsen  
 pcoupltype  = isotropic
 tau_p       = 0.5
 ref_p       = 1.0
