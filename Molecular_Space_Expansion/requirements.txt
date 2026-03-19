@@ -1,0 +1,2 @@
+-r ../LLM_RAG_V3/requirements.txt
+
