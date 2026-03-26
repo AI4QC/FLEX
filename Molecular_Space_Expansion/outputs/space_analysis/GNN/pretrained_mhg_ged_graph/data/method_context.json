@@ -1,0 +1,35 @@
+{
+  "source_run": "pretrained_mhg_ged_main",
+  "representation_category": "GNN",
+  "method": "gnn",
+  "method_summary": {
+    "name": "gnn",
+    "feature_dim": 1024,
+    "n_molecules": 680,
+    "reduction_method": "umap",
+    "cluster_method": "hdbscan",
+    "artifact_prefix": "gnn/gnn",
+    "n_clusters": 5,
+    "n_noise": 226,
+    "notes": "mhg_ged:pretrained_graph_autoencoder;device:cuda"
+  },
+  "method_quality": {
+    "method": "gnn",
+    "feature_dim": "1024",
+    "n_clusters": "5",
+    "clustered_fraction": "0.6676470588235294",
+    "noise_fraction": "0.33235294117647063",
+    "largest_cluster_fraction": "0.8105726872246696",
+    "silhouette_non_noise": "0.48071756958961487",
+    "weighted_family_purity": "0.3832599118942731",
+    "weighted_primary_role_purity": "0.5154185022026432",
+    "family_nmi": "0.11838506296881013",
+    "primary_role_nmi": "0.05989882955066447",
+    "mean_within_cluster_similarity": "0.6803076028823852",
+    "mean_nearest_cluster_similarity": "0.28133994042873384",
+    "cluster_similarity_gap": "0.3989676624536514",
+    "mean_local_density_score": "0.8662013755294117",
+    "notes": "mhg_ged:pretrained_graph_autoencoder;device:cuda",
+    "heuristic_overall_score": "0.5370051276228683"
+  }
+}

@@ -1,0 +1,19 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+smiles_lm,-1,1,mol_0605,"1,1,2,2-tetrafluoropropyl 2,2,2-trifluoroethyl ether",CC(F)(F)COC(F)(F)CF,ether,co-solvent,1,0.42461979389190674,0.6907951831817627
+smiles_lm,-1,2,mol_0189,"Bis(2,2,2-trifluoroethyl) oxadiazole ether",CC(F)(F)OCC(F)F,ether,co-solvent,3,0.42659032344818115,0.689956545829773
+smiles_lm,-1,3,mol_0275,"2-chloro-1,1,2-trifluoroethyl ethyl ether",CCOC(F)(F)C(F)Cl,ether,solvent,1,0.4308980405330658,0.6881096363067627
+smiles_lm,0,1,mol_0538,di-fluoroethylene carbonate,O=C1CC(F)OC(F)O1,ester,solvent,1,0.22320404648780823,0.8923402428627014
+smiles_lm,0,2,mol_0045,trans-difluoroethylene carbonate,O=C1OC=C(F)C(F)O1,carbonate,solvent,1,0.2894594073295593,0.8753567934036255
+smiles_lm,0,3,mol_0565,Fluoroethylene carbonate and Propylene carbonate,O=C1COC(F)O1,ester,solvent;co-solvent,2,0.30114832520484924,0.8719050884246826
+smiles_lm,1,1,mol_0590,1-fluoro-2-(2-fluoroethoxy)ethoxyethane,COC(CF)COCF,ether,solvent,1,0.21768398582935333,0.9240246415138245
+smiles_lm,1,2,mol_0187,bis(2-fluoroethoxy)methane,COCC(F)OCCCF,ether,solvent,1,0.22557668387889862,0.9222753643989563
+smiles_lm,1,3,mol_0267,Fluorinated diethyl carbonate,COC(F)COC(C)F,ether,solvent,1,0.22586873173713684,0.9222092032432556
+smiles_lm,2,1,mol_0300,"1,2-Difluorobenzene",Fc1ccccc1F,other,additive;solvent;dilutant;other;diluent;co-solvent,11,0.1862238347530365,0.9151955842971802
+smiles_lm,2,2,mol_0105,"1-bromo-3,5-difluorobenzene",Fc1cc(F)cc(Br)c1,other,solvent,1,0.21563662588596344,0.909285843372345
+smiles_lm,2,3,mol_0497,"1,3-difluorobenzene",Fc1cccc(F)c1,other,co-solvent,1,0.24500060081481934,0.9025227427482605
+smiles_lm,3,1,mol_0154,poly(propylene hexafluorobutyl acrylate),CCOC(=O)CCCC(F)(F)C(F)(F)C(F)(F)F,ester,solvent,1,0.20693165063858032,0.9324332475662231
+smiles_lm,3,2,mol_0053,poly(hexafluorobutyl acrylate),CCOC(=O)CCCC(F)(F)C(F)(F)F,ester,solvent,2,0.20699729025363922,0.9324195981025696
+smiles_lm,3,3,mol_0032,perfluoropropyl ethyl ester,CCOC(=O)C(F)(F)C(F)(F)F,ester,solvent,2,0.21568329632282257,0.9305840134620667
+smiles_lm,4,1,mol_0103,Perfluorotetraethylsilane,FC(F)(F)CC(F)(F)C(F)(F)C(F)(F)F,other,co-solvent,1,0.15656393766403198,0.9178284406661987
+smiles_lm,4,2,mol_0102,Octafluorobutane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,solvent,1,0.172128364443779,0.9152703285217285
+smiles_lm,4,3,mol_0230,Perfluoropentane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,solvent,1,0.19439107179641724,0.9111906886100769

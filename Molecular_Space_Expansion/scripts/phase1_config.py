@@ -28,6 +28,12 @@ class Phase1Config:
     default_model: str = "Qwen/Qwen2.5-72B-Instruct"
     seeds_per_batch: int = 20
     max_new_candidates: int | None = None
+    llm_candidates_per_seed: int = 4
+    llm_min_candidates_per_batch: int = 8
+    llm_max_candidates_per_batch: int = 16
+    llm_max_tokens: int = 2048
+    save_llm_raw_output: bool = False
+    llm_raw_output_dir: Path | None = None
 
     # RDKit rule thresholds
     allowed_elements: Set[str] = field(
@@ -63,6 +69,7 @@ def make_default_config() -> Phase1Config:
     expanded_raw_jsonl = data_dir / "expanded_candidates_raw.jsonl"
     candidates_csv = data_dir / "candidates_with_feasibility.csv"
     pubchem_cache_json = data_dir / "pubchem_cache.json"
+    llm_raw_output_dir = data_dir / "llm_raw_responses"
 
     config = Phase1Config(
         seed_jsonl=seed_jsonl,
@@ -71,6 +78,7 @@ def make_default_config() -> Phase1Config:
         expanded_raw_jsonl=expanded_raw_jsonl,
         candidates_csv=candidates_csv,
         pubchem_cache_json=pubchem_cache_json,
+        llm_raw_output_dir=llm_raw_output_dir,
     )
 
     # Optionally extend allowed elements with N and S.

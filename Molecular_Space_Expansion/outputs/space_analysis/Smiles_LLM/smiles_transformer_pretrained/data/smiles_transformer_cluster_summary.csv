@@ -1,0 +1,10 @@
+﻿cluster_label,size,fraction,median_mw,median_n_fluorine,dominant_families,dominant_roles
+-1,309,0.45441176470588235,171.11799999999997,3.0,other:158; ether:57; ester:33,solvent:138; additive:111; co-solvent:85
+0,23,0.033823529411764704,199.24800000000002,3.0,other:20; sulfone:2; nitrile:1,additive:17; solvent:7; co-solvent:5
+1,56,0.08235294117647059,154.14,2.5,other:29; ether:13; ester:6,solvent:22; additive:20; co-solvent:20
+2,19,0.027941176470588237,260.06999999999994,6.0,other:18; ester:1,additive:14; solvent:6; co-solvent:4
+3,19,0.027941176470588237,194.149,4.0,sulfone:17; sulfoxide:2,solvent:9; additive:7; co-solvent:5
+4,40,0.058823529411764705,156.05899999999997,3.0,ester:12; carbonate:11; acetal:10,solvent:26; additive:17; co-solvent:9
+5,22,0.03235294117647059,186.03549999999998,7.0,other:22,co-solvent:13; solvent:11; additive:4
+6,61,0.08970588235294118,172.10199999999998,3.0,ester:33; carbonate:20; other:8,solvent:42; co-solvent:27; additive:20
+7,131,0.19264705882352942,220.03399999999996,7.0,ether:106; other:20; acetal:3,solvent:81; co-solvent:65; additive:26

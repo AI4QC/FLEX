@@ -1,0 +1,35 @@
+{
+  "source_run": "pretrained_mhg_ged_main",
+  "representation_category": "Smiles_LLM",
+  "method": "smiles_lm",
+  "method_summary": {
+    "name": "smiles_lm",
+    "feature_dim": 384,
+    "n_molecules": 680,
+    "reduction_method": "umap",
+    "cluster_method": "hdbscan",
+    "artifact_prefix": "smiles_lm/smiles_lm",
+    "n_clusters": 3,
+    "n_noise": 182,
+    "notes": "inference_device:cuda;pooling:cls"
+  },
+  "method_quality": {
+    "method": "smiles_lm",
+    "feature_dim": "384",
+    "n_clusters": "3",
+    "clustered_fraction": "0.7323529411764705",
+    "noise_fraction": "0.26764705882352946",
+    "largest_cluster_fraction": "0.8694779116465864",
+    "silhouette_non_noise": "0.28555187582969666",
+    "weighted_family_purity": "0.41967871485943775",
+    "weighted_primary_role_purity": "0.5421686746987951",
+    "family_nmi": "0.1419392562938786",
+    "primary_role_nmi": "0.02910747893886929",
+    "mean_within_cluster_similarity": "0.6933170557022095",
+    "mean_nearest_cluster_similarity": "0.429769108692805",
+    "cluster_similarity_gap": "0.2635479470094045",
+    "mean_local_density_score": "0.8888517792647059",
+    "notes": "inference_device:cuda;pooling:cls",
+    "heuristic_overall_score": "0.399261714622413"
+  }
+}

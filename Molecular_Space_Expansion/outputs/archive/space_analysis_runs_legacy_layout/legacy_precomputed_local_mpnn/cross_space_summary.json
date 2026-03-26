@@ -1,0 +1,46 @@
+{
+  "comparisons": [
+    {
+      "left_method": "ecfp",
+      "right_method": "gnn",
+      "neighbor_overlap": {
+        "mean_jaccard_overlap": 0.25659430027008057,
+        "median_jaccard_overlap": 0.25,
+        "min_jaccard_overlap": 0.0,
+        "max_jaccard_overlap": 1.0
+      },
+      "cluster_agreement": {
+        "adjusted_rand_score": 0.23259368370191882,
+        "normalized_mutual_info": 0.38922467756650303
+      }
+    },
+    {
+      "left_method": "ecfp",
+      "right_method": "smiles_lm",
+      "neighbor_overlap": {
+        "mean_jaccard_overlap": 0.18728408217430115,
+        "median_jaccard_overlap": 0.1111111119389534,
+        "min_jaccard_overlap": 0.0,
+        "max_jaccard_overlap": 0.6666666865348816
+      },
+      "cluster_agreement": {
+        "adjusted_rand_score": 0.08060402494674766,
+        "normalized_mutual_info": 0.29685230208186686
+      }
+    },
+    {
+      "left_method": "gnn",
+      "right_method": "smiles_lm",
+      "neighbor_overlap": {
+        "mean_jaccard_overlap": 0.22258403897285461,
+        "median_jaccard_overlap": 0.1111111119389534,
+        "min_jaccard_overlap": 0.0,
+        "max_jaccard_overlap": 1.0
+      },
+      "cluster_agreement": {
+        "adjusted_rand_score": 0.08889626632071165,
+        "normalized_mutual_info": 0.2708239445716818
+      }
+    }
+  ]
+}

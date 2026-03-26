@@ -1,0 +1,19 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+gnn,-1,1,mol_0078,"1,1-Difluoro-2,2,2-trifluoroethene",F/C=C(\F)C(F)(F)F,other,co-solvent,1,0.6620153784751892,0.43786999583244324
+gnn,-1,2,mol_0391,Hexafluoromethyl propylene,C=C(F)C(F)(F)C(F)F,other,co-solvent,1,0.6743477582931519,0.42962974309921265
+gnn,-1,3,mol_0100,Hexafluoropropene,FC(F)=C(F)C(F)(F)F,other,solvent,2,0.6798650026321411,0.42589399218559265
+gnn,0,1,mol_0355,"1,1-Bis(4-hydroxyphenyl)-2,2,2-trifluoroethane",Oc1ccc(C(c2ccc(O)cc2)C(F)(F)F)cc1,other,additive,1,0.5183847546577454,0.6520190834999084
+gnn,0,2,mol_0360,"1,1-Bis[4-(4-aminophenoxy)phenyl]-1-phenyl-2,2,2-trifluoroethane",Nc1ccc(Oc2ccc(C(c3ccccc3)(c3ccc(Oc4ccc(N)cc4)cc3)C(F)(F)F)cc2)cc1,ether,additive;co-solvent,1,0.541520893573761,0.6397580504417419
+gnn,0,3,mol_0361,"1,1-bis(4-hydroxyphenyl)-1-phenyl-2,2,2-trifluoroethane",Oc1ccc(C(c2ccccc2)(c2ccc(O)cc2)C(F)(F)F)cc1,other,solvent,1,0.5693449378013611,0.6243036389350891
+gnn,1,1,mol_0501,pentafluorobenzene,Fc1cc(F)c(F)c(F)c1F,other,additive;co-solvent,2,0.28037992119789124,0.8078893423080444
+gnn,1,2,mol_0303,Hexafluorobenzene,Fc1c(F)c(F)c(F)c(F)c1F,other,solvent;additive;co-solvent,5,0.32372382283210754,0.7947971820831299
+gnn,1,3,mol_0568,Pentafluoropyridine,Fc1nc(F)c(F)c(F)c1F,other,additive,1,0.32493317127227783,0.794404923915863
+gnn,2,1,mol_0179,Bis(2-fluoroethyl) ether,FCCOCCF,ether,solvent,3,0.25395819544792175,0.8432612419128418
+gnn,2,2,mol_0188,Bis(fluoromethyl) ether,FCCOF,other,solvent,1,0.3925269544124603,0.7984699010848999
+gnn,2,3,mol_0159,Fluoroethyl fluoroacetate,O=C(CF)OCCF,ester,co-solvent,1,0.420174241065979,0.7872353792190552
+gnn,3,1,mol_0174,Trifluoromethyl perfluoropropyl ether,FC(C(F)(F)F)C(F)(F)OC(F)(F)F,ether,solvent,1,0.2958044409751892,0.7869405150413513
+gnn,3,2,mol_0484,"1,1,2,2-Tetrafluoroethyl-2,2,2,3-tetrafluoropropyl ether",CC(F)(F)OC(F)(F)C(F)(F)C(F)F,ether,solvent,1,0.3090939521789551,0.7829211950302124
+gnn,3,3,mol_0218,Hexafluoro-2-ethoxyethane,FC(F)C(F)(F)OC(F)(F)F,ether,solvent,2,0.31341493129730225,0.7815760970115662
+gnn,4,1,mol_0565,Fluoroethylene carbonate and Propylene carbonate,O=C1COC(F)O1,ester,solvent;co-solvent,2,0.2876785099506378,0.8505738377571106
+gnn,4,2,mol_0025,difluoroethylene carbonate,O=C1OC(F)C(F)O1,carbonate,solvent;additive;co-solvent,25,0.31870225071907043,0.8411677479743958
+gnn,4,3,mol_0003,fluoroethylene carbonate,O=C1OCC(F)O1,carbonate,plasticizer;additive;solvent;cosolvent;diluent;co-solvent,469,0.3220055401325226,0.8401095271110535

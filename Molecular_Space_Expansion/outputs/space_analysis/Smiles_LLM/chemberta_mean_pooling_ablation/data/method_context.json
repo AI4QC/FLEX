@@ -1,0 +1,20 @@
+{
+  "source_run": "chemberta_pooling_mean_ablation",
+  "representation_category": "Smiles_LLM",
+  "method": "smiles_lm",
+  "method_summary": {
+    "name": "smiles_lm",
+    "feature_dim": 384,
+    "n_molecules": 680,
+    "reduction_method": "umap",
+    "cluster_method": "hdbscan",
+    "artifact_prefix": "smiles_lm/smiles_lm",
+    "n_clusters": 5,
+    "n_noise": 424,
+    "notes": "inference_device:cuda;pooling:mean"
+  },
+  "method_quality": {
+    "method": "smiles_lm",
+    "notes": "quality_assessment_not_available_for_this_historical_run"
+  }
+}

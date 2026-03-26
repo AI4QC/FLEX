@@ -1,0 +1,35 @@
+{
+  "source_run": "pretrained_mhg_ged_main",
+  "representation_category": "Smiles_LLM",
+  "method": "smiles_transformer",
+  "method_summary": {
+    "name": "smiles_transformer",
+    "feature_dim": 1024,
+    "n_molecules": 680,
+    "reduction_method": "umap",
+    "cluster_method": "hdbscan",
+    "artifact_prefix": "smiles_transformer/smiles_transformer",
+    "n_clusters": 8,
+    "n_noise": 309,
+    "notes": "smiles_transformer:device:cuda;weights:trfm_12_23000.pkl"
+  },
+  "method_quality": {
+    "method": "smiles_transformer",
+    "feature_dim": "1024",
+    "n_clusters": "8",
+    "clustered_fraction": "0.5455882352941176",
+    "noise_fraction": "0.4544117647058824",
+    "largest_cluster_fraction": "0.353099730458221",
+    "silhouette_non_noise": "0.2490690052509308",
+    "weighted_family_purity": "0.692722371967655",
+    "weighted_primary_role_purity": "0.555256064690027",
+    "family_nmi": "0.4760104847583374",
+    "primary_role_nmi": "0.11147750068367243",
+    "mean_within_cluster_similarity": "0.9452975615859032",
+    "mean_nearest_cluster_similarity": "0.9103785529732704",
+    "cluster_similarity_gap": "0.03491900861263275",
+    "mean_local_density_score": "0.9773655383235295",
+    "notes": "smiles_transformer:device:cuda;weights:trfm_12_23000.pkl",
+    "heuristic_overall_score": "0.5947576262270959"
+  }
+}

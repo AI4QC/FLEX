@@ -11,7 +11,12 @@ from .phase1_commercial_check import check_commercial_availability
 from .phase1_config import Phase1Config, make_default_config
 from .phase1_io import load_seed_molecules, write_csv, write_jsonl
 from .phase1_llm_expansion import run_llm_expansion
-from .phase1_rdkit_utils import apply_rule_filters, canonicalize_smiles
+from .phase1_rdkit_utils import (
+    apply_rule_filters,
+    assess_llm_seed_eligibility,
+    canonicalize_smiles,
+    classify_electrolyte_family,
+)
 
 
 logger = logging.getLogger(__name__)
@@ -55,6 +60,29 @@ def _build_arg_parser() -> argparse.ArgumentParser:
         help="Override default Qwen model name.",
     )
     parser.add_argument(
+        "--llm-seeds-per-batch",
+        type=int,
+        default=None,
+        help="Override the number of seed molecules per LLM batch.",
+    )
+    parser.add_argument(
+        "--llm-candidates-per-seed",
+        type=int,
+        default=None,
+        help="Target number of proposed candidates per seed within a batch.",
+    )
+    parser.add_argument(
+        "--llm-max-tokens",
+        type=int,
+        default=None,
+        help="Override the max_tokens value for each LLM response.",
+    )
+    parser.add_argument(
+        "--save-llm-raw",
+        action="store_true",
+        help="Save raw LLM responses for each batch under the data directory.",
+    )
+    parser.add_argument(
         "--skip-commercial",
         action="store_true",
         help="Skip PubChem-based commercial availability checks.",
@@ -86,6 +114,7 @@ def _prepare_config(args: argparse.Namespace) -> Phase1Config:
         config.expanded_raw_jsonl = data_dir / "expanded_candidates_raw.jsonl"
         config.candidates_csv = data_dir / "candidates_with_feasibility.csv"
         config.pubchem_cache_json = data_dir / "pubchem_cache.json"
+        config.llm_raw_output_dir = data_dir / "llm_raw_responses"
 
     if args.seed_jsonl:
         config.seed_jsonl = Path(args.seed_jsonl).resolve()
@@ -95,6 +124,18 @@ def _prepare_config(args: argparse.Namespace) -> Phase1Config:
 
     if args.model:
         config.default_model = args.model
+
+    if args.llm_seeds_per_batch is not None:
+        config.seeds_per_batch = max(1, args.llm_seeds_per_batch)
+
+    if args.llm_candidates_per_seed is not None:
+        config.llm_candidates_per_seed = max(1, args.llm_candidates_per_seed)
+
+    if args.llm_max_tokens is not None:
+        config.llm_max_tokens = max(256, args.llm_max_tokens)
+
+    if args.save_llm_raw:
+        config.save_llm_raw_output = True
 
     return config
 
@@ -128,6 +169,10 @@ def load_and_canonicalize_seeds(config: Phase1Config) -> List[Dict[str, Any]]:
         formula = rec.get("formula", "")
 
         rule_valid, reasons, desc = apply_rule_filters(smiles_canon, config)
+        llm_expandable, llm_reasons, llm_desc = assess_llm_seed_eligibility(
+            smiles_canon, config
+        )
+        family = classify_electrolyte_family(smiles_canon)
 
         base_record: Dict[str, Any] = {
             "id": mol_id,
@@ -141,8 +186,12 @@ def load_and_canonicalize_seeds(config: Phase1Config) -> List[Dict[str, Any]]:
             "roles": rec.get("roles", []),
             "rule_valid": rule_valid,
             "rule_fail_reason": ";".join(reasons),
+            "llm_expandable": llm_expandable,
+            "llm_seed_fail_reason": ";".join(llm_reasons),
+            "electrolyte_family": family,
         }
         base_record.update(desc)
+        base_record.update(llm_desc)
         base_records.append(base_record)
 
     logger.info("Prepared %d canonical seed molecules.", len(base_records))
@@ -268,6 +317,14 @@ def main(argv: list[str] | None = None) -> None:
     config = _prepare_config(args)
     logger.info("Using seed file: %s", config.seed_jsonl)
     logger.info("Data directory: %s", config.data_dir)
+    logger.info(
+        "LLM settings: model=%s, seeds_per_batch=%d, candidates_per_seed=%d, max_tokens=%d, save_raw=%s",
+        args.model or config.default_model,
+        config.seeds_per_batch,
+        config.llm_candidates_per_seed,
+        config.llm_max_tokens,
+        config.save_llm_raw_output,
+    )
 
     # Step 1: load and canonicalize seeds
     seeds = load_and_canonicalize_seeds(config)

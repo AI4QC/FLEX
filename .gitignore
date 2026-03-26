@@ -205,3 +205,9 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Molecular_Space_Expansion large local assets
+Molecular_Space_Expansion/models/*
+!Molecular_Space_Expansion/models/README.md
+Molecular_Space_Expansion/third_party/*
+!Molecular_Space_Expansion/third_party/README.md

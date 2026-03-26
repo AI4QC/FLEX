@@ -1,0 +1,35 @@
+{
+  "source_run": "pretrained_mhg_ged_main",
+  "representation_category": "ECFP",
+  "method": "ecfp",
+  "method_summary": {
+    "name": "ecfp",
+    "feature_dim": 2048,
+    "n_molecules": 680,
+    "reduction_method": "umap",
+    "cluster_method": "hdbscan",
+    "artifact_prefix": "ecfp/ecfp",
+    "n_clusters": 5,
+    "n_noise": 164,
+    "notes": ""
+  },
+  "method_quality": {
+    "method": "ecfp",
+    "feature_dim": "2048",
+    "n_clusters": "5",
+    "clustered_fraction": "0.7588235294117647",
+    "noise_fraction": "0.24117647058823533",
+    "largest_cluster_fraction": "0.6937984496124031",
+    "silhouette_non_noise": "0.07559598487158105",
+    "weighted_family_purity": "0.43992248062015504",
+    "weighted_primary_role_purity": "0.5310077519379846",
+    "family_nmi": "0.16367830556880497",
+    "primary_role_nmi": "0.09932765444880577",
+    "mean_within_cluster_similarity": "0.23055076897144317",
+    "mean_nearest_cluster_similarity": "0.0969649538397789",
+    "cluster_similarity_gap": "0.13358581513166426",
+    "mean_local_density_score": "0.4321818869411765",
+    "notes": "",
+    "heuristic_overall_score": "0.2867543074068179"
+  }
+}
