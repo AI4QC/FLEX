@@ -1,9 +1,6 @@
 # GNN
 
-This category contains graph-based molecular representations.
+Graph-based molecular representations.
 
-Interpretation:
-
-- `local_message_passing_legacy`: local handcrafted fallback graph features.
-- `pretrained_mhg_ged_graph`: pretrained `MHG-GED` graph embedding.
-- `pretrained_grover_graph`: pretrained `GROVER` graph embedding.
+- `pretrained_grover_graph`: best graph-space partition in the current project.
+- `pretrained_mhg_ged_graph`: coarser graph comparison run.

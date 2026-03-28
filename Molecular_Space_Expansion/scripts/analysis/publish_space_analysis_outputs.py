@@ -15,120 +15,71 @@ RAW_RUNS_DIR = OUTPUTS_DIR / "space_analysis_runs"
 ARCHIVE_RUNS_DIR = OUTPUTS_DIR / "archive" / "space_analysis_runs_legacy_layout"
 CURATED_DIR = OUTPUTS_DIR / "space_analysis"
 
-GENERAL_DATA_FILES = [
-    "analysis_dataset.csv",
-    "cross_space_neighbors.csv",
-    "cross_space_summary.csv",
-    "cross_space_summary.json",
-    "dataset_summary.json",
-    "expansion_region_suggestions.csv",
-    "expansion_region_summary.json",
-    "method_summary.json",
-]
-
-METHOD_SOURCE_TO_OUTPUT = {
-    "ecfp": "ecfp",
-    "smiles_lm": "smiles_lm_chemberta_cls",
-    "smiles_transformer": "smiles_transformer_pretrained",
-}
-
-RUN_LAYOUT = {
-    "main_result": {
-        "source_run": "pretrained_mhg_ged_main",
-        "graph_backend": "MHG-GED",
-        "graph_output_dir": "gnn_mhg_ged",
-        "selected": True,
-    },
-    "comparison_graph": {
-        "source_run": "pretrained_grover_main",
-        "graph_backend": "GROVER",
-        "graph_output_dir": "gnn_grover",
-        "selected": False,
-    },
-}
+SELECTED_BEST_DIR = "selected_best_methods"
+SELECTED_BEST_SOURCE_RUN = "pretrained_grover_main"
 
 CURATED_README = """# Space Analysis Outputs
 
-This folder is the curated, advisor-facing view of the molecular-space analysis results.
+This folder is the final cleaned result layout for reading the molecular-space analysis.
 
 Recommended reading order:
 
-1. `main_result/`
-   - Final selected four-representation result.
-   - Contains `ECFP`, `ChemBERTa(cls)`, `SMILES Transformer`, and `GNN`.
-   - Inside `data/`, the graph branch is named `gnn_mhg_ged` to show that the graph backend is `MHG-GED`.
-2. `comparison_graph/`
-   - Alternate four-representation result with the same `ECFP` and SMILES branches.
-   - Inside `data/`, the graph branch is named `gnn_grover` to show that the graph backend is `GROVER`.
-3. `ECFP/`, `Smiles_LLM/`, `GNN/`
-   - Method-organized views for reading one representation family at a time.
+1. `selected_best_methods/`
+   - The main folder for reading results.
+   - Contains the best method from each representation family:
+     `ECFP`, `SMILES Transformer`, and `GROVER`.
+   - Also contains the easiest-to-find score summary under `data/quality_assessment/`.
+2. `ECFP/`
+   - All maintained fingerprint-space results.
+3. `Smiles_LLM/`
+   - All maintained SMILES-sequence-space results.
+4. `GNN/`
+   - All maintained graph-space results.
 
-Why many earlier versions existed:
+Current reading of the methods:
 
-- `ECFP` changes very little across runs because it is deterministic once the molecule list and Morgan settings stay fixed.
-- `chemberta_pooling_mean_ablation/` and `chemberta_pooling_cls_ablation/` were targeted pooling ablations for `ChemBERTa`, not full graph-backend comparison runs.
-- `legacy_precomputed_local_mpnn/` kept the earlier fallback graph path before pretrained graph models were connected.
+- `ECFP`
+  - Stable structural baseline.
+- `ChemBERTa(cls)`
+  - Coarse but very stable semantic SMILES space.
+- `SMILES Transformer`
+  - Best fine-grained overall chemistry partition after cluster refinement.
+- `GROVER`
+  - Best graph-based partition after cluster refinement.
+- `MHG-GED`
+  - Useful coarse graph comparison with stronger basin structure but lower resolution.
 
-Representation mapping:
+Where the scores are:
 
-- `ECFP/morgan_radius2_2048bits/`
-  - Morgan fingerprint baseline.
-- `Smiles_LLM/chemberta_cls_pooling/`
-  - `ChemBERTa` with `CLS` pooling.
-- `Smiles_LLM/chemberta_mean_pooling_ablation/`
-  - `ChemBERTa` mean-pooling ablation.
-- `Smiles_LLM/smiles_transformer_pretrained/`
-  - Pretrained SMILES Transformer control.
-- `GNN/local_message_passing_legacy/`
-  - Local deterministic fallback graph features.
-- `GNN/pretrained_mhg_ged_graph/`
-  - Pretrained `MHG-GED` graph embedding.
-- `GNN/pretrained_grover_graph/`
-  - Pretrained `GROVER` graph embedding.
-
-Folder structure inside each curated result:
-
-- `README.md`
-  - Human-readable summary of what the folder means.
-- `figures/`
-  - Projection PNG files and figure explanations.
-- `data/`
-  - CSV, JSON, and NPY data artifacts.
-  - `*.npy` means a NumPy binary array file, typically an embedding matrix or similarity matrix.
+- `selected_best_methods/data/quality_assessment/method_quality_summary.csv`
+  - compact method-level score table
+- `selected_best_methods/data/quality_assessment/README.md`
+  - explanation of score meanings
 """
 
 
 CATEGORY_READMES = {
     "ECFP": """# ECFP
 
-This category contains the structural fingerprint baseline.
-
-Interpretation:
+Structural fingerprint baseline.
 
 - Representation: Morgan / ECFP fingerprint.
 - Similarity: Tanimoto.
-- Strength: stable local substructure matching.
-- Limitation: it is a baseline, not ground truth for the whole project.
+- Best use: conservative structural neighborhood control.
 """,
     "Smiles_LLM": """# Smiles_LLM
 
-This category contains sequence-based molecular representations built from SMILES strings.
-
-Interpretation:
+Sequence-based molecular representations built from SMILES strings.
 
 - `chemberta_cls_pooling`: `ChemBERTa` with `CLS` pooling.
-- `chemberta_mean_pooling_ablation`: same backbone with mean pooling.
-- `smiles_transformer_pretrained`: separate pretrained SMILES Transformer control.
+- `smiles_transformer_pretrained`: best fine-grained sequence-model space.
 """,
     "GNN": """# GNN
 
-This category contains graph-based molecular representations.
+Graph-based molecular representations.
 
-Interpretation:
-
-- `local_message_passing_legacy`: local handcrafted fallback graph features.
-- `pretrained_mhg_ged_graph`: pretrained `MHG-GED` graph embedding.
-- `pretrained_grover_graph`: pretrained `GROVER` graph embedding.
+- `pretrained_grover_graph`: best graph-space partition in the current project.
+- `pretrained_mhg_ged_graph`: coarser graph comparison run.
 """,
 }
 
@@ -137,73 +88,35 @@ METHOD_LAYOUT = [
     {
         "category": "ECFP",
         "name": "morgan_radius2_2048bits",
-        "source_run": "pretrained_mhg_ged_main",
+        "source_run": "pretrained_grover_main",
         "method": "ecfp",
         "readme": """# Morgan Radius2 2048bits
 
-Source run: `pretrained_mhg_ged_main`
-
-This folder contains the deterministic structural baseline:
-
 - Representation: Morgan fingerprint with `radius=2`, `fpSize=2048`.
 - Similarity: Tanimoto.
-- Why it changes little across versions: the fingerprint is deterministic for a fixed dataset and fixed parameters.
+- Interpretation: conservative local-substructure map.
 """,
     },
     {
         "category": "Smiles_LLM",
         "name": "chemberta_cls_pooling",
-        "source_run": "pretrained_mhg_ged_main",
+        "source_run": "pretrained_grover_main",
         "method": "smiles_lm",
         "readme": """# ChemBERTa CLS Pooling
 
-Source run: `pretrained_mhg_ged_main`
-
-This folder contains the main `ChemBERTa` result:
-
 - Representation: pretrained `ChemBERTa` embedding generated locally on GPU.
 - Pooling: `CLS`.
-- Role: main SMILES language-model space.
-""",
-    },
-    {
-        "category": "Smiles_LLM",
-        "name": "chemberta_mean_pooling_ablation",
-        "source_run": "chemberta_pooling_mean_ablation",
-        "method": "smiles_lm",
-        "readme": """# ChemBERTa Mean Pooling Ablation
-
-Source run: `chemberta_pooling_mean_ablation`
-
-This folder keeps the mean-pooling ablation for implementation comparison.
+- Interpretation: stable coarse semantic SMILES space.
 """,
     },
     {
         "category": "Smiles_LLM",
         "name": "smiles_transformer_pretrained",
-        "source_run": "pretrained_mhg_ged_main",
+        "source_run": "pretrained_grover_main",
         "method": "smiles_transformer",
         "readme": """# SMILES Transformer Pretrained
 
-Source run: `pretrained_mhg_ged_main`
-
-This folder contains the pretrained SMILES Transformer control representation.
-""",
-    },
-    {
-        "category": "GNN",
-        "name": "local_message_passing_legacy",
-        "source_run": "legacy_precomputed_local_mpnn",
-        "method": "gnn",
-        "readme": """# Local Message Passing Legacy
-
-Source run: `legacy_precomputed_local_mpnn`
-
-This folder contains the older deterministic fallback graph features.
-
-Important distinction:
-
-- This is not a pretrained GNN.
+Best fine-grained sequence-model result after cluster refinement.
 """,
     },
     {
@@ -213,9 +126,7 @@ Important distinction:
         "method": "gnn",
         "readme": """# Pretrained MHG-GED Graph
 
-Source run: `pretrained_mhg_ged_main`
-
-This folder contains the pretrained `MHG-GED` graph representation selected for the final cluster map.
+Coarser graph comparison using pretrained `MHG-GED`.
 """,
     },
     {
@@ -225,10 +136,39 @@ This folder contains the pretrained `MHG-GED` graph representation selected for 
         "method": "gnn",
         "readme": """# Pretrained GROVER Graph
 
-Source run: `pretrained_grover_main`
-
-This folder contains the pretrained `GROVER` graph representation used as the alternate graph comparison.
+Best graph-space partition in the current project using pretrained `GROVER`.
 """,
+    },
+]
+
+
+SELECTED_METHOD_LAYOUT = [
+    {
+        "family": "ECFP",
+        "display_name": "Morgan radius2 2048bits",
+        "source_run": "pretrained_grover_main",
+        "method": "ecfp",
+        "output_name": "ecfp",
+        "reason": "Best fingerprint baseline for conservative structural neighborhoods.",
+        "cluster_guide_key": "morgan_radius2_2048bits",
+    },
+    {
+        "family": "Smiles_LLM",
+        "display_name": "SMILES Transformer pretrained",
+        "source_run": "pretrained_grover_main",
+        "method": "smiles_transformer",
+        "output_name": "smiles_transformer_pretrained",
+        "reason": "Best fine-grained overall chemistry partition after cluster refinement.",
+        "cluster_guide_key": "smiles_transformer_pretrained",
+    },
+    {
+        "family": "GNN",
+        "display_name": "GROVER pretrained graph",
+        "source_run": "pretrained_grover_main",
+        "method": "gnn",
+        "output_name": "gnn_grover",
+        "reason": "Best graph-based partition in the current project.",
+        "cluster_guide_key": "pretrained_grover_graph",
     },
 ]
 
@@ -244,169 +184,182 @@ Current archived item:
 """
 
 
-RUN_CLUSTER_GUIDANCE = {
-    "main_result": """# Cluster Interpretation And Expansion
-
-Run: `pretrained_mhg_ged_main`
-Graph backend: `MHG-GED`
-
-This file gives the detailed chemical interpretation of the final selected graph-space clusters.
-
-## Cluster 4
-
-- Core chemistry:
-  - Fluorinated cyclic carbonates centered on `fluoroethylene carbonate`, `difluoroethylene carbonate`, and close ring analogs.
-- Expansion suggestion:
-  - Conservative ring-preserving fluorination changes are the safest moves.
-
-## Cluster 3
-
-- Core chemistry:
-  - Broad fluorinated ether-rich solvent basin containing many perfluoroalkyl ethers and hydrofluoroethers.
-- Expansion suggestion:
-  - Vary ether chain length, asymmetry, and fluorination distribution.
-
-## Cluster 2
-
-- Core chemistry:
-  - Small fluorinated ethers, fluorinated acetates, and related bridge motifs.
-- Expansion suggestion:
-  - Best bridge cluster for moving between ether-like and ester-like motifs.
-
-## Cluster 1
-
-- Core chemistry:
-  - Perfluoroaromatic and heteroaromatic additives such as `pentafluorobenzene`, `hexafluorobenzene`, and `pentafluoropyridine`.
-- Expansion suggestion:
-  - Favor additive-oriented aromatic exploration.
-
-## Cluster 0
-
-- Core chemistry:
-  - Bulky aryl-rich additives with `CF3`, phenoxy, or amino substituents.
-- Expansion suggestion:
-  - Stay in additive space and preserve the rigid aromatic core.
-
-## Noise Cluster -1
-
-- Core chemistry:
-  - Sparse or unusual motifs such as highly fluorinated olefins.
-- Expansion suggestion:
-  - Treat as exploratory only and screen more strictly.
-""",
-    "comparison_graph": """# Cluster Interpretation And Expansion
-
-Run: `pretrained_grover_main`
-Graph backend: `GROVER`
-
-This file gives the detailed chemical interpretation of the alternate graph-space clusters.
-
-## Cluster 0
-
-- Core chemistry:
-  - Broad oxygenated fluorinated solvent space with many ethers, carbonates, and related solvent-like motifs.
-- Expansion suggestion:
-  - Safe high-coverage solvent exploration region, but too broad for the final main map.
-
-## Cluster 1
-
-- Core chemistry:
-  - More rigid additive-like space enriched in aromatic ethers and heavier additive scaffolds.
-- Expansion suggestion:
-  - Favor additive exploration with local aromatic substitutions.
-
-## Noise Cluster -1
-
-- Core chemistry:
-  - Rare motifs such as cyclophosphazenes and uncommon cyclic structures.
-- Expansion suggestion:
-  - Manual review only.
-""",
-}
-
-
 METHOD_CLUSTER_GUIDANCE = {
     "morgan_radius2_2048bits": """# Cluster Interpretation And Expansion
 
 Representation: Morgan / ECFP baseline
 
-## Cluster 3
-
-- Largest structural basin.
-- Dominated by fluorinated ethers and related low-complexity fluorinated solvent motifs.
-- Good conservative expansion region for local substructure edits.
-
 ## Cluster 0
 
-- Enriched in fluorinated esters, carbonates, and acetal-like ring motifs.
-- This is the clearest ECFP carbonate/ester neighborhood.
+- Aromatic fluorinated motifs centered on difluorobenzenes, hexafluorobenzene, and related aryl structures.
+- Best interpreted as the aromatic additive neighborhood.
 
 ## Cluster 1
 
-- Enriched in fluorinated aromatics and aromatic additive-like motifs.
-- Useful for additive-oriented aromatic substitution exploration.
+- Largest structural basin of small fluorinated hydrocarbons, ethers, and other low-complexity fluorinated solvents.
+- Good conservative region for local substructure edits around small solvent motifs.
 
 ## Cluster 2
 
-- Sulfone-rich specialist cluster.
-- Captures strongly oxidized sulfur motifs well, but it is small.
+- Rigid perfluorocyclic and other dense high-fluorination ring systems.
+- Specialist high-F cyclic neighborhood.
+
+## Cluster 3
+
+- Fluorinated cyclic carbonate and ester motifs.
+- Most useful ECFP cluster for carbonate/additive comparisons.
 
 ## Cluster 4
 
-- Small low-molecular-weight fluorinated solvent neighborhood.
-- Contains simple difluoro and short fluoroether motifs.
+- Small oxygenated rings and acetal-like motifs such as fluorinated tetrahydrofuran analogs.
+- Bridge region between simple ether and cyclic-oxygen solvent scaffolds.
 
 ## Noise Cluster -1
 
-- Under ECFP, structurally atypical small fragments and sparse motifs are left outside dense clusters.
+- Sparse atypical structures.
+- Treat as exploratory only.
 """,
     "smiles_transformer_pretrained": """# Cluster Interpretation And Expansion
 
 Representation: pretrained SMILES Transformer
 
-This is the strongest sequence-model control representation, but it is also the most fragmented.
+This is the strongest fine-grained overall representation after cluster refinement.
 
-## Cluster 7
+## Cluster 0
 
-- Highly fluorinated ether-rich solvent cluster.
-- Main large SMILES-Transformer solvent island.
-
-## Cluster 6
-
-- Fluorinated esters and carbonates.
-- Strong solvent and co-solvent motif cluster.
-
-## Cluster 4
-
-- Cyclic fluorinated carbonate and dioxolone-like motifs.
-- Important additive / carbonate optimization island.
-
-## Cluster 3
-
-- Sulfone- and sulfoxide-rich specialist cluster.
-- Strongly chemistry-specific and very pure.
-
-## Cluster 2
-
-- Phosphate / phosphonate-like fluorinated additive cluster.
-- Additive-oriented specialist island.
+- Fluorinated aryl ethers and aromatic `CF3` motifs.
+- Best additive-oriented aromatic region in the sequence-model space.
 
 ## Cluster 1
 
-- Aromatic fluorinated ether and aryl-fluoro motif cluster.
-- Captures aromatic sequence patterns well.
+- Fluorinated phosphate and phosphite additives.
+- Strong specialist additive island with high internal coherence.
 
-## Cluster 0 and Cluster 5
+## Cluster 2
 
-- Small niche high-fluorination or silicon-rich islands.
-- Useful for exploratory chemistry, but not dominant electrolyte space.
+- Fluorinated cyclic carbonates and dioxolane-derived ring systems.
+- Best conservative additive region for carbonate-focused expansion.
+
+## Cluster 3
+
+- Sulfone and sulfonimide salt-like chemistry.
+- Treat as additive or salt space, not bulk-solvent space.
+
+## Cluster 4
+
+- Very small lightly fluorinated ethers and alcohol-like motifs.
+- Light-solvent bridge region.
+
+## Cluster 5
+
+- Compact perfluoroalkyl esters and related high-F carbonates.
+- Good high-fluorination ester specialist island.
+
+## Cluster 6
+
+- Trifluoroacetate and short fluorinated ester/carbonate motifs.
+- Broad ester-like solvent/additive bridge cluster.
+
+## Cluster 7
+
+- Small hydrofluoroethers and related low-mass fluorinated solvents.
+- Useful solvent-focused expansion region.
+
+## Cluster 8
+
+- Long-chain heavily fluorinated ethers and related high-F oxygenated motifs.
+- Good region for high-fluorination co-solvent exploration.
+
+## Cluster 9
+
+- Branched and medium-sized fluorinated ether solvents, including hexafluoroisopropyl-like motifs.
+- Strong solvent cluster with moderate-to-high fluorination.
 
 ## Noise Cluster -1
 
-- Nearly half the dataset falls here.
-- This is the main reason the method was not chosen as the final global expansion map despite its high heuristic score.
+- Remaining mixed low-confidence molecules.
+- Keep for exploratory review only.
 """,
-    "pretrained_mhg_ged_graph": RUN_CLUSTER_GUIDANCE["main_result"],
+    "pretrained_mhg_ged_graph": """# Cluster Interpretation And Expansion
+
+Representation: pretrained MHG-GED graph embedding
+
+## Cluster 0
+
+- Compact high-fluorination cyclic and rigid motifs.
+- Conservative specialist region.
+
+## Cluster 1
+
+- Broad fluorinated solvent basin dominated by ethers and mixed small solvent motifs.
+- High coverage but chemically too coarse for the strongest final graph map.
+
+## Cluster 2
+
+- Bulky aromatic `CF3`-rich additives and nitrile-bearing aryl motifs.
+- Additive-oriented aromatic region.
+
+## Cluster 3
+
+- Perfluoroaromatic specialist cluster.
+- Best MHG-GED cluster for aromatic additive exploration.
+
+## Noise Cluster -1
+
+- Single low-confidence outlier.
+""",
+    "pretrained_grover_graph": """# Cluster Interpretation And Expansion
+
+Representation: pretrained GROVER graph embedding
+
+## Cluster 0
+
+- Aromatic fluorinated ethers and aryl `CF3` additives.
+
+## Cluster 1
+
+- Fluorinated cyclic carbonates and dioxolane carbonates.
+
+## Cluster 2
+
+- Compact perfluoroalkyl esters.
+
+## Cluster 3
+
+- Heavily fluorinated long-chain ethers.
+
+## Cluster 4
+
+- Short hydrofluoroethyl and halofluoro ethers.
+
+## Cluster 5
+
+- Short fluorinated esters and carbonates.
+
+## Cluster 6
+
+- Very small fluorinated ethers and hydrofluorocarbon-like solvents.
+
+## Cluster 7
+
+- Sulfone and imide-salt specialist cluster.
+
+## Cluster 8
+
+- Phosphonate and glycol-ether bridge chemistry.
+
+## Cluster 9
+
+- Lightly fluorinated ether motifs.
+
+## Cluster 10
+
+- High-fluorination specialist additives and mixed heteroatom-rich motifs.
+
+## Noise Cluster -1
+
+- Mixed low-confidence molecules.
+""",
 }
 
 
@@ -499,6 +452,21 @@ def load_quality_rows(run_dir: Path, method: str) -> tuple[Dict[str, str], List[
     return method_row, filtered_clusters
 
 
+def load_quality_tables(run_dir: Path) -> tuple[List[Dict[str, str]], List[Dict[str, str]], Dict[str, object] | None]:
+    method_quality_path = run_dir / "quality_assessment" / "method_quality_summary.csv"
+    cluster_quality_path = run_dir / "quality_assessment" / "cluster_quality_summary.csv"
+    method_quality_json_path = run_dir / "quality_assessment" / "method_quality_summary.json"
+    if not method_quality_path.exists() or not cluster_quality_path.exists():
+        return [], [], None
+
+    with method_quality_path.open(encoding="utf-8-sig", newline="") as f:
+        method_rows = list(csv.DictReader(f))
+    with cluster_quality_path.open(encoding="utf-8-sig", newline="") as f:
+        cluster_rows = list(csv.DictReader(f))
+    payload = read_json(method_quality_json_path) if method_quality_json_path.exists() else None
+    return method_rows, cluster_rows, payload
+
+
 def copy_method_artifacts(source_method_dir: Path, target_data_dir: Path, target_figures_dir: Path, prefix: str) -> None:
     target_data_dir.mkdir(parents=True, exist_ok=True)
     target_figures_dir.mkdir(parents=True, exist_ok=True)
@@ -507,46 +475,6 @@ def copy_method_artifacts(source_method_dir: Path, target_data_dir: Path, target
             copy_path(path, target_figures_dir / f"{prefix}_projection.png")
         else:
             copy_path(path, target_data_dir / path.name)
-
-
-def write_run_data_readme(path: Path, graph_dir_name: str) -> None:
-    write_text(
-        path,
-        f"""# Data Folder
-
-This folder stores all non-Markdown data artifacts for this curated run.
-
-Top-level files:
-
-- `analysis_dataset.csv`
-  - Standardized molecule table used for the run.
-- `dataset_summary.json`
-  - Dataset-level counts and preprocessing summary.
-- `method_summary.json`
-  - Which representations were run, feature dimensions, cluster counts, and notes.
-- `cross_space_summary.csv` / `cross_space_summary.json`
-  - Cross-representation neighbor overlap and cluster agreement summary.
-- `cross_space_neighbors.csv`
-  - Molecule-level neighbor overlap across representations.
-- `expansion_region_suggestions.csv`
-  - Conservative / bridge / exploratory region suggestions.
-- `expansion_region_summary.json`
-  - Region counts.
-
-Subfolders:
-
-- `quality_assessment/`
-  - Method-level and cluster-level quality metrics.
-- `ecfp/`
-  - Structural fingerprint artifacts.
-- `smiles_lm_chemberta_cls/`
-  - `ChemBERTa(cls)` artifacts.
-- `smiles_transformer_pretrained/`
-  - SMILES Transformer artifacts.
-- `{graph_dir_name}/`
-  - Graph representation artifacts for this run.
-""",
-    )
 
 
 def write_method_data_readme(path: Path, method_label: str) -> None:
@@ -566,12 +494,14 @@ Common file meanings:
   - Run source, method summary, and method-level quality summary.
 - `cluster_quality_summary.csv`
   - Cluster-level quality metrics for this representation.
+- `*_cluster_assignment_summary.csv`
+  - Cluster sizes plus core / border / noise assignment counts.
 - `*_features.npy`
   - NumPy binary array file storing the representation matrix.
 - `*_similarity.npy`
   - NumPy binary array file storing the pairwise similarity matrix.
 - `*_projection.csv`
-  - 2D coordinates, cluster labels, and local density scores.
+  - 2D coordinates, final cluster labels, assignment stage, confidence, and local density scores.
 - `*_cluster_summary.csv`
   - Cluster sizes and dominant family/role metadata.
 - `*_neighbors.csv`
@@ -597,181 +527,260 @@ This folder stores projection PNG files.
     )
 
 
-def write_run_readme(path: Path, run_key: str, graph_backend: str, graph_dir_name: str, selected: bool) -> None:
-    if selected:
-        text = f"""# Main Result
-
-This is the final selected four-representation result directory.
-
-Representations included:
-
-- `ecfp`
-- `smiles_lm_chemberta_cls`
-- `smiles_transformer_pretrained`
-- `{graph_dir_name}`
-
-Why this directory is the final main result:
-
-- The graph branch uses pretrained `{graph_backend}`.
-- This graph space gives the most useful medium-granularity cluster structure for chemical interpretation and downstream expansion planning.
-- The directory is called `main_result` because all four representations are included here. The graph backend is specified by the graph subfolder name, not by the directory title.
-
-Read first:
-
-- `method_notes.md`
-- `cluster_notes.md`
-- `figures/gnn_mhg_ged_projection.png`
-
-## Best Views By Representation Family
-
-### ECFP Best View
-
-![ECFP projection](figures/ecfp_projection.png)
-
-- Morgan fingerprint structural baseline.
-- Best read as a conservative local-substructure map with a large ether-rich basin and smaller carbonate / aromatic / sulfone neighborhoods.
-
-### Smiles_LLM Best View
-
-![SMILES Transformer projection](figures/smiles_transformer_pretrained_projection.png)
-
-- Best current sequence-model view.
-- Strong narrow chemistry islands, but too fragmented for the final global expansion map.
-
-### GNN Best View
-
-![MHG-GED projection](figures/gnn_mhg_ged_projection.png)
-
-- Final selected graph-space map.
-- Best practical medium-granularity cluster structure for downstream expansion planning.
-"""
-    else:
-        text = f"""# Comparison Graph
-
-This is the alternate four-representation comparison directory.
-
-Representations included:
-
-- `ecfp`
-- `smiles_lm_chemberta_cls`
-- `smiles_transformer_pretrained`
-- `{graph_dir_name}`
-
-Why this directory exists:
-
-- It keeps the same non-graph branches as `main_result`.
-- The graph branch is replaced by pretrained `{graph_backend}`.
-- This makes the graph-backend tradeoff easy to inspect directly.
-
-Read first:
-
-- `method_notes.md`
-- `cluster_notes.md`
-- `figures/gnn_grover_projection.png`
-"""
-    write_text(path, text)
-
-
-def write_method_selection_notes(path: Path, graph_backend: str, selected: bool) -> None:
-    graph_section = (
-        """## GNN with MHG-GED
-
-- 5 clusters, 33.2% noise, silhouette 0.481, cluster gap 0.399.
-- This is the final selected map because it gives chemically interpretable medium-granularity structure:
-  cyclic fluorinated carbonates, perfluoroaromatics, bridge motifs, and the broad ether-rich solvent basin separate in a usable way.
-"""
-        if selected
-        else
-        """## GNN with GROVER
-
-- 2 clusters, 5.3% noise, silhouette 0.598, but only very coarse partitioning.
-- This graph space has excellent coverage, but the chemical map is too collapsed for final expansion planning.
-"""
-    )
-
+def write_quality_assessment_readme(path: Path) -> None:
     write_text(
         path,
-        f"""# Method Selection And Cluster Notes
+        """# Quality Assessment
 
-All four representations produce cluster outputs under `data/`.
+This folder stores quantitative summaries of clustering quality.
 
-Why the detailed per-cluster chemical writeup is focused on the graph branch:
+Main files:
 
-- The project needed one final operational cluster map for expansion planning.
-- The selected operational map is the graph representation, because graph-space clusters were the most chemically interpretable for this dataset.
-- The other representations are still valuable and their cluster behavior is summarized below.
+- `method_quality_summary.csv`
+  - Method-level score table.
+- `method_quality_summary.json`
+  - Same information in JSON form.
+- `cluster_quality_summary.csv`
+  - Cluster-level purity, size, and summary statistics.
 
-## ECFP
+How to read the two scores:
 
-- 5 clusters, 24.1% noise, silhouette 0.076.
-- Main behavior:
-  broad local-topology grouping, especially a large ether-rich basin.
-- Interpretation:
-  useful structural baseline, but weak geometric separation and not ideal as the sole final map.
+- `candidate_score`
+  - Written inside the `notes` field.
+  - Used during clustering to choose the best HDBSCAN parameter setting for one method.
+  - It balances:
+    coverage, silhouette, cluster-separation gap, cluster-size balance, and preferred cluster-count range.
+- `heuristic_overall_score`
+  - Final cross-method comparison score.
+  - It averages normalized method-level metrics:
+    coverage, purity, label alignment, separation, silhouette, balance, and granularity.
 
-## ChemBERTa CLS
+Important note:
 
-- 3 clusters, 26.8% noise, silhouette 0.286.
-- Main chemistry captured:
-  fluorinated cyclic carbonates separate cleanly, fluorinated aromatics form a compact smaller cluster, and a large mixed solvent basin remains.
-- Interpretation:
-  a balanced semantic SMILES space, but less resolved than the selected graph map.
-
-## SMILES Transformer
-
-- 8 clusters, 45.4% noise, heuristic overall score 0.595, the highest among the four methods.
-- Main chemistry captured:
-  high-fluorination ethers, ester/carbonate groups, sulfones, phosphate-like additives, aromatic fluorinated ethers, and several narrow specialist islands.
-- Why it was not selected despite the highest score:
-  the score is boosted by very pure clustered subsets, but nearly half the dataset is labeled as noise and the space becomes too fragmented for one stable expansion map.
-- Interpretation:
-  excellent exploratory control representation, but not the best final global cluster map.
-
-{graph_section}
-
-Conclusion:
-
-- `SMILES Transformer` is the strongest exploratory sequence-model control.
-- `MHG-GED` is the strongest final expansion-planning representation.
-- `GROVER` is the strongest coarse-coverage graph comparison.
+- These scores are summary heuristics, not absolute scientific truth.
+- They are used to support interpretation, not replace chemical reading of the clusters.
 """,
     )
 
 
-def copy_run_bundle(source_runs_dir: Path, run_key: str, spec: Dict[str, object]) -> None:
-    source_dir = source_runs_dir / str(spec["source_run"])
-    destination_dir = CURATED_DIR / run_key
+def write_selected_best_readme(path: Path) -> None:
+    write_text(
+        path,
+        """# Selected Best Methods
+
+This folder is the main reading entry for the final result.
+
+It contains one selected method from each representation family:
+
+- `ECFP`
+  - `ecfp/`
+- `Smiles_LLM`
+  - `smiles_transformer_pretrained/`
+- `GNN`
+  - `gnn_grover/`
+
+Why these three were selected:
+
+- `ECFP`
+  - Best structural baseline.
+- `SMILES Transformer`
+  - Best fine-grained overall chemistry partition.
+- `GROVER`
+  - Best graph-based partition.
+
+Read first:
+
+- `method_selection_summary.md`
+- `cluster_interpretation_and_expansion.md`
+- `figures/ecfp_projection.png`
+- `figures/smiles_transformer_pretrained_projection.png`
+- `figures/gnn_grover_projection.png`
+""",
+    )
+
+
+def write_selected_best_summary(path: Path) -> None:
+    write_text(
+        path,
+        """# Method Selection Summary
+
+This folder keeps only the best method from each representation family.
+
+## ECFP
+
+- Selected method:
+  `Morgan radius2 2048bits`
+- Why selected:
+  strongest structural baseline for conservative local-substructure neighborhoods.
+- Current `heuristic_overall_score`:
+  about `0.348`
+
+## Smiles_LLM
+
+- Selected method:
+  `SMILES Transformer pretrained`
+- Why selected:
+  strongest fine-grained overall chemistry map after cluster refinement, with clear separation of aromatic fluorinated motifs, cyclic carbonates, sulfone or imide motifs, phosphate-like additives, and several ether subfamilies.
+- Current `heuristic_overall_score`:
+  about `0.774`
+
+## GNN
+
+- Selected method:
+  `GROVER pretrained graph`
+- Why selected:
+  strongest graph-based partition, with useful separation of aromatic additives, cyclic carbonates, perfluoro esters, multiple ether subfamilies, salt-like sulfone motifs, and bridge chemistry.
+- Current `heuristic_overall_score`:
+  about `0.633`
+
+Overall reading:
+
+- `ECFP` is the structural control.
+- `SMILES Transformer` is the strongest overall fine-grained map.
+- `GROVER` is the strongest graph-space corroboration.
+- `ChemBERTa(cls)` and `MHG-GED` remain available in their family folders as stable coarse semantic control and coarser graph comparison.
+
+Where the scores are stored:
+
+- `data/quality_assessment/method_quality_summary.csv`
+
+What the scores mean:
+
+- `candidate_score`
+  - internal score used to pick the best clustering parameter setting inside one method.
+- `heuristic_overall_score`
+  - final normalized comparison score across methods.
+""",
+    )
+
+
+def write_selected_best_cluster_notes(path: Path) -> None:
+    write_text(
+        path,
+        """# Cluster Interpretation And Expansion
+
+This file gives the concise reading of the three selected best methods.
+
+## ECFP
+
+- Main meaning:
+  conservative structural neighborhoods.
+- Most important clusters:
+  aromatic fluorinated motifs; cyclic carbonate or ester motifs; perfluorocyclic rigid motifs; small oxygenated-ring bridges.
+- Best use:
+  structural baseline and local-edit control.
+
+Detailed file:
+
+- `../ECFP/morgan_radius2_2048bits/cluster_interpretation_and_expansion.md`
+
+## SMILES Transformer
+
+- Main meaning:
+  strongest fine-grained chemistry partition.
+- Most important clusters:
+  aromatic fluorinated ethers; phosphate or phosphite additives; cyclic carbonates; sulfone or imide motifs; compact ester islands; several fluorinated ether subfamilies.
+- Best use:
+  final detailed chemistry-space interpretation.
+
+Detailed file:
+
+- `../Smiles_LLM/smiles_transformer_pretrained/cluster_interpretation_and_expansion.md`
+
+## GROVER
+
+- Main meaning:
+  strongest graph-based partition.
+- Most important clusters:
+  aromatic additive region; cyclic carbonate region; compact perfluoro ester region; long-chain ether region; short ether region; salt-like sulfone region; phosphorus-rich bridge region.
+- Best use:
+  graph-space corroboration of the chemically meaningful regions seen in sequence space.
+
+Detailed file:
+
+- `../GNN/pretrained_grover_graph/cluster_interpretation_and_expansion.md`
+""",
+    )
+
+
+def write_selected_best_data_readme(path: Path) -> None:
+    write_text(
+        path,
+        """# Data Folder
+
+This folder stores the data artifacts for the selected best methods only.
+
+Top-level files:
+
+- `analysis_dataset.csv`
+  - Standardized molecule table.
+- `dataset_summary.json`
+  - Dataset-level preprocessing summary.
+- `method_summary.json`
+  - Method summary restricted to the three selected best methods.
+- `quality_assessment/`
+  - Quality summary restricted to the three selected best methods.
+  - Includes the cross-method score table and score explanation.
+
+Subfolders:
+
+- `ecfp/`
+  - Selected fingerprint baseline artifacts.
+- `smiles_transformer_pretrained/`
+  - Selected sequence-model artifacts.
+- `gnn_grover/`
+  - Selected graph-model artifacts.
+""",
+    )
+
+
+def copy_selected_best_bundle(source_runs_dir: Path) -> None:
+    primary_run_dir = source_runs_dir / SELECTED_BEST_SOURCE_RUN
+    destination_dir = CURATED_DIR / SELECTED_BEST_DIR
     data_dir = destination_dir / "data"
     figures_dir = destination_dir / "figures"
-    graph_dir_name = str(spec["graph_output_dir"])
-    graph_backend = str(spec["graph_backend"])
-    selected = bool(spec["selected"])
+    quality_dir = data_dir / "quality_assessment"
 
     destination_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)
     figures_dir.mkdir(parents=True, exist_ok=True)
+    quality_dir.mkdir(parents=True, exist_ok=True)
 
-    copy_path(source_dir / "analysis_report.md", destination_dir / "analysis_report.md")
-    for filename in GENERAL_DATA_FILES:
-        copy_path(source_dir / filename, data_dir / filename)
-    copy_path(source_dir / "quality_assessment", data_dir / "quality_assessment")
+    copy_path(primary_run_dir / "analysis_dataset.csv", data_dir / "analysis_dataset.csv")
+    copy_path(primary_run_dir / "dataset_summary.json", data_dir / "dataset_summary.json")
 
-    method_dir_map = dict(METHOD_SOURCE_TO_OUTPUT)
-    method_dir_map["gnn"] = graph_dir_name
-    for source_method_name, output_method_name in method_dir_map.items():
-        copy_method_artifacts(
-            source_dir / source_method_name,
-            data_dir / output_method_name,
-            figures_dir,
-            output_method_name,
-        )
+    selected_method_names = {item["method"] for item in SELECTED_METHOD_LAYOUT}
+    full_method_summary = read_json(primary_run_dir / "method_summary.json")
+    filtered_methods = [
+        row for row in full_method_summary.get("methods", [])
+        if isinstance(row, dict) and row.get("name") in selected_method_names
+    ]
+    write_json(data_dir / "method_summary.json", {"methods": filtered_methods})
 
-    write_run_readme(destination_dir / "README.md", run_key, graph_backend, graph_dir_name, selected)
-    write_method_selection_notes(destination_dir / "method_notes.md", graph_backend, selected)
-    write_text(destination_dir / "cluster_notes.md", RUN_CLUSTER_GUIDANCE[run_key])
-    main_figure_name = "gnn_mhg_ged_projection.png" if selected else "gnn_grover_projection.png"
-    write_figures_readme(figures_dir / "README.md", main_figure_name)
-    write_run_data_readme(data_dir / "README.md", graph_dir_name)
+    method_rows, cluster_rows, method_payload = load_quality_tables(primary_run_dir)
+    filtered_method_rows = [row for row in method_rows if row.get("method") in selected_method_names]
+    filtered_cluster_rows = [row for row in cluster_rows if row.get("method") in selected_method_names]
+    write_csv(quality_dir / "method_quality_summary.csv", filtered_method_rows)
+    write_csv(quality_dir / "cluster_quality_summary.csv", filtered_cluster_rows)
+    if method_payload is not None:
+        filtered_payload_rows = [
+            row for row in method_payload.get("methods", [])
+            if isinstance(row, dict) and row.get("method") in selected_method_names
+        ]
+        write_json(quality_dir / "method_quality_summary.json", {"methods": filtered_payload_rows})
+    write_quality_assessment_readme(quality_dir / "README.md")
+
+    for item in SELECTED_METHOD_LAYOUT:
+        source_run_dir = source_runs_dir / item["source_run"]
+        source_method_dir = source_run_dir / item["method"]
+        target_method_dir = data_dir / item["output_name"]
+        copy_method_artifacts(source_method_dir, target_method_dir, figures_dir, item["output_name"])
+
+    write_selected_best_readme(destination_dir / "README.md")
+    write_selected_best_summary(destination_dir / "method_selection_summary.md")
+    write_selected_best_cluster_notes(destination_dir / "cluster_interpretation_and_expansion.md")
+    write_selected_best_data_readme(data_dir / "README.md")
+    write_figures_readme(figures_dir / "README.md", "smiles_transformer_pretrained_projection.png")
 
 
 def copy_method_bundle(source_runs_dir: Path, item: Dict[str, str]) -> None:
@@ -805,9 +814,7 @@ def copy_method_bundle(source_runs_dir: Path, item: Dict[str, str]) -> None:
     write_method_data_readme(data_dir / "README.md", item["name"])
     write_figures_readme(figures_dir / "README.md", f"{item['name']}_projection.png")
     if item["name"] in METHOD_CLUSTER_GUIDANCE:
-        write_text(destination_dir / "cluster_notes.md", METHOD_CLUSTER_GUIDANCE[item["name"]])
-    if item["name"] == "pretrained_grover_graph":
-        write_text(destination_dir / "cluster_notes.md", RUN_CLUSTER_GUIDANCE["comparison_graph"])
+        write_text(destination_dir / "cluster_interpretation_and_expansion.md", METHOD_CLUSTER_GUIDANCE[item["name"]])
 
 
 def archive_raw_runs(source_runs_dir: Path) -> None:
@@ -815,7 +822,7 @@ def archive_raw_runs(source_runs_dir: Path) -> None:
         return
     ARCHIVE_RUNS_DIR.parent.mkdir(parents=True, exist_ok=True)
     if ARCHIVE_RUNS_DIR.exists():
-        raise FileExistsError(f"{ARCHIVE_RUNS_DIR} already exists; archive move would be ambiguous.")
+        shutil.rmtree(ARCHIVE_RUNS_DIR)
     shutil.move(str(RAW_RUNS_DIR), str(ARCHIVE_RUNS_DIR))
     write_text(OUTPUTS_DIR / "archive" / "README.md", ARCHIVE_README)
 
@@ -832,9 +839,7 @@ def main() -> None:
     ensure_clean_dir(CURATED_DIR, force=args.force)
     write_text(CURATED_DIR / "README.md", CURATED_README)
     write_category_readmes()
-
-    for run_key, spec in RUN_LAYOUT.items():
-        copy_run_bundle(source_runs_dir, run_key, spec)
+    copy_selected_best_bundle(source_runs_dir)
 
     for item in METHOD_LAYOUT:
         copy_method_bundle(source_runs_dir, item)

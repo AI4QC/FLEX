@@ -1,10 +1,34 @@
 ﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
-gnn,-1,1,mol_0633,(Ethoxy) pentafluorocyclophosphazene,OCC1N=P(F)(F)N=P(F)(F)N=P(F)(F)N=P(F)(F)N=P(F)(F)N1,other,additive,1,0.2247016578912735,0.9297909140586853
-gnn,-1,2,mol_0631,(Phenoxy)pentafluorocyclotriphosphazene,CON1C(OCc2ccccc2)[PH](F)(F)[PH](F)(F)[PH]1(F)F,ether,additive,1,0.23475176095962524,0.9274820685386658
-gnn,-1,3,mol_0538,di-fluoroethylene carbonate,O=C1CC(F)OC(F)O1,ester,solvent,1,0.24251027405261993,0.9256306886672974
-gnn,0,1,mol_0379,Trifluoropropyl glycol ether,FC(F)C(F)(F)COC(F)(F)COC(F)(F)F,ether,co-solvent,1,0.11211103200912476,0.969419002532959
-gnn,0,2,mol_0378,Trifluoroethyl glycol ether,FC(F)COC(F)(F)COC(F)(F)F,ether,co-solvent,1,0.12622570991516113,0.9677369594573975
-gnn,0,3,mol_0679,"1,1,1,3,3,3-Hexafluoropropan-2-yl N,N-diethylcarbamate",CCN(CC)C(=O)OC(C(F)(F)F)C(F)(F)F,ether,solvent,1,0.12690748274326324,0.9676507115364075
-gnn,1,1,mol_0531,"2,3-difluoroethoxybenzene",CCOc1cccc(F)c1F,ether,co-solvent,1,0.11013253778219223,0.9721063375473022
-gnn,1,2,mol_0197,"2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1,ether,solvent,1,0.1179807186126709,0.9712111353874207
-gnn,1,3,mol_0182,"1,4-bis(4-amino-2-trifluoromethylphenoxy)benzene",Nc1ccc(Oc2ccc(Oc3ccc(N)cc3C(F)(F)F)cc2)c(C(F)(F)F)c1,ether,co-solvent,1,0.12288442999124527,0.9706206321716309
+gnn,0,1,mol_0531,"2,3-difluoroethoxybenzene",CCOc1cccc(F)c1F,ether,co-solvent,1,0.11019724607467651,0.9703400135040283
+gnn,0,2,mol_0197,"2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1,ether,solvent,1,0.12289119511842728,0.9688604474067688
+gnn,0,3,mol_0409,4-(Trifluoromethyl)benzonitrile,N#Cc1ccc(C(F)(F)F)cc1,nitrile,additive,1,0.12433584034442902,0.968682050704956
+gnn,1,1,mol_0419,"5-Methyl-4-((trifluoromethoxy)methyl)-1,3-dioxol-2-one",CC1OC(=O)CC1OC(F)(F)F,ester,additive,1,0.10943533480167389,0.9694421887397766
+gnn,1,2,mol_0496,Bis(trifluoromethyl) carbonate,O=C1COC(C(F)(F)F)O1,ester,solvent,1,0.1220836341381073,0.9679780602455139
+gnn,1,3,mol_0002,Trifluoropropylene carbonate,O=C1OCC(C(F)(F)F)O1,carbonate,solvent;additive;co-solvent,12,0.12212473899126053,0.9679728746414185
+gnn,2,1,mol_0033,perfluorobutyl ethyl ester,CCOC(=O)C(F)(F)C(F)(F)C(F)(F)F,ester,solvent;co-solvent,3,0.0620969720184803,0.9939442873001099
+gnn,2,2,mol_0031,perfluoropropyl methyl ester,COC(=O)C(F)(F)C(F)(F)F,ester,solvent;co-solvent,2,0.06337863206863403,0.9938638806343079
+gnn,2,3,mol_0160,Perfluorobutyric acid methyl ester,COC(=O)C(F)(F)C(F)(F)C(F)(F)F,ester,solvent;co-solvent,2,0.06588349491357803,0.9937017560005188
+gnn,3,1,mol_0235,n-C2F5CF(OCH3)CF(CF3)2,CC(F)(F)OC(F)(F)C(F)(F)C(F)(F)C(F)F,ether,solvent,1,0.06336837261915207,0.9881976842880249
+gnn,3,2,mol_0628,"2-(1H,1H,2H,2H-perfluorohexyloxy)ethyl methyl ether",COC(COCC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F)C(F)(F)F,ether,additive,1,0.07314558327198029,0.9875304102897644
+gnn,3,3,mol_0627,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropylether",CC(F)(F)C(F)(F)OC(F)(F)C(F)(F)C(F)(F)F,ether,co-solvent,1,0.07887635380029678,0.9870946407318115
+gnn,4,1,mol_0201,"2-methyl-1-(1,1,2,2-tetrafluoroethoxy)propane",CC(C)COC(F)(F)C(F)F,ether,co-solvent,2,0.09914907813072205,0.9811744689941406
+gnn,4,2,mol_0275,"2-chloro-1,1,2-trifluoroethyl ethyl ether",CCOC(F)(F)C(F)Cl,ether,solvent,1,0.10269515216350555,0.9808166027069092
+gnn,4,3,mol_0014,"Ethyl 1,1,2,2-tetrafluoroethyl ether",CCOC(F)(F)C(F)F,ether,solvent;diluent;co-solvent,17,0.10671470314264297,0.9803957939147949
+gnn,5,1,mol_0536,"2,2,2-trifluoroethyl propionate",CCC(=O)OCC(F)(F)F,ester,solvent,1,0.09462985396385193,0.9787569046020508
+gnn,5,2,mol_0153,Tetrafluoro-diethyl carbonate,CC(F)(F)OC(=O)OCC(F)F,carbonate,solvent,1,0.09615428000688553,0.9786114692687988
+gnn,5,3,mol_0392,4-Trifluoropropyl acetate,CCOC(=O)CC(F)(F)F,ester,solvent;additive,3,0.10389183461666107,0.9778376221656799
+gnn,6,1,mol_0386,Trifluoroethyl methyl ether,COCC(F)(F)F,ether,solvent;co-solvent,2,0.10781070590019226,0.9854227304458618
+gnn,6,2,mol_0203,"1,1,1,2-Tetrafluoroethane",FCC(F)(F)F,other,solvent;additive;co-solvent,7,0.1108090728521347,0.9850950241088867
+gnn,6,3,mol_0509,Trifluoromethyl ethyl ether,CCOC(F)(F)F,ether,solvent;co-solvent,3,0.11239161342382431,0.9849182963371277
+gnn,7,1,mol_0024,lithium bis(trifluoromethanesulfonyl)imide,O=S(=O)(NS(=O)(=O)C(F)(F)F)C(F)(F)F,sulfone,additive;anion;electrolyte salt;solvent;salt;other;co-solvent,59,0.09834948182106018,0.9807500243186951
+gnn,7,2,mol_0608,1-ethyl-3-methylimidazolium trifluoromethylsulfonyl imide,NS(=O)(=NS(=O)(=O)C(F)(F)F)C(F)(F)F,sulfone,additive,1,0.09934811294078827,0.9806511998176575
+gnn,7,3,mol_0255,Lithium bis(trifluoromethane sulfonyl)imide,O=S(=O)(NS(=O)(=O)C(F)(F)C(F)F)C(F)(F)F,sulfone,salt,1,0.11328928917646408,0.9791690707206726
+gnn,8,1,mol_0463,"Bis(2,2,2-trifluoroethyl)methylphosphonate",CP(=O)(OCC(F)(F)F)OCC(F)(F)F,other,solvent;additive,3,0.08699683099985123,0.9852940440177917
+gnn,8,2,mol_0378,Trifluoroethyl glycol ether,FC(F)COC(F)(F)COC(F)(F)F,ether,co-solvent,1,0.09376783668994904,0.9846820831298828
+gnn,8,3,mol_0379,Trifluoropropyl glycol ether,FC(F)C(F)(F)COC(F)(F)COC(F)(F)F,ether,co-solvent,1,0.10474727302789688,0.9835924506187439
+gnn,9,1,mol_0155,"1,1-difluoro-2-ethoxyethane",CCOC(F)CF,ether,solvent,1,0.10695016384124756,0.9795497059822083
+gnn,9,2,mol_0187,bis(2-fluoroethoxy)methane,COCC(F)OCCCF,ether,solvent,1,0.11193834245204926,0.9790040254592896
+gnn,9,3,mol_0590,1-fluoro-2-(2-fluoroethoxy)ethoxyethane,COC(CF)COCF,ether,solvent,1,0.11871978640556335,0.9782218933105469
+gnn,10,1,mol_0333,"1,1,1,2,2,3,3-heptafluoropropane-2-ol",FC(F)OC(F)(F)C(F)F,ether,solvent,1,0.07400975376367569,0.9874159097671509
+gnn,10,2,mol_0329,"Tri(2,2,2-trifluoroethyl) phosphite",CC(F)(F)OP(OCC(F)F)OC(C)(F)F,other,additive,1,0.09202519804239273,0.9859203100204468
+gnn,10,3,mol_0321,Lithium Bis(perfluoroethylsulfonyl)imide,O=S(=O)(NS(=O)(=O)C(F)(F)C(F)(F)F)C(F)(F)C(F)F,sulfone,salt,1,0.10761212557554245,0.9843642115592957

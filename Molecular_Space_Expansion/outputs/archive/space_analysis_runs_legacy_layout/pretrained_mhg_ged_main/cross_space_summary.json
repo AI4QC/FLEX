@@ -10,8 +10,8 @@
         "max_jaccard_overlap": 1.0
       },
       "cluster_agreement": {
-        "adjusted_rand_score": 0.38717630448845347,
-        "normalized_mutual_info": 0.36431929908153937
+        "adjusted_rand_score": 0.6056426738205233,
+        "normalized_mutual_info": 0.5395744506384741
       }
     },
     {
@@ -24,8 +24,8 @@
         "max_jaccard_overlap": 1.0
       },
       "cluster_agreement": {
-        "adjusted_rand_score": 0.46006536847363416,
-        "normalized_mutual_info": 0.4224310072056389
+        "adjusted_rand_score": 0.027523436325343948,
+        "normalized_mutual_info": 0.26715576763456994
       }
     },
     {
@@ -38,8 +38,8 @@
         "max_jaccard_overlap": 1.0
       },
       "cluster_agreement": {
-        "adjusted_rand_score": 0.10896061732869058,
-        "normalized_mutual_info": 0.3428725152920983
+        "adjusted_rand_score": 0.11727519546558907,
+        "normalized_mutual_info": 0.3910489967180899
       }
     },
     {
@@ -52,8 +52,8 @@
         "max_jaccard_overlap": 1.0
       },
       "cluster_agreement": {
-        "adjusted_rand_score": 0.3454968622908367,
-        "normalized_mutual_info": 0.3314624250923255
+        "adjusted_rand_score": -0.13260661610026686,
+        "normalized_mutual_info": 0.07919605276724696
       }
     },
     {
@@ -66,8 +66,8 @@
         "max_jaccard_overlap": 1.0
       },
       "cluster_agreement": {
-        "adjusted_rand_score": 0.08156254965214928,
-        "normalized_mutual_info": 0.22821679366496397
+        "adjusted_rand_score": 0.046194273358392435,
+        "normalized_mutual_info": 0.26842697568295304
       }
     },
     {
@@ -80,8 +80,8 @@
         "max_jaccard_overlap": 1.0
       },
       "cluster_agreement": {
-        "adjusted_rand_score": 0.0799335636885984,
-        "normalized_mutual_info": 0.2622421999849011
+        "adjusted_rand_score": 0.034148793244466714,
+        "normalized_mutual_info": 0.14112583053305985
       }
     }
   ]

@@ -11,6 +11,7 @@ Main files:
   - Downloads and stores model assets under `Molecular_Space_Expansion/models/` and `third_party/`.
 - `assess_space_analysis.py`
   - Post hoc quality assessment that does not treat ECFP as ground truth.
-  - Computes coverage, silhouette, family purity, role alignment, and cluster separation metrics.
+  - Computes coverage, silhouette, family purity, role alignment, cluster separation, cluster-balance, and granularity metrics.
+  - Produces the final `heuristic_overall_score` table used in the curated outputs.
 - `publish_space_analysis_outputs.py`
-  - Reorganizes raw run outputs into the curated `main_result / ECFP / Smiles_LLM / GNN / archive` layout.
+  - Reorganizes raw run outputs into the curated `selected_best_methods / ECFP / Smiles_LLM / GNN / archive` layout.

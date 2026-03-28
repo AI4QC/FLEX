@@ -136,15 +136,40 @@ def normalize_series(values: pd.Series) -> pd.Series:
     return (values - min_value) / (max_value - min_value)
 
 
+def cluster_balance_score(values: pd.Series) -> pd.Series:
+    return normalize_series(1.0 - values)
+
+
+def cluster_count_preference(n_clusters: pd.Series) -> pd.Series:
+    scores: List[float] = []
+    for value in n_clusters.tolist():
+        clusters = int(value)
+        if 4 <= clusters <= 10:
+            scores.append(1.0)
+        elif clusters == 3 or 11 <= clusters <= 12:
+            scores.append(0.65)
+        elif clusters == 2 or 13 <= clusters <= 14:
+            scores.append(0.25)
+        elif clusters >= 1:
+            scores.append(0.05)
+        else:
+            scores.append(0.0)
+    return pd.Series(scores, index=n_clusters.index, dtype=float)
+
+
 def build_method_report(df: pd.DataFrame) -> str:
     lines = ["# Space Quality Report", ""]
     lines.append("## Method Ranking")
     for _, row in df.sort_values("heuristic_overall_score", ascending=False).iterrows():
         lines.append(
             f"- {row['method']}: score={row['heuristic_overall_score']:.3f}, "
-            f"coverage={row['clustered_fraction']:.3f}, silhouette={row['silhouette_non_noise']}, "
+            f"coverage={row['clustered_fraction']:.3f}, "
+            f"core={row['core_clustered_fraction']:.3f}, "
+            f"border={row['border_reassigned_fraction']:.3f}, "
+            f"silhouette={row['silhouette_non_noise']}, "
             f"family_purity={row['weighted_family_purity']:.3f}, "
-            f"cluster_gap={row['cluster_similarity_gap']:.3f}"
+            f"cluster_gap={row['cluster_similarity_gap']:.3f}, "
+            f"largest_cluster_fraction={row['largest_cluster_fraction']:.3f}"
         )
     lines.append("")
     lines.append("## Per-Axis Leaders")
@@ -154,9 +179,10 @@ def build_method_report(df: pd.DataFrame) -> str:
     silhouette_row = df.sort_values("silhouette_non_noise", ascending=False).iloc[0]
     purity_row = df.sort_values("weighted_family_purity", ascending=False).iloc[0]
     gap_row = df.sort_values("cluster_similarity_gap", ascending=False).iloc[0]
+    balance_row = df.sort_values("largest_cluster_fraction", ascending=True).iloc[0]
     lines.append(
         f"- Highest heuristic overall score: {top_row['method']} "
-        f"(used only as a summary heuristic, not as a single source of truth)."
+        f"(used only as a compact summary heuristic, not as a single source of truth)."
     )
     lines.append(
         f"- Best coverage / lowest noise: {coverage_row['method']} "
@@ -173,6 +199,10 @@ def build_method_report(df: pd.DataFrame) -> str:
     lines.append(
         f"- Largest within-vs-between similarity gap: {gap_row['method']} "
         f"(cluster_gap={gap_row['cluster_similarity_gap']:.3f})."
+    )
+    lines.append(
+        f"- Most balanced cluster-size profile: {balance_row['method']} "
+        f"(largest_cluster_fraction={balance_row['largest_cluster_fraction']:.3f})."
     )
     lines.append(
         f"- Most exploratory / fragmented method: {noisy_row['method']} "
@@ -206,10 +236,17 @@ def main() -> None:
         features = np.load(features_path)
         similarity = np.load(similarity_path)
         labels = df["cluster_label"].to_numpy(dtype=int)
+        assignment_stage = (
+            df["cluster_assignment_stage"].astype(str)
+            if "cluster_assignment_stage" in df.columns
+            else pd.Series(["clustered" if label != -1 else "noise" for label in labels])
+        )
 
         clustered_mask = labels != -1
         clustered_fraction = float(np.mean(clustered_mask))
         noise_fraction = float(1.0 - clustered_fraction)
+        core_clustered_fraction = float(np.mean(assignment_stage == "core"))
+        border_reassigned_fraction = float(np.mean(assignment_stage == "border_reassigned"))
         silhouette = compute_silhouette(features, labels, metric_for_method(method_name))
         family_purity = weighted_cluster_purity(df, "electrolyte_family")
         role_purity = weighted_cluster_purity(df.assign(primary_role=df["primary_role"]), "primary_role")
@@ -246,6 +283,8 @@ def main() -> None:
                 "n_clusters": int(method["n_clusters"]),
                 "clustered_fraction": clustered_fraction,
                 "noise_fraction": noise_fraction,
+                "core_clustered_fraction": core_clustered_fraction,
+                "border_reassigned_fraction": border_reassigned_fraction,
                 "largest_cluster_fraction": largest_cluster_fraction,
                 "silhouette_non_noise": silhouette,
                 "weighted_family_purity": family_purity,
@@ -274,6 +313,8 @@ def main() -> None:
     score_components["separation"] = normalize_series(method_df["cluster_similarity_gap"])
     silhouette_fill = method_df["silhouette_non_noise"].fillna(method_df["silhouette_non_noise"].min(skipna=True))
     score_components["silhouette"] = normalize_series(silhouette_fill)
+    score_components["balance"] = cluster_balance_score(method_df["largest_cluster_fraction"])
+    score_components["granularity"] = cluster_count_preference(method_df["n_clusters"])
     method_df["heuristic_overall_score"] = score_components.mean(axis=1)
 
     cluster_df = pd.DataFrame(cluster_summary_rows)

@@ -1,5 +1,5 @@
 {
-  "source_run": "pretrained_mhg_ged_main",
+  "source_run": "pretrained_grover_main",
   "representation_category": "Smiles_LLM",
   "method": "smiles_lm",
   "method_summary": {
@@ -7,29 +7,31 @@
     "feature_dim": 384,
     "n_molecules": 680,
     "reduction_method": "umap",
-    "cluster_method": "hdbscan",
+    "cluster_method": "hdbscan_refined",
     "artifact_prefix": "smiles_lm/smiles_lm",
-    "n_clusters": 3,
-    "n_noise": 182,
-    "notes": "inference_device:cuda;pooling:cls"
+    "n_clusters": 4,
+    "n_noise": 0,
+    "notes": "inference_device:cuda;pooling:cls;cluster_space:umap_10d;cluster_metric:euclidean;min_cluster_size:30;min_samples:8;reassigned_border_points:0;candidate_score:0.648;family_purity:0.466;role_purity:0.487"
   },
   "method_quality": {
     "method": "smiles_lm",
     "feature_dim": "384",
-    "n_clusters": "3",
-    "clustered_fraction": "0.7323529411764705",
-    "noise_fraction": "0.26764705882352946",
-    "largest_cluster_fraction": "0.8694779116465864",
-    "silhouette_non_noise": "0.28555187582969666",
-    "weighted_family_purity": "0.41967871485943775",
-    "weighted_primary_role_purity": "0.5421686746987951",
-    "family_nmi": "0.1419392562938786",
-    "primary_role_nmi": "0.02910747893886929",
-    "mean_within_cluster_similarity": "0.6933170557022095",
-    "mean_nearest_cluster_similarity": "0.429769108692805",
-    "cluster_similarity_gap": "0.2635479470094045",
+    "n_clusters": "4",
+    "clustered_fraction": "1.0",
+    "noise_fraction": "0.0",
+    "core_clustered_fraction": "1.0",
+    "border_reassigned_fraction": "0.0",
+    "largest_cluster_fraction": "0.6852941176470588",
+    "silhouette_non_noise": "0.12730753421783447",
+    "weighted_family_purity": "0.4661764705882353",
+    "weighted_primary_role_purity": "0.48676470588235293",
+    "family_nmi": "0.15554773586839948",
+    "primary_role_nmi": "0.037619537498445606",
+    "mean_within_cluster_similarity": "0.723053053021431",
+    "mean_nearest_cluster_similarity": "0.5485991612076759",
+    "cluster_similarity_gap": "0.17445389181375504",
     "mean_local_density_score": "0.8888517792647059",
-    "notes": "inference_device:cuda;pooling:cls",
-    "heuristic_overall_score": "0.399261714622413"
+    "notes": "inference_device:cuda;pooling:cls;cluster_space:umap_10d;cluster_metric:euclidean;min_cluster_size:30;min_samples:8;reassigned_border_points:0;candidate_score:0.648;family_purity:0.466;role_purity:0.487",
+    "heuristic_overall_score": "0.564607349751498"
   }
 }

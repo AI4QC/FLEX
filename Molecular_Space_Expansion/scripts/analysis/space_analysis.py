@@ -23,6 +23,7 @@ from rdkit.Chem.rdchem import BondType, HybridizationType
 from sklearn.cluster import AgglomerativeClustering
 from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
+from sklearn.metrics import silhouette_score
 from sklearn.metrics.pairwise import cosine_similarity
 
 from Molecular_Space_Expansion.scripts.expansion.chemistry_utils import (
@@ -95,6 +96,19 @@ class SpaceMethodArtifacts:
     cluster_labels: np.ndarray
     neighbor_indices: List[List[int]]
     local_density_scores: np.ndarray
+    cluster_confidence: np.ndarray
+    cluster_assignment_stage: np.ndarray
+
+
+@dataclass
+class ClusterAssignmentArtifacts:
+    labels: np.ndarray
+    method: str
+    confidence: np.ndarray
+    assignment_stage: np.ndarray
+    cluster_space_method: str
+    cluster_space_metric: str
+    tuning_notes: str
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
@@ -427,6 +441,42 @@ def try_reduce_to_2d(
     return coords.astype(np.float32), "tsne"
 
 
+def build_cluster_space(
+    features: np.ndarray,
+    metric: str,
+    use_umap: bool,
+) -> Tuple[np.ndarray, str, str]:
+    if len(features) < 5:
+        return features.astype(np.float32), "original", metric
+
+    if use_umap:
+        try:
+            import umap
+
+            fit_features = features.astype(bool) if metric == "jaccard" else features
+            n_components = min(10, max(3, min(features.shape[0] - 1, features.shape[1])))
+            cluster_space = umap.UMAP(
+                n_components=n_components,
+                n_neighbors=min(30, max(10, features.shape[0] // 20)),
+                min_dist=0.0,
+                metric=metric,
+                random_state=42,
+            ).fit_transform(fit_features)
+            return cluster_space.astype(np.float32), f"umap_{n_components}d", "euclidean"
+        except Exception as exc:
+            logger.warning(
+                "Cluster-space UMAP is unavailable; falling back to PCA/original features. Reason: %s",
+                exc,
+            )
+
+    if features.shape[1] > 2:
+        n_components = min(30, max(2, min(features.shape[0] - 1, features.shape[1])))
+        cluster_space = PCA(n_components=n_components, random_state=42).fit_transform(features)
+        return cluster_space.astype(np.float32), f"pca_{n_components}d", "euclidean"
+
+    return features.astype(np.float32), "original", metric
+
+
 def cluster_features(
     features: np.ndarray,
     n_clusters: int,
@@ -451,40 +501,312 @@ def cluster_features(
     return labels.astype(int), "agglomerative"
 
 
+def primary_role_series(series: pd.Series) -> pd.Series:
+    return series.fillna("").astype(str).str.split(";").str[0].replace("", "unlabeled")
+
+
+def weighted_cluster_purity_from_labels(
+    df: pd.DataFrame,
+    labels: np.ndarray,
+    label_column: str,
+) -> float:
+    non_noise_mask = labels != -1
+    if int(np.sum(non_noise_mask)) == 0:
+        return 0.0
+    total = int(np.sum(non_noise_mask))
+    purity_sum = 0.0
+    working = df.loc[non_noise_mask, [label_column]].copy()
+    working["cluster_label"] = labels[non_noise_mask]
+    for _, sub_df in working.groupby("cluster_label"):
+        counts = sub_df[label_column].value_counts(dropna=False)
+        purity_sum += float(counts.iloc[0]) if not counts.empty else 0.0
+    return purity_sum / float(total)
+
+
+def mean_within_cluster_similarity_from_labels(similarity: np.ndarray, labels: np.ndarray) -> float:
+    values: List[float] = []
+    for cluster_label in sorted(set(labels.tolist()) - {-1}):
+        idxs = np.flatnonzero(labels == cluster_label)
+        if len(idxs) < 2:
+            continue
+        block = similarity[np.ix_(idxs, idxs)]
+        tri = block[np.triu_indices_from(block, k=1)]
+        if tri.size:
+            values.append(float(np.mean(tri)))
+    return float(np.mean(values)) if values else 0.0
+
+
+def mean_nearest_cluster_similarity_from_labels(similarity: np.ndarray, labels: np.ndarray) -> float:
+    values: List[float] = []
+    clusters = sorted(set(labels.tolist()) - {-1})
+    for cluster_label in clusters:
+        idxs = np.flatnonzero(labels == cluster_label)
+        if len(idxs) == 0:
+            continue
+        candidate_values: List[float] = []
+        for other_label in clusters:
+            if other_label == cluster_label:
+                continue
+            other_idxs = np.flatnonzero(labels == other_label)
+            if len(other_idxs) == 0:
+                continue
+            cross_block = similarity[np.ix_(idxs, other_idxs)]
+            candidate_values.append(float(np.mean(cross_block)))
+        if candidate_values:
+            values.append(float(max(candidate_values)))
+    return float(np.mean(values)) if values else 0.0
+
+
+def cluster_count_preference_score(n_clusters: int) -> float:
+    if 4 <= n_clusters <= 10:
+        return 1.0
+    if n_clusters == 3 or 11 <= n_clusters <= 12:
+        return 0.65
+    if n_clusters == 2 or 13 <= n_clusters <= 14:
+        return 0.25
+    if n_clusters >= 1:
+        return 0.05
+    return 0.0
+
+
+def candidate_hdbscan_configs(n_samples: int) -> List[Tuple[int, int]]:
+    configs: List[Tuple[int, int]] = []
+    max_cluster_size = max(2, n_samples - 1)
+    for cluster_size, min_samples in [(12, 3), (15, 3), (18, 4), (20, 5), (25, 5), (30, 8)]:
+        cluster_size = max(2, min(cluster_size, max_cluster_size))
+        min_samples = max(1, min(min_samples, cluster_size - 1))
+        config = (cluster_size, min_samples)
+        if config not in configs:
+            configs.append(config)
+    return configs
+
+
+def cluster_similarity_thresholds(similarity: np.ndarray, labels: np.ndarray) -> Dict[int, float]:
+    thresholds: Dict[int, float] = {}
+    for cluster_label in sorted(set(labels.tolist()) - {-1}):
+        idxs = np.flatnonzero(labels == cluster_label)
+        if len(idxs) < 2:
+            thresholds[int(cluster_label)] = 0.0
+            continue
+        block = similarity[np.ix_(idxs, idxs)]
+        tri = block[np.triu_indices_from(block, k=1)]
+        if tri.size == 0:
+            thresholds[int(cluster_label)] = 0.0
+            continue
+        quantile = float(np.quantile(tri, 0.10))
+        thresholds[int(cluster_label)] = min(0.95, max(0.15, quantile * 0.85))
+    return thresholds
+
+
+def refine_hdbscan_labels(
+    clusterer: Any,
+    cluster_space: np.ndarray,
+    similarity: np.ndarray,
+    labels: np.ndarray,
+) -> Tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    final_labels = labels.astype(int).copy()
+    confidence = np.clip(np.asarray(clusterer.probabilities_, dtype=np.float32), 0.0, 1.0)
+    assignment_stage = np.where(final_labels == -1, "noise", "core").astype(object)
+    noise_indices = np.flatnonzero(final_labels == -1)
+    if len(noise_indices) == 0:
+        return final_labels, confidence, assignment_stage.astype(str), 0
+
+    cluster_thresholds = cluster_similarity_thresholds(similarity, labels)
+    top_k = min(7, max(3, int(np.sqrt(len(labels)))))
+    reassigned = 0
+    try:
+        import hdbscan
+
+        predicted_labels, strengths = hdbscan.approximate_predict(clusterer, cluster_space[noise_indices])
+        predicted_labels = predicted_labels.astype(int)
+        strengths = np.asarray(strengths, dtype=np.float32)
+        for local_pos, idx in enumerate(noise_indices):
+            predicted_label = int(predicted_labels[local_pos])
+            if predicted_label == -1:
+                continue
+
+            order = np.argsort(-similarity[idx])
+            order = [int(j) for j in order if int(j) != int(idx)][:top_k]
+            neighbor_labels = labels[order] if order else np.asarray([], dtype=int)
+            same_cluster_support = float(np.mean(neighbor_labels == predicted_label)) if len(neighbor_labels) else 0.0
+            clustered_neighbor_fraction = float(np.mean(neighbor_labels != -1)) if len(neighbor_labels) else 0.0
+            cluster_member_indices = np.flatnonzero(labels == predicted_label)
+            if len(cluster_member_indices) == 0:
+                continue
+            nearest_cluster_similarity = float(np.max(similarity[idx, cluster_member_indices]))
+            strength = float(strengths[local_pos])
+            similarity_threshold = cluster_thresholds.get(predicted_label, 0.15)
+            if (
+                strength >= 0.22
+                and nearest_cluster_similarity >= similarity_threshold
+                and (
+                    same_cluster_support >= 0.29
+                    or (strength >= 0.45 and clustered_neighbor_fraction >= 0.50)
+                )
+            ):
+                final_labels[idx] = predicted_label
+                confidence[idx] = strength
+                assignment_stage[idx] = "border_reassigned"
+                reassigned += 1
+    except Exception as exc:
+        logger.warning("Border-point reassignment was skipped because approximate prediction failed. Reason: %s", exc)
+
+    return final_labels, confidence, assignment_stage.astype(str), reassigned
+
+
+def evaluate_cluster_candidate(
+    df: pd.DataFrame,
+    cluster_space: np.ndarray,
+    similarity: np.ndarray,
+    labels: np.ndarray,
+) -> Dict[str, float]:
+    clustered_mask = labels != -1
+    n_clustered = int(np.sum(clustered_mask))
+    n_clusters = len(set(labels.tolist()) - {-1})
+    if n_clustered > 0:
+        non_noise_sizes = pd.Series(labels[clustered_mask]).value_counts()
+        largest_cluster_fraction = float(non_noise_sizes.iloc[0] / n_clustered)
+    else:
+        largest_cluster_fraction = 1.0
+
+    if n_clustered >= 3 and len(set(labels[clustered_mask].tolist())) >= 2:
+        silhouette = float(silhouette_score(cluster_space[clustered_mask], labels[clustered_mask], metric="euclidean"))
+    else:
+        silhouette = 0.0
+    similarity_gap = (
+        mean_within_cluster_similarity_from_labels(similarity, labels)
+        - mean_nearest_cluster_similarity_from_labels(similarity, labels)
+    )
+    family_purity = weighted_cluster_purity_from_labels(df, labels, "electrolyte_family")
+    role_purity = weighted_cluster_purity_from_labels(
+        df.assign(primary_role=primary_role_series(df["roles"])),
+        labels,
+        "primary_role",
+    )
+    clustered_fraction = float(np.mean(clustered_mask))
+    balance = 1.0 - largest_cluster_fraction
+    score = (
+        0.34 * clustered_fraction
+        + 0.24 * max(silhouette, 0.0)
+        + 0.20 * max(similarity_gap, 0.0)
+        + 0.12 * balance
+        + 0.10 * cluster_count_preference_score(n_clusters)
+    )
+    return {
+        "score": score,
+        "n_clusters": float(n_clusters),
+        "clustered_fraction": clustered_fraction,
+        "largest_cluster_fraction": largest_cluster_fraction,
+        "silhouette": silhouette,
+        "cluster_similarity_gap": similarity_gap,
+        "family_purity": family_purity,
+        "role_purity": role_purity,
+    }
+
+
 def cluster_features_hdbscan(
+    df: pd.DataFrame,
     features: np.ndarray,
+    similarity: np.ndarray,
     n_clusters: int,
     use_hdbscan: bool,
     metric: str = "euclidean",
-) -> Tuple[np.ndarray, str]:
+    use_umap: bool = False,
+) -> ClusterAssignmentArtifacts:
     if len(features) < 3:
-        return np.zeros((len(features),), dtype=int), "single_cluster"
-    try:
-        if use_hdbscan:
+        labels = np.zeros((len(features),), dtype=int)
+        confidence = np.ones((len(features),), dtype=np.float32)
+        stage = np.asarray(["core"] * len(features), dtype=str)
+        return ClusterAssignmentArtifacts(
+            labels=labels,
+            method="single_cluster",
+            confidence=confidence,
+            assignment_stage=stage,
+            cluster_space_method="original",
+            cluster_space_metric=metric,
+            tuning_notes="dataset_too_small_for_density_clustering",
+        )
+
+    cluster_space, cluster_space_method, cluster_space_metric = build_cluster_space(
+        features=features,
+        metric=metric,
+        use_umap=use_umap,
+    )
+    if use_hdbscan:
+        try:
             import hdbscan
 
-            fit_features = features.astype(bool) if metric == "jaccard" else features
-            hdbscan_metric = "euclidean" if metric == "cosine" else metric
-            labels = hdbscan.HDBSCAN(
-                min_cluster_size=max(5, min(15, len(features) // 25)),
-                min_samples=1,
-                metric=hdbscan_metric,
-            ).fit_predict(fit_features)
-            labels = labels.astype(int)
-            n_noise = int(np.sum(labels == -1))
-            n_clusters_found = len(set(labels.tolist()) - {-1})
-            if n_clusters_found == 0 or n_noise >= int(0.9 * len(features)):
-                logger.warning(
-                    "HDBSCAN produced %d clusters with %d/%d noise points; falling back to agglomerative clustering.",
-                    n_clusters_found,
-                    n_noise,
-                    len(features),
+            best_artifacts: ClusterAssignmentArtifacts | None = None
+            best_score = -1.0
+            best_notes = ""
+            for min_cluster_size, min_samples in candidate_hdbscan_configs(len(cluster_space)):
+                clusterer = hdbscan.HDBSCAN(
+                    min_cluster_size=min_cluster_size,
+                    min_samples=min_samples,
+                    metric=cluster_space_metric,
+                    prediction_data=True,
+                    cluster_selection_method="eom",
                 )
-            else:
-                return labels, "hdbscan"
-    except Exception as exc:
-        logger.warning("HDBSCAN is unavailable; falling back to agglomerative clustering. Reason: %s", exc)
-    return cluster_features(features, n_clusters=n_clusters, metric=metric)
+                hard_labels = clusterer.fit_predict(cluster_space).astype(int)
+                n_clusters_found = len(set(hard_labels.tolist()) - {-1})
+                n_noise = int(np.sum(hard_labels == -1))
+                if n_clusters_found == 0 or n_noise >= int(0.95 * len(cluster_space)):
+                    continue
+
+                refined_labels, confidence, assignment_stage, reassigned = refine_hdbscan_labels(
+                    clusterer=clusterer,
+                    cluster_space=cluster_space,
+                    similarity=similarity,
+                    labels=hard_labels,
+                )
+                metrics = evaluate_cluster_candidate(
+                    df=df,
+                    cluster_space=cluster_space,
+                    similarity=similarity,
+                    labels=refined_labels,
+                )
+                notes = (
+                    f"cluster_space:{cluster_space_method};"
+                    f"cluster_metric:{cluster_space_metric};"
+                    f"min_cluster_size:{min_cluster_size};"
+                    f"min_samples:{min_samples};"
+                    f"reassigned_border_points:{reassigned};"
+                    f"candidate_score:{metrics['score']:.3f};"
+                    f"family_purity:{metrics['family_purity']:.3f};"
+                    f"role_purity:{metrics['role_purity']:.3f}"
+                )
+                if metrics["score"] > best_score:
+                    best_score = metrics["score"]
+                    best_notes = notes
+                    best_artifacts = ClusterAssignmentArtifacts(
+                        labels=refined_labels,
+                        method="hdbscan_refined",
+                        confidence=confidence,
+                        assignment_stage=assignment_stage,
+                        cluster_space_method=cluster_space_method,
+                        cluster_space_metric=cluster_space_metric,
+                        tuning_notes=notes,
+                    )
+            if best_artifacts is not None:
+                return best_artifacts
+            logger.warning(
+                "HDBSCAN candidate search did not produce a usable clustering; falling back to agglomerative clustering."
+            )
+        except Exception as exc:
+            logger.warning("HDBSCAN is unavailable; falling back to agglomerative clustering. Reason: %s", exc)
+
+    labels, method = cluster_features(cluster_space, n_clusters=n_clusters, metric=cluster_space_metric)
+    confidence = np.ones((len(labels),), dtype=np.float32)
+    assignment_stage = np.asarray(["fallback_clustered"] * len(labels), dtype=str)
+    return ClusterAssignmentArtifacts(
+        labels=labels.astype(int),
+        method=method,
+        confidence=confidence,
+        assignment_stage=assignment_stage,
+        cluster_space_method=cluster_space_method,
+        cluster_space_metric=cluster_space_metric,
+        tuning_notes=f"cluster_space:{cluster_space_method};cluster_metric:{cluster_space_metric}",
+    )
 
 
 def top_neighbors_from_similarity(similarity: np.ndarray, top_k: int = 5) -> List[List[int]]:
@@ -582,6 +904,33 @@ def build_cluster_summary(df: pd.DataFrame, cluster_labels: np.ndarray) -> pd.Da
     return pd.DataFrame(rows)
 
 
+def build_cluster_assignment_summary(
+    df: pd.DataFrame,
+    cluster_labels: np.ndarray,
+    cluster_confidence: np.ndarray,
+    cluster_assignment_stage: np.ndarray,
+) -> pd.DataFrame:
+    rows: List[Dict[str, Any]] = []
+    total = max(1, len(df))
+    for cluster_label in sorted(np.unique(cluster_labels)):
+        mask = cluster_labels == cluster_label
+        cluster_df = df.loc[mask].copy()
+        stages = pd.Series(cluster_assignment_stage[mask], dtype=str).value_counts().to_dict()
+        rows.append(
+            {
+                "cluster_label": int(cluster_label),
+                "size": int(mask.sum()),
+                "fraction": float(mask.sum() / total),
+                "mean_cluster_confidence": float(np.mean(cluster_confidence[mask])) if int(mask.sum()) else 0.0,
+                "core_count": int(stages.get("core", 0)),
+                "border_reassigned_count": int(stages.get("border_reassigned", 0)),
+                "fallback_clustered_count": int(stages.get("fallback_clustered", 0)),
+                "noise_count": int(stages.get("noise", 0)),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def build_representative_table(
     df: pd.DataFrame,
     features: np.ndarray,
@@ -592,6 +941,8 @@ def build_representative_table(
 ) -> pd.DataFrame:
     rows: List[Dict[str, Any]] = []
     for cluster_label in sorted(np.unique(cluster_labels)):
+        if int(cluster_label) == -1:
+            continue
         idxs = np.flatnonzero(cluster_labels == cluster_label)
         cluster_features = features[idxs]
         centroid = cluster_features.mean(axis=0, keepdims=True)
@@ -632,6 +983,7 @@ def plot_projection(
     method_name: str,
     coords: np.ndarray,
     cluster_labels: np.ndarray,
+    cluster_assignment_stage: np.ndarray,
     method_dir: Path,
 ) -> None:
     cluster_values = sorted(np.unique(cluster_labels))
@@ -642,16 +994,53 @@ def plot_projection(
     fig, ax = plt.subplots(figsize=(10, 8))
     for cluster in cluster_values:
         mask = cluster_labels == cluster
-        label = "noise" if int(cluster) == -1 else f"cluster {int(cluster)}"
-        ax.scatter(
-            coords[mask, 0],
-            coords[mask, 1],
-            s=28,
-            alpha=0.82,
-            label=label,
-            color=color_map.get(int(cluster), cmap(0)),
-            edgecolors="none",
-        )
+        if int(cluster) == -1:
+            ax.scatter(
+                coords[mask, 0],
+                coords[mask, 1],
+                s=24,
+                alpha=0.70,
+                label="noise",
+                color=color_map[-1],
+                edgecolors="none",
+            )
+            continue
+
+        core_mask = mask & (cluster_assignment_stage == "core")
+        border_mask = mask & (cluster_assignment_stage == "border_reassigned")
+        fallback_mask = mask & (cluster_assignment_stage == "fallback_clustered")
+        label = f"cluster {int(cluster)}"
+        if int(np.sum(core_mask)) > 0:
+            ax.scatter(
+                coords[core_mask, 0],
+                coords[core_mask, 1],
+                s=28,
+                alpha=0.84,
+                label=label,
+                color=color_map.get(int(cluster), cmap(0)),
+                edgecolors="none",
+            )
+        if int(np.sum(border_mask)) > 0:
+            ax.scatter(
+                coords[border_mask, 0],
+                coords[border_mask, 1],
+                s=34,
+                alpha=0.90,
+                color=color_map.get(int(cluster), cmap(0)),
+                edgecolors="black",
+                linewidths=0.4,
+            )
+        if int(np.sum(fallback_mask)) > 0:
+            ax.scatter(
+                coords[fallback_mask, 0],
+                coords[fallback_mask, 1],
+                s=30,
+                alpha=0.82,
+                label=label if int(np.sum(core_mask)) == 0 else None,
+                color=color_map.get(int(cluster), cmap(0)),
+                marker="s",
+                edgecolors="none",
+            )
 
     top_points = df.nlargest(min(8, len(df)), "doi_count")
     for _, row in top_points.iterrows():
@@ -702,12 +1091,17 @@ def save_method_outputs(
         use_umap=use_umap,
         metric=analysis_metric,
     )
-    cluster_labels, cluster_method = cluster_features_hdbscan(
-        features,
+    cluster_artifacts = cluster_features_hdbscan(
+        df=df,
+        features=features,
+        similarity=similarity,
         n_clusters=cluster_k,
         use_hdbscan=use_hdbscan,
         metric=analysis_metric,
+        use_umap=use_umap,
     )
+    cluster_labels = cluster_artifacts.labels
+    cluster_method = cluster_artifacts.method
     neighbor_indices = top_neighbors_from_similarity(similarity, top_k=neighbors_k)
     local_density_scores = compute_local_density_scores(similarity, top_k=neighbors_k)
 
@@ -715,12 +1109,20 @@ def save_method_outputs(
     out_df["x"] = coords[:, 0]
     out_df["y"] = coords[:, 1]
     out_df["cluster_label"] = cluster_labels
+    out_df["cluster_confidence"] = cluster_artifacts.confidence
+    out_df["cluster_assignment_stage"] = cluster_artifacts.assignment_stage
     out_df["local_density_score"] = local_density_scores
     out_df["top_neighbor_ids"] = [
         ";".join(df.iloc[idxs]["analysis_id"].tolist()) for idxs in neighbor_indices
     ]
 
     cluster_summary_df = build_cluster_summary(df, cluster_labels)
+    cluster_assignment_summary_df = build_cluster_assignment_summary(
+        df=df,
+        cluster_labels=cluster_labels,
+        cluster_confidence=cluster_artifacts.confidence,
+        cluster_assignment_stage=cluster_artifacts.assignment_stage,
+    )
     representative_df = build_representative_table(
         df=df,
         features=features,
@@ -738,11 +1140,22 @@ def save_method_outputs(
 
     save_dataframe(out_df, method_dir / f"{method_name}_projection.csv")
     save_dataframe(cluster_summary_df, method_dir / f"{method_name}_cluster_summary.csv")
+    save_dataframe(
+        cluster_assignment_summary_df,
+        method_dir / f"{method_name}_cluster_assignment_summary.csv",
+    )
     save_dataframe(representative_df, method_dir / f"{method_name}_representatives.csv")
     save_dataframe(neighbor_df, method_dir / f"{method_name}_neighbors.csv")
     np.save(method_dir / f"{method_name}_features.npy", features)
     np.save(method_dir / f"{method_name}_similarity.npy", similarity)
-    plot_projection(df=df, method_name=method_name, coords=coords, cluster_labels=cluster_labels, method_dir=method_dir)
+    plot_projection(
+        df=df,
+        method_name=method_name,
+        coords=coords,
+        cluster_labels=cluster_labels,
+        cluster_assignment_stage=cluster_artifacts.assignment_stage,
+        method_dir=method_dir,
+    )
 
     unique_clusters = sorted(set(int(value) for value in cluster_labels.tolist() if int(value) != -1))
     n_noise = int(np.sum(cluster_labels == -1))
@@ -755,13 +1168,19 @@ def save_method_outputs(
         artifact_prefix=build_relative_prefix(output_dir, method_dir, method_name),
         n_clusters=len(unique_clusters),
         n_noise=n_noise,
-        notes=notes,
+        notes=";".join(
+            value
+            for value in [notes, cluster_artifacts.tuning_notes]
+            if value
+        ),
     )
     return SpaceMethodArtifacts(
         result=result,
         cluster_labels=cluster_labels,
         neighbor_indices=neighbor_indices,
         local_density_scores=local_density_scores,
+        cluster_confidence=cluster_artifacts.confidence,
+        cluster_assignment_stage=cluster_artifacts.assignment_stage,
     )
 
 
@@ -1726,7 +2145,7 @@ def run_analysis(args: argparse.Namespace) -> Dict[str, Any]:
 
     overlap_table = build_per_molecule_overlap_table(df=df, artifacts=available_artifacts)
     if not overlap_table.empty:
-        save_dataframe(overlap_table, output_dir / "cross_space_neighbors.csv")
+        save_dataframe(overlap_table, output_dir / "cross_space_neighbor_overlap_by_molecule.csv")
 
     region_df, region_summary = build_expansion_region_suggestions(
         df=df,

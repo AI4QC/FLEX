@@ -6,7 +6,7 @@ Main folders:
 
 - `space_analysis/`
   - Curated, advisor-facing molecular-space analysis results.
-  - Organized by explicit method groups and clearly named benchmark result directories.
+  - Main reading path starts at `space_analysis/selected_best_methods/`.
 - `space_analysis_working/`
   - Default destination for new raw analysis runs.
   - Use this as the temporary working area before publishing.

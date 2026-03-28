@@ -1,2 +1,0 @@
-﻿left_method,right_method,mean_jaccard_overlap,median_jaccard_overlap,adjusted_rand_score,normalized_mutual_info
-ecfp,smiles_lm,0.18728408217430115,0.1111111119389534,0.08060402494674766,0.29685230208186686
