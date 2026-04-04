@@ -1,0 +1,8 @@
+metric,value
+total_molecules,718
+complete_sp_esp,631
+complete_sp_no_esp,4
+complete_opt_only,25
+no_valid_opt,58
+neutral_molecules,680
+non_neutral_molecules,38

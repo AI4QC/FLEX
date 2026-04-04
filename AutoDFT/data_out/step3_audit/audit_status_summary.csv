@@ -1,0 +1,6 @@
+status,count
+completed,635
+failed_basis_set,4
+failed_link_error,23
+failed_multiplicity,4
+running_or_queued,2

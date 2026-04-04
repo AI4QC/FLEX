@@ -1,0 +1,3 @@
+molecule_id,gjf_path,log_path,job_name,in_queue,status
+mol_0010,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/mol_0010.gjf,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/logs/mol_0010.log,autodft_opt_mol_0010,True,running_or_queued
+mol_0100,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/mol_0100.gjf,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/logs/mol_0100.log,autodft_opt_mol_0100,True,running_or_queued

@@ -3,6 +3,8 @@ import subprocess
 import glob
 import pandas as pd
 import sys
+import shutil
+import re
 
 # ================= Configuration =================
 # Concurrency: Multiwfn is fast, but single-threaded per task.
@@ -29,6 +31,47 @@ MULTIWFN_CMD = "Multiwfn"
 FORMCHK_CMD = "formchk"
 # =================================================
 
+
+def resolve_executable(cmd_name, fallback_path=None):
+    """Resolve an executable from PATH first, then an optional fallback path."""
+    found = shutil.which(cmd_name)
+    if found:
+        return found
+
+    if fallback_path and os.path.exists(fallback_path) and os.access(fallback_path, os.X_OK):
+        return fallback_path
+
+    return None
+
+
+def prepare_runtime_environment():
+    """
+    Make step5 more robust on cluster login nodes:
+    - Prefer executables already available in PATH
+    - Fall back to the bundled Multiwfn directory under project root
+    """
+    multiwfn_fallback = os.path.join(PROJECT_ROOT, "Multiwfn_3.8_dev_bin_Linux", "Multiwfn")
+    multiwfn_cmd = resolve_executable("Multiwfn", multiwfn_fallback)
+    formchk_cmd = resolve_executable("formchk")
+
+    if not multiwfn_cmd:
+        print("[Error] Multiwfn executable not found.")
+        print(f"Checked PATH and fallback: {multiwfn_fallback}")
+        print("Please load the environment or ensure Multiwfn is executable.")
+        return None, None
+
+    if not formchk_cmd:
+        print("[Error] formchk executable not found.")
+        print("Please load the Gaussian environment, e.g. source ~/yeesuan/software/g16/g16.sh")
+        return None, None
+
+    multiwfn_dir = os.path.dirname(multiwfn_cmd)
+    current_path = os.environ.get("PATH", "")
+    if multiwfn_dir and multiwfn_dir not in current_path.split(os.pathsep):
+        os.environ["PATH"] = multiwfn_dir + os.pathsep + current_path
+
+    return multiwfn_cmd, formchk_cmd
+
 def run_analysis(chk_path):
     """
     1. Convert chk -> fchk
@@ -45,7 +88,7 @@ def run_analysis(chk_path):
     # --- 1. Formchk (Chk -> Fchk) ---
     if not os.path.exists(fchk_path):
         # print(f"[{mol_id}] Converting to Fchk...")
-        cmd_formchk = f"{FORMCHK_CMD} {chk_path} {fchk_path}"
+        cmd_formchk = f"\"{FORMCHK_CMD}\" \"{chk_path}\" \"{fchk_path}\""
         try:
             subprocess.run(cmd_formchk, shell=True, check=True, stdout=subprocess.DEVNULL)
         except subprocess.CalledProcessError:
@@ -55,22 +98,25 @@ def run_analysis(chk_path):
     # --- 2. Multiwfn Calculation ---
     # We want "Quantitative analysis of molecular surface" (Function 12)
     # Then option 0 (Start analysis)
-    # Then q (Exit)
-    # Input stream: 12 \n 0 \n q \n
+    # After surface analysis finishes, Multiwfn enters a post-processing menu.
+    # We should return to upper level first, then exit gracefully.
     
     # Check if already done
     if os.path.exists(log_path):
-        # simple check
         if os.path.getsize(log_path) > 100:
-            return parse_multiwfn_log(mol_id, log_path)
+            parsed = parse_multiwfn_log(mol_id, log_path)
+            if is_valid_multiwfn_result(parsed):
+                return parsed
+            print(f"[{mol_id}] Existing ESP log is incomplete. Re-running Multiwfn...")
 
     # Prepare input for Multiwfn
     # 12: Quantitative analysis of molecular surface
     # 0:  Start analysis (using default density and ESP)
-    # q:  Exit
-    multiwfn_input = "12\n0\nq\n"
+    # -1: Return to upper level from post-processing menu
+    # q:  Exit program gracefully
+    multiwfn_input = "12\n0\n-1\nq\n"
     
-    cmd_multiwfn = f"{MULTIWFN_CMD} {fchk_path}"
+    cmd_multiwfn = f"\"{MULTIWFN_CMD}\" \"{fchk_path}\""
     
     try:
         with open(log_path, 'w') as f_log:
@@ -91,14 +137,14 @@ def run_analysis(chk_path):
     return parse_multiwfn_log(mol_id, log_path)
 
 def parse_multiwfn_log(mol_id, log_path):
-    """Extract ESP Min/Max and Dipole from log"""
+    """Extract ESP summary fields from a Multiwfn surface-analysis log."""
     data = {
-        'ID': mol_id,
-        'ESP_Max_kcal': None,
-        'ESP_Min_kcal': None,
-        'ESP_Var_kcal2': None, # Variance
-        'Dipole_Debye': None,
-        'Volume_Ang3': None
+        'molecule_id': mol_id,
+        'esp_max_kcal_mol': None,
+        'esp_min_kcal_mol': None,
+        'esp_variance_kcal2_mol2': None,
+        'volume_ang3': None,
+        'multiwfn_log_path': log_path,
     }
     
     try:
@@ -107,38 +153,48 @@ def parse_multiwfn_log(mol_id, log_path):
             
         for line in lines:
             line = line.strip()
-            # ESP stats: "Overall surface area: ... "
-            # We look for specific keywords
-            
-            # Example Output Lines in Multiwfn:
-            # "Maximum value:     12.345 kcal/mol"
-            # "Minimum value:    -12.345 kcal/mol"
-            # "Variance (sigma^2):    34.567 (kcal/mol)^2"
-            # "Volume:   123.456 Bohr^3" -> Need convert to Ang^3? 
-            # Multiwfn usually outputs Volume in Bohr^3 and Ang^3
-            
-            if "Maximum value:" in line and "kcal/mol" in line:
-                parts = line.split()
-                data['ESP_Max_kcal'] = float(parts[2])
-            elif "Minimum value:" in line and "kcal/mol" in line:
-                parts = line.split()
-                data['ESP_Min_kcal'] = float(parts[2])
+            # Current Multiwfn output uses:
+            # "Minimal value: ..."
+            # "Maximal value: ..."
+            # "Overall variance (sigma^2_tot): ..."
+            # Older variants may use Minimum/Maximum or Variance (sigma^2)
+
+            if ("Minimal value:" in line or "Minimum value:" in line) and ("Maximal value:" in line or "Maximum value:" in line):
+                match = re.search(
+                    r"(?:Minimal|Minimum)\s+value:\s*(-?\d+\.\d+)\s+kcal/mol\s+"
+                    r"(?:Maximal|Maximum)\s+value:\s*(-?\d+\.\d+)\s+kcal/mol",
+                    line,
+                )
+                if match:
+                    data['esp_min_kcal_mol'] = float(match.group(1))
+                    data['esp_max_kcal_mol'] = float(match.group(2))
+                    continue
+
+            if ("Maximal value:" in line or "Maximum value:" in line) and "kcal/mol" in line:
+                match = re.search(r"(?:Maximal|Maximum)\s+value:\s*(-?\d+\.\d+)", line)
+                if match:
+                    data['esp_max_kcal_mol'] = float(match.group(1))
+            elif ("Minimal value:" in line or "Minimum value:" in line) and "kcal/mol" in line:
+                match = re.search(r"(?:Minimal|Minimum)\s+value:\s*(-?\d+\.\d+)", line)
+                if match:
+                    data['esp_min_kcal_mol'] = float(match.group(1))
+            elif "Overall variance" in line and "kcal/mol" in line:
+                match = re.search(r"\(\s*(-?\d+\.\d+)\s+\(kcal/mol\)\^2\)", line)
+                if match:
+                    data['esp_variance_kcal2_mol2'] = float(match.group(1))
             elif "Variance (sigma^2):" in line:
-                parts = line.split()
-                data['ESP_Var_kcal2'] = float(parts[2])
+                match = re.search(r"Variance \(sigma\^2\):\s*(-?\d+\.\d+)", line)
+                if match:
+                    data['esp_variance_kcal2_mol2'] = float(match.group(1))
             elif "Volume:" in line and "Angstrom^3" in line:
                 # "Volume:   1034.12345 Bohr^3  (  153.23456 Angstrom^3 )"
                 # Need to be careful with parsing
                 try:
-                    # Extract text inside parenthesis
-                    vol_part = line.split('(')[1].split('Angstrom')[0]
-                    data['Volume_Ang3'] = float(vol_part)
-                except: pass
-            
-            # Dipole is often calculated at the beginning or accessible via other functions
-            # But Function 12 doesn't always print total Dipole. 
-            # Usually we get Dipole from Gaussian Logs (Step 4), not Multiwfn surface analysis.
-            # So we will skip Dipole here and get it from Gaussian logs later.
+                    match = re.search(r"\(\s*(-?\d+\.\d+)\s+Angstrom\^3\s*\)", line)
+                    if match:
+                        data['volume_ang3'] = float(match.group(1))
+                except:
+                    pass
 
     except Exception as e:
         print(f"[{mol_id}] Parse Error: {e}")
@@ -147,11 +203,33 @@ def parse_multiwfn_log(mol_id, log_path):
     print(f"[{mol_id}] Analyzed ✓")
     return data
 
+
+def is_valid_multiwfn_result(data):
+    if not data:
+        return False
+
+    required_fields = [
+        "esp_max_kcal_mol",
+        "esp_min_kcal_mol",
+        "esp_variance_kcal2_mol2",
+        "volume_ang3",
+    ]
+    return all(data.get(field) is not None for field in required_fields)
+
 def main():
+    global MULTIWFN_CMD, FORMCHK_CMD
+
     if not os.path.exists(INPUT_CHK_DIR):
         print(f"Input dir not found: {INPUT_CHK_DIR}")
         print("Please run Step 4 first.")
         return
+
+    multiwfn_cmd, formchk_cmd = prepare_runtime_environment()
+    if not multiwfn_cmd or not formchk_cmd:
+        return
+
+    MULTIWFN_CMD = multiwfn_cmd
+    FORMCHK_CMD = formchk_cmd
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(LOG_DIR, exist_ok=True)

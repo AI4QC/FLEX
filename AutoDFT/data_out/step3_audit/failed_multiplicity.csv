@@ -1,0 +1,5 @@
+molecule_id,gjf_path,log_path,job_name,in_queue,status
+mol_0009,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/mol_0009.gjf,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/logs/mol_0009.log,autodft_opt_mol_0009,False,failed_multiplicity
+mol_0086,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/mol_0086.gjf,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/logs/mol_0086.log,autodft_opt_mol_0086,False,failed_multiplicity
+mol_0269,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/mol_0269.gjf,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/logs/mol_0269.log,autodft_opt_mol_0269,False,failed_multiplicity
+mol_0426,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/mol_0426.gjf,/sh3/ysuanbase/home/yeesuan14134/YHX/S3/data_out/step3_gaussian_inputs/opt_freq/logs/mol_0426.log,autodft_opt_mol_0426,False,failed_multiplicity
