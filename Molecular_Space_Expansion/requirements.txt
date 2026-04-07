@@ -1,0 +1,11 @@
+-r ../LLM_RAG_V3/requirements.txt
+numpy<2
+scikit-learn>=1.5.2
+torch>=2.5.1
+transformers>=4.40.2,<5
+huggingface_hub>=0.36.2
+gdown>=5.2.0
+torch-geometric>=2.7.0
+umap-learn>=0.5.7
+hdbscan>=0.8.40
+
