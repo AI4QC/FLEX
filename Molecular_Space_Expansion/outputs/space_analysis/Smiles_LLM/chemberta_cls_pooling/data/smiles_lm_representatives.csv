@@ -1,0 +1,13 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+smiles_lm,0,1,mol_0538,di-fluoroethylene carbonate,O=C1CC(F)OC(F)O1,ester,solvent,1,0.2423684448003769,0.8765415549278259
+smiles_lm,0,2,mol_0003,fluoroethylene carbonate,O=C1OCC(F)O1,carbonate,plasticizer;additive;solvent;cosolvent;diluent;co-solvent,469,0.2635701894760132,0.8711780905723572
+smiles_lm,0,3,mol_0565,Fluoroethylene carbonate and Propylene carbonate,O=C1COC(F)O1,ester,solvent;co-solvent,2,0.29810860753059387,0.861478328704834
+smiles_lm,1,1,mol_0457,hydrofluoroether,CC(F)(F)OC(C)(F)F,ether,solvent,2,0.4230273365974426,0.6631810665130615
+smiles_lm,1,2,mol_0425,"Hexafluoro-2-propanol ether (or 1,1,1,3,3,3-hexafluoro-2-methoxypropane)",COC(C)(F)C(F)(F)F,ether,co-solvent,1,0.42308035492897034,0.6631587147712708
+smiles_lm,1,3,mol_0020,Trifluoroethyl octafluoropropyl ether,CC(F)(F)C(F)(F)OC(F)F,ether,co-solvent,1,0.4269067645072937,0.6615324020385742
+smiles_lm,2,1,mol_0234,Heptafluoropropane,FC(F)C(F)(F)C(F)(F)F,other,solvent,1,0.20194411277770996,0.8851221799850464
+smiles_lm,2,2,mol_0099,Hexafluoroethane,FC(F)(F)C(F)(F)F,other,solvent;diluent;co-solvent,11,0.22049838304519653,0.8812031745910645
+smiles_lm,2,3,mol_0158,Hexafluoro-2-hydroxyethanol,OC(F)(F)C(F)(F)C(F)F,other,solvent,1,0.2219339907169342,0.8808855414390564
+smiles_lm,3,1,mol_0176,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropylether",FC(F)C(F)OC(F)(F)C(F)(F)C(F)(F)F,ether,solvent,1,0.24156677722930908,0.8587886691093445
+smiles_lm,3,2,mol_0046,"1,1,2,2-tetrafluoroethylene-2,2,3,3-tetrafluoropropyl ether",FC(F)C(F)(F)OC(F)(F)C(F)(F)F,ether,solvent;diluent;co-solvent,7,0.24192221462726593,0.8587029576301575
+smiles_lm,3,3,mol_0202,"1,1,1,3,3,3-hexafluoro-2-(2,2,2-trifluoroethoxy)ethane",FC(F)C(F)(F)OC(F)(F)C(F)F,ether,co-solvent,1,0.27199915051460266,0.8509743213653564
