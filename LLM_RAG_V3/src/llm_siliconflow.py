@@ -1,7 +1,7 @@
 import json
 import logging
 import re
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 from openai import OpenAI
 
@@ -9,6 +9,88 @@ from .config import SILICONFLOW_BASE_URL, get_siliconflow_api_key, load_api_keys
 
 
 logger = logging.getLogger(__name__)
+
+
+def _safe_model_dump(obj: Any) -> Any:
+    """
+    Convert OpenAI SDK response objects into plain Python structures for logging.
+    """
+    try:
+        if hasattr(obj, "model_dump"):
+            return obj.model_dump()
+    except Exception:
+        pass
+    return obj
+
+
+def _extract_text_from_choice(choice: Any) -> str:
+    """
+    Extract text content from an OpenAI-compatible choice object with
+    fallbacks for backend-specific response shapes.
+    """
+    message = getattr(choice, "message", None)
+    content = getattr(message, "content", None) if message is not None else None
+    if isinstance(content, str) and content.strip():
+        return content
+
+    if isinstance(content, list):
+        parts: List[str] = []
+        for item in content:
+            if isinstance(item, dict):
+                text = item.get("text")
+                if isinstance(text, str) and text.strip():
+                    parts.append(text)
+        if parts:
+            return "\n".join(parts)
+
+    choice_dump = _safe_model_dump(choice)
+    if isinstance(choice_dump, dict):
+        message_dump = choice_dump.get("message", {})
+        if isinstance(message_dump, dict):
+            for key in ("content", "text", "output_text"):
+                value = message_dump.get(key)
+                if isinstance(value, str) and value.strip():
+                    logger.warning(
+                        "Recovered text from fallback message field '%s'.",
+                        key,
+                    )
+                    return value
+                if isinstance(value, list):
+                    parts = []
+                    for item in value:
+                        if isinstance(item, dict):
+                            text = item.get("text")
+                            if isinstance(text, str) and text.strip():
+                                parts.append(text)
+                    if parts:
+                        logger.warning(
+                            "Recovered text from fallback message field '%s' list payload.",
+                            key,
+                        )
+                        return "\n".join(parts)
+            reasoning_value = message_dump.get("reasoning_content")
+            if isinstance(reasoning_value, str) and reasoning_value.strip():
+                logger.warning(
+                    "Response contained reasoning_content but no final content. finish_reason=%s reasoning_snippet=%s",
+                    getattr(choice, "finish_reason", None),
+                    reasoning_value[:500].replace("\n", " "),
+                )
+        for key in ("text", "output_text"):
+            value = choice_dump.get(key)
+            if isinstance(value, str) and value.strip():
+                logger.warning(
+                    "Recovered text from fallback choice field '%s'.",
+                    key,
+                )
+                return value
+
+    finish_reason = getattr(choice, "finish_reason", None)
+    logger.warning(
+        "LLM response contained no usable message.content. finish_reason=%s choice=%s",
+        finish_reason,
+        json.dumps(choice_dump, ensure_ascii=False, default=str)[:2000],
+    )
+    return ""
 
 
 def create_siliconflow_client() -> OpenAI:
@@ -28,6 +110,7 @@ def call_qwen_vl_for_text(
     user_prompt: str,
     temperature: float = 0.1,
     max_tokens: int = 2048,
+    extra_body: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
     Call a Qwen-VL model in text-only mode and return the response content.
@@ -40,8 +123,9 @@ def call_qwen_vl_for_text(
         ],
         temperature=temperature,
         max_tokens=max_tokens,
+        extra_body=extra_body or {},
     )
-    return resp.choices[0].message.content  # type: ignore[no-any-return]
+    return _extract_text_from_choice(resp.choices[0])
 
 
 def call_qwen_vl_for_image(
@@ -52,6 +136,7 @@ def call_qwen_vl_for_image(
     image_url: str,
     temperature: float = 0.1,
     max_tokens: int = 2048,
+    extra_body: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
     Call a Qwen-VL model in multimodal (text + image) mode.
@@ -75,8 +160,9 @@ def call_qwen_vl_for_image(
         messages=messages,
         temperature=temperature,
         max_tokens=max_tokens,
+        extra_body=extra_body or {},
     )
-    return resp.choices[0].message.content  # type: ignore[no-any-return]
+    return _extract_text_from_choice(resp.choices[0])
 
 
 def safe_parse_json_array(text: str) -> List[Dict[str, Any]]:

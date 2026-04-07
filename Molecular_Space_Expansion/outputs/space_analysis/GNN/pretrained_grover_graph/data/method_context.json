@@ -1,0 +1,37 @@
+{
+  "source_run": "pretrained_grover_main",
+  "representation_category": "GNN",
+  "method": "gnn",
+  "method_summary": {
+    "name": "gnn",
+    "feature_dim": 1600,
+    "n_molecules": 680,
+    "reduction_method": "umap",
+    "cluster_method": "hdbscan_refined",
+    "artifact_prefix": "gnn/gnn",
+    "n_clusters": 11,
+    "n_noise": 68,
+    "notes": "grover_base:huggingmolecules_pretrained;device:cuda;cluster_space:umap_10d;cluster_metric:euclidean;min_cluster_size:15;min_samples:3;reassigned_border_points:0;candidate_score:0.605;family_purity:0.480;role_purity:0.515"
+  },
+  "method_quality": {
+    "method": "gnn",
+    "feature_dim": "1600",
+    "n_clusters": "11",
+    "clustered_fraction": "0.9",
+    "noise_fraction": "0.09999999999999998",
+    "core_clustered_fraction": "0.9",
+    "border_reassigned_fraction": "0.0",
+    "largest_cluster_fraction": "0.23039215686274508",
+    "silhouette_non_noise": "0.19835814833641052",
+    "weighted_family_purity": "0.4803921568627451",
+    "weighted_primary_role_purity": "0.5147058823529411",
+    "family_nmi": "0.19716729364530217",
+    "primary_role_nmi": "0.09176037613584472",
+    "mean_within_cluster_similarity": "0.9717728549783881",
+    "mean_nearest_cluster_similarity": "0.9581437436017123",
+    "cluster_similarity_gap": "0.013629111376675773",
+    "mean_local_density_score": "0.9877661002647057",
+    "notes": "grover_base:huggingmolecules_pretrained;device:cuda;cluster_space:umap_10d;cluster_metric:euclidean;min_cluster_size:15;min_samples:3;reassigned_border_points:0;candidate_score:0.605;family_purity:0.480;role_purity:0.515",
+    "heuristic_overall_score": "0.6330726626871694"
+  }
+}

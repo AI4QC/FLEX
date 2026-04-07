@@ -1,0 +1,13 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+gnn,0,1,mol_0193,Decafluorodiphenyl,FC1C(F)(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,solvent,1,0.42606091499328613,0.7330731153488159
+gnn,0,2,mol_0486,"1,1,2,2,3,3,4-heptafluorocyclopentane",FC1CC(F)(F)C(F)(F)C1(F)F,other,diluent,1,0.4297425448894501,0.7314977049827576
+gnn,0,3,mol_0104,Perfluorotetrahydrothiophene,FC(F)(F)C1SC(F)(F)C(F)(F)C1(F)F,other,precursor,1,0.43853554129600525,0.7276804447174072
+gnn,1,1,mol_0015,"1,1,2,2-Tetrafluoroethyl 2,2,2-trifluoroethyl ether",FC(F)C(F)(F)OCC(F)(F)F,ether,solvent;diluent;co-solvent,30,0.4037322998046875,0.6695185303688049
+gnn,1,2,mol_0218,Hexafluoro-2-ethoxyethane,FC(F)C(F)(F)OC(F)(F)F,ether,solvent,2,0.40837356448173523,0.6676338911056519
+gnn,1,3,mol_0302,"Tetrafluoro-1-(2,2,2-trifluoroethoxy)ethane",FC(F)COC(F)(F)C(F)(F)F,ether,solvent,1,0.4099339246749878,0.6669954657554626
+gnn,2,1,mol_0357,"1,1-Bis[4-(4-cyanophenoxy)phenyl]-1-phenyl-2,2,2-trifluoroethane",N#Cc1ccc(OC(c2ccc(Oc3ccccc3)cc2)C(F)(F)F)cc1,nitrile,additive,1,0.6475545167922974,0.49108511209487915
+gnn,2,2,mol_0361,"1,1-bis(4-hydroxyphenyl)-1-phenyl-2,2,2-trifluoroethane",Oc1ccc(C(c2ccccc2)(c2ccc(O)cc2)C(F)(F)F)cc1,other,solvent,1,0.6553442478179932,0.48601049184799194
+gnn,2,3,mol_0040,Trifluoromethylphenyl methanol,FC(F)(F)c1ccccc1,other,other;co-solvent;additive;solvent,15,0.6583163738250732,0.48405829071998596
+gnn,3,1,mol_0501,pentafluorobenzene,Fc1cc(F)c(F)c(F)c1F,other,additive;co-solvent,2,0.26054009795188904,0.8233662843704224
+gnn,3,2,mol_0303,Hexafluorobenzene,Fc1c(F)c(F)c(F)c(F)c1F,other,solvent;additive;co-solvent,5,0.2941175103187561,0.8140543103218079
+gnn,3,3,mol_0568,Pentafluoropyridine,Fc1nc(F)c(F)c(F)c1F,other,additive,1,0.3103773593902588,0.8091397285461426

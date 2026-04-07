@@ -1,94 +1,121 @@
-# AutoDFT-Fluoro: High-Throughput Screening Pipeline for Fluorinated Electrolytes
+# AutoDFT-Fluoro
 
-## 📖 Overview
-**AutoDFT-Fluoro** is an automated High-Throughput Computational Screening (HTCS) pipeline designed for the discovery and evaluation of fluorinated electrolyte molecules for Li/Na-ion batteries. 
+Automated high-throughput DFT workflow for fluorinated electrolyte molecules.
 
-The workflow integrates chemoinformatics and quantum chemistry tools to automate the process from SMILES parsing to high-precision electronic property analysis.
+The current pipeline covers:
 
-**Key Features:**
-*   **Automated Curation**: SMILES parsing, charge validation, and 3D generation.
-*   **Global Optimization**: Conformer search via xTB/CREST.
-*   **High-Precision DFT**: Automated Gaussian input generation and concurrency scheduling.
-*   **Surface Analysis**: Quantitative ESP analysis via Multiwfn.
+1. SMILES preprocessing and initial 3D generation
+2. CREST conformer search
+3. Gaussian `opt+freq`
+4. Gaussian single-point energy
+5. Multiwfn ESP analysis
+6. Gaussian/Multiwfn result parsing
+7. Database export
+8. Seed-pool analysis and export
 
-## ⚙️ Workflow Architecture
+## Workflow
 
-The pipeline consists of 5 sequential modules:
+| Step | Script | Purpose |
+| --- | --- | --- |
+| 1 | `script/step1_preprocess.py` | Validate SMILES, assign charge, generate initial 3D structures |
+| 2 | `script/step2_run_crest.py` | Run CREST conformer search |
+| 3a | `script/step3_gen_gaussian.py` | Generate Gaussian `opt+freq` inputs from CREST structures |
+| 3b | `script/step3_scheduler.py` | Submit `opt+freq` jobs to Slurm with queue throttling |
+| 3c | `script/step3_audit.py` | Audit `opt+freq` completion and failures |
+| 4a | `script/step4_gen_sp.py` | Generate SP inputs from completed `opt+freq` logs |
+| 4b | `script/step4_run_scheduler.py` | Submit SP jobs to Slurm with queue throttling |
+| 4c | `script/step4_audit.py` | Audit SP completion and failures |
+| 5 | `script/step5_run_multiwfn.py` | Run `formchk` and Multiwfn ESP analysis |
+| 6 | `script/step6_parse_gaussian_results.py` | Parse Gaussian logs into structured CSVs |
+| 7 | `script/step7_build_dataset.py` | Build final clean database exports |
+| 8a | `script/step8_analyze_dataset.py` | Generate QC summaries for the database |
+| 8b | `script/step8_filter_candidates.py` | Export complete seed-pool subsets for downstream expansion |
 
-1.  **Data Curation**: Validates SMILES, handles charge states, and generates initial 3D structures.
-2.  **Conformer Search**: Performs rotamer sampling using **GFN2-xTB** via **CREST** to identify the global minimum.
-3.  **Geometry Optimization**: DFT optimization and frequency analysis at **B3LYP-D3(BJ)/6-311+G(d,p)** level.
-4.  **Single Point Energy**: High-level energy calculation using **Def2-TZVP**.
-5.  **Wavefunction Analysis**: Extracts Molecular Electrostatic Potential (ESP) extrema and dipole moments using **Multiwfn**.
+## Computational Setup
 
-## 📂 Directory Structure
+| Stage | Method |
+| --- | --- |
+| Conformer search | `GFN2-xTB/CREST` |
+| Optimization + frequency | `B3LYP-D3(BJ)/6-311+G(d,p)` + `SMD(acetonitrile)` |
+| Single-point energy | `B3LYP-D3(BJ)/def2-TZVP` + `SMD(acetonitrile)` |
+| Surface analysis | `Multiwfn` |
 
-```text
-AutoDFT-Fluoro/
-├── input_data/                 # Raw input (CSV with Name, SMILES)
-├── script/                     # Automation scripts
-│   ├── step1_preprocess.py     # Data cleaning & 3D generation
-│   ├── step2_run_crest.py      # Conformer search scheduler
-│   ├── step3_gen_gaussian.py   # Generate Opt+Freq inputs
-│   ├── step3_run_scheduler.py  # Concurrent Gaussian job scheduler
-│   ├── step4_gen_sp.py         # Generate SP inputs from Opt logs
-│   ├── step4_run_scheduler.py  # Concurrent SP job scheduler
-│   └── step5_run_multiwfn.py   # ESP analysis automation
-├── data_out/                   # Structured output (auto-generated)
-└── requirements.txt            # Python dependencies
-```
+## Typical Usage
 
-## 🛠️ Prerequisites
+### 1. Build Gaussian optimization inputs
 
-### External Software (Must be in $PATH)
-*   **Gaussian 16** (Rev. C.01 or later)
-*   **Multiwfn** (>= 3.8 dev)
-*   **xTB** (v6.4.1) & **CREST** (v2.11.2) 
-    *   *Note: Specific legacy versions recommended for stability on CentOS 7.*
-
-### Python Environment
-See `requirements.txt`.
-
-## 🚀 Usage Guide
-
-### Step 1: Preprocessing
-Clean data and generate initial XYZ coordinates.
-```bash
-python script/step1_preprocess.py
-```
-
-### Step 2: Conformer Search
-Run CREST to find low-energy conformers.
-```bash
-nohup python script/step2_run_crest.py > step2.log 2>&1 &
-```
-
-### Step 3: Geometry Optimization (Opt+Freq)
-Generate inputs and schedule concurrent Gaussian jobs (e.g., 6 jobs × 20 cores).
 ```bash
 python script/step3_gen_gaussian.py
-nohup python script/step3_run_scheduler.py > step3.log 2>&1 &
+python script/step3_scheduler.py
+python script/step3_audit.py
 ```
 
-### Step 4: Single Point Energy (SP)
-Extract optimized geometries and run high-level energy calculations.
+### 2. Build and run single-point calculations
+
 ```bash
 python script/step4_gen_sp.py
-nohup python script/step4_run_scheduler.py > step4.log 2>&1 &
+python script/step4_run_scheduler.py
+python script/step4_audit.py
 ```
 
-### Step 5: Wavefunction Analysis
-Convert checkpoint files and run Multiwfn analysis.
+### 3. Run ESP analysis
+
 ```bash
 python script/step5_run_multiwfn.py
 ```
 
-## 📊 Computational Methodology
+### 4. Parse and export the database
 
-| Step | Method / Theory | Basis Set | Solvation (SMD) |
-| :--- | :--- | :--- | :--- |
-| **Conformer** | GFN2-xTB | N/A | Gas Phase |
-| **Optimization** | B3LYP-D3(BJ) | 6-311+G(d,p) | Acetonitrile ($\varepsilon=37.5$) |
-| **Single Point** | B3LYP-D3(BJ) | Def2-TZVP | Acetonitrile ($\varepsilon=37.5$) |
-
+```bash
+python script/step6_parse_gaussian_results.py
+python script/step7_build_dataset.py
+python script/step8_analyze_dataset.py
+python script/step8_filter_candidates.py
 ```
+
+## Output Files
+
+This repository is intended to be GitHub-friendly. In practice, the most important reusable outputs are the parsed tables and final database exports rather than all raw HPC intermediates.
+
+The committed result snapshot includes:
+
+- `data_out/step1_structure_validation/step1_valid_molecules.csv`
+- `data_out/step3_audit/*.csv`
+- `data_out/step4_audit/*.csv`
+- `data_out/step5_wavefunction/step5_esp_results.csv`
+- `data_out/step6_parsed_results/*.csv`
+- `data_out/dataset_exports/*.csv`
+- `data_out/analysis_outputs/*.csv`
+- `data_out/analysis_outputs/dataset_analysis_summary.md`
+
+The main exported tables are:
+
+```text
+AutoDFT/data_out/dataset_exports/
+- autodft_database_clean.csv
+- autodft_database_full.csv
+- autodft_metadata.csv
+- autodft_properties.csv
+```
+
+The seed-pool and QC outputs are:
+
+```text
+AutoDFT/data_out/analysis_outputs/
+- dataset_summary.csv
+- missingness_summary.csv
+- numeric_property_summary.csv
+- complete_sp_esp_dataset.csv
+- neutral_complete_dataset.csv
+- seed_pool_complete_sp_esp.csv
+- seed_pool_neutral_complete.csv
+- seed_pool_neutral_organic_complete.csv
+- dataset_analysis_summary.md
+```
+
+## Notes
+
+- The folder name `step3_gaussian_inputs/opt_freq/` is historical. In practice it stores not only Gaussian inputs, but also the main `opt+freq` working files such as logs and checkpoint files.
+- The local `data_out/` snapshot is a curated subset of the original HPC outputs. Core CSV summaries are committed, while large raw intermediates remain excluded.
+- Large generated files under `data_out/` are not intended for GitHub. See `.gitignore` and `data_out/README.md`.
+- Cluster-specific submission is handled by `script/slurm-g16.sh` and the Slurm feeder utilities.
