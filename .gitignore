@@ -206,11 +206,21 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-# Molecular_Space_Expansion large local assets
-Molecular_Space_Expansion/models/*
-!Molecular_Space_Expansion/models/README.md
-Molecular_Space_Expansion/third_party/*
-!Molecular_Space_Expansion/third_party/README.md
+# Molecular_Space_Definition large local assets
+Molecular_Space_Definition/models/*
+!Molecular_Space_Definition/models/README.md
+Molecular_Space_Definition/third_party/*
+!Molecular_Space_Definition/third_party/README.md
+
+# Molecular_Space_Generation local runtime artifacts
+Molecular_Space_Generation/assets/
+Molecular_Space_Generation/outputs/
+
+# Local API credentials
+LLM_RAG_V3/API.txt
+
+# Local agent/editor settings
+.claude/
 
 # AutoDFT generated outputs and large binary artifacts
 AutoDFT/data_out/**

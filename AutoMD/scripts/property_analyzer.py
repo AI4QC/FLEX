@@ -15,6 +15,13 @@ class PropertyAnalyzer:
         "RDF_FirstMinimum_r": "nm",
         "RDF_CoordinationNumber": "1",
     }
+    EXTRA_PROPS = [
+        "SelfDiffusion",
+        "RDF_FirstPeak_r",
+        "RDF_FirstPeak_g",
+        "RDF_FirstMinimum_r",
+        "RDF_CoordinationNumber",
+    ]
 
     @staticmethod
     def _run_shell(cmd: str, work_dir: Path, log_file: Path) -> bool:
@@ -255,3 +262,140 @@ class PropertyAnalyzer:
         for k in ["RDF_FirstPeak_r", "RDF_FirstPeak_g", "RDF_FirstMinimum_r", "RDF_CoordinationNumber"]:
             extras[k] = (rdf_metrics.get(k), None, cls.EXTRA_UNITS[k])
         return extras
+
+    @staticmethod
+    def _to_float_or_none(value):
+        if value is None:
+            return None
+        text = str(value).strip()
+        if not text or text.lower() in {"none", "nan"}:
+            return None
+        try:
+            return float(text)
+        except ValueError:
+            return None
+
+    @classmethod
+    def load_summary_csv(cls, work_dir: Path):
+        summary_file = work_dir / "Properties_Summary.csv"
+        if not summary_file.exists():
+            return {}
+
+        parsed = {}
+        with open(summary_file, "r", encoding="utf-8", errors="ignore") as f:
+            header_seen = False
+            for line in f:
+                text = line.strip()
+                if not text:
+                    continue
+                if not header_seen:
+                    header_seen = True
+                    continue
+                parts = [p.strip() for p in text.split(",", 3)]
+                if len(parts) < 4:
+                    continue
+                prop, mean_val, err_val, unit_val = parts
+                parsed[prop] = (
+                    cls._to_float_or_none(mean_val),
+                    cls._to_float_or_none(err_val),
+                    unit_val,
+                )
+        return parsed
+
+    @classmethod
+    def collect_existing_analysis(cls, work_dir: Path):
+        extras = {prop: (None, None, cls.EXTRA_UNITS[prop]) for prop in cls.EXTRA_PROPS}
+
+        summary_data = cls.load_summary_csv(work_dir)
+        for prop in cls.EXTRA_PROPS:
+            if prop in summary_data:
+                extras[prop] = summary_data[prop]
+
+        if extras["SelfDiffusion"][0] is None:
+            d_mean, d_err = cls.compute_self_diffusion_from_existing(work_dir)
+            extras["SelfDiffusion"] = (d_mean, d_err, cls.EXTRA_UNITS["SelfDiffusion"])
+
+        rdf_missing = any(extras[prop][0] is None for prop in cls.EXTRA_PROPS if prop.startswith("RDF_"))
+        if rdf_missing:
+            rdf_metrics = cls.compute_rdf_metrics_from_existing(work_dir)
+            for prop in cls.EXTRA_PROPS:
+                if not prop.startswith("RDF_"):
+                    continue
+                if extras[prop][0] is None:
+                    extras[prop] = (rdf_metrics.get(prop), None, cls.EXTRA_UNITS[prop])
+
+        return extras
+
+    @classmethod
+    def compute_self_diffusion_from_existing(cls, work_dir: Path):
+        xvg_file = work_dir / "msd.xvg"
+        log_candidates = [work_dir / "msd_analysis.log", work_dir / "msd.log"]
+
+        texts = []
+        if xvg_file.exists():
+            texts.append(xvg_file.read_text(encoding="utf-8", errors="ignore"))
+        for log_file in log_candidates:
+            if log_file.exists():
+                texts.append(log_file.read_text(encoding="utf-8", errors="ignore"))
+
+        pattern = re.compile(
+            r'D\[[^\]]*\]\s*=\s*([+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?)\s*\(\+/-\s*([+-]?\d*\.?\d+(?:[Ee][+-]?\d+)?)\)'
+        )
+        for text in texts:
+            match = pattern.search(text)
+            if not match:
+                continue
+            try:
+                return float(match.group(1)), float(match.group(2))
+            except ValueError:
+                continue
+        return None, None
+
+    @classmethod
+    def compute_rdf_metrics_from_existing(cls, work_dir: Path):
+        data = cls._read_xvg_xy(work_dir / "rdf.xvg")
+        if len(data) < 5:
+            return {}
+
+        filtered = [(r, g) for (r, g) in data if r >= 0.10 and not math.isnan(g)]
+        if len(filtered) < 10:
+            return {}
+        rvals = [r for r, _ in filtered]
+        gvals = [g for _, g in filtered]
+        gs = cls._moving_average(gvals, window=7)
+
+        max_g = max(gs)
+        if max_g <= 0.05:
+            return {}
+
+        peak_local = None
+        peak_threshold = max(0.20 * max_g, 1.02 if max_g >= 1.0 else 0.20 * max_g)
+        for i in range(1, len(gs) - 1):
+            if rvals[i] < 0.15:
+                continue
+            if gs[i] >= gs[i - 1] and gs[i] >= gs[i + 1] and gs[i] >= peak_threshold:
+                peak_local = i
+                break
+        if peak_local is None:
+            peak_local = max(range(len(gs)), key=lambda i: gs[i])
+        peak_r = rvals[peak_local]
+        peak_g = gs[peak_local]
+
+        min_local = None
+        for i in range(peak_local + 1, len(gs) - 1):
+            if gs[i] <= gs[i - 1] and gs[i] <= gs[i + 1]:
+                min_local = i
+                break
+        if min_local is None and peak_local + 1 < len(gs):
+            hi = min(len(gs), peak_local + 1 + 300)
+            min_local = min(range(peak_local + 1, hi), key=lambda i: gs[i])
+        min_r = rvals[min_local] if min_local is not None and min_local > peak_local else None
+
+        rho = cls._estimate_number_density(work_dir)
+        coord = cls._coordination_number(filtered, min_r, rho)
+        return {
+            "RDF_FirstPeak_r": peak_r,
+            "RDF_FirstPeak_g": peak_g,
+            "RDF_FirstMinimum_r": min_r,
+            "RDF_CoordinationNumber": coord,
+        }

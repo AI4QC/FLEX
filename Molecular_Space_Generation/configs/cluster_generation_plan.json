@@ -1,0 +1,469 @@
+{
+  "target_unique": 100,
+  "oversample_factor": 4.5,
+  "strategy_targets": {
+    "A": 40,
+    "B": 35,
+    "C": 25
+  },
+  "strategies": [
+    {
+      "strategy": "A",
+      "name": "conservative_expansion",
+      "target_clusters": [
+        2,
+        7,
+        9
+      ],
+      "allowed_edits": [
+        "single_site_fluorination_shift",
+        "chain_length_tuning",
+        "branching_switch",
+        "ring_substituent_tuning"
+      ],
+      "forbidden_patterns": [
+        "salt_like_disconnection",
+        "polymer_repeat_unit",
+        "multi_fragment_output"
+      ],
+      "corroboration": {
+        "gnn": [
+          1,
+          4,
+          6,
+          9
+        ],
+        "ecfp": [
+          1,
+          3,
+          4
+        ]
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 75,
+          "cluster_fraction": 0.1102941176470588,
+          "median_mw": 150.105,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:22; other:16; carbonate:13",
+          "dominant_roles": "solvent:43; additive:26; co-solvent:18",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0151",
+              "name": "fluorinated ethylene carbonate (tri-fluorinated)",
+              "smiles_canonical": "O=C1OC(F)C(F)C(F)O1",
+              "electrolyte_family": "carbonate"
+            },
+            {
+              "analysis_id": "mol_0552",
+              "name": "1,3-dioxolane with trifluoromethyl substitution",
+              "smiles_canonical": "CC1OCOC1C(F)(F)F",
+              "electrolyte_family": "acetal"
+            },
+            {
+              "analysis_id": "mol_0538",
+              "name": "di-fluoroethylene carbonate",
+              "smiles_canonical": "O=C1CC(F)OC(F)O1",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "single_site_fluorination_shift",
+            "chain_length_tuning",
+            "branching_switch",
+            "ring_substituent_tuning"
+          ],
+          "forbidden_boundaries": [
+            "salt_like_disconnection",
+            "polymer_repeat_unit",
+            "multi_fragment_output"
+          ]
+        },
+        {
+          "target_cluster": 7,
+          "cluster_size": 90,
+          "cluster_fraction": 0.1323529411764706,
+          "median_mw": 150.0335,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "other:47; ether:33; nitrile:8",
+          "dominant_roles": "solvent:46; co-solvent:45; additive:19",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0171",
+              "name": "1,1,1,2,2-pentafluoro-2-methoxyethane",
+              "smiles_canonical": "COC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0232",
+              "name": "1,1,1,3,3-pentafluoropropane",
+              "smiles_canonical": "FC(F)CC(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0299",
+              "name": "1,1,2,2-tetrafluoroethyl methyl ether",
+              "smiles_canonical": "COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "single_site_fluorination_shift",
+            "chain_length_tuning",
+            "branching_switch",
+            "ring_substituent_tuning"
+          ],
+          "forbidden_boundaries": [
+            "salt_like_disconnection",
+            "polymer_repeat_unit",
+            "multi_fragment_output"
+          ]
+        },
+        {
+          "target_cluster": 9,
+          "cluster_size": 66,
+          "cluster_fraction": 0.0970588235294117,
+          "median_mw": 200.053,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "ether:55; other:8; acetal:3",
+          "dominant_roles": "solvent:46; co-solvent:34; diluent:11",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0020",
+              "name": "Trifluoroethyl octafluoropropyl ether",
+              "smiles_canonical": "CC(F)(F)C(F)(F)OC(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0211",
+              "name": "hexafluoroisopropyl methyl ether",
+              "smiles_canonical": "COC(C(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0595",
+              "name": "1,1,1,3,3,3-hexafluoroisopropylmethyl ether",
+              "smiles_canonical": "COC(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "single_site_fluorination_shift",
+            "chain_length_tuning",
+            "branching_switch",
+            "ring_substituent_tuning"
+          ],
+          "forbidden_boundaries": [
+            "salt_like_disconnection",
+            "polymer_repeat_unit",
+            "multi_fragment_output"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "B",
+      "name": "bridge_expansion",
+      "target_clusters": [
+        4,
+        6
+      ],
+      "allowed_edits": [
+        "ether_bridge_recombination",
+        "ester_carboxylate_grafting",
+        "carbonate_bridge_design",
+        "dual_seed_fragment_stitching"
+      ],
+      "forbidden_patterns": [
+        "high_charge_bridge",
+        "reactive_acyl_halide",
+        "multi_fragment_output"
+      ],
+      "corroboration": {
+        "gnn": [
+          5,
+          8,
+          9
+        ],
+        "ecfp": [
+          4
+        ]
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 47,
+          "cluster_fraction": 0.0691176470588235,
+          "median_mw": 96.076,
+          "median_n_fluorine": 1.0,
+          "dominant_families": "other:18; ether:17; ester:5",
+          "dominant_roles": "solvent:40; co-solvent:13; other:6",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0651",
+              "name": "2-fluoroethanol",
+              "smiles_canonical": "OCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0155",
+              "name": "1,1-difluoro-2-ethoxyethane",
+              "smiles_canonical": "CCOC(F)CF",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0212",
+              "name": "2,2,2-Trifluoroethoxy group",
+              "smiles_canonical": "OCC(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "ether_bridge_recombination",
+            "ester_carboxylate_grafting",
+            "carbonate_bridge_design",
+            "dual_seed_fragment_stitching"
+          ],
+          "forbidden_boundaries": [
+            "high_charge_bridge",
+            "reactive_acyl_halide",
+            "multi_fragment_output"
+          ]
+        },
+        {
+          "target_cluster": 6,
+          "cluster_size": 64,
+          "cluster_fraction": 0.0941176470588235,
+          "median_mw": 142.1135,
+          "median_n_fluorine": 2.5,
+          "dominant_families": "ester:28; carbonate:16; sulfone:11",
+          "dominant_roles": "solvent:41; additive:24; co-solvent:24",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0286",
+              "name": "ethyl trifluoroacetate",
+              "smiles_canonical": "CCOC(=O)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0404",
+              "name": "methyl 3,3,3-trifluoropropionate",
+              "smiles_canonical": "COC(=O)CC(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0036",
+              "name": "2,2,2-Trifluoroethyl acetate",
+              "smiles_canonical": "CC(=O)OCC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "ether_bridge_recombination",
+            "ester_carboxylate_grafting",
+            "carbonate_bridge_design",
+            "dual_seed_fragment_stitching"
+          ],
+          "forbidden_boundaries": [
+            "high_charge_bridge",
+            "reactive_acyl_halide",
+            "multi_fragment_output"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "C",
+      "name": "frontier_exploration",
+      "target_clusters": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "allowed_edits": [
+        "specialist_additive_scaffold_shift",
+        "high_fluorination_variation",
+        "heteroatom_motif_exploration",
+        "larger_fragment_replacement"
+      ],
+      "forbidden_patterns": [
+        "noise_cluster_copying",
+        "polymer_repeat_unit",
+        "multi_fragment_output"
+      ],
+      "corroboration": {
+        "gnn": [
+          2,
+          3,
+          7,
+          10
+        ],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 27,
+          "cluster_fraction": 0.0397058823529411,
+          "median_mw": 319.997,
+          "median_n_fluorine": 8.0,
+          "dominant_families": "other:24; ether:3",
+          "dominant_roles": "additive:19; solvent:11; co-solvent:3",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0674",
+              "name": "2-(2,2,3,3,3-pentafluoropropoxy)-4-(trifluoromethyl)-1,3,2-dioxaphospholane",
+              "smiles_canonical": "FC(F)(F)C1COP(OCC(F)(F)C(F)(F)F)O1",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0043",
+              "name": "tris(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "O=P(OCC(F)(F)F)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0263",
+              "name": "Tris(2,2,2-trifluoroethyl) phosphite",
+              "smiles_canonical": "FC(F)(F)COP(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "specialist_additive_scaffold_shift",
+            "high_fluorination_variation",
+            "heteroatom_motif_exploration",
+            "larger_fragment_replacement"
+          ],
+          "forbidden_boundaries": [
+            "noise_cluster_copying",
+            "polymer_repeat_unit",
+            "multi_fragment_output"
+          ]
+        },
+        {
+          "target_cluster": 3,
+          "cluster_size": 47,
+          "cluster_fraction": 0.0691176470588235,
+          "median_mw": 259.202,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "sulfone:24; sulfoxide:12; other:11",
+          "dominant_roles": "additive:26; solvent:21; co-solvent:7",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0255",
+              "name": "Lithium bis(trifluoromethane sulfonyl)imide",
+              "smiles_canonical": "O=S(=O)(NS(=O)(=O)C(F)(F)C(F)F)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_0305",
+              "name": "Lithium bis(difluoromethanesulfonyl)imide",
+              "smiles_canonical": "O=S(=O)(C(F)F)N(C(F)(F)F)S(=O)(=O)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_0429",
+              "name": "N,N-dimethyltrifluoromethanesulfonamide",
+              "smiles_canonical": "CN(C)S(=O)(=O)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "specialist_additive_scaffold_shift",
+            "high_fluorination_variation",
+            "heteroatom_motif_exploration",
+            "larger_fragment_replacement"
+          ],
+          "forbidden_boundaries": [
+            "noise_cluster_copying",
+            "polymer_repeat_unit",
+            "multi_fragment_output"
+          ]
+        },
+        {
+          "target_cluster": 5,
+          "cluster_size": 26,
+          "cluster_fraction": 0.038235294117647,
+          "median_mw": 208.16699999999997,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "ester:13; ether:5; carbonate:4",
+          "dominant_roles": "solvent:16; co-solvent:8; additive:7",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0032",
+              "name": "perfluoropropyl ethyl ester",
+              "smiles_canonical": "CCOC(=O)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0031",
+              "name": "perfluoropropyl methyl ester",
+              "smiles_canonical": "COC(=O)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0140",
+              "name": "methyl(2,2,2-trifluoroethyl) carbonate",
+              "smiles_canonical": "COC(=O)OC(F)(F)C(C)(F)F",
+              "electrolyte_family": "carbonate"
+            }
+          ],
+          "allowed_edits": [
+            "specialist_additive_scaffold_shift",
+            "high_fluorination_variation",
+            "heteroatom_motif_exploration",
+            "larger_fragment_replacement"
+          ],
+          "forbidden_boundaries": [
+            "noise_cluster_copying",
+            "polymer_repeat_unit",
+            "multi_fragment_output"
+          ]
+        },
+        {
+          "target_cluster": 8,
+          "cluster_size": 53,
+          "cluster_fraction": 0.0779411764705882,
+          "median_mw": 398.944,
+          "median_n_fluorine": 14.0,
+          "dominant_families": "other:29; ether:18; ester:5",
+          "dominant_roles": "co-solvent:22; solvent:17; additive:16",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0621",
+              "name": "2,2,2-trifluoroethyl-1,1,2,2-tetrafluoroethyl ether",
+              "smiles_canonical": "FC(F)(F)CC(F)(F)C(F)(F)OC(F)(F)C(F)(F)CC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0368",
+              "name": "2,2,3,3,4,4,5,5,6,6,7,7,8,8,8-pentadecafluoro-1-octanol",
+              "smiles_canonical": "OCC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0616",
+              "name": "1,1,2,2-tetrafluoroethyl-1H,1H,5H-octafluoropentyl ether",
+              "smiles_canonical": "CC(F)(F)C(F)(F)OC(F)(F)C(F)(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "specialist_additive_scaffold_shift",
+            "high_fluorination_variation",
+            "heteroatom_motif_exploration",
+            "larger_fragment_replacement"
+          ],
+          "forbidden_boundaries": [
+            "noise_cluster_copying",
+            "polymer_repeat_unit",
+            "multi_fragment_output"
+          ]
+        }
+      ]
+    }
+  ]
+}
