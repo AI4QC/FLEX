@@ -11,6 +11,7 @@ NUM_MOLS = 500
 TARGET_DENSITY = 0.85  # g/cm3
 MAX_CONCURRENT_JOBS = 90  # SLURM queue limit
 GMX_MODULE = "spack load gromacs@2024.1"
+DEFAULT_POLL_INTERVAL = 60  # seconds
 
 # Directory Setup
 # Use file location instead of current working directory to keep paths stable.
@@ -19,6 +20,8 @@ INPUT_DIR = BASE_DIR / "input"
 WORK_DIR = BASE_DIR / "work_dir"
 OUTPUT_DIR = BASE_DIR / "output"
 SKIP_LIST_FILE = INPUT_DIR / "skip_molecules.txt"
+PIPELINE_STATE_FILE = OUTPUT_DIR / "pipeline_state.json"
+FAILED_REPORT_FILE = OUTPUT_DIR / "Failed_Results.csv"
 
 # Auto-create directories
 for d in [INPUT_DIR, WORK_DIR, OUTPUT_DIR]:

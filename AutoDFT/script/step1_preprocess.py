@@ -10,9 +10,9 @@ import sys
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # Assumed Directory Structure:
 # Project_Root/
-#   ├── input_data/
-#   ├── script/ (Script location)
-#   └── data_out/
+#   input_data/
+#   script/ (Script location)
+#   data_out/
 
 # Go up one level to Project Root
 PROJECT_ROOT = os.path.dirname(SCRIPT_DIR)
@@ -30,17 +30,17 @@ XYZ_DIR = os.path.join(OUTPUT_DIR, 'xyz_files')
 def main():
     # 1. Check if input file exists
     if not os.path.exists(INPUT_FILE):
-        print(f"[Error] 未找到输入文件: {INPUT_FILE}")
-        print("请检查文件路径或文件名是否正确。")
+        print(f"[Error] Input file not found: {INPUT_FILE}")
+        print("Please check the file path or file name.")
         sys.exit(1)
 
     # 2. Create output directories
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.makedirs(XYZ_DIR, exist_ok=True)
     
-    print(f"--- 开始处理 ---")
-    print(f"读取文件: {INPUT_FILE}")
-    print(f"输出目录: {OUTPUT_DIR}")
+    print("--- Starting preprocessing ---")
+    print(f"Input file: {INPUT_FILE}")
+    print(f"Output directory: {OUTPUT_DIR}")
 
     # 3. Load data
     df = pd.read_csv(INPUT_FILE)
@@ -49,7 +49,7 @@ def main():
     failed_data = []
     
     total_mols = len(df)
-    print(f"共发现 {total_mols} 个分子条目，开始标准化与3D建模...\n")
+    print(f"Found {total_mols} molecule records. Starting standardization and 3D generation...\n")
 
     for index, row in df.iterrows():
         # Get basic info
@@ -60,7 +60,7 @@ def main():
         
         # Progress bar
         if (index + 1) % 10 == 0:
-            print(f"进度: {index + 1}/{total_mols} ...")
+            print(f"Progress: {index + 1}/{total_mols} ...")
 
         # --- A. Parse SMILES ---
         mol = Chem.MolFromSmiles(smiles)
@@ -146,16 +146,16 @@ def main():
         failed_csv = os.path.join(OUTPUT_DIR, 'step1_failed_molecules.csv')
         df_failed.to_csv(failed_csv, index=False)
 
-    print(f"\n=== 处理完成 ===")
-    print(f"成功: {len(df_valid)}")
-    print(f"失败: {len(df_failed)}")
-    print(f"XYZ结构文件已保存在: {XYZ_DIR}")
-    print(f"清洗后的表格已保存在: {output_csv}")
+    print("\n=== Preprocessing complete ===")
+    print(f"Successful: {len(df_valid)}")
+    print(f"Failed: {len(df_failed)}")
+    print(f"XYZ structure files saved to: {XYZ_DIR}")
+    print(f"Cleaned table saved to: {output_csv}")
 
     if not df_valid.empty:
         mismatch_count = len(df_valid[df_valid['Formula_Match'] == False])
         if mismatch_count > 0:
-            print(f"\n[注意] 有 {mismatch_count} 个分子的分子式与原始数据不符，请检查生成的CSV中的 'Formula_Match' 列。")
+            print(f"\n[Warning] {mismatch_count} molecules have formula mismatches. Check the 'Formula_Match' column in the generated CSV.")
 
 if __name__ == "__main__":
     main()

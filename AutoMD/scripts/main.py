@@ -7,7 +7,7 @@ from pathlib import Path
 
 from env_checker import EnvironmentChecker
 from pipeline_manager import PipelineManager
-from config import INPUT_DIR
+from config import DEFAULT_POLL_INTERVAL, INPUT_DIR
 from input_utils import PubChemSMILESFetcher
 
 
@@ -15,7 +15,18 @@ def build_cli():
     parser = argparse.ArgumentParser(description="AutoMD unified launcher")
     subparsers = parser.add_subparsers(dest="command")
 
-    subparsers.add_parser("run", help="Run the MD pipeline")
+    run_parser = subparsers.add_parser("run", help="Run the MD pipeline")
+    run_parser.add_argument(
+        "--poll-interval",
+        type=int,
+        default=DEFAULT_POLL_INTERVAL,
+        help=f"Polling interval in seconds for queue monitoring, default: {DEFAULT_POLL_INTERVAL}",
+    )
+    run_parser.add_argument(
+        "--retry-failed",
+        action="store_true",
+        help="Requeue jobs previously marked FAILED after you have fixed the root cause",
+    )
 
     fetch_parser = subparsers.add_parser(
         "fetch-smi",
@@ -60,6 +71,11 @@ def build_cli():
         default=20,
         help="Frame sampling interval for MSD/RDF analysis in ps, default: 20",
     )
+    analyze_parser.add_argument(
+        "--collect-only",
+        action="store_true",
+        help="Rebuild CSV summaries only from existing work_dir outputs without rerunning GROMACS analysis",
+    )
 
     return parser
 
@@ -70,7 +86,10 @@ def main():
 
     if args.command in (None, "run"):
         EnvironmentChecker.run_checks()
-        manager = PipelineManager()
+        manager = PipelineManager(
+            poll_interval=getattr(args, "poll_interval", DEFAULT_POLL_INTERVAL),
+            retry_failed=getattr(args, "retry_failed", False),
+        )
         manager.run_pipeline()
         return
 
@@ -85,7 +104,10 @@ def main():
 
     if args.command == "analyze":
         manager = PipelineManager()
-        manager.reanalyze_all(begin_ps=args.begin_ps, sample_dt_ps=args.sample_dt)
+        if args.collect_only:
+            manager.collect_existing_results()
+        else:
+            manager.reanalyze_all(begin_ps=args.begin_ps, sample_dt_ps=args.sample_dt)
         return
 
     parser.print_help()

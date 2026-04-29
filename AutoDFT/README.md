@@ -113,6 +113,12 @@ AutoDFT/data_out/analysis_outputs/
 - dataset_analysis_summary.md
 ```
 
+## Current Result Summary
+
+The current snapshot starts from `718` input molecules. The reusable DFT table contains `631` molecules with complete single-point and ESP results, `4` molecules with single-point results but no ESP, `25` molecules stopped after geometry optimization, and `58` molecules without a valid optimization result.
+
+The missing property rows are therefore not random omissions. They mainly come from upstream calculation interruption or chemistry/SCF failures that prevented the later SP, wavefunction, or ESP parsing stages. The `22` molecules currently lacking property output were affected by an MD-stage interruption and are being rerun.
+
 ## Notes
 
 - The folder name `step3_gaussian_inputs/opt_freq/` is historical. In practice it stores not only Gaussian inputs, but also the main `opt+freq` working files such as logs and checkpoint files.

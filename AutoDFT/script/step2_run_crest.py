@@ -30,6 +30,24 @@ LOG_DIR = os.path.join(OUTPUT_ROOT, 'logs')                      # Store calcula
 DEBUG_LIMIT = None
 # ===========================================
 
+CREST_OUTPUT_CANDIDATES = [
+    "crest_best.xyz",
+    "crestopt.xyz",
+    "crest_opt.xyz",
+    "crestodt.xyz",
+]
+
+def find_crest_output(temp_work_dir):
+    """Return a usable CREST optimized geometry file from different CREST versions."""
+    for filename in CREST_OUTPUT_CANDIDATES:
+        path = os.path.join(temp_work_dir, filename)
+        if os.path.exists(path) and os.path.getsize(path) > 0:
+            return path
+    for path in sorted(glob.glob(os.path.join(temp_work_dir, "crest*.xyz"))):
+        if os.path.getsize(path) > 0:
+            return path
+    return None
+
 def run_crest(mol_id, input_xyz_path, temp_work_dir):
     """
     Run Crest in temporary directory
@@ -72,19 +90,19 @@ def run_crest(mol_id, input_xyz_path, temp_work_dir):
         
     duration = time.time() - start_time
     
-    # Check for output file (crest_best.xyz)
-    best_conf_path = "crest_best.xyz"
-    if status == "Success" and not os.path.exists(best_conf_path):
+    # CREST output filename depends on version and run mode.
+    best_conf_path = find_crest_output(temp_work_dir)
+    if status == "Success" and best_conf_path is None:
         status = "Failed (No Output)"
         
     os.chdir(original_cwd)
-    return status, duration, os.path.join(temp_work_dir, log_file)
+    return status, duration, os.path.join(temp_work_dir, log_file), best_conf_path
 
 def main():
     # 1. Check Input
     if not os.path.exists(INPUT_XYZ_DIR):
-        print(f"[Error] 输入目录不存在: {INPUT_XYZ_DIR}")
-        print("请先运行 Step 1 生成结构文件。")
+        print(f"[Error] Input directory does not exist: {INPUT_XYZ_DIR}")
+        print("Please run Step 1 first to generate structure files.")
         sys.exit(1)
 
     # 2. Create Output Dirs
@@ -97,18 +115,18 @@ def main():
     total_files = len(xyz_files)
     
     if total_files == 0:
-        print("[Error] 输入目录是空的，没有找到 .xyz 文件。")
+        print("[Error] Input directory is empty; no .xyz files were found.")
         sys.exit(1)
 
     if DEBUG_LIMIT:
         xyz_files = xyz_files[:DEBUG_LIMIT]
-        print(f"!!! 调试模式: 仅处理前 {DEBUG_LIMIT} 个分子 !!!")
+        print(f"!!! Debug mode: processing only the first {DEBUG_LIMIT} molecules !!!")
 
-    print(f"--- 开始 Crest 构象搜索 ---")
-    print(f"输入目录: {INPUT_XYZ_DIR}")
-    print(f"输出目录: {OUTPUT_XYZ_DIR}")
-    print(f"任务总数: {len(xyz_files)}")
-    print(f"并行核数: {N_CORES}\n")
+    print("--- Starting CREST conformer search ---")
+    print(f"Input directory: {INPUT_XYZ_DIR}")
+    print(f"Output directory: {OUTPUT_XYZ_DIR}")
+    print(f"Total tasks: {len(xyz_files)}")
+    print(f"Parallel cores: {N_CORES}\n")
 
     results = []
     
@@ -123,7 +141,7 @@ def main():
         
         # Resume capability: Skip if target exists
         if os.path.exists(final_xyz_target):
-            print("跳过 (已完成)")
+            print("Skipped (already completed)")
             results.append({'ID': mol_id, 'Status': 'Skipped', 'Time_s': 0})
             continue
 
@@ -133,14 +151,13 @@ def main():
             os.makedirs(temp_work_dir)
 
         # === Run Core Task ===
-        status, duration, log_path = run_crest(mol_id, xyz_path, temp_work_dir)
+        status, duration, log_path, crest_output_path = run_crest(mol_id, xyz_path, temp_work_dir)
         
         # === Post-processing ===
         if status == "Success":
             # Copy best conformer to target dir
-            src_best = os.path.join(temp_work_dir, "crest_best.xyz")
-            shutil.copy(src_best, final_xyz_target)
-            print(f"完成 ({duration:.1f}s)")
+            shutil.copy(crest_output_path, final_xyz_target)
+            print(f"Completed ({duration:.1f}s)")
         else:
             print(f"{status}")
 
@@ -150,10 +167,11 @@ def main():
 
         # Cleanup temp dir (Save space)
         # Note: To debug failures, modify to only delete on success
-        try:
-            shutil.rmtree(temp_work_dir)
-        except:
-            pass # Ignore deletion errors
+        if status == "Success":
+            try:
+                shutil.rmtree(temp_work_dir)
+            except:
+                pass # Ignore deletion errors
 
         results.append({
             'ID': mol_id, 
@@ -166,9 +184,9 @@ def main():
     summary_csv = os.path.join(OUTPUT_ROOT, "step2_summary.csv")
     df_res.to_csv(summary_csv, index=False)
     
-    print(f"\n=== 全部完成 ===")
-    print(f"结果汇总: {summary_csv}")
-    print(f"最优构象: {OUTPUT_XYZ_DIR}")
+    print("\n=== All tasks complete ===")
+    print(f"Summary table: {summary_csv}")
+    print(f"Optimized conformers: {OUTPUT_XYZ_DIR}")
 
 if __name__ == "__main__":
     main()

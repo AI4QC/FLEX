@@ -13,6 +13,9 @@ AutoMD currently provides:
 - Topology generation with ACPYPE using `GAFF2 + AM1-BCC`
 - Automatic box-size estimation from target density and molecule count
 - Automated SLURM script generation and queued submission
+- Persistent pipeline state for restart-safe batch execution
+- Stage-aware restart for interrupted SLURM jobs using existing GROMACS checkpoints
+- Failed-job CSV reporting and concise queue progress display
 - Extraction of core thermodynamic properties from completed GROMACS runs
 - Optional re-analysis of finished trajectories for `SelfDiffusion` and RDF-derived metrics
 - Optional SMILES retrieval from PubChem using a list of molecule names
@@ -69,8 +72,9 @@ The default `run` workflow is:
 5. Estimate the simulation box from `NUM_MOLS` and `TARGET_DENSITY`.
 6. Generate `em.mdp`, `nvt.mdp`, and `md.mdp`.
 7. Write and submit a SLURM script.
-8. Extract `Density`, `Potential`, `Enthalpy`, `Temperature`, and `Volume`.
-9. Write per-molecule and global CSV summaries.
+8. Persist job state so the launcher can be restarted safely.
+9. Extract `Density`, `Potential`, `Enthalpy`, `Temperature`, and `Volume`.
+10. Write per-molecule, failure, and global CSV summaries.
 
 ## Supported Inputs
 
@@ -192,6 +196,17 @@ python AutoMD/scripts/main.py run
 python AutoMD/scripts/main.py
 ```
 
+Useful runtime options:
+
+```bash
+python AutoMD/scripts/main.py run --poll-interval 30
+python AutoMD/scripts/main.py run --retry-failed
+```
+
+- Restarting the same `run` command will reload `AutoMD/output/pipeline_state.json`
+- Interrupted SLURM jobs are treated as resumable when the system files already exist
+- `--retry-failed` is intended for cases where you have already fixed the root cause and want failed molecules rebuilt or requeued
+
 ### 3. Re-analyze completed trajectories
 
 This mode re-generates analysis outputs from existing `work_dir/` trajectories without rebuilding systems or submitting new jobs.
@@ -204,6 +219,12 @@ To reduce sampling frequency for faster MSD/RDF analysis:
 
 ```bash
 python AutoMD/scripts/main.py analyze --begin-ps 2000 --sample-dt 20
+```
+
+If `msd.xvg`, `rdf.xvg`, `energy_*.log`, or per-molecule `Properties_Summary.csv` already exist and you only need to rebuild the global summary CSV without rerunning GROMACS analysis:
+
+```bash
+python AutoMD/scripts/main.py analyze --collect-only
 ```
 
 ### 4. Build a batch SMILES file from PubChem
@@ -262,7 +283,19 @@ AutoMD/output/
 including:
 
 - `Master_Results.csv`
+- `Failed_Results.csv`
+- `pipeline_state.json`
 - `pipeline_monitor.log`
+
+Each work directory also records per-job execution state in:
+
+- `job_state.txt`
+
+## Current Result Summary
+
+The current reusable snapshot contains `623` rows in `AutoMD/output/Master_Results.csv`. The pipeline state records `625` completed jobs, with the small difference caused by entries that finished workflow bookkeeping but still need final property collection or re-analysis.
+
+The remaining molecules are mainly pending, running, queued, or waiting for analysis. They are not treated as final chemical failures. The observed reduction in available MD property rows is therefore caused by incomplete or interrupted HPC workflow stages rather than by systematic molecular invalidity.
 
 ## Reported Properties
 

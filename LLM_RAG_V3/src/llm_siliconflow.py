@@ -103,17 +103,18 @@ def create_siliconflow_client() -> OpenAI:
     return client
 
 
-def call_qwen_vl_for_text(
+def call_siliconflow_text(
     client: OpenAI,
     model: str,
     system_prompt: str,
     user_prompt: str,
     temperature: float = 0.1,
     max_tokens: int = 2048,
+    timeout: Optional[float] = None,
     extra_body: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
-    Call a Qwen-VL model in text-only mode and return the response content.
+    Call a SiliconFlow chat model in text-only mode and return the response content.
     """
     resp = client.chat.completions.create(
         model=model,
@@ -123,12 +124,13 @@ def call_qwen_vl_for_text(
         ],
         temperature=temperature,
         max_tokens=max_tokens,
+        timeout=timeout,
         extra_body=extra_body or {},
     )
     return _extract_text_from_choice(resp.choices[0])
 
 
-def call_qwen_vl_for_image(
+def call_siliconflow_image(
     client: OpenAI,
     model: str,
     system_prompt: str,
@@ -136,10 +138,11 @@ def call_qwen_vl_for_image(
     image_url: str,
     temperature: float = 0.1,
     max_tokens: int = 2048,
+    timeout: Optional[float] = None,
     extra_body: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
-    Call a Qwen-VL model in multimodal (text + image) mode.
+    Call a SiliconFlow chat model in multimodal text+image mode.
 
     The `image_url` can be an HTTP(S) URL or a `data:` URL containing
     base64-encoded image data, depending on the SiliconFlow model's
@@ -160,6 +163,7 @@ def call_qwen_vl_for_image(
         messages=messages,
         temperature=temperature,
         max_tokens=max_tokens,
+        timeout=timeout,
         extra_body=extra_body or {},
     )
     return _extract_text_from_choice(resp.choices[0])
@@ -223,7 +227,7 @@ def safe_parse_json_array(text: str) -> List[Dict[str, Any]]:
             )
         return objs
 
-    # Strategy 5: total failure – only warn when nothing at all could be parsed.
+    # Strategy 5: total failure - only warn when nothing at all could be parsed.
     if raw:
         logger.warning(
             "Failed to parse any JSON from LLM output. Raw text snippet: %s...",

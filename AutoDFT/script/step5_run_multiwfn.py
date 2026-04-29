@@ -200,7 +200,7 @@ def parse_multiwfn_log(mol_id, log_path):
         print(f"[{mol_id}] Parse Error: {e}")
         return None
         
-    print(f"[{mol_id}] Analyzed ✓")
+    print(f"[{mol_id}] Analyzed")
     return data
 
 
