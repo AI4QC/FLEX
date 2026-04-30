@@ -1,31 +1,35 @@
 # Working Title
 
-**Closing the Loop in Fluorinated Electrolyte Discovery: A Literature-Grounded, Molecular-Space-Guided AI Workflow**
+**Discovery of High-Voltage Fluorinated Electrolytes via AI-Driven Molecular Space Exploration**
 
 Alternative titles:
 
-- From Literature to Experiment: A Closed-Loop AI Workflow for Fluorinated Liquid Electrolyte Discovery
-- Molecular-Space-Guided Discovery of Fluorinated Liquid Electrolytes by Integrating Literature Mining, Computation, Machine Learning, and Experiment
+- AI-Accelerated Discovery of Fluorinated Liquid Electrolytes for High-Performance Lithium Metal Batteries
+- Literature-Grounded, Molecular-Space-Guided Discovery of Fluorinated Electrolytes with Experimentally Validated Performance
+- Closing the Loop in Fluorinated Electrolyte Discovery: An AI Workflow with Experimental Validation
+
+*Note: For Advanced Materials, lead with performance and discovery, not methodology.*
 
 ## Core Idea of the Paper
 
 Fluorinated liquid electrolytes offer a large design space for high-performance batteries, but their discovery is limited by fragmented literature knowledge, uneven molecular coverage, costly DFT/MD calculations, and slow experimental validation.
 
-This work presents a closed-loop AI4Electrolyte framework that links literature-derived molecule extraction, structured design intelligence, molecular-space definition, space-guided candidate generation, DFT/MD-informed machine learning, wet-lab validation, and literature-model-experiment feedback.
+This work presents an AI-driven electrolyte discovery framework that integrates literature mining, molecular-space definition, space-guided candidate generation, physics-informed machine learning, and experimental validation. Using this workflow, we discover and experimentally validate [X] novel fluorinated electrolyte molecules with [specific performance metrics, e.g., >99.5% Coulombic efficiency at 4.5V].
 
-The central thesis is that electrolyte discovery should operate as an evidence-linked loop: candidates are generated within an interpretable molecular space, evaluated by computation and machine learning, tested experimentally, and mapped back to the literature-derived design logic that motivated their selection.
+The central thesis is that electrolyte discovery can be accelerated by operating as an evidence-linked loop: candidates are generated within an interpretable molecular space, evaluated by computation and machine learning, tested experimentally, and mapped back to refine design logic.
 
 **Key emphasis**
 
-- Frame the manuscript as a closed-loop discovery framework, not a single LLM generation study.
-- Emphasize integration across literature, molecular space, computation, ML, experiment, and feedback.
-- The strongest claim is that experiment can validate and refine AI-derived design logic.
+- Frame the manuscript as a materials discovery paper with AI acceleration, not a methodology paper.
+- Lead with experimental performance of discovered molecules (Abstract, Fig 1).
+- Emphasize the integration across literature, molecular space, computation, ML, experiment, and feedback.
+- Methodological details belong in Supplementary Information, not the main text.
 
 **How to express this section**
 
-- Keep the language high-level and concise.
-- Avoid implementation details and dataset counts.
-- Establish the paper's full narrative arc before technical sections.
+- Start with the best-performing discovered molecule(s) and their battery performance.
+- Keep methodology description concise in main text; expand only in SI.
+- Establish a clear narrative: problem → AI workflow → key discoveries → performance validation → mechanistic insight.
 
 ## Full Paper Outline
 
@@ -53,13 +57,37 @@ Conventional discovery relies on fragmented literature knowledge, small experime
 
 ### 1.3 Conceptual advance
 
-This work introduces a closed-loop workflow that starts from literature-derived fluorinated electrolyte molecules, defines their chemical space with complementary representations, expands interpretable regions, screens seed and generated molecules with DFT/MD and ML, and validates the design logic experimentally. The contribution is an integrated framework linking literature evidence, molecular-space structure, computational descriptors, predictive screening, experimental outcomes, and feedback-driven optimization.
+This work introduces an AI-driven electrolyte discovery workflow that starts from literature-derived fluorinated electrolyte molecules, defines their chemical space with complementary representations, expands interpretable regions, screens seed and generated molecules with DFT/MD and ML, and validates the design logic experimentally. The contribution is an integrated framework linking literature evidence, molecular-space structure, computational descriptors, predictive screening, experimental outcomes, and feedback-driven optimization.
 
 **Key emphasis**
 
-- State the contribution as a workflow-level advance.
+- State the contribution as both a workflow advance AND a materials discovery advance.
 - Use "evidence-linked workflow" as a recurring concept.
 - Bridge the problem statement to the technical pipeline.
+
+### 1.4 Positioning with respect to prior work
+
+*New subsection for Advanced Materials — explicitly differentiate from prior art.*
+
+This work differs from prior electrolyte screening studies in three key aspects:
+
+1. **Integration depth**: Unlike pure computational screening (e.g., Hachmann et al., 2014) or pure LLM generation (e.g., ChemCrow, 2023), this workflow integrates literature mining, molecular-space definition, physics-based DFT/MD screening, machine learning prioritization, AND experimental validation in a single loop.
+
+2. **Interpretability**: Unlike black-box generative models, candidate generation is guided by interpretable molecular-space clusters and electrolyte design rules mined from literature.
+
+3. **Experimental validation**: Unlike most AI-driven molecular design papers that stop at virtual screening, this work validates AI-prioritized candidates through wet-lab synthesis and electrochemical testing, and feeds results back to refine design logic.
+
+*Related work for comparison:*
+- *Computational screening: J. Chem. Inf. Model. 2014, 54, 8.*
+- *LLM for chemistry: Nat. Mach. Intell. 2023, 5, 973.*
+- *Active learning for materials: Chem. Sci. 2019, 10, 6491.*
+- *Electrolyte informatics: ACS Energy Lett. 2020, 5, 857.*
+
+**Key emphasis**
+
+- Place this subsection before the Full Paper Outline to set context.
+- Be specific about what prior work did NOT do.
+- Use this to justify why the current work deserves a high-impact venue.
 
 ## 2. Literature-Derived Molecules and Structured Electrolyte Design Intelligence
 
@@ -247,25 +275,45 @@ The screening model integrates molecular-space representations, DFT descriptors,
 
 ## 6. Experimental Validation and Feedback Mapping
 
-### 6.1 Experimental validation as the decisive test
+*For Advanced Materials: This section MUST lead with performance data. Move methodology details to Supplementary Information.*
 
-Wet-lab validation tests whether the literature-derived space, generated candidates, computational descriptors, and ML ranking align with real electrochemical behavior. Electrolyte performance depends on coupled properties only partially captured by isolated-molecule DFT, classical MD, or limited training data.
+### 6.1 Discovery highlights: AI-identified high-performance electrolytes
+
+*New opening subsection — lead with the best results.*
+
+This work experimentally validates [X] AI-prioritized fluorinated electrolyte molecules. The top-performing candidate, [Molecule Name/SMILES], achieves:
+- Coulombic efficiency: [X]% at [condition]
+- Capacity retention: [X]% after [N] cycles at [C-rate]
+- Oxidative stability: >[X] V vs Li+/Li
+- [Key differentiator vs literature baseline]
+
+Compared to literature controls ([baseline 1], [baseline 2]), the AI-discovered electrolytes show [quantitative improvement, e.g., 15% higher capacity retention at 4.5V].
+
+*Note: Replace [X] with actual experimental data. If data is incomplete, mark as "to be filled" and prioritize experiments for the top 3 AI-ranked candidates.*
 
 **Key emphasis**
 
-- Experiment is the decisive validation layer.
-- Computational predictions must be tested against real measurements.
-- This section moves the paper beyond virtual screening.
+- Put the best-performing molecule(s) FIRST, before any methodology.
+- Use quantitative comparisons with error bars.
+- This is the "hook" for Advanced Materials reviewers.
 
 ### 6.2 Electrochemical and physicochemical measurements
 
-Validation can include ionic conductivity, electrochemical stability window, viscosity, density, compatibility with lithium metal, graphite, or high-voltage cathodes, Coulombic efficiency, cycling stability, and interphase characterization. AI-prioritized candidates are compared with literature controls, known electrolyte components, and lower-ranked or baseline candidates.
+Electrolyte performance is evaluated through:
+1. **Ionic conductivity** (10^-4 to 10^-3 S/cm at 25°C)
+2. **Electrochemical stability window** (LSV, scan rate [X] mV/s)
+3. **Viscosity and density** (rheometry, density meter)
+4. **Lithium-metal compatibility** (Li||Cu cells, Coulombic efficiency)
+5. **Cycling stability** (Li||NCM811 or Li||LFP at [C-rate])
+6. **Interphase characterization** (XPS, ToF-SIMS, cryo-TEM of SEI/CEI)
+
+AI-prioritized candidates are compared with [N] literature controls (e.g., LP30, fluorinated ether X, additive Y). All measurements follow [reference method] with [N] replicates.
 
 **Key emphasis**
 
-- Tie measurements to literature-derived design objectives.
-- Use appropriate controls: known electrolytes, literature baselines, or lower-ranked candidates.
-- Keep protocols concise in the main text and detailed in Methods.
+- Be specific about experimental conditions and replicate counts.
+- Explicitly list control electrolytes.
+- Keep protocols concise in main text; detailed Methods in Supplementary.
 
 ### 6.3 Mapping experiment back to molecular space
 
@@ -370,25 +418,40 @@ Future extensions include salt-solvent mixtures, concentration-dependent formula
 
 ## Six-Figure Plan
 
-### Figure 1. Closed-loop AI4Electrolyte workflow
+*For Advanced Materials: Fig 1 MUST be performance data (the hook), not workflow logic.*
 
-The first figure introduces the full discovery logic without detailed numbers. It contrasts trial-and-error electrolyte discovery with a closed loop linking literature mining, molecular-space definition, space-guided generation, DFT/MD screening of seed and expanded molecules, ML prioritization, experimental validation, and LLM4OPT feedback into literature evidence and next-round design.
+### Figure 1. Discovery and electrochemical performance of AI-identified fluorinated electrolytes
+
+**This is the most important figure — must show quantitative performance advantage.**
+
+Panel A: Battery cycling performance (capacity retention vs cycle number) for top AI-discovered electrolyte(s) vs ≥2 literature controls (e.g., LP30, fluorinated ether baseline). Show error bars (N≥3 replicates).
+
+Panel B: Coulombic efficiency (Li||Cu cells) for AI-discovered vs baseline electrolytes.
+
+Panel C: Electrochemical stability window (LSV curves) comparison.
+
+Panel D (optional): Rate capability or low-temperature performance if available.
+
+*Alternative layout: Show the best-performing molecule's performance across multiple metrics in a multi-panel hero figure.*
 
 **Figure emphasis**
 
-- Show the complete logic, not detailed results.
-- Include experimental validation and feedback.
-- Make this the visual thesis of the paper.
+- Lead with quantitative performance advantage (not workflow logic).
+- Include error bars and replicate counts (N≥3).
+- Compare to at least 2-3 literature baselines.
+- This single figure should justify Advanced Materials consideration.
 
-### Figure 2. Literature mining for molecular seeds and structured design intelligence
+### Figure 2. AI-driven electrolyte discovery workflow
 
-This figure summarizes the two outputs of literature mining. One branch extracts and normalizes fluorinated electrolyte molecules into a traceable seed pool. The other organizes electrolyte design intelligence and ML method patterns into maps linking targets, descriptors, mechanisms, tasks, representations, algorithms, and metrics. Detailed extraction statistics, journal distributions, and long target lists belong in the Supplementary Information.
+Schematic showing the integrated workflow: literature mining → molecular-space definition → space-guided generation → DFT/MD screening → ML prioritization → experimental validation → feedback.
+
+*Note: For Advanced Materials, make this a visually artistic schematic (not a dry flowchart). Consider moving to Supplementary Information if space is tight in the main text.*
 
 **Figure emphasis**
 
-- Separate molecule extraction from design-intelligence extraction.
-- Use the figure to justify later descriptor and target choices.
-- Put detailed literature statistics in the supplement.
+- Make this a visually striking conceptual schematic.
+- Show integration of all components.
+- Can be moved to SI if needed to prioritize performance/mechanism figures.
 
 ### Figure 3. Molecular-space definition and representation selection
 
@@ -420,15 +483,15 @@ This figure connects seed and generated molecules to physics-based descriptors a
 - Show feature integration rather than every computational detail.
 - Use Pareto or uncertainty visualization if available.
 
-### Figure 6. Experimental validation and LLM4OPT feedback mapping
+### Figure 6. Experiment-space mapping and mechanistic insights
 
-The final figure closes the scientific loop. It shows AI-prioritized candidates selected for wet-lab testing, electrochemical measurements, projection of experimental results onto molecular-space maps, comparison between experiment and DFT/MD/ML predictions, and LLM4OPT-based retrieval of literature evidence with next-round recommendations. This figure establishes how experiments validate, refine, or redirect the literature-grounded discovery logic.
+Shows AI-prioritized candidates selected for wet-lab testing, electrochemical measurements, projection of experimental results onto molecular-space maps, and comparison between experiment and DFT/MD/ML predictions. *For Advanced Materials, focus on experiment-space mapping and mechanistic insights; move LLM4OPT details to Supplementary Information.*
 
 **Figure emphasis**
 
-- Make this the strongest final figure.
 - Show experiment-to-space mapping clearly.
-- Use LLM4OPT to connect experimental outcomes with literature evidence and next-round decisions.
+- Emphasize mechanistic insights from combining experiment with computation.
+- Keep LLM4OPT details in SI if space is constrained.
 
 ## Supplementary Figure and Table Plan
 
