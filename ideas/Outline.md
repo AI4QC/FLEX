@@ -14,7 +14,7 @@ Alternative titles:
 
 Fluorinated liquid electrolytes offer a large design space for high-performance batteries, but their discovery is limited by fragmented literature knowledge, uneven molecular coverage, costly DFT/MD calculations, and slow experimental validation.
 
-This work presents an AI-driven electrolyte discovery framework that integrates literature mining, molecular-space definition, space-guided candidate generation, physics-informed machine learning, and experimental validation. Using this workflow, we discover and experimentally validate [X] novel fluorinated electrolyte molecules with [specific performance metrics, e.g., >99.5% Coulombic efficiency at 4.5V].
+This work presents an AI-driven electrolyte discovery framework that integrates literature mining, molecular-space definition, space-guided candidate generation, physics-informed machine learning, and experimental validation. Using this workflow, we discover and experimentally validate [X] novel fluorinated electrolyte molecules with [specific performance metrics, e.g., >99.5% Coulombic efficiency at 4.5 V]. Where appropriate, literature-mined role labels and design insights can provide additional proxy features for target-specific ML screening.
 
 The central thesis is that electrolyte discovery can be accelerated by operating as an evidence-linked loop: candidates are generated within an interpretable molecular space, evaluated by computation and machine learning, tested experimentally, and mapped back to refine design logic.
 
@@ -29,7 +29,7 @@ The central thesis is that electrolyte discovery can be accelerated by operating
 
 - Start with the best-performing discovered molecule(s) and their battery performance.
 - Keep methodology description concise in main text; expand only in SI.
-- Establish a clear narrative: problem → AI workflow → key discoveries → performance validation → mechanistic insight.
+- Establish a clear narrative: problem -> AI workflow -> key discoveries -> performance validation -> mechanistic insight.
 
 ## Full Paper Outline
 
@@ -61,13 +61,11 @@ This work introduces an AI-driven electrolyte discovery workflow that starts fro
 
 **Key emphasis**
 
-- State the contribution as both a workflow advance AND a materials discovery advance.
+- State the contribution as both a workflow advance and a materials discovery advance.
 - Use "evidence-linked workflow" as a recurring concept.
 - Bridge the problem statement to the technical pipeline.
 
 ### 1.4 Positioning with respect to prior work
-
-*New subsection for Advanced Materials — explicitly differentiate from prior art.*
 
 This work differs from prior electrolyte screening studies in three key aspects:
 
@@ -85,8 +83,7 @@ This work differs from prior electrolyte screening studies in three key aspects:
 
 **Key emphasis**
 
-- Place this subsection before the Full Paper Outline to set context.
-- Be specific about what prior work did NOT do.
+- Be specific about what prior work did not integrate.
 - Use this to justify why the current work deserves a high-impact venue.
 
 ## 2. Literature-Derived Molecules and Structured Electrolyte Design Intelligence
@@ -143,42 +140,37 @@ Chemically valid SMILES are insufficient for electrolyte discovery. Candidates m
 - Valid SMILES are not equivalent to useful electrolyte candidates.
 - Space definition provides chemical context for controlled expansion.
 
-### 3.2 Multi-representation space construction
+### 3.2 Multi-representation molecular-space comparison
 
-The curated seed set is embedded with complementary molecular representations:
+The curated seed set is embedded with multiple molecular representations to compare alternative views of fluorinated electrolyte chemistry:
 
-- ECFP/Morgan fingerprints for local-substructure neighborhoods
-- SMILES-based language representations for sequence-level chemical semantics
-- graph neural network representations for topology and functional-group connectivity
+- ECFP/Morgan fingerprints capture local-substructure neighborhoods and provide a conservative structural baseline.
+- SMILES-based language representations capture sequence-level chemical semantics and distinguish fine-grained electrolyte motifs.
+- Graph neural network representations capture topology and functional-group connectivity and provide an additional graph-based reference.
 
-Dimensionality reduction and clustering identify chemically meaningful regions without imposing predefined electrolyte classes.
-
-**Key emphasis**
-
-- Present the three representation families as complementary views.
-- ECFP controls local structural similarity.
-- SMILES Transformer captures sequence-level chemistry.
-- GROVER supports graph-level interpretation.
-
-### 3.3 Representation selection
-
-The analysis selects three complementary spaces for downstream use:
-
-- SMILES Transformer as the primary fine-grained chemistry space
-- GROVER as the graph-based corroboration space
-- ECFP/Morgan as the conservative structural baseline
-
-Together, they balance fine chemical separation, graph-level interpretation, and local substructure control.
+Dimensionality reduction and clustering are used to compare how these representations organize the same literature-derived molecules. The purpose is to identify the chemical space that provides the most interpretable and actionable organization for downstream generation.
 
 **Key emphasis**
 
-- Justify why these representations are carried forward.
-- Avoid claiming one representation is universally best.
-- Emphasize complementarity: main map, graph corroboration, conservative baseline.
+- Present this step as a comparison of chemical spaces that identifies the main downstream generation space.
+- ECFP and graph representations serve as structural and graph-based references.
+- The downstream generation space is selected based on overall interpretability and chemical usefulness.
 
-### 3.4 Chemical interpretation of the space
+### 3.3 Representation selection for downstream generation
 
-The clusters map onto recognizable electrolyte families and motifs, including fluorinated ethers, esters, carbonates, sulfone or imide motifs, phosphorus-containing additives, aromatic fluorinated additives, and highly fluorinated frontier regions. These clusters define the regions used for controlled molecular expansion.
+The analysis identifies the SMILES Transformer space as the primary molecular space for downstream generation because it provides the strongest overall interpretability for the current fluorinated electrolyte dataset. It separates aromatic fluorinated motifs, cyclic carbonates, sulfone or imide motifs, phosphate-like additives, compact ester regions, and multiple fluorinated ether subfamilies with sufficient resolution for cluster-guided generation.
+
+ECFP/Morgan and GROVER remain important reference spaces for assessing local structural similarity and graph-level consistency. The subsequent space-guided generation is organized primarily around the selected SMILES Transformer molecular space.
+
+**Key emphasis**
+
+- State clearly that SMILES Transformer is the main downstream molecular space.
+- Use ECFP/Morgan and GROVER as supporting references for structural and graph-level consistency.
+- Scope the representation-selection conclusion to this dataset and downstream generation task.
+
+### 3.4 Chemical interpretation of the selected space
+
+The selected molecular space maps onto recognizable electrolyte families and motifs, including fluorinated ethers, esters, carbonates, sulfone or imide motifs, phosphorus-containing additives, aromatic fluorinated additives, and highly fluorinated frontier regions. These clusters define the regions used for controlled molecular expansion.
 
 **Key emphasis**
 
@@ -188,9 +180,9 @@ The clusters map onto recognizable electrolyte families and motifs, including fl
 
 ## 4. Molecular-Space-Guided Candidate Generation
 
-### 4.1 From molecular-space structure to generation strategy
+### 4.1 From selected molecular-space structure to generation strategy
 
-Candidate generation expands the literature-derived molecular space through explicit cluster-aware strategies. Cluster structure and electrolyte chemistry are translated into conservative expansion, bridge expansion, and frontier exploration.
+Candidate generation expands the literature-derived molecular space through explicit cluster-aware strategies defined in the selected SMILES Transformer space. Cluster structure and electrolyte chemistry are translated into conservative expansion, bridge expansion, and frontier exploration.
 
 - Conservative expansion performs local edits within high-confidence literature-like regions.
 - Bridge expansion recombines motifs between neighboring chemical families.
@@ -214,7 +206,7 @@ Generation is constrained by an electrolyte-specific SMILES rulebook. Candidates
 
 ### 4.3 Candidate validation and remapping
 
-Generated molecules pass through SMILES parsing, sanitization, duplicate removal, rule filtering, PubChem validation where appropriate, molecular-space remapping, and scoring for novelty, coverage, and strategy consistency. Validated expanded molecules are then routed into staged DFT and MD screening according to computational priority and budget.
+Generated molecules pass through SMILES parsing, sanitization, duplicate removal, rule filtering, PubChem validation where appropriate, remapping into the selected molecular space, and scoring for novelty, coverage, and strategy consistency. Validated expanded molecules are then routed into staged DFT and MD screening according to computational priority and budget.
 
 **Key emphasis**
 
@@ -235,12 +227,12 @@ The generation module functions as a controlled expansion engine. It tests wheth
 
 ### 5.1 Computational evaluation of molecular candidates
 
-Molecular-space novelty does not imply electrolyte performance. Seed and generated molecules require evaluation of electronic stability, polarity, solvation behavior, transport, and liquid-state structure. DFT and MD provide physically grounded descriptors that link molecular structure to electrolyte mechanisms.
+Molecular-space novelty does not imply electrolyte performance. Seed and generated molecules require evaluation of electronic stability, polarity, intrinsic liquid-state behavior, transport-related properties, and formulation-relevant descriptors. DFT and MD provide physically grounded descriptors that link molecular structure to electrolyte mechanisms.
 
 **Key emphasis**
 
 - Computation is the physics layer between generation and ML ranking.
-- DFT and MD address complementary aspects of electrolyte behavior.
+- DFT and MD address complementary molecular and liquid-state aspects.
 - Novelty alone is insufficient.
 
 ### 5.2 DFT screening layer
@@ -255,75 +247,79 @@ The DFT workflow converts candidates into electronic-structure descriptors throu
 
 ### 5.3 MD screening layer
 
-The MD workflow evaluates liquid-state behavior through topology generation, liquid-box construction, GROMACS simulation, and extraction of density, thermodynamic quantities, diffusion, radial distribution functions, and coordination descriptors. These features capture collective electrolyte behavior that isolated-molecule DFT cannot resolve.
+The MD workflow evaluates the intrinsic liquid-state behavior of the neat fluorinated organic molecule. The workflow generates topology, constructs a liquid box of the target molecule, runs GROMACS simulations, and extracts properties such as density, thermodynamic quantities, molecular self-diffusion, volume, and RDF-derived structural descriptors when available.
+
+These MD descriptors provide information on the molecule's own liquid-state packing, mobility, and transport-related behavior. They can help indicate viscosity- or diffusion-related trends and complement isolated-molecule DFT descriptors. Their interpretation is limited to intrinsic neat-molecule behavior and does not extend to direct Li-ion coordination or complete formulation-level conductivity and Coulombic-efficiency prediction.
 
 **Key emphasis**
 
-- MD adds liquid-state and transport information.
-- Electrolyte performance depends on collective behavior.
-- Connect MD descriptors to conductivity, solvation, diffusion, and coordination.
+- State clearly that the current MD is for neat fluorinated organic molecules.
+- Use MD outputs as intrinsic liquid-state and transport-related descriptors.
+- State the MD scope as neat-molecule liquid behavior.
 
 ### 5.4 Multi-objective machine-learning screening
 
-The screening model integrates molecular-space representations, DFT descriptors, MD descriptors, and literature-derived descriptors. ECFP, SMILES Transformer, and GROVER embeddings encode structure; DFT features encode electronic and electrostatic properties; MD features encode transport and liquid structure; literature tags encode role, family, motif, and target context. Multi-objective ML ranks candidates by balancing stability, transport, novelty, uncertainty, and computational or experimental priority.
+The screening model integrates the selected molecular-space representation, DFT descriptors, neat-molecule MD descriptors, and literature-derived role and target descriptors. SMILES Transformer embeddings encode the primary molecular-space position; DFT features encode electronic and electrostatic properties; MD features encode intrinsic liquid-state mobility, density, and transport-related behavior; literature tags encode role, family, motif, reported target context, and performance-relevant evidence.
+
+The role-aware ML layer supports different proxy-scoring objectives for different electrolyte functions. Additive candidates can be prioritized using literature-derived evidence related to fast charging, long-cycle retention, Coulombic efficiency, and interphase stabilization. Solvent or co-solvent candidates can be prioritized using descriptors related to solvation structure, liquid-state mobility, SEI compatibility, and cycling performance. High-voltage solvent or additive candidates can be prioritized using oxidative-stability, electronic-structure, and interphase-related evidence. These proxy scores are derived from structured literature and insight-mining results wherever possible, reducing reliance on manually chosen screening rules.
+
+Multi-objective ML ranks candidates by balancing role-specific performance proxies, electronic stability, liquid-state descriptors, novelty, uncertainty, and computational or experimental priority.
 
 **Key emphasis**
 
-- ML is a prioritization layer, not a replacement for physics or experiment.
-- The key contribution is feature integration across structure, computation, literature, and uncertainty.
-- Use Pareto ranking or uncertainty-aware prioritization as the main screening narrative.
+- ML serves as a prioritization layer supported by physics and experiment.
+- The key contribution is target-aware integration of molecular-space, computation, literature evidence, and uncertainty.
+- Use Pareto ranking, role-specific proxy scores, or uncertainty-aware prioritization as the main screening narrative.
 
 ## 6. Experimental Validation and Feedback Mapping
 
-*For Advanced Materials: This section MUST lead with performance data. Move methodology details to Supplementary Information.*
+*For Advanced Materials: this section should lead with performance data while retaining a compact connection to the AI discovery route.*
 
-### 6.1 Discovery highlights: AI-identified high-performance electrolytes
+### 6.1 Discovery highlights: AI-identified high-performance electrolyte molecules
 
-*New opening subsection — lead with the best results.*
+This work experimentally validates [X] AI-prioritized fluorinated electrolyte molecules. The top-performing candidate, [Molecule Name/SMILES or formulation], achieves:
 
-This work experimentally validates [X] AI-prioritized fluorinated electrolyte molecules. The top-performing candidate, [Molecule Name/SMILES], achieves:
 - Coulombic efficiency: [X]% at [condition]
 - Capacity retention: [X]% after [N] cycles at [C-rate]
 - Oxidative stability: >[X] V vs Li+/Li
 - [Key differentiator vs literature baseline]
 
-Compared to literature controls ([baseline 1], [baseline 2]), the AI-discovered electrolytes show [quantitative improvement, e.g., 15% higher capacity retention at 4.5V].
-
-*Note: Replace [X] with actual experimental data. If data is incomplete, mark as "to be filled" and prioritize experiments for the top 3 AI-ranked candidates.*
+Compared to literature controls ([baseline 1], [baseline 2]), the AI-discovered electrolytes show [quantitative improvement, e.g., 15% higher capacity retention at 4.5 V].
 
 **Key emphasis**
 
-- Put the best-performing molecule(s) FIRST, before any methodology.
+- Put the best-performing molecule(s) first, before detailed methodology.
 - Use quantitative comparisons with error bars.
 - This is the "hook" for Advanced Materials reviewers.
 
 ### 6.2 Electrochemical and physicochemical measurements
 
 Electrolyte performance is evaluated through:
-1. **Ionic conductivity** (10^-4 to 10^-3 S/cm at 25°C)
-2. **Electrochemical stability window** (LSV, scan rate [X] mV/s)
-3. **Viscosity and density** (rheometry, density meter)
-4. **Lithium-metal compatibility** (Li||Cu cells, Coulombic efficiency)
-5. **Cycling stability** (Li||NCM811 or Li||LFP at [C-rate])
-6. **Interphase characterization** (XPS, ToF-SIMS, cryo-TEM of SEI/CEI)
 
-AI-prioritized candidates are compared with [N] literature controls (e.g., LP30, fluorinated ether X, additive Y). All measurements follow [reference method] with [N] replicates.
+1. **Ionic conductivity** ([X] S/cm at [temperature])
+2. **Electrochemical stability window** (LSV/CV, scan rate [X] mV/s)
+3. **Viscosity and density** (rheometry, viscometer, density meter)
+4. **Lithium-metal compatibility** (Li||Cu or Li||Li cells)
+5. **Cycling stability** (Li||NCM811, Li||LFP, graphite-based cells, or other target systems)
+6. **Interphase characterization** (XPS, ToF-SIMS, cryo-TEM, SEM, or related methods)
+
+AI-prioritized candidates are compared with [N] literature controls (e.g., LP30, fluorinated ether X, additive Y). All measurements report conditions, replicate counts, and error bars.
 
 **Key emphasis**
 
 - Be specific about experimental conditions and replicate counts.
 - Explicitly list control electrolytes.
-- Keep protocols concise in main text; detailed Methods in Supplementary.
+- Keep protocols concise in the main text; detailed Methods belong in the Supplementary Information.
 
 ### 6.3 Mapping experiment back to molecular space
 
-Experimental results are projected back onto the molecular-space map. This analysis identifies successful clusters, stronger generation strategies, agreement between predicted high-value regions and measured performance, and failed candidates that reveal missing constraints. Mapping converts validation into feedback for the discovery workflow.
+Experimental results are projected back onto the selected molecular-space map. This analysis identifies successful clusters, stronger generation strategies, agreement between predicted high-value regions and measured performance, and failed candidates that reveal missing constraints. Mapping converts validation into feedback for the discovery workflow.
 
 **Key emphasis**
 
-- This is one of the strongest narrative points.
 - Experimental results should not appear only as final performance data.
 - Mapping them back to molecular space validates or revises the AI-defined design logic.
+- Success and failure cases both provide evidence for next-round optimization.
 
 ## 7. LLM4OPT as a Literature-Model-Experiment Feedback Layer
 
@@ -335,11 +331,11 @@ LLM4OPT is implemented as a post-experimental reasoning and optimization layer. 
 
 - Place LLM4OPT after experiment.
 - Its role is evidence alignment and next-round optimization.
-- Present it as a method component, not as a correction of prior assumptions.
+- Present it as a method component, not as a molecular representation model.
 
 ### 7.2 Function of LLM4OPT
 
-LLM4OPT evaluates the evidence chain behind candidate selection. It assesses whether literature-derived design rules anticipate measured performance, whether DFT and MD descriptors capture relevant physics, whether ML rankings are supported by experiments, and whether successful or failed candidates can be explained by literature mechanisms.
+LLM4OPT evaluates the evidence chain behind candidate selection. It assesses whether literature-derived design rules anticipate measured performance, whether DFT and neat-molecule MD descriptors capture relevant physics, whether ML rankings are supported by experiments, and whether successful or failed candidates can be explained by literature mechanisms.
 
 **Key emphasis**
 
@@ -366,7 +362,7 @@ LLM4OPT converts experimental outcomes into actionable updates for the next disc
 **Key emphasis**
 
 - The output is not only an explanation; it changes the next round of decisions.
-- Emphasize actionable updates: rulebook, cluster priority, feature choice, candidate priority.
+- Emphasize actionable updates: rulebook, cluster priority, feature choice, and candidate priority.
 
 ### 7.5 Validation of LLM4OPT
 
@@ -381,7 +377,7 @@ LLM4OPT is evaluated by decision quality. Relevant tests include comparison with
 
 ### 8.1 Evidence-linked electrolyte discovery
 
-The workflow organizes electrolyte discovery as an evidence-linked loop. Literature defines the starting space. Molecular representations make that space interpretable. Generation expands it under chemical constraints. DFT and MD add physical descriptors. ML prioritizes candidates. Experiment tests predictions. LLM4OPT maps outcomes back to literature evidence and model assumptions.
+The workflow organizes electrolyte discovery as an evidence-linked loop. Literature defines the starting space. The selected molecular representation makes that space interpretable. Generation expands it under chemical constraints. DFT and MD add electronic and intrinsic liquid-state descriptors. ML prioritizes candidates using multi-objective evidence. Experiment tests predictions. LLM4OPT maps outcomes back to literature evidence and model assumptions.
 
 **Key emphasis**
 
@@ -399,7 +395,7 @@ The framework addresses a key limitation of virtual screening: predictions often
 
 ### 8.3 Scope and limitations
 
-The current framework focuses on neutral single-component fluorinated liquid-electrolyte molecules and does not yet cover salts, ionic liquids, polymer electrolytes, charged complexes, or full concentration-dependent formulations. RDKit and PubChem validity do not establish synthesizability or electrochemical compatibility. Isolated-molecule DFT can miss collective effects, classical MD depends on force-field quality, and literature-mined information requires traceable evidence and expert review.
+The current framework focuses on neutral single-component fluorinated liquid-electrolyte molecules and does not yet cover salts, ionic liquids, polymer electrolytes, charged complexes, or full concentration-dependent formulations. RDKit and PubChem validity do not establish synthesizability or electrochemical compatibility. Isolated-molecule DFT can miss collective effects, neat-molecule MD describes intrinsic molecular liquid behavior, classical MD depends on force-field quality, and literature-mined information requires traceable evidence and expert review.
 
 **Key emphasis**
 
@@ -409,7 +405,7 @@ The current framework focuses on neutral single-component fluorinated liquid-ele
 
 ### 8.4 Future directions
 
-Future extensions include salt-solvent mixtures, concentration-dependent formulations, interphase reaction modeling, uncertainty-aware DFT/MD scheduling, automated experimental planning, human-supervised LLM4OPT decision making, and broader electrolyte classes beyond fluorinated liquids.
+Future extensions include salt-solvent mixtures, concentration-dependent formulations, explicit Li-ion coordination and solvation modeling, interphase reaction modeling, uncertainty-aware DFT/MD scheduling, automated experimental planning, human-supervised LLM4OPT decision making, and broader electrolyte classes beyond fluorinated liquids.
 
 **Key emphasis**
 
@@ -418,80 +414,75 @@ Future extensions include salt-solvent mixtures, concentration-dependent formula
 
 ## Six-Figure Plan
 
-*For Advanced Materials: Fig 1 MUST be performance data (the hook), not workflow logic.*
-
 ### Figure 1. Discovery and electrochemical performance of AI-identified fluorinated electrolytes
 
-**This is the most important figure — must show quantitative performance advantage.**
+**This figure should function as a TOC-style hero figure: it leads with quantitative performance while showing a compact AI-to-experiment discovery route.**
 
-Panel A: Battery cycling performance (capacity retention vs cycle number) for top AI-discovered electrolyte(s) vs ≥2 literature controls (e.g., LP30, fluorinated ether baseline). Show error bars (N≥3 replicates).
+Panel A: A compact schematic showing literature mining -> selected molecular space -> AI-prioritized molecule(s) -> experimental validation.
 
-Panel B: Coulombic efficiency (Li||Cu cells) for AI-discovered vs baseline electrolytes.
+Panel B: Structures of the top AI-discovered electrolyte molecule(s) or formulation(s).
 
-Panel C: Electrochemical stability window (LSV curves) comparison.
+Panel C: Battery cycling performance (capacity retention vs cycle number) for top AI-discovered electrolyte(s) vs >=2 literature controls.
 
-Panel D (optional): Rate capability or low-temperature performance if available.
+Panel D: Coulombic efficiency or Li-metal compatibility comparison.
 
-*Alternative layout: Show the best-performing molecule's performance across multiple metrics in a multi-panel hero figure.*
+Panel E: Electrochemical stability window, rate capability, conductivity/viscosity, or another key performance metric.
 
 **Figure emphasis**
 
-- Lead with quantitative performance advantage (not workflow logic).
-- Include error bars and replicate counts (N≥3).
-- Compare to at least 2-3 literature baselines.
-- This single figure should justify Advanced Materials consideration.
+- Combine a concise AI-discovery schematic with quantitative performance validation.
+- Make Figure 1 a connected AI-discovery and performance-validation story.
+- Include error bars, replicate counts, and literature baselines.
 
 ### Figure 2. AI-driven electrolyte discovery workflow
 
-Schematic showing the integrated workflow: literature mining → molecular-space definition → space-guided generation → DFT/MD screening → ML prioritization → experimental validation → feedback.
-
-*Note: For Advanced Materials, make this a visually artistic schematic (not a dry flowchart). Consider moving to Supplementary Information if space is tight in the main text.*
+Schematic showing the integrated workflow: literature mining -> molecular-space definition -> selected-space-guided generation -> DFT/MD screening -> ML prioritization -> experimental validation -> feedback.
 
 **Figure emphasis**
 
-- Make this a visually striking conceptual schematic.
+- Make this a visually clear conceptual schematic.
 - Show integration of all components.
-- Can be moved to SI if needed to prioritize performance/mechanism figures.
+- Make the selected molecular space and feedback logic visible.
 
 ### Figure 3. Molecular-space definition and representation selection
 
-This figure shows how the literature-derived seed pool forms interpretable chemical regions. It includes dataset curation, ECFP/Morgan, SMILES Transformer, and GROVER representations, UMAP/HDBSCAN projections, method-quality comparison, and cluster interpretation by electrolyte family and motif. Additional projections, parameter sweeps, and cluster-quality tables belong in the Supplementary Information.
+This figure shows how the literature-derived seed pool forms interpretable chemical regions. It includes dataset curation, comparison of ECFP/Morgan, SMILES Transformer, and GROVER spaces, UMAP/HDBSCAN projections, method-quality comparison, and cluster interpretation by electrolyte family and motif. The key result is the selection of the SMILES Transformer space as the main downstream generation space, with ECFP/Morgan and GROVER retained as reference analyses.
 
 **Figure emphasis**
 
-- Demonstrate interpretability of the molecular space.
-- Show why the selected representations are used downstream.
-- Avoid overcrowding with every representation variant.
+- Demonstrate interpretability of the selected molecular space.
+- Show why SMILES Transformer is used for downstream generation.
+- Show SMILES Transformer as the selected downstream generation space.
 
 ### Figure 4. Molecular-space-guided candidate generation
 
-This figure shows how cluster structure becomes controlled generation strategies. It includes conservative, bridge, and frontier expansion regions, rulebook-guided prompting, representative edits, candidate validation, and remapping into molecular space before DFT/MD screening. Prompt templates, raw LLM outputs, and failed candidate categories belong in the Supplementary Information.
+This figure shows how cluster structure in the selected molecular space becomes controlled generation strategies. It includes conservative, bridge, and frontier expansion regions, rulebook-guided prompting, representative edits, candidate validation, and remapping into the selected molecular space before DFT/MD screening.
 
 **Figure emphasis**
 
-- Show controlled generation rather than open-ended LLM generation.
+- Show controlled, molecular-space-guided generation.
 - Highlight strategy-region mapping and validation cascade.
 - Keep prompt details in supplementary materials.
 
 ### Figure 5. DFT/MD descriptors and machine-learning screening
 
-This figure connects seed and generated molecules to physics-based descriptors and ML prioritization. It includes DFT descriptors, MD descriptors, an integrated feature matrix combining structure, DFT, MD, and literature-derived descriptors, and multi-objective ML screening with uncertainty-aware prioritization or Pareto-front visualization. Detailed computational settings, workflow audits, missingness summaries, and hyperparameters belong in Methods or Supplementary Information.
+This figure connects seed and generated molecules to physics-based descriptors and ML prioritization. It includes DFT descriptors, neat-molecule MD descriptors, an integrated feature matrix combining selected molecular-space coordinates, DFT, MD, and literature-derived descriptors, and multi-objective ML screening with uncertainty-aware prioritization or Pareto-front visualization.
 
 **Figure emphasis**
 
 - Make the physical screening layer visible.
-- Show feature integration rather than every computational detail.
-- Use Pareto or uncertainty visualization if available.
+- Clarify that MD describes intrinsic liquid-state behavior of neat molecules.
+- Show feature integration at a high level.
 
 ### Figure 6. Experiment-space mapping and mechanistic insights
 
-Shows AI-prioritized candidates selected for wet-lab testing, electrochemical measurements, projection of experimental results onto molecular-space maps, and comparison between experiment and DFT/MD/ML predictions. *For Advanced Materials, focus on experiment-space mapping and mechanistic insights; move LLM4OPT details to Supplementary Information.*
+Shows AI-prioritized candidates selected for wet-lab testing, electrochemical measurements, projection of experimental results onto the selected molecular-space map, and comparison between experiment and DFT/MD/ML predictions. For Advanced Materials, focus on experiment-space mapping and mechanistic insights; detailed LLM4OPT case cards can be placed in the Supplementary Information.
 
 **Figure emphasis**
 
 - Show experiment-to-space mapping clearly.
 - Emphasize mechanistic insights from combining experiment with computation.
-- Keep LLM4OPT details in SI if space is constrained.
+- Use success and failure cases to motivate LLM4OPT feedback.
 
 ## Supplementary Figure and Table Plan
 
@@ -516,7 +507,7 @@ Shows AI-prioritized candidates selected for wet-lab testing, electrochemical me
 - representation-quality metrics
 - generation strategy definitions
 - DFT descriptor list
-- MD descriptor list
+- neat-molecule MD descriptor list
 - experimental formulation and measurement conditions
 - LLM4OPT structured output schema
 
@@ -524,12 +515,12 @@ Shows AI-prioritized candidates selected for wet-lab testing, electrochemical me
 
 1. A literature-grounded workflow for constructing a fluorinated liquid-electrolyte molecular seed space.
 2. A structured extraction of electrolyte design intelligence and machine-learning method patterns from the literature.
-3. A multi-representation molecular-space definition that identifies interpretable regions of fluorinated electrolyte chemistry.
+3. A molecular-space comparison that selects an interpretable SMILES Transformer space for downstream fluorinated electrolyte generation.
 4. A molecular-space-guided generation strategy that expands known electrolyte chemistry under explicit chemical constraints.
-5. An integrated DFT/MD and machine-learning screening framework for prioritizing seed and generated molecules.
+5. An integrated DFT, neat-molecule MD, and machine-learning screening framework for prioritizing seed and generated molecules.
 6. An experimental-feedback strategy that maps wet-lab results back to molecular-space regions, model predictions, and literature-derived design hypotheses.
 7. A literature-model-experiment feedback layer in which LLM4OPT converts experimental outcomes and retrieved literature evidence into next-round optimization decisions.
 
 ## Closing Message
 
-The paper presents a closed-loop discovery framework for converting literature-derived chemical knowledge into an interpretable molecular space, expanding that space into new candidates, evaluating them by physics and machine learning, validating them experimentally, and improving the workflow through evidence-based feedback.
+The paper presents a closed-loop discovery framework for converting literature-derived chemical knowledge into an interpretable molecular space, expanding that space into new fluorinated electrolyte candidates, evaluating them by physics and machine learning, validating them experimentally, and improving the workflow through evidence-based feedback.
