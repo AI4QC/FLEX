@@ -16,13 +16,14 @@ Fluorinated liquid electrolytes offer a large design space for high-performance 
 
 This work presents an AI-driven electrolyte discovery framework that integrates literature mining, molecular-space definition, space-guided candidate generation, physics-informed machine learning, and experimental validation. Using this workflow, we discover and experimentally validate [X] novel fluorinated electrolyte molecules with [specific performance metrics, e.g., >99.5% Coulombic efficiency at 4.5V]. Literature-mined role labels and design insights can further support target-specific proxy features for ML screening.
 
-The central thesis is that electrolyte discovery can be accelerated by operating as an evidence-linked loop: candidates are generated within an interpretable molecular space, evaluated by computation and machine learning, tested experimentally, and mapped back to refine design logic.
+The central thesis is that electrolyte discovery can be accelerated by operating as an evidence-linked loop: candidates are generated within an interpretable molecular space, evaluated by computation and machine learning, tested experimentally, compared with expert electrolyte-design judgment, and mapped back to refine design logic.
 
 **Key emphasis**
 
 - Frame the manuscript as a materials discovery paper with AI acceleration, not a methodology paper.
 - Lead with experimental performance of discovered molecules (Abstract, Fig 1).
 - Emphasize the integration across literature, molecular space, computation, ML, experiment, and feedback.
+- Use human-in/on-the-loop expert evaluation to assess whether AI-prioritized candidates align with domain judgment and to convert model-expert disagreement into next-round constraints.
 - Methodological details belong in Supplementary Information, not the main text.
 
 **How to express this section**
@@ -327,7 +328,7 @@ Experimental results are projected back onto the molecular-space map. This analy
 - Experimental results should not appear only as final performance data.
 - Mapping them back to molecular space validates or revises the AI-defined design logic.
 
-## 7. LLM4OPT as a Literature-Model-Experiment Feedback Layer
+## 7. LLM4OPT and Human-Supervised Literature-Model-Experiment Feedback Layer
 
 ### 7.1 LLM4OPT within the closed-loop workflow
 
@@ -370,20 +371,35 @@ LLM4OPT converts experimental outcomes into actionable updates for the next disc
 - The output is not only an explanation; it changes the next round of decisions.
 - Emphasize actionable updates: rulebook, cluster priority, feature choice, candidate priority.
 
-### 7.5 Validation of LLM4OPT
+### 7.5 Human-in/on-the-loop expert evaluation
 
-LLM4OPT is evaluated by decision quality. Relevant tests include comparison with random selection, heuristic ranking, and pure ML ranking; retrospective validation using held-out literature or computed results; prospective validation through the next DFT/MD or experimental batch; experimental hit rate and Pareto-front improvement; and traceability of LLM-derived explanations to retrieved literature evidence.
+Human-in/on-the-loop evaluation is introduced as a decision-quality and trust-assessment layer. In the human-in-the-loop mode, domain experts directly review a subset of AI-proposed molecules and provide structured scores that can feed back into rulebook updates, role-aware scoring, candidate re-ranking, or active-learning labels. In the human-on-the-loop mode, experts do not intervene in the initial model ranking; instead, they independently audit whether AI-prioritized molecules are chemically plausible, experimentally actionable, and consistent with electrolyte-design intuition.
+
+The expert evaluation pool should include ML top-ranked molecules, uncertainty-rich candidates, representatives from different molecular-space clusters and generation strategies, lower-ranked or random controls, and known literature electrolytes for calibration. Experts can score each candidate for electrolyte plausibility, oxidative-stability potential, interphase-forming behavior, solvation or co-solvent role, liquid-state practicality, compatibility with high-voltage cathodes or lithium metal, synthetic or commercial accessibility, safety concerns, novelty, and overall experimental priority.
+
+Agreement between machine and expert judgment can be quantified using rank correlation, top-k overlap, role-label consistency, cluster-level preference, and disagreement analysis. The most informative cases are not only those where both sides agree. ML-high/expert-low candidates reveal missing constraints such as synthesizability, reactive motifs, safety, or formulation-level compatibility. Expert-high/ML-low candidates reveal mechanisms or descriptors that the current proxy model may not capture. This comparison turns expert judgment into auditable decision evidence rather than informal manual inspection.
 
 **Key emphasis**
 
-- Evaluate LLM4OPT by decision improvement, not fluency.
-- Useful metrics include hit rate, Pareto improvement, evidence traceability, and failure-to-rule conversion.
+- Distinguish human-in-the-loop from human-on-the-loop rather than using "human feedback" generically.
+- Treat expert scoring as structured evidence for model validation and workflow improvement.
+- Use disagreement analysis to update rulebook constraints, proxy weights, candidate priorities, and LLM4OPT case records.
+- Keep scoring rubrics, blinded/informed review protocols, and full expert-score tables in Supplementary Information.
+
+### 7.6 Validation of LLM4OPT and expert-guided feedback
+
+LLM4OPT and the expert-guided feedback layer are evaluated by decision quality. Relevant tests include comparison with random selection, heuristic ranking, pure ML ranking, and expert-only prioritization; retrospective validation using held-out literature or computed results; prospective validation through the next DFT/MD or experimental batch; agreement between expert and machine rankings; experimental hit rate and Pareto-front improvement; and traceability of LLM- or expert-derived explanations to retrieved literature evidence.
+
+**Key emphasis**
+
+- Evaluate LLM4OPT and expert feedback by decision improvement, not explanation fluency alone.
+- Useful metrics include hit rate, Pareto improvement, expert-machine agreement, evidence traceability, and failure-to-rule conversion.
 
 ## 8. Discussion and Outlook
 
 ### 8.1 Evidence-linked electrolyte discovery
 
-The workflow organizes electrolyte discovery as an evidence-linked loop. Literature defines the starting space. Molecular representations make that space interpretable. Generation expands it under chemical constraints. DFT and MD add physical descriptors. ML prioritizes candidates. Experiment tests predictions. LLM4OPT maps outcomes back to literature evidence and model assumptions.
+The workflow organizes electrolyte discovery as an evidence-linked loop. Literature defines the starting space. Molecular representations make that space interpretable. Generation expands it under chemical constraints. DFT and MD add physical descriptors. ML prioritizes candidates. Experiment tests predictions. Human-in/on-the-loop evaluation compares model decisions with expert judgment. LLM4OPT maps outcomes back to literature evidence and model assumptions.
 
 **Key emphasis**
 
@@ -489,13 +505,14 @@ This figure connects seed and generated molecules to physics-based descriptors a
 
 ### Figure 6. Experiment-space mapping and mechanistic insights
 
-Shows AI-prioritized candidates selected for wet-lab testing, electrochemical measurements, projection of experimental results onto molecular-space maps, and comparison between experiment and DFT/MD/ML predictions. *For Advanced Materials, focus on experiment-space mapping and mechanistic insights; move LLM4OPT details to Supplementary Information.*
+Shows AI-prioritized candidates selected for wet-lab testing, electrochemical measurements, projection of experimental results onto molecular-space maps, comparison between experiment and DFT/MD/ML predictions, and an expert-machine agreement inset for human-in/on-the-loop evaluation. *For Advanced Materials, focus on experiment-space mapping, mechanistic insights, and concise expert-machine alignment; move detailed LLM4OPT and expert-scoring protocols to Supplementary Information.*
 
 **Figure emphasis**
 
 - Show experiment-to-space mapping clearly.
 - Emphasize mechanistic insights from combining experiment with computation.
-- Keep LLM4OPT details in SI if space is constrained.
+- Show whether AI-selected candidates match expert electrolyte-design judgment.
+- Keep detailed LLM4OPT and expert-evaluation protocols in SI if space is constrained.
 
 ## Supplementary Figure and Table Plan
 
@@ -511,6 +528,7 @@ Shows AI-prioritized candidates selected for wet-lab testing, electrochemical me
 - ML model benchmark comparisons
 - additional experimental controls
 - LLM4OPT case cards and retrieved literature evidence examples
+- human-in/on-the-loop expert scoring workflow, agreement analysis, and representative disagreement cases
 
 ### Supplementary tables
 
@@ -523,6 +541,7 @@ Shows AI-prioritized candidates selected for wet-lab testing, electrochemical me
 - MD descriptor list
 - experimental formulation and measurement conditions
 - LLM4OPT structured output schema
+- expert scoring rubric, blinded/informed review protocol, expert-machine ranking comparison, and disagreement annotations
 
 ## Explicit Contributions
 
@@ -532,7 +551,8 @@ Shows AI-prioritized candidates selected for wet-lab testing, electrochemical me
 4. A molecular-space-guided generation strategy that expands known electrolyte chemistry under explicit chemical constraints.
 5. An integrated DFT/neat-molecule MD and machine-learning screening framework for prioritizing seed and generated molecules.
 6. An experimental-feedback strategy that maps wet-lab results back to molecular-space regions, model predictions, and literature-derived design hypotheses.
-7. A literature-model-experiment feedback layer in which LLM4OPT converts experimental outcomes and retrieved literature evidence into next-round optimization decisions.
+7. A human-in/on-the-loop expert-evaluation strategy that compares AI prioritization with domain judgment and converts model-expert agreement or disagreement into auditable decision evidence.
+8. A literature-model-experiment feedback layer in which LLM4OPT converts experimental outcomes, expert annotations, and retrieved literature evidence into next-round optimization decisions.
 
 ## Closing Message
 
