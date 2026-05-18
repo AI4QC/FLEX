@@ -194,75 +194,11 @@ def main():
     merged_df["dataset_status"] = merged_df.apply(derive_status, axis=1)
     merged_df = reorder_columns(merged_df)
 
-    metadata_columns = [
-        "molecule_id",
-        "name",
-        "SMILES",
-        "smiles_original",
-        "formal_charge",
-        "multiplicity",
-        "dataset_status",
-        "Formula_Original",
-        "Formula_RDKit",
-        "Formula_Match",
-        "Status",
-        "step2_status",
-        "step2_time_s",
-        "opt_level_of_theory",
-        "sp_level_of_theory",
-        "opt_converged",
-        "sp_converged",
-        "imag_freq_count",
-        "optimized_xyz_path",
-        "initial_xyz_file",
-        "opt_log_path",
-        "opt_gjf_path",
-        "sp_log_path",
-        "sp_gjf_path",
-        "multiwfn_log_path",
-    ]
-    property_columns = [
-        "molecule_id",
-        "electronic_energy_opt_hartree",
-        "electronic_energy_opt_eV",
-        "electronic_energy_sp_hartree",
-        "electronic_energy_sp_eV",
-        "HOMO_hartree",
-        "LUMO_hartree",
-        "gap_hartree",
-        "HOMO_eV",
-        "LUMO_eV",
-        "gap_eV",
-        "dipole_moment_debye",
-        "ZPVE_hartree",
-        "U0_hartree",
-        "U298_hartree",
-        "H298_hartree",
-        "G298_hartree",
-        "Cv_cal_mol_K",
-        "esp_max_kcal_mol",
-        "esp_min_kcal_mol",
-        "esp_variance_kcal2_mol2",
-        "volume_ang3",
-    ]
-
-    metadata_df = merged_df[[col for col in metadata_columns if col in merged_df.columns]].copy()
-    properties_df = merged_df[[col for col in property_columns if col in merged_df.columns]].copy()
-
-    full_csv = os.path.join(OUTPUT_DIR, "autodft_database_full.csv")
     clean_csv = os.path.join(OUTPUT_DIR, "autodft_database_clean.csv")
-    metadata_csv = os.path.join(OUTPUT_DIR, "autodft_metadata.csv")
-    properties_csv = os.path.join(OUTPUT_DIR, "autodft_properties.csv")
 
-    merged_df.to_csv(full_csv, index=False)
     merged_df.to_csv(clean_csv, index=False)
-    metadata_df.to_csv(metadata_csv, index=False)
-    properties_df.to_csv(properties_csv, index=False)
 
-    print(f"Saved full dataset to: {full_csv}")
     print(f"Saved clean dataset to: {clean_csv}")
-    print(f"Saved metadata table to: {metadata_csv}")
-    print(f"Saved properties table to: {properties_csv}")
 
 
 if __name__ == "__main__":

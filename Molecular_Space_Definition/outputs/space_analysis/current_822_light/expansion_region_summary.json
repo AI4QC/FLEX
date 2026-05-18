@@ -1,0 +1,16 @@
+{
+  "region_counts": [
+    {
+      "region": "bridge",
+      "count": 336
+    },
+    {
+      "region": "exploratory",
+      "count": 303
+    },
+    {
+      "region": "conservative",
+      "count": 183
+    }
+  ]
+}

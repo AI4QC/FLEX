@@ -211,10 +211,23 @@ Molecular_Space_Definition/models/*
 !Molecular_Space_Definition/models/README.md
 Molecular_Space_Definition/third_party/*
 !Molecular_Space_Definition/third_party/README.md
+Molecular_Space_Definition/outputs/space_analysis/**/*.npy
+Molecular_Space_Definition/outputs/space_analysis_runs/
+Molecular_Space_Definition/outputs/archive/*
+!Molecular_Space_Definition/outputs/archive/README.md
 
 # Molecular_Space_Generation local runtime artifacts
 Molecular_Space_Generation/assets/
-Molecular_Space_Generation/outputs/
+Molecular_Space_Generation/outputs/generation/
+Molecular_Space_Generation/outputs/_archive_*/
+Molecular_Space_Generation/outputs/**/_old_*/
+Molecular_Space_Generation/outputs/**/_noncanonical_*/
+Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/raw/
+Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/filtered/
+Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/pubchem/
+Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/checkpoints/
+Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/llm_logs/
+Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/run_logs/
 
 # Local API credentials
 LLM_RAG_V3/API.txt

@@ -10,17 +10,11 @@ INPUT_CSV = os.path.join(PROJECT_ROOT, "data_out", "dataset_exports", "autodft_d
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "data_out", "analysis_outputs")
 
 
-def is_neutral_organic(row: pd.Series) -> bool:
-    smiles = str(row.get("SMILES", ""))
+def is_ml_ready_complete_label(row: pd.Series) -> bool:
     charge = row.get("formal_charge")
     if pd.isna(charge) or charge != 0:
         return False
-
-    excluded_tokens = [
-        "[Li", "[Na", "[K", "[Mg", "[Al", "[B", "[Si",
-        "[N+]", "[O-]", "[S-]",
-    ]
-    return not any(token in smiles for token in excluded_tokens)
+    return row.get("dataset_status") == "complete_sp_esp"
 
 
 def main():
@@ -32,24 +26,13 @@ def main():
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     df = pd.read_csv(INPUT_CSV)
 
-    complete_df = df[df["dataset_status"] == "complete_sp_esp"].copy()
-    neutral_complete_df = complete_df[complete_df["formal_charge"] == 0].copy()
-    neutral_organic_complete_df = complete_df[complete_df.apply(is_neutral_organic, axis=1)].copy()
+    ml_ready_df = df[df.apply(is_ml_ready_complete_label, axis=1)].copy()
 
-    complete_csv = os.path.join(OUTPUT_DIR, "seed_pool_complete_sp_esp.csv")
-    neutral_csv = os.path.join(OUTPUT_DIR, "seed_pool_neutral_complete.csv")
-    neutral_organic_csv = os.path.join(OUTPUT_DIR, "seed_pool_neutral_organic_complete.csv")
+    output_csv = os.path.join(OUTPUT_DIR, "autodft_ml_complete_sp_esp.csv")
+    ml_ready_df.to_csv(output_csv, index=False)
 
-    complete_df.to_csv(complete_csv, index=False)
-    neutral_complete_df.to_csv(neutral_csv, index=False)
-    neutral_organic_complete_df.to_csv(neutral_organic_csv, index=False)
-
-    print(f"Saved complete seed pool to: {complete_csv}")
-    print(f"Saved neutral seed pool to: {neutral_csv}")
-    print(f"Saved neutral organic seed pool to: {neutral_organic_csv}")
-    print(f"Complete count: {len(complete_df)}")
-    print(f"Neutral count: {len(neutral_complete_df)}")
-    print(f"Neutral organic count: {len(neutral_organic_complete_df)}")
+    print(f"Saved ML-ready complete-label table to: {output_csv}")
+    print(f"ML-ready complete-label count: {len(ml_ready_df)}")
 
 
 if __name__ == "__main__":

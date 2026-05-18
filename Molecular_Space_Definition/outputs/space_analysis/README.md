@@ -1,37 +1,13 @@
-# Space Analysis Outputs
+# Molecular Space Analysis Outputs
 
-This folder is the final cleaned result layout for reading the molecular-space analysis.
+Recommended active versions:
 
 Recommended reading order:
+1. `current_822_light/` - lightweight 822-molecule seed-space review package without `.npy` matrices.
+2. `current_822/` - full local 822-molecule runtime space with ECFP, SMILES Transformer, and pretrained GROVER.
+3. `stage_01_expanded_2822/` to `stage_10_expanded_24327/` - canonical cumulative staged spaces.
+4. `stage_10_expanded_24327/` - final 24,327-molecule space for manuscript-level cluster analysis.
 
-1. `selected_best_methods/`
-   - The main folder for reading results.
-   - Contains the best method from each representation family:
-     `ECFP`, `SMILES Transformer`, and `GROVER`.
-   - Also contains the easiest-to-find score summary under `data/quality_assessment/`.
-2. `ECFP/`
-   - All maintained fingerprint-space results.
-3. `Smiles_LLM/`
-   - All maintained SMILES-sequence-space results.
-4. `GNN/`
-   - All maintained graph-space results.
+Use `current_822` or the latest canonical staged space for downstream generation. The obsolete stage5 pending-recovery space and the incomplete stage7 space are not retained in the cleaned repository snapshot.
 
-Current reading of the methods:
-
-- `ECFP`
-  - Stable structural baseline.
-- `ChemBERTa(cls)`
-  - Coarse but very stable semantic SMILES space.
-- `SMILES Transformer`
-  - Best fine-grained overall chemistry partition after cluster refinement.
-- `GROVER`
-  - Best graph-based partition after cluster refinement.
-- `MHG-GED`
-  - Useful coarse graph comparison with stronger basin structure but lower resolution.
-
-Where the scores are:
-
-- `selected_best_methods/data/quality_assessment/method_quality_summary.csv`
-  - compact method-level score table
-- `selected_best_methods/data/quality_assessment/README.md`
-  - explanation of score meanings
+Large `.npy` feature and similarity matrices are intentionally local-only. The review-facing assets are CSV, JSON, Markdown, and figure files.

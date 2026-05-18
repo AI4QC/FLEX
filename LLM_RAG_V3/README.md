@@ -90,7 +90,7 @@ Run the full extraction:
 python scripts/run_pipeline.py --mode full --doi_csv results/doi/doi_list_seed.csv
 ```
 
-Clean extracted molecule records:
+Validate and synchronize the final cleaned molecule library:
 
 ```bash
 python results/clean_data_result/scripts/data_clean.py
@@ -101,8 +101,8 @@ python results/clean_data_result/scripts/data_clean.py
 - `results/doi/doi_list_seed.csv`: DOI seed list.
 - `results/doi_stats/doi_analysis.png` and `.pdf`: DOI distribution figure.
 - `results/llm_rag_outdata/*.jsonl`: raw LLM extraction outputs.
-- `results/clean_data_result/fluorinated_electrolytes_clean.csv`: cleaned molecule table.
-- `results/clean_data_result/fluorinated_electrolytes_clean.jsonl`: cleaned molecule records.
+- `results/clean_data_result/fluorinated_electrolytes_clean.csv`: final cleaned 822-molecule table.
+- `results/clean_data_result/fluorinated_electrolytes_clean.jsonl`: final cleaned 822-molecule records.
 - `results/clean_data_result/discarded_molecules_log.csv`: rejection log.
 
 ## Notes

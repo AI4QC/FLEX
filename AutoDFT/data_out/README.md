@@ -6,6 +6,12 @@ The current local copy is a curated snapshot for reuse and GitHub sharing. Core 
 
 ## Current Snapshot
 
+The final reusable dataset snapshot is aligned with the final 822-molecule
+LLM_RAG_V3 clean library. The authoritative row counts are defined by
+`dataset_exports/*.csv` and by the derived `analysis_outputs/*.csv` files.
+Intermediate step folders may contain trace tables from the original HPC run and
+are retained only when they help explain the workflow.
+
 | Folder | Current contents in this repository snapshot | Recommendation |
 | --- | --- | --- |
 | `step1_structure_validation/` | `step1_valid_molecules.csv` retained as the validated input table | Keep |
@@ -16,8 +22,26 @@ The current local copy is a curated snapshot for reuse and GitHub sharing. Core 
 | `step4_single_point/inputs/logs/` | retained locally for traceability, not committed by default | Local only |
 | `step5_wavefunction/step5_esp_results.csv` | summarized ESP extraction results | Keep |
 | `step6_parsed_results/` | parsed Gaussian result tables | Keep |
-| `dataset_exports/` | merged database tables | Keep |
-| `analysis_outputs/` | QC summaries and seed-pool exports | Keep |
+| `dataset_exports/` | final merged database table | Keep |
+| `analysis_outputs/` | QC summaries and ML-ready complete-label export | Keep |
+
+## Authoritative Final Tables
+
+- `dataset_exports/autodft_database_clean.csv`: 822 rows, final master table.
+- `analysis_outputs/autodft_ml_complete_sp_esp.csv`: 785 rows, complete `opt+SP+ESP` labels for ML.
+- `analysis_outputs/dataset_summary.csv`: status and charge counts.
+- `analysis_outputs/missingness_summary.csv`: column-level missingness.
+- `analysis_outputs/numeric_property_summary.csv`: descriptive statistics for key DFT/ESP properties.
+
+The final tables include successful rescue calculations from molecules that
+failed in earlier passes. Use `source_selected` and `source_compute_*` columns
+to distinguish base, new, and rescue calculation provenance.
+
+The 785-row ML-ready table and the old 762-row neutral-organic table differed
+only because the old neutral-organic token filter excluded 23 neutral
+silicon-containing fluorinated molecules. Those molecules are chemically
+reasonable electrolyte additive/solvent candidates in the current project
+definition and are retained in the final complete-label ML table.
 
 ## Not Included In This Snapshot
 

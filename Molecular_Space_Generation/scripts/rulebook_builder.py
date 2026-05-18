@@ -59,6 +59,7 @@ def _strategy_rule_section(strategy_key: str, spec: Dict[str, Any], context: Dic
     return {
         "strategy": strategy_key,
         "name": spec["name"],
+        "generation_depth": spec.get("generation_depth"),
         "target_clusters": [int(cluster_id) for cluster_id in spec["target_clusters"]],
         "allowed_edits": list(spec["allowed_edits"]),
         "forbidden_patterns": list(spec["forbidden_patterns"]),

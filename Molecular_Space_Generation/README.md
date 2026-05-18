@@ -11,15 +11,10 @@ This module implements space-guided molecule generation on top of the curated ou
 - Apply RDKit-based post-filtering and space remapping after generation.
 - Select final candidates with a multi-objective decision layer.
 
-## v1 Scope
+## Current Scope
 
-- Three strategies are implemented:
-  - Strategy A: conservative expansion
-  - Strategy B: bridge expansion
-  - Strategy C: frontier exploration
-- The selector provides:
-  - `heuristic` backend
-  - reserved `llm4opt` interface stub
+- Cluster-guided staged generation is implemented with local, boundary, frontier, and open exploration depths.
+- The selector uses a heuristic multi-objective decision layer with coverage, novelty, PubChem validation, and strategy-aware scoring.
 - The module supports:
   - `context`
   - `generate`
@@ -30,9 +25,9 @@ This module implements space-guided molecule generation on top of the curated ou
 ## Inputs
 
 - Default seed dataset:
-  `Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv`
+  `Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv`
 - Default space directory:
-  `Molecular_Space_Definition/outputs/space_analysis/selected_best_methods`
+  `Molecular_Space_Definition/outputs/space_analysis/current_822`
 
 ## Rulebook
 
@@ -80,8 +75,8 @@ Run a local smoke test:
 ```powershell
 python Molecular_Space_Generation/run_generation.py `
   --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv `
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
   --target-unique 100 `
   --generator-backend template `
   --selector-backend heuristic
@@ -94,8 +89,8 @@ Run a small MiniMax-M2.5 LLM pilot:
 ```powershell
 python Molecular_Space_Generation/run_generation.py `
   --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv `
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
   --target-unique 200 `
   --generator-backend llm `
   --selector-backend heuristic `
@@ -110,13 +105,36 @@ python Molecular_Space_Generation/run_generation.py `
 
 For the `llm` backend, PubChem CID validation is enabled by default through `--pubchem-validation auto`. Only candidates with a PubChem CID pass the final rule filter; transient PubChem failures are marked as pending and excluded from final selection until a later rerun can verify them.
 
-Run the 20k research job:
+The completed 10-stage research run is stored under:
+
+```text
+Molecular_Space_Generation/outputs/staged_generation_20k_current822/
+```
+
+Canonical stage selected counts:
+
+| Stage | Selected molecules |
+| --- | ---: |
+| 1 | 2000 |
+| 2 | 3489 |
+| 3 | 2000 |
+| 4 | 2150 |
+| 5 | 2374 |
+| 6 | 2503 |
+| 7 | 2212 |
+| 8 | 2316 |
+| 9 | 2446 |
+| 10 | 2015 |
+
+Final total: 23,505 generated PubChem-validated molecules plus the 822-molecule seed library, giving the 24,327-molecule final space.
+
+Run a new research job only when starting a new experiment:
 
 ```powershell
 python Molecular_Space_Generation/run_generation.py `
   --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv `
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
   --target-unique 20000 `
   --generator-backend llm `
   --selector-backend heuristic `
@@ -153,8 +171,8 @@ Resume a stopped LLM run:
 ```powershell
 python Molecular_Space_Generation/run_generation.py `
   --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv `
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
   --target-unique 20000 `
   --generator-backend llm `
   --selector-backend heuristic `
@@ -186,42 +204,35 @@ python Molecular_Space_Generation/run_generation.py `
 
 ## Outputs
 
-The module writes all generated artifacts under `outputs/`. This directory is ignored in the current PR because the large 20k research generation run is still active.
+The module writes generated artifacts under `outputs/`. The cleaned repository snapshot keeps final selected molecules, reports, manifests, and canonical stage handoff inputs. Raw LLM outputs, filtered intermediates, PubChem caches, checkpoints, and LLM logs are local-only runtime artifacts.
 
-Expected final review outputs after the run is frozen:
+Authoritative final review outputs:
 
-- `outputs/generation/final/candidates_selected_20k.csv`
-- `outputs/generation/reports/selection_summary.md`
-- `outputs/generation/reports/space_coverage_summary.csv`
-- `outputs/generation/reports/run_manifest.json`
+- `outputs/staged_generation_20k_current822/RESULTS_HANDOFF.md`
+- `outputs/staged_generation_20k_current822/staged_auto_run_manifest.json`
+- `outputs/staged_generation_20k_current822/stage_*/final/candidates_selected_20k.csv`
+- `outputs/staged_generation_20k_current822/stage_*/reports/`
+- `outputs/staged_generation_20k_current822/space_inputs/stage_10_expanded_24327.csv`
+- `outputs/staged_generation_20k_current822/space_inputs/stage_10_expanded_24327.jsonl`
 
-Debugging and resumable-run artifacts:
+Local-only debugging and resumable-run artifacts:
 
-- `outputs/generation/raw/candidates_raw.jsonl`
-- `outputs/generation/filtered/candidates_filtered.csv`
-- `outputs/generation/llm_logs/prompts/`
-- `outputs/generation/llm_logs/responses/`
-- `outputs/generation/llm_logs/failures/failed_batches.jsonl`
-- `outputs/generation/checkpoints/llm_success_batches.jsonl`
-- `outputs/generation/pubchem/pubchem_cache.jsonl`
-- `outputs/generation/pubchem/pubchem_pending.jsonl`
+- `raw/`
+- `filtered/`
+- `llm_logs/`
+- `checkpoints/`
+- `pubchem/`
 
-When the active generation run is complete, copy or publish only the frozen final CSV and concise report files needed for review. Keep raw LLM logs, checkpoints, and caches local unless they are explicitly needed for reproducibility.
+Keep raw LLM logs, checkpoints, and caches local unless they are explicitly needed for reproducibility.
 
 ## How To Inspect A Run
 
 - Final selected library:
-  `outputs/generation/final/candidates_selected_20k.csv`
+  `outputs/staged_generation_20k_current822/stage_10_target_2000/final/candidates_selected_20k.csv`
 - Coverage summary:
-  `outputs/generation/reports/space_coverage_summary.csv`
+  `outputs/staged_generation_20k_current822/stage_10_target_2000/reports/space_coverage_summary.csv`
 - Run configuration and counts:
-  `outputs/generation/reports/run_manifest.json`
-- Failed LLM batches:
-  `outputs/generation/llm_logs/failures/failed_batches.jsonl`
-- Saved prompts:
-  `outputs/generation/llm_logs/prompts/`
-- Saved raw responses:
-  `outputs/generation/llm_logs/responses/`
+  `outputs/staged_generation_20k_current822/staged_auto_run_manifest.json`
 
 ## LLM4OPT Position
 

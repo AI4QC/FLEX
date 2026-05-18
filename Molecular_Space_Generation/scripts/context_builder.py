@@ -21,12 +21,30 @@ def _normalize_roles(value: Any) -> List[str]:
 
 def _load_method_assets(space_dir: Path) -> Dict[str, Dict[str, Any]]:
     data_dir = space_dir / "data"
+    method_summary = read_json(data_dir / "method_summary.json")
+    quality_path = data_dir / "quality_assessment" / "method_quality_summary.json"
+    if path_exists(quality_path):
+        quality_summary = read_json(quality_path)
+    else:
+        quality_summary = {
+            "methods": [
+                {
+                    "method": item.get("name", ""),
+                    "display_name": item.get("name", ""),
+                    "status": "primary",
+                    "feature_dim": item.get("feature_dim", 0),
+                    "n_clusters": item.get("n_clusters", 0),
+                    "n_noise": item.get("n_noise", 0),
+                    "notes": item.get("notes", ""),
+                }
+                for item in method_summary.get("methods", [])
+            ],
+            "source": "derived_from_method_summary",
+        }
     return {
         "dataset_summary": read_json(data_dir / "dataset_summary.json"),
-        "method_summary": read_json(data_dir / "method_summary.json"),
-        "quality_summary": read_json(
-            data_dir / "quality_assessment" / "method_quality_summary.json"
-        ),
+        "method_summary": method_summary,
+        "quality_summary": quality_summary,
     }
 def _resolve_method_file(config: GenerationConfig, method_name: str, filename: str) -> Path:
     method_dir = _resolve_method_dir(config, method_name)
@@ -40,29 +58,36 @@ def _resolve_method_file(config: GenerationConfig, method_name: str, filename: s
 
 def _resolve_method_dir(config: GenerationConfig, method_name: str) -> Path:
     selected_data_dir = config.space_dir / "data"
-    fallback_map = {
-        "smiles_transformer": (
-            selected_data_dir / "smiles_transformer_pretrained",
-            config.space_dir.parent / "Smiles_LLM" / "smiles_transformer_pretrained" / "data",
-        ),
-        "gnn": (
-            selected_data_dir / "gnn_grover",
-            config.space_dir.parent / "GNN" / "pretrained_grover_graph" / "data",
-        ),
-        "ecfp": (
-            selected_data_dir / "ecfp",
-            config.space_dir.parent / "ECFP" / "morgan_radius2_2048bits" / "data",
-        ),
-    }
-    preferred, fallback = fallback_map[method_name]
     required = {
         "smiles_transformer": "smiles_transformer_cluster_summary.csv",
         "gnn": "gnn_cluster_summary.csv",
         "ecfp": "ecfp_cluster_summary.csv",
     }[method_name]
-    if path_exists(preferred / required):
-        return preferred
-    return fallback
+    candidate_map = {
+        "smiles_transformer": [
+            selected_data_dir / "st",
+            selected_data_dir / "smiles_transformer_pretrained",
+            config.space_dir.parent / "Smiles_LLM" / "smiles_transformer_pretrained" / "data",
+        ],
+        "gnn": [
+            selected_data_dir / "gnn",
+            selected_data_dir / "gnn_local_mpnn",
+            selected_data_dir / "gnn_grover",
+            config.space_dir.parent / "GNN" / "local_mpnn_graph" / "data",
+            config.space_dir.parent / "GNN" / "pretrained_grover_graph" / "data",
+        ],
+        "ecfp": [
+            selected_data_dir / "ecfp",
+            config.space_dir.parent / "ECFP" / "morgan_radius2_2048bits" / "data",
+        ],
+    }
+    for candidate in candidate_map[method_name]:
+        if path_exists(candidate / required):
+            return candidate
+    raise FileNotFoundError(
+        f"Required method directory not found for {method_name}; expected {required} under one of: "
+        + ", ".join(str(path) for path in candidate_map[method_name])
+    )
 
 
 def build_generation_context(config: GenerationConfig) -> Dict[str, Any]:
@@ -81,9 +106,12 @@ def build_generation_context(config: GenerationConfig) -> Dict[str, Any]:
 
     cluster_sources = {
         "smiles_transformer": _resolve_method_dir(config, "smiles_transformer"),
-        "gnn": _resolve_method_dir(config, "gnn"),
-        "ecfp": _resolve_method_dir(config, "ecfp"),
     }
+    for optional_method in ("ecfp", "gnn"):
+        try:
+            cluster_sources[optional_method] = _resolve_method_dir(config, optional_method)
+        except FileNotFoundError:
+            pass
     cluster_context: Dict[str, List[Dict[str, Any]]] = {}
     representative_index: Dict[str, Dict[str, List[Dict[str, Any]]]] = {}
 

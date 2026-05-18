@@ -93,31 +93,51 @@ The main exported tables are:
 ```text
 AutoDFT/data_out/dataset_exports/
 - autodft_database_clean.csv
-- autodft_database_full.csv
-- autodft_metadata.csv
-- autodft_properties.csv
 ```
 
-The seed-pool and QC outputs are:
+The ML-ready subset and QC outputs are:
 
 ```text
 AutoDFT/data_out/analysis_outputs/
 - dataset_summary.csv
 - missingness_summary.csv
 - numeric_property_summary.csv
-- complete_sp_esp_dataset.csv
-- neutral_complete_dataset.csv
-- seed_pool_complete_sp_esp.csv
-- seed_pool_neutral_complete.csv
-- seed_pool_neutral_organic_complete.csv
+- autodft_ml_complete_sp_esp.csv
 - dataset_analysis_summary.md
 ```
 
 ## Current Result Summary
 
-The current snapshot starts from `718` input molecules. The reusable DFT table contains `631` molecules with complete single-point and ESP results, `4` molecules with single-point results but no ESP, `25` molecules stopped after geometry optimization, and `58` molecules without a valid optimization result.
+The current reusable snapshot is aligned with the final `822`-molecule
+LLM_RAG_V3 clean library and uses the final dataset ID namespace
+`mol_0001` to `mol_0822`.
 
-The missing property rows are therefore not random omissions. They mainly come from upstream calculation interruption or chemistry/SCF failures that prevented the later SP, wavefunction, or ESP parsing stages. The `22` molecules currently lacking property output were affected by an MD-stage interruption and are being rerun.
+The main exported DFT table contains:
+
+- `785` molecules with complete optimization, single-point, and ESP results
+  (`complete_sp_esp`)
+- `7` molecules with single-point results but no ESP (`complete_sp_no_esp`)
+- `15` molecules stopped after geometry optimization (`complete_opt_only`)
+- `15` molecules without a valid optimization result (`no_valid_opt`)
+
+The table includes the successful rescue calculations from previously failed
+molecules. In the current snapshot, `120` rows are marked as `rescue`, including
+`83` complete `opt+SP+ESP` results. Final molecule identity columns are aligned
+to the curated 822-molecule LLM_RAG library, while `source_compute_*` columns
+preserve the calculation provenance.
+
+The authoritative reusable output is
+`data_out/dataset_exports/autodft_database_clean.csv`. The recommended direct
+ML table is `data_out/analysis_outputs/autodft_ml_complete_sp_esp.csv`, which
+contains the 785 molecules with complete optimization, single-point, and ESP
+labels. Intermediate audit and parsed-result tables are kept as workflow trace
+files and should not be interpreted as the final dataset row count.
+
+All 822 molecules in the final LLM_RAG-aligned library have formal charge 0.
+Earlier candidate-export logic removed 23 neutral silicon-containing molecules
+under an overly strict "organic" token filter. That filter is no longer used:
+neutral organosilicon additives/solvent candidates remain part of the complete
+DFT/ESP training subset when their calculations are complete.
 
 ## Notes
 

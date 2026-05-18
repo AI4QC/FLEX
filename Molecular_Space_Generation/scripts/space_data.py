@@ -10,16 +10,19 @@ from .io_utils import path_exists, read_csv
 
 
 def _resolve_smiles_data_dir(config: GenerationConfig) -> Path:
-    preferred = config.space_dir / "data" / "smiles_transformer_pretrained"
+    preferred = config.space_dir / "data" / "st"
+    legacy_preferred = config.space_dir / "data" / "smiles_transformer_pretrained"
     fallback = config.space_dir.parent / "Smiles_LLM" / "smiles_transformer_pretrained" / "data"
     required = "smiles_transformer_projection.csv"
     if path_exists(preferred / required):
         return preferred
+    if path_exists(legacy_preferred / required):
+        return legacy_preferred
     if path_exists(fallback / required):
         return fallback
     raise FileNotFoundError(
         "SMILES Transformer space assets are missing. Expected "
-        f"{preferred / required} or {fallback / required}."
+        f"{preferred / required}, {legacy_preferred / required}, or {fallback / required}."
     )
 
 
@@ -29,6 +32,13 @@ def resolve_smiles_space_file(config: GenerationConfig, filename: str) -> Path:
 
 def load_seed_dataset_with_smiles_clusters(config: GenerationConfig) -> pd.DataFrame:
     seed_df = read_csv(config.seed_csv).copy()
+    if "smiles_transformer_cluster_label" in seed_df.columns:
+        seed_df["smiles_transformer_cluster_label"] = (
+            pd.to_numeric(seed_df["smiles_transformer_cluster_label"], errors="coerce")
+            .fillna(-1)
+            .astype(int)
+        )
+        return seed_df
     projection = read_csv(resolve_smiles_space_file(config, "smiles_transformer_projection.csv")).copy()
     projection = projection.rename(
         columns={

@@ -1,0 +1,42 @@
+python Molecular_Space_Generation\run_generation.py `
+  --stage all `
+  --space-dir "H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Definition\outputs\space_analysis\stage_06_expanded_15338" `
+  --seed-csv "H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Definition\outputs\space_analysis\stage_06_expanded_15338\data\analysis_dataset.csv" `
+  --output-dir "H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Generation\outputs\staged_generation_20k_current822\stage_07_target_2000_frontier_open_v2" `
+  --target-unique 2000 `
+  --generator-backend llm `
+  --llm-provider siliconflow `
+  --model "Pro/zai-org/GLM-5" `
+  --strategy-mode cluster `
+  --adaptive-generation `
+  --adaptive-quota-mode dynamic `
+  --refill-budget-mode stage_target `
+  --refill-min-budget 0 `
+  --refill-budget-multiplier 1 `
+  --adaptive-budget-mode balanced `
+  --llm-workers 6 `
+  --llm-max-tokens 3500 `
+  --llm-timeout-sec 90 `
+  --llm-max-retries 3 `
+  --llm-retry-base-sec 5 `
+  --llm-rate-limit-sec 2 `
+  --max-llm-rounds 50 `
+  --max-candidates-per-prompt 12 `
+  --prompt-seed-batch-size 12 `
+  --llm-raw-dedup `
+  --pubchem-validation on `
+  --pubchem-timeout-sec 15 `
+  --pubchem-max-retries 3 `
+  --pubchem-rate-limit-sec 0.25 `
+  --pubchem-workers 4 `
+  --pubchem-stage-recovery-attempts 2 `
+  --pubchem-circuit-breaker-errors 0 `
+  --pubchem-circuit-breaker-cooldown-sec 300 `
+  --filter-checkpoint-interval 200 `
+  --smiles-transformer-device cpu `
+  --smiles-transformer-batch-size 128 `
+  --filter-mode incremental `
+  --no-filter-retry-pending `
+  --resume `
+  --progress on `
+  --log-level INFO

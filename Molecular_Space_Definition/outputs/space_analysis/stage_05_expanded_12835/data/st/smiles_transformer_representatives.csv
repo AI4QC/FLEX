@@ -1,0 +1,43 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+smiles_transformer,0,1,mol_4819,stage_05_expanded generated 001997,N#Cc1ccc(C(F)(F)F)cc1OC(F)F,nitrile,nitrile,0,0.12601116299629211,0.9561895728111267
+smiles_transformer,0,2,mol_12586,stage_05_expanded generated 002125,N#CCc1ccc(F)c(OC(F)(F)F)c1,nitrile,sulfone,0,0.14245381951332092,0.9539824724197388
+smiles_transformer,0,3,mol_3540,stage_05_expanded generated 000718,COc1ccc(C#N)cc1C(F)(F)F,nitrile,other,0,0.14727549254894257,0.9532840251922607
+smiles_transformer,1,1,mol_2895,stage_05_expanded generated 000073,FCCCOCCF,ether,ether,0,0.1281542330980301,0.9596593976020813
+smiles_transformer,1,2,mol_2934,stage_05_expanded generated 000112,OCCCCF,other,ether,0,0.14380483329296112,0.9575312733650208
+smiles_transformer,1,3,mol_9676,stage_05_expanded generated 001365,FCCCCOCCCCF,ether,ether,0,0.16054216027259827,0.954984188079834
+smiles_transformer,2,1,mol_2475,stage_05_expanded generated 001653,CO[Si](C)(CC(F)(F)C(F)(F)F)OC,other,sulfoxide,0,0.18280918896198273,0.9224550724029541
+smiles_transformer,2,2,mol_1747,stage_05_expanded generated 000925,C[Si](C)(OCC(F)F)OCC(F)F,other,other,0,0.20253023505210876,0.9186554551124573
+smiles_transformer,2,3,mol_9388,stage_05_expanded generated 001077,C[Si](C)(C)OCC(F)(F)CC(F)(F)F,other,other,0,0.20648062229156494,0.9178474545478821
+smiles_transformer,3,1,mol_3787,stage_05_expanded generated 000965,CCOP(=O)(F)OCC(F)(F)C(F)(F)F,phosphate,other,0,0.11178777366876602,0.9549804925918579
+smiles_transformer,3,2,mol_5299,stage_05_expanded generated 002477,COP(=O)(CC(F)(F)F)OCC(F)(F)F,phosphate,phosphate,0,0.1118190810084343,0.9549768567085266
+smiles_transformer,3,3,mol_3001,stage_05_expanded generated 000179,O=P(O)(OCC(F)(F)F)OCC(F)(F)C(F)F,phosphate,phosphate,0,0.125626802444458,0.9533376693725586
+smiles_transformer,4,1,mol_6450,stage_05_expanded generated 000139,FC(F)c1cccc(OC(F)(F)F)c1,ether,other,0,0.12069124728441238,0.9512037038803101
+smiles_transformer,4,2,mol_12722,stage_05_expanded generated 002261,COc1ccc(F)c(C(F)(F)F)c1F,ether,ether,0,0.12069135904312134,0.9512037038803101
+smiles_transformer,4,3,mol_1329,stage_05_expanded generated 000507,FC(F)Oc1ccc(C(F)(F)F)cc1,ether,ether,0,0.12164727598428726,0.9510878920555115
+smiles_transformer,5,1,mol_11562,stage_05_expanded generated 001101,OCC1CC1C(F)(F)F,other,ether,0,0.14974577724933624,0.9405259490013123
+smiles_transformer,5,2,mol_1203,stage_05_expanded generated 000381,FC(F)(F)C1CCOC1,ether,acetal,0,0.15143311023712158,0.94027179479599
+smiles_transformer,5,3,mol_0043,"1,1,1-trifluoro-2,3-epoxypropane",FC(F)(F)C1COC1,ether,co-solvent,1,0.15338806807994843,0.9399738907814026
+smiles_transformer,6,1,mol_0717,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",FCC(F)(F)COC(F)(F)C(F)F,ether,co-solvent,1,0.1250312477350235,0.9460693597793579
+smiles_transformer,6,2,mol_1099,stage_05_expanded generated 000277,CCOC(F)(F)C(F)C(F)F,ether,other,0,0.12557929754257202,0.9460005760192871
+smiles_transformer,6,3,mol_8237,stage_05_expanded generated 001926,COCC(F)(F)CC(F)(F)F,ether,ester,0,0.126080721616745,0.9459375739097595
+smiles_transformer,7,1,mol_10664,stage_05_expanded generated 000203,CS(=O)(=O)Oc1cc(F)ccc1C(F)(F)F,sulfone,sulfone,0,0.11427469551563263,0.968310534954071
+smiles_transformer,7,2,mol_6809,stage_05_expanded generated 000498,CS(=O)(=O)Oc1ccc(F)c(C(F)(F)F)c1,sulfone,other,0,0.12338822335004807,0.9672276973724365
+smiles_transformer,7,3,mol_11048,stage_05_expanded generated 000587,COc1ccc(OS(=O)(=O)C(F)(F)F)c(F)c1,sulfone,sulfone,0,0.12554752826690674,0.9669588208198547
+smiles_transformer,8,1,mol_3384,stage_05_expanded generated 000562,COC(=O)c1ccc(C(F)(F)F)cc1F,ester,nitrile,0,0.10145597159862518,0.9650620222091675
+smiles_transformer,8,2,mol_3756,stage_05_expanded generated 000934,CC(=O)c1ccc(OC(F)(F)F)cc1F,ether,other,0,0.10389529168605804,0.9648115634918213
+smiles_transformer,8,3,mol_3387,stage_05_expanded generated 000565,CC(=O)Oc1ccc(C(F)(F)F)cc1F,ester,ether,0,0.10444878041744232,0.9647539258003235
+smiles_transformer,9,1,mol_3248,stage_05_expanded generated 000426,Fc1cccc(-c2ccc(OC(F)(F)F)cc2)c1,ether,ether,0,0.13275817036628723,0.9509021639823914
+smiles_transformer,9,2,mol_5416,stage_05_expanded generated 002594,Fc1ccc(-c2ccc(OC(F)(F)F)cc2)cn1,ether,other,0,0.14684200286865234,0.9489331841468811
+smiles_transformer,9,3,mol_0863,stage_05_expanded generated 000041,Fc1ccc(-c2ccc(C(F)(F)F)cc2)cc1,other,other,0,0.15031617879867554,0.9484171271324158
+smiles_transformer,10,1,mol_0178,"2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1,ether,solvent,1,0.15062342584133148,0.946880578994751
+smiles_transformer,10,2,mol_1212,stage_05_expanded generated 000390,FC(F)(F)c1ccc(Oc2ccccc2)cc1,ether,nitrile,0,0.15114496648311615,0.9468018412590027
+smiles_transformer,10,3,mol_10952,stage_05_expanded generated 000491,O=Cc1ccc(Oc2ccc(F)c(C(F)(F)F)c2)cc1,ether,ether,0,0.16016273200511932,0.9453980922698975
+smiles_transformer,11,1,mol_1318,stage_05_expanded generated 000496,CC(F)(F)OS(=O)(=O)C(F)(F)F,sulfone,carbonate,0,0.12969045341014862,0.9617159962654114
+smiles_transformer,11,2,mol_8139,stage_05_expanded generated 001828,O=S(=O)(F)C(F)(F)C(F)(F)OC(F)F,sulfone,sulfone,0,0.1298196166753769,0.9616993069648743
+smiles_transformer,11,3,mol_6079,stage_05_expanded generated 003257,O=S(=O)(COC(F)(F)F)C(F)(F)F,sulfone,sulfone,0,0.1300748586654663,0.9616661667823792
+smiles_transformer,12,1,mol_0792,perfluorovaleric acid,O=C(O)C(F)C(F)C(F)C(F)F,other,other,1,0.05934533849358559,0.976567804813385
+smiles_transformer,12,2,mol_0783,pentafluoromethyl propionate,CCC(=O)OC(F)(F)C(F)(F)F,ester,additive,1,0.060461077839136124,0.9765011668205261
+smiles_transformer,12,3,mol_1056,stage_05_expanded generated 000234,COC(=O)CC(F)(F)C(F)(F)F,ester,carbonate,0,0.060999564826488495,0.9764683246612549
+smiles_transformer,13,1,mol_8501,stage_05_expanded generated 000190,CC(=O)OC(F)C(F)C(F)F,ester,ether,0,0.09794645756483078,0.9595790505409241
+smiles_transformer,13,2,mol_7115,stage_05_expanded generated 000804,CC(F)(F)C(=O)OCC(F)F,ester,other,0,0.10120433568954468,0.9592548608779907
+smiles_transformer,13,3,mol_2249,stage_05_expanded generated 001427,CC(F)C(=O)OC(F)(F)F,ester,ester,0,0.1172480508685112,0.9575023055076599

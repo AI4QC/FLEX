@@ -1,0 +1,37 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+ecfp,0,1,mol_0121,"1,4-difluorobenzene",Fc1ccc(F)cc1,other,co-solvent,1,2.2551424503326416,0.19756996631622314
+ecfp,0,2,mol_0734,"1,4-bis(trifluoromethyl)benzene",FC(F)(F)c1ccc(C(F)(F)F)cc1,other,other,1,2.3298938274383545,0.23209454119205475
+ecfp,0,3,mol_0094,"1,2,4,5-tetrafluorobenzene",Fc1cc(F)c(F)cc1F,other,co-solvent;solvent,2,2.5326008796691895,0.16656629741191864
+ecfp,1,1,mol_1079,stage_04_expanded generated 000257,FC1(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,2.2348525524139404,0.11533154547214508
+ecfp,1,2,mol_1084,stage_04_expanded generated 000262,FC1(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,2.2348525524139404,0.11533154547214508
+ecfp,1,3,mol_1089,stage_04_expanded generated 000267,FC1(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,2.2348525524139404,0.11533154547214508
+ecfp,2,1,mol_0622,"tris(2,2,2-trifluoroethyl) phosphate",O=P(OCC(F)(F)F)(OCC(F)(F)F)OCC(F)(F)F,phosphate,additive;co-solvent;diluent;solvent,30,2.283128261566162,0.38658732175827026
+ecfp,2,2,mol_6303,stage_04_expanded generated 003481,O=P(F)(F)C(F)(F)F,other,other,0,2.534005880355835,0.27242323756217957
+ecfp,2,3,mol_4812,stage_04_expanded generated 001990,O=P(O)(O)C(F)(F)F,phosphate,phosphate,0,2.54489803314209,0.28788894414901733
+ecfp,3,1,mol_0760,carbonyl fluoride,O=C(F)F,other,other,1,2.2275049686431885,0.19115284085273743
+ecfp,3,2,mol_2763,stage_04_expanded generated 001941,O=C(F)C(F)(F)F,other,acetal,0,2.3244709968566895,0.24961133301258087
+ecfp,3,3,mol_2042,stage_04_expanded generated 001220,CC(=O)C(F)(F)F,other,other,0,2.3279902935028076,0.26275983452796936
+ecfp,4,1,mol_5498,stage_04_expanded generated 002676,O=S(=O)(F)C(F)(F)F,sulfone,sulfoxide,0,2.0948212146759033,0.30066365003585815
+ecfp,4,2,mol_2794,stage_04_expanded generated 001972,CS(=O)(=O)C(F)(F)F,sulfone,sulfoxide,0,2.165841579437256,0.3051506578922272
+ecfp,4,3,mol_6241,stage_04_expanded generated 003419,O=S(=O)(C(F)(F)F)C(F)(F)F,sulfone,other,0,2.1876862049102783,0.28681886196136475
+ecfp,5,1,mol_0013,(trifluoromethyl)trimethylsilane,C[Si](C)(C)C(F)(F)F,other,additive;co-solvent;solvent,4,2.287646770477295,0.28336700797080994
+ecfp,5,2,mol_3122,stage_04_expanded generated 000300,C[Si](C)(F)F,other,other,0,2.432938814163208,0.20646914839744568
+ecfp,5,3,mol_0599,Trifluoromethylsilyl methanesulfonate,C[Si](F)(F)F,other,co-solvent,1,2.432938814163208,0.20615942776203156
+ecfp,6,1,mol_0476,Octafluorobutane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,solvent,1,1.1482208967208862,0.4026279151439667
+ecfp,6,2,mol_0503,Perfluorohexane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,antisolvent;co-solvent;solvent,7,1.368651032447815,0.399879515171051
+ecfp,6,3,mol_0508,Perfluorooctane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,co-solvent;solvent,2,1.368651032447815,0.399879515171051
+ecfp,7,1,mol_0144,"2,2,2-trifluoroethanol",OCC(F)(F)F,other,additive;co-solvent;other;solvent,9,2.074147939682007,0.3031444549560547
+ecfp,7,2,mol_0416,Hexafluoroisopropyl,FC(F)(F)CC(F)(F)F,other,co-solvent,2,2.0755910873413086,0.2840714454650879
+ecfp,7,3,mol_5449,stage_04_expanded generated 002627,FC(F)(F)CCC(F)(F)F,other,ether,0,2.1184239387512207,0.27289411425590515
+ecfp,8,1,mol_0021,"1,1,1,2,2-Pentafluoroethane",FC(F)C(F)(F)F,other,co-solvent;solvent,3,1.7184226512908936,0.33281201124191284
+ecfp,8,2,mol_4579,stage_04_expanded generated 001757,FC(F)C(F)(F)C(F)(F)C(F)F,other,nitrile,0,1.9303295612335205,0.3225893974304199
+ecfp,8,3,mol_0022,"1,1,1,2,3,3,3-heptafluoropropane",FC(C(F)(F)F)C(F)(F)F,other,co-solvent,1,2.0561835765838623,0.30300548672676086
+ecfp,9,1,mol_0282,Bis(trifluoromethyl) ether,FC(F)(F)OC(F)(F)F,ether,diluent;solvent,3,2.0337538719177246,0.28432679176330566
+ecfp,9,2,mol_2498,stage_04_expanded generated 001676,FC(F)(F)C(F)(F)OC(F)(F)C(F)(F)F,ether,other,0,2.0380373001098633,0.32580986618995667
+ecfp,9,3,mol_0688,"1,1,1,3,3,3-hexafluoro-2,2-bis(trifluoromethoxy)propane",FC(F)(F)OC(F)(F)C(F)(F)OC(F)(F)F,ether,solvent,1,2.151822805404663,0.3080812394618988
+ecfp,10,1,mol_0314,Difluoromethane,FCF,other,co-solvent;solvent,5,1.55267333984375,0.20052215456962585
+ecfp,10,2,mol_0102,"1,2-difluoroethane",FCCF,other,by-product;co-solvent;solvent,6,1.8035296201705933,0.19866764545440674
+ecfp,10,3,mol_0372,Fluoroethane,CCF,other,by-product;co-solvent;other;solvent,4,1.9570485353469849,0.1962534338235855
+ecfp,11,1,mol_0563,Trifluoroethyl ether,FC(F)(F)COCC(F)(F)F,ether,additive;co-solvent;diluent;solvent,86,2.2631466388702393,0.29065582156181335
+ecfp,11,2,mol_0258,"bis(2,2,2-trifluoroethoxy)ethane",FC(F)(F)OCCOC(F)(F)F,ether,solvent,1,2.40852952003479,0.27023211121559143
+ecfp,11,3,mol_2017,stage_04_expanded generated 001195,FC(F)(F)COCCOCC(F)(F)F,ether,ether,0,2.490731716156006,0.29262202978134155
