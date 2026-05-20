@@ -1,0 +1,435 @@
+# Selection Summary
+
+- Raw proposals: 45330
+- Filtered rows: 45330
+- Rule-passing rows: 3489
+- Mapped rows: 3489
+- Final selected rows: 3489
+- Final shortages: {'cl00_local': 0, 'cl00_boundary': 0, 'cl00_frontier': 0, 'cl00_open': 0, 'cl01_local': 0, 'cl01_boundary': 0, 'cl01_frontier': 0, 'cl01_open': 9, 'cl02_local': 0, 'cl02_boundary': 0, 'cl02_frontier': 0, 'cl02_open': 0, 'cl03_local': 5, 'cl03_boundary': 0, 'cl03_frontier': 47, 'cl03_open': 12, 'cl04_local': 13, 'cl04_boundary': 0, 'cl04_frontier': 0, 'cl04_open': 0, 'cl05_local': 0, 'cl05_boundary': 0, 'cl05_frontier': 0, 'cl05_open': 0, 'cl06_local': 0, 'cl06_boundary': 9, 'cl06_frontier': 3, 'cl06_open': 0, 'cl07_local': 21, 'cl07_boundary': 21, 'cl07_frontier': 12, 'cl07_open': 14, 'cl08_local': 0, 'cl08_boundary': 0, 'cl08_frontier': 0, 'cl08_open': 0, 'cl09_local': 5, 'cl09_boundary': 0, 'cl09_frontier': 0, 'cl09_open': 0, 'cl10_local': 0, 'cl10_boundary': 0, 'cl10_frontier': 0, 'cl10_open': 0, 'cl11_local': 50, 'cl11_boundary': 50, 'cl11_frontier': 51, 'cl11_open': 31}
+
+## Strategy Counts
+- cl00_boundary: 644
+- cl00_frontier: 451
+- cl00_local: 373
+- cl00_open: 323
+- cl01_boundary: 41
+- cl01_frontier: 34
+- cl01_local: 28
+- cl01_open: 13
+- cl02_boundary: 48
+- cl02_frontier: 36
+- cl02_local: 26
+- cl02_open: 50
+- cl03_boundary: 84
+- cl03_frontier: 35
+- cl03_local: 57
+- cl03_open: 47
+- cl04_boundary: 42
+- cl04_frontier: 38
+- cl04_local: 12
+- cl04_open: 43
+- cl05_boundary: 45
+- cl05_frontier: 135
+- cl05_local: 29
+- cl05_open: 45
+- cl06_boundary: 51
+- cl06_frontier: 59
+- cl06_local: 68
+- cl06_open: 52
+- cl07_boundary: 22
+- cl07_frontier: 33
+- cl07_local: 13
+- cl07_open: 18
+- cl08_boundary: 42
+- cl08_frontier: 30
+- cl08_local: 27
+- cl08_open: 24
+- cl09_boundary: 38
+- cl09_frontier: 35
+- cl09_local: 14
+- cl09_open: 25
+- cl10_boundary: 49
+- cl10_frontier: 50
+- cl10_local: 18
+- cl10_open: 32
+- cl11_boundary: 32
+- cl11_frontier: 34
+- cl11_local: 14
+- cl11_open: 30
+
+## Coverage By Strategy
+- cl00_boundary: strict_hits=636, mean_soft_coverage=0.989, mean_target_rank=1.036
+- cl00_frontier: strict_hits=423, mean_soft_coverage=0.970, mean_target_rank=1.319
+- cl00_local: strict_hits=371, mean_soft_coverage=0.992, mean_target_rank=1.005
+- cl00_open: strict_hits=310, mean_soft_coverage=0.979, mean_target_rank=1.189
+- cl01_boundary: strict_hits=38, mean_soft_coverage=0.974, mean_target_rank=1.317
+- cl01_frontier: strict_hits=30, mean_soft_coverage=0.964, mean_target_rank=1.471
+- cl01_local: strict_hits=25, mean_soft_coverage=0.975, mean_target_rank=1.286
+- cl01_open: strict_hits=11, mean_soft_coverage=0.943, mean_target_rank=1.769
+- cl02_boundary: strict_hits=42, mean_soft_coverage=0.920, mean_target_rank=2.125
+- cl02_frontier: strict_hits=27, mean_soft_coverage=0.870, mean_target_rank=2.889
+- cl02_local: strict_hits=23, mean_soft_coverage=0.978, mean_target_rank=1.192
+- cl02_open: strict_hits=30, mean_soft_coverage=0.789, mean_target_rank=4.100
+- cl03_boundary: strict_hits=3, mean_soft_coverage=0.871, mean_target_rank=2.905
+- cl03_frontier: strict_hits=2, mean_soft_coverage=0.872, mean_target_rank=2.886
+- cl03_local: strict_hits=1, mean_soft_coverage=0.867, mean_target_rank=2.965
+- cl03_open: strict_hits=0, mean_soft_coverage=0.860, mean_target_rank=3.085
+- cl04_boundary: strict_hits=33, mean_soft_coverage=0.978, mean_target_rank=1.286
+- cl04_frontier: strict_hits=31, mean_soft_coverage=0.979, mean_target_rank=1.263
+- cl04_local: strict_hits=9, mean_soft_coverage=0.980, mean_target_rank=1.250
+- cl04_open: strict_hits=32, mean_soft_coverage=0.974, mean_target_rank=1.349
+- cl05_boundary: strict_hits=37, mean_soft_coverage=0.966, mean_target_rank=1.422
+- cl05_frontier: strict_hits=52, mean_soft_coverage=0.808, mean_target_rank=3.822
+- cl05_local: strict_hits=21, mean_soft_coverage=0.935, mean_target_rank=1.897
+- cl05_open: strict_hits=20, mean_soft_coverage=0.826, mean_target_rank=3.556
+- cl06_boundary: strict_hits=42, mean_soft_coverage=0.972, mean_target_rank=1.333
+- cl06_frontier: strict_hits=30, mean_soft_coverage=0.919, mean_target_rank=2.119
+- cl06_local: strict_hits=48, mean_soft_coverage=0.962, mean_target_rank=1.485
+- cl06_open: strict_hits=35, mean_soft_coverage=0.928, mean_target_rank=2.000
+- cl07_boundary: strict_hits=19, mean_soft_coverage=0.977, mean_target_rank=1.318
+- cl07_frontier: strict_hits=32, mean_soft_coverage=0.996, mean_target_rank=1.030
+- cl07_local: strict_hits=9, mean_soft_coverage=0.962, mean_target_rank=1.538
+- cl07_open: strict_hits=17, mean_soft_coverage=0.987, mean_target_rank=1.167
+- cl08_boundary: strict_hits=34, mean_soft_coverage=0.979, mean_target_rank=1.262
+- cl08_frontier: strict_hits=30, mean_soft_coverage=0.996, mean_target_rank=1.000
+- cl08_local: strict_hits=27, mean_soft_coverage=0.996, mean_target_rank=1.000
+- cl08_open: strict_hits=18, mean_soft_coverage=0.974, mean_target_rank=1.333
+- cl09_boundary: strict_hits=17, mean_soft_coverage=0.914, mean_target_rank=2.237
+- cl09_frontier: strict_hits=16, mean_soft_coverage=0.916, mean_target_rank=2.200
+- cl09_local: strict_hits=5, mean_soft_coverage=0.916, mean_target_rank=2.214
+- cl09_open: strict_hits=8, mean_soft_coverage=0.917, mean_target_rank=2.200
+- cl10_boundary: strict_hits=22, mean_soft_coverage=0.913, mean_target_rank=2.265
+- cl10_frontier: strict_hits=6, mean_soft_coverage=0.886, mean_target_rank=2.680
+- cl10_local: strict_hits=6, mean_soft_coverage=0.909, mean_target_rank=2.333
+- cl10_open: strict_hits=6, mean_soft_coverage=0.864, mean_target_rank=3.031
+- cl11_boundary: strict_hits=0, mean_soft_coverage=0.832, mean_target_rank=3.531
+- cl11_frontier: strict_hits=0, mean_soft_coverage=0.827, mean_target_rank=3.588
+- cl11_local: strict_hits=0, mean_soft_coverage=0.843, mean_target_rank=3.357
+- cl11_open: strict_hits=0, mean_soft_coverage=0.828, mean_target_rank=3.600
+
+## Target vs Mapped Matrix
+- cl00_boundary target=0 mapped=0.0 count=636
+- cl00_boundary target=0 mapped=4.0 count=2
+- cl00_boundary target=0 mapped=5.0 count=2
+- cl00_boundary target=0 mapped=7.0 count=2
+- cl00_boundary target=0 mapped=8.0 count=2
+- cl00_frontier target=0 mapped=0.0 count=423
+- cl00_frontier target=0 mapped=4.0 count=10
+- cl00_frontier target=0 mapped=7.0 count=6
+- cl00_frontier target=0 mapped=8.0 count=6
+- cl00_frontier target=0 mapped=1.0 count=3
+- cl00_frontier target=0 mapped=2.0 count=1
+- cl00_frontier target=0 mapped=5.0 count=1
+- cl00_frontier target=0 mapped=10.0 count=1
+- cl00_local target=0 mapped=0.0 count=371
+- cl00_local target=0 mapped=5.0 count=1
+- cl00_local target=0 mapped=8.0 count=1
+- cl00_open target=0 mapped=0.0 count=310
+- cl00_open target=0 mapped=8.0 count=7
+- cl00_open target=0 mapped=4.0 count=3
+- cl00_open target=0 mapped=6.0 count=2
+- cl00_open target=0 mapped=7.0 count=1
+- cl01_boundary target=1 mapped=1.0 count=38
+- cl01_boundary target=1 mapped=2.0 count=2
+- cl01_boundary target=1 mapped=10.0 count=1
+- cl01_frontier target=1 mapped=1.0 count=30
+- cl01_frontier target=1 mapped=4.0 count=1
+- cl01_frontier target=1 mapped=6.0 count=1
+- cl01_frontier target=1 mapped=7.0 count=1
+- cl01_frontier target=1 mapped=8.0 count=1
+- cl01_local target=1 mapped=1.0 count=25
+- cl01_local target=1 mapped=2.0 count=1
+- cl01_local target=1 mapped=8.0 count=1
+- cl01_local target=1 mapped=9.0 count=1
+- cl01_open target=1 mapped=1.0 count=11
+- cl01_open target=1 mapped=0.0 count=1
+- cl01_open target=1 mapped=7.0 count=1
+- cl02_boundary target=2 mapped=2.0 count=42
+- cl02_boundary target=2 mapped=4.0 count=3
+- cl02_boundary target=2 mapped=7.0 count=3
+- cl02_frontier target=2 mapped=2.0 count=27
+- cl02_frontier target=2 mapped=0.0 count=2
+- cl02_frontier target=2 mapped=4.0 count=2
+- cl02_frontier target=2 mapped=8.0 count=2
+- cl02_frontier target=2 mapped=1.0 count=1
+- cl02_frontier target=2 mapped=3.0 count=1
+- cl02_frontier target=2 mapped=7.0 count=1
+- cl02_local target=2 mapped=2.0 count=23
+- cl02_local target=2 mapped=0.0 count=1
+- cl02_local target=2 mapped=8.0 count=1
+- cl02_local target=2 mapped=9.0 count=1
+- cl02_open target=2 mapped=2.0 count=30
+- cl02_open target=2 mapped=0.0 count=6
+- cl02_open target=2 mapped=4.0 count=6
+- cl02_open target=2 mapped=8.0 count=3
+- cl02_open target=2 mapped=7.0 count=2
+- cl02_open target=2 mapped=1.0 count=1
+- cl02_open target=2 mapped=6.0 count=1
+- cl02_open target=2 mapped=10.0 count=1
+- cl03_boundary target=3 mapped=4.0 count=60
+- cl03_boundary target=3 mapped=7.0 count=21
+- cl03_boundary target=3 mapped=3.0 count=3
+- cl03_frontier target=3 mapped=4.0 count=21
+- cl03_frontier target=3 mapped=7.0 count=11
+- cl03_frontier target=3 mapped=3.0 count=2
+- cl03_frontier target=3 mapped=1.0 count=1
+- cl03_local target=3 mapped=4.0 count=43
+- cl03_local target=3 mapped=7.0 count=13
+- cl03_local target=3 mapped=3.0 count=1
+- cl03_open target=3 mapped=4.0 count=30
+- cl03_open target=3 mapped=7.0 count=15
+- cl03_open target=3 mapped=1.0 count=1
+- cl03_open target=3 mapped=6.0 count=1
+- cl04_boundary target=4 mapped=4.0 count=33
+- cl04_boundary target=4 mapped=7.0 count=9
+- cl04_frontier target=4 mapped=4.0 count=31
+- cl04_frontier target=4 mapped=7.0 count=4
+- cl04_frontier target=4 mapped=1.0 count=1
+- cl04_frontier target=4 mapped=3.0 count=1
+- cl04_frontier target=4 mapped=8.0 count=1
+- cl04_local target=4 mapped=4.0 count=9
+- cl04_local target=4 mapped=7.0 count=3
+- cl04_open target=4 mapped=4.0 count=32
+- cl04_open target=4 mapped=7.0 count=11
+- cl05_boundary target=5 mapped=5.0 count=37
+- cl05_boundary target=5 mapped=10.0 count=5
+- cl05_boundary target=5 mapped=4.0 count=2
+- cl05_boundary target=5 mapped=8.0 count=1
+- cl05_frontier target=5 mapped=5.0 count=52
+- cl05_frontier target=5 mapped=4.0 count=37
+- cl05_frontier target=5 mapped=8.0 count=22
+- cl05_frontier target=5 mapped=10.0 count=18
+- cl05_frontier target=5 mapped=6.0 count=5
+- cl05_frontier target=5 mapped=2.0 count=1
+- cl05_local target=5 mapped=5.0 count=21
+- cl05_local target=5 mapped=10.0 count=7
+- cl05_local target=5 mapped=8.0 count=1
+- cl05_open target=5 mapped=5.0 count=20
+- cl05_open target=5 mapped=10.0 count=12
+- cl05_open target=5 mapped=4.0 count=7
+- cl05_open target=5 mapped=8.0 count=6
+- cl06_boundary target=6 mapped=6.0 count=42
+- cl06_boundary target=6 mapped=8.0 count=6
+- cl06_boundary target=6 mapped=0.0 count=1
+- cl06_boundary target=6 mapped=3.0 count=1
+- cl06_boundary target=6 mapped=5.0 count=1
+- cl06_frontier target=6 mapped=6.0 count=30
+- cl06_frontier target=6 mapped=8.0 count=14
+- cl06_frontier target=6 mapped=0.0 count=4
+- cl06_frontier target=6 mapped=5.0 count=4
+- cl06_frontier target=6 mapped=3.0 count=3
+- cl06_frontier target=6 mapped=7.0 count=2
+- cl06_frontier target=6 mapped=2.0 count=1
+- cl06_frontier target=6 mapped=4.0 count=1
+- cl06_local target=6 mapped=6.0 count=48
+- cl06_local target=6 mapped=8.0 count=8
+- cl06_local target=6 mapped=5.0 count=4
+- cl06_local target=6 mapped=3.0 count=3
+- cl06_local target=6 mapped=4.0 count=2
+- cl06_local target=6 mapped=7.0 count=2
+- cl06_local target=6 mapped=11.0 count=1
+- cl06_open target=6 mapped=6.0 count=35
+- cl06_open target=6 mapped=5.0 count=4
+- cl06_open target=6 mapped=8.0 count=4
+- cl06_open target=6 mapped=3.0 count=3
+- cl06_open target=6 mapped=4.0 count=2
+- cl06_open target=6 mapped=0.0 count=1
+- cl06_open target=6 mapped=2.0 count=1
+- cl06_open target=6 mapped=7.0 count=1
+- cl06_open target=6 mapped=11.0 count=1
+- cl07_boundary target=7 mapped=7.0 count=19
+- cl07_boundary target=7 mapped=10.0 count=2
+- cl07_boundary target=7 mapped=4.0 count=1
+- cl07_frontier target=7 mapped=7.0 count=32
+- cl07_frontier target=7 mapped=8.0 count=1
+- cl07_local target=7 mapped=7.0 count=9
+- cl07_local target=7 mapped=10.0 count=2
+- cl07_local target=7 mapped=4.0 count=1
+- cl07_local target=7 mapped=9.0 count=1
+- cl07_open target=7 mapped=7.0 count=17
+- cl07_open target=7 mapped=10.0 count=1
+- cl08_boundary target=8 mapped=8.0 count=34
+- cl08_boundary target=8 mapped=7.0 count=4
+- cl08_boundary target=8 mapped=9.0 count=3
+- cl08_boundary target=8 mapped=4.0 count=1
+- cl08_frontier target=8 mapped=8.0 count=30
+- cl08_local target=8 mapped=8.0 count=27
+- cl08_open target=8 mapped=8.0 count=18
+- cl08_open target=8 mapped=7.0 count=5
+- cl08_open target=8 mapped=4.0 count=1
+- cl09_boundary target=9 mapped=9.0 count=17
+- cl09_boundary target=9 mapped=7.0 count=10
+- cl09_boundary target=9 mapped=8.0 count=10
+- cl09_boundary target=9 mapped=1.0 count=1
+- cl09_frontier target=9 mapped=9.0 count=16
+- cl09_frontier target=9 mapped=8.0 count=12
+- cl09_frontier target=9 mapped=7.0 count=7
+- cl09_local target=9 mapped=8.0 count=7
+- cl09_local target=9 mapped=9.0 count=5
+- cl09_local target=9 mapped=7.0 count=2
+- cl09_open target=9 mapped=7.0 count=12
+- cl09_open target=9 mapped=9.0 count=8
+- cl09_open target=9 mapped=8.0 count=5
+- cl10_boundary target=10 mapped=10.0 count=22
+- cl10_boundary target=10 mapped=4.0 count=16
+- cl10_boundary target=10 mapped=7.0 count=11
+- cl10_frontier target=10 mapped=4.0 count=20
+- cl10_frontier target=10 mapped=7.0 count=10
+- cl10_frontier target=10 mapped=6.0 count=9
+- cl10_frontier target=10 mapped=10.0 count=6
+- cl10_frontier target=10 mapped=5.0 count=5
+- cl10_local target=10 mapped=4.0 count=10
+- cl10_local target=10 mapped=10.0 count=6
+- cl10_local target=10 mapped=7.0 count=2
+- cl10_open target=10 mapped=4.0 count=14
+- cl10_open target=10 mapped=7.0 count=10
+- cl10_open target=10 mapped=10.0 count=6
+- cl10_open target=10 mapped=5.0 count=2
+- cl11_boundary target=11 mapped=7.0 count=29
+- cl11_boundary target=11 mapped=4.0 count=1
+- cl11_boundary target=11 mapped=6.0 count=1
+- cl11_boundary target=11 mapped=8.0 count=1
+- cl11_frontier target=11 mapped=7.0 count=23
+- cl11_frontier target=11 mapped=6.0 count=4
+- cl11_frontier target=11 mapped=8.0 count=4
+- cl11_frontier target=11 mapped=1.0 count=1
+- cl11_frontier target=11 mapped=4.0 count=1
+- cl11_frontier target=11 mapped=10.0 count=1
+- cl11_local target=11 mapped=7.0 count=11
+- cl11_local target=11 mapped=9.0 count=2
+- cl11_local target=11 mapped=8.0 count=1
+- cl11_open target=11 mapped=7.0 count=29
+- cl11_open target=11 mapped=4.0 count=1
+
+## Frontier/Open Exploration
+- frontier strategy=cl00_frontier target=0 mapped=0.0 count=423 mean_rank=1.00 mean_nearest_seed_similarity=0.985
+- frontier strategy=cl05_frontier target=5 mapped=5.0 count=52 mean_rank=1.00 mean_nearest_seed_similarity=0.979
+- frontier strategy=cl05_frontier target=5 mapped=4.0 count=37 mean_rank=5.54 mean_nearest_seed_similarity=0.986
+- frontier strategy=cl07_frontier target=7 mapped=7.0 count=32 mean_rank=1.00 mean_nearest_seed_similarity=0.997
+- frontier strategy=cl04_frontier target=4 mapped=4.0 count=31 mean_rank=1.00 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl01_frontier target=1 mapped=1.0 count=30 mean_rank=1.00 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl06_frontier target=6 mapped=6.0 count=30 mean_rank=1.00 mean_nearest_seed_similarity=0.989
+- frontier strategy=cl08_frontier target=8 mapped=8.0 count=30 mean_rank=1.00 mean_nearest_seed_similarity=0.995
+- frontier strategy=cl02_frontier target=2 mapped=2.0 count=27 mean_rank=1.00 mean_nearest_seed_similarity=0.989
+- frontier strategy=cl11_frontier target=11 mapped=7.0 count=23 mean_rank=3.09 mean_nearest_seed_similarity=0.997
+- frontier strategy=cl05_frontier target=5 mapped=8.0 count=22 mean_rank=7.32 mean_nearest_seed_similarity=0.980
+- frontier strategy=cl03_frontier target=3 mapped=4.0 count=21 mean_rank=2.71 mean_nearest_seed_similarity=0.994
+- frontier strategy=cl10_frontier target=10 mapped=4.0 count=20 mean_rank=2.90 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl05_frontier target=5 mapped=10.0 count=18 mean_rank=3.89 mean_nearest_seed_similarity=0.984
+- frontier strategy=cl09_frontier target=9 mapped=9.0 count=16 mean_rank=1.00 mean_nearest_seed_similarity=0.994
+- frontier strategy=cl06_frontier target=6 mapped=8.0 count=14 mean_rank=3.57 mean_nearest_seed_similarity=0.988
+- frontier strategy=cl09_frontier target=9 mapped=8.0 count=12 mean_rank=2.92 mean_nearest_seed_similarity=0.996
+- frontier strategy=cl03_frontier target=3 mapped=7.0 count=11 mean_rank=3.55 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl00_frontier target=0 mapped=4.0 count=10 mean_rank=7.60 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl10_frontier target=10 mapped=7.0 count=10 mean_rank=4.20 mean_nearest_seed_similarity=0.999
+- frontier strategy=cl10_frontier target=10 mapped=6.0 count=9 mean_rank=2.00 mean_nearest_seed_similarity=0.987
+- frontier strategy=cl09_frontier target=9 mapped=7.0 count=7 mean_rank=3.71 mean_nearest_seed_similarity=0.994
+- frontier strategy=cl00_frontier target=0 mapped=7.0 count=6 mean_rank=7.83 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl00_frontier target=0 mapped=8.0 count=6 mean_rank=4.17 mean_nearest_seed_similarity=0.992
+- frontier strategy=cl10_frontier target=10 mapped=10.0 count=6 mean_rank=1.00 mean_nearest_seed_similarity=0.996
+- frontier strategy=cl05_frontier target=5 mapped=6.0 count=5 mean_rank=3.20 mean_nearest_seed_similarity=0.959
+- frontier strategy=cl10_frontier target=10 mapped=5.0 count=5 mean_rank=2.00 mean_nearest_seed_similarity=0.995
+- frontier strategy=cl04_frontier target=4 mapped=7.0 count=4 mean_rank=2.25 mean_nearest_seed_similarity=0.999
+- frontier strategy=cl06_frontier target=6 mapped=0.0 count=4 mean_rank=4.25 mean_nearest_seed_similarity=0.975
+- frontier strategy=cl06_frontier target=6 mapped=5.0 count=4 mean_rank=2.50 mean_nearest_seed_similarity=0.981
+- frontier strategy=cl11_frontier target=11 mapped=6.0 count=4 mean_rank=4.50 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl11_frontier target=11 mapped=8.0 count=4 mean_rank=3.50 mean_nearest_seed_similarity=0.993
+- frontier strategy=cl00_frontier target=0 mapped=1.0 count=3 mean_rank=4.67 mean_nearest_seed_similarity=0.979
+- frontier strategy=cl06_frontier target=6 mapped=3.0 count=3 mean_rank=2.33 mean_nearest_seed_similarity=0.988
+- frontier strategy=cl02_frontier target=2 mapped=0.0 count=2 mean_rank=7.00 mean_nearest_seed_similarity=0.975
+- frontier strategy=cl02_frontier target=2 mapped=4.0 count=2 mean_rank=10.00 mean_nearest_seed_similarity=0.994
+- frontier strategy=cl02_frontier target=2 mapped=8.0 count=2 mean_rank=7.50 mean_nearest_seed_similarity=0.978
+- frontier strategy=cl03_frontier target=3 mapped=3.0 count=2 mean_rank=1.00 mean_nearest_seed_similarity=0.997
+- frontier strategy=cl06_frontier target=6 mapped=7.0 count=2 mean_rank=2.50 mean_nearest_seed_similarity=0.996
+- frontier strategy=cl00_frontier target=0 mapped=2.0 count=1 mean_rank=2.00 mean_nearest_seed_similarity=0.985
+- frontier strategy=cl00_frontier target=0 mapped=5.0 count=1 mean_rank=2.00 mean_nearest_seed_similarity=0.997
+- frontier strategy=cl00_frontier target=0 mapped=10.0 count=1 mean_rank=6.00 mean_nearest_seed_similarity=0.984
+- frontier strategy=cl01_frontier target=1 mapped=4.0 count=1 mean_rank=2.00 mean_nearest_seed_similarity=0.988
+- frontier strategy=cl01_frontier target=1 mapped=6.0 count=1 mean_rank=5.00 mean_nearest_seed_similarity=0.962
+- frontier strategy=cl01_frontier target=1 mapped=7.0 count=1 mean_rank=6.00 mean_nearest_seed_similarity=0.989
+- frontier strategy=cl01_frontier target=1 mapped=8.0 count=1 mean_rank=7.00 mean_nearest_seed_similarity=0.991
+- frontier strategy=cl02_frontier target=2 mapped=1.0 count=1 mean_rank=11.00 mean_nearest_seed_similarity=0.982
+- frontier strategy=cl02_frontier target=2 mapped=3.0 count=1 mean_rank=6.00 mean_nearest_seed_similarity=0.988
+- frontier strategy=cl02_frontier target=2 mapped=7.0 count=1 mean_rank=11.00 mean_nearest_seed_similarity=0.998
+- frontier strategy=cl03_frontier target=3 mapped=1.0 count=1 mean_rank=3.00 mean_nearest_seed_similarity=0.982
+- frontier strategy=cl04_frontier target=4 mapped=1.0 count=1 mean_rank=2.00 mean_nearest_seed_similarity=0.992
+- frontier strategy=cl04_frontier target=4 mapped=3.0 count=1 mean_rank=2.00 mean_nearest_seed_similarity=0.992
+- frontier strategy=cl04_frontier target=4 mapped=8.0 count=1 mean_rank=4.00 mean_nearest_seed_similarity=1.000
+- frontier strategy=cl05_frontier target=5 mapped=2.0 count=1 mean_rank=12.00 mean_nearest_seed_similarity=0.978
+- frontier strategy=cl06_frontier target=6 mapped=2.0 count=1 mean_rank=3.00 mean_nearest_seed_similarity=0.931
+- frontier strategy=cl06_frontier target=6 mapped=4.0 count=1 mean_rank=3.00 mean_nearest_seed_similarity=0.991
+- frontier strategy=cl07_frontier target=7 mapped=8.0 count=1 mean_rank=2.00 mean_nearest_seed_similarity=0.989
+- frontier strategy=cl11_frontier target=11 mapped=1.0 count=1 mean_rank=6.00 mean_nearest_seed_similarity=0.986
+- frontier strategy=cl11_frontier target=11 mapped=4.0 count=1 mean_rank=6.00 mean_nearest_seed_similarity=0.999
+- frontier strategy=cl11_frontier target=11 mapped=10.0 count=1 mean_rank=7.00 mean_nearest_seed_similarity=0.991
+- open strategy=cl00_open target=0 mapped=0.0 count=310 mean_rank=1.00 mean_nearest_seed_similarity=0.984
+- open strategy=cl06_open target=6 mapped=6.0 count=35 mean_rank=1.00 mean_nearest_seed_similarity=0.990
+- open strategy=cl04_open target=4 mapped=4.0 count=32 mean_rank=1.00 mean_nearest_seed_similarity=0.994
+- open strategy=cl02_open target=2 mapped=2.0 count=30 mean_rank=1.00 mean_nearest_seed_similarity=0.979
+- open strategy=cl03_open target=3 mapped=4.0 count=30 mean_rank=2.80 mean_nearest_seed_similarity=0.994
+- open strategy=cl11_open target=11 mapped=7.0 count=29 mean_rank=3.55 mean_nearest_seed_similarity=0.999
+- open strategy=cl05_open target=5 mapped=5.0 count=20 mean_rank=1.00 mean_nearest_seed_similarity=0.987
+- open strategy=cl08_open target=8 mapped=8.0 count=18 mean_rank=1.00 mean_nearest_seed_similarity=0.995
+- open strategy=cl07_open target=7 mapped=7.0 count=17 mean_rank=1.00 mean_nearest_seed_similarity=0.999
+- open strategy=cl03_open target=3 mapped=7.0 count=15 mean_rank=3.67 mean_nearest_seed_similarity=0.995
+- open strategy=cl10_open target=10 mapped=4.0 count=14 mean_rank=2.57 mean_nearest_seed_similarity=0.995
+- open strategy=cl05_open target=5 mapped=10.0 count=12 mean_rank=3.75 mean_nearest_seed_similarity=0.992
+- open strategy=cl09_open target=9 mapped=7.0 count=12 mean_rank=2.92 mean_nearest_seed_similarity=0.995
+- open strategy=cl01_open target=1 mapped=1.0 count=11 mean_rank=1.00 mean_nearest_seed_similarity=0.993
+- open strategy=cl04_open target=4 mapped=7.0 count=11 mean_rank=2.36 mean_nearest_seed_similarity=0.995
+- open strategy=cl10_open target=10 mapped=7.0 count=10 mean_rank=5.10 mean_nearest_seed_similarity=0.996
+- open strategy=cl09_open target=9 mapped=9.0 count=8 mean_rank=1.00 mean_nearest_seed_similarity=0.994
+- open strategy=cl00_open target=0 mapped=8.0 count=7 mean_rank=3.43 mean_nearest_seed_similarity=0.992
+- open strategy=cl05_open target=5 mapped=4.0 count=7 mean_rank=6.00 mean_nearest_seed_similarity=0.988
+- open strategy=cl02_open target=2 mapped=0.0 count=6 mean_rank=7.00 mean_nearest_seed_similarity=0.972
+- open strategy=cl02_open target=2 mapped=4.0 count=6 mean_rank=9.83 mean_nearest_seed_similarity=0.993
+- open strategy=cl05_open target=5 mapped=8.0 count=6 mean_rank=8.83 mean_nearest_seed_similarity=0.983
+- open strategy=cl10_open target=10 mapped=10.0 count=6 mean_rank=1.00 mean_nearest_seed_similarity=0.996
+- open strategy=cl08_open target=8 mapped=7.0 count=5 mean_rank=2.20 mean_nearest_seed_similarity=0.996
+- open strategy=cl09_open target=9 mapped=8.0 count=5 mean_rank=2.40 mean_nearest_seed_similarity=0.996
+- open strategy=cl06_open target=6 mapped=5.0 count=4 mean_rank=3.00 mean_nearest_seed_similarity=0.973
+- open strategy=cl06_open target=6 mapped=8.0 count=4 mean_rank=3.50 mean_nearest_seed_similarity=0.989
+- open strategy=cl00_open target=0 mapped=4.0 count=3 mean_rank=9.00 mean_nearest_seed_similarity=0.982
+- open strategy=cl02_open target=2 mapped=8.0 count=3 mean_rank=8.00 mean_nearest_seed_similarity=0.993
+- open strategy=cl06_open target=6 mapped=3.0 count=3 mean_rank=2.33 mean_nearest_seed_similarity=0.989
+- open strategy=cl00_open target=0 mapped=6.0 count=2 mean_rank=7.50 mean_nearest_seed_similarity=0.989
+- open strategy=cl02_open target=2 mapped=7.0 count=2 mean_rank=11.00 mean_nearest_seed_similarity=0.991
+- open strategy=cl06_open target=6 mapped=4.0 count=2 mean_rank=6.00 mean_nearest_seed_similarity=0.998
+- open strategy=cl10_open target=10 mapped=5.0 count=2 mean_rank=2.00 mean_nearest_seed_similarity=0.987
+- open strategy=cl00_open target=0 mapped=7.0 count=1 mean_rank=8.00 mean_nearest_seed_similarity=0.999
+- open strategy=cl01_open target=1 mapped=0.0 count=1 mean_rank=7.00 mean_nearest_seed_similarity=0.989
+- open strategy=cl01_open target=1 mapped=7.0 count=1 mean_rank=5.00 mean_nearest_seed_similarity=0.994
+- open strategy=cl02_open target=2 mapped=1.0 count=1 mean_rank=8.00 mean_nearest_seed_similarity=0.989
+- open strategy=cl02_open target=2 mapped=6.0 count=1 mean_rank=11.00 mean_nearest_seed_similarity=0.992
+- open strategy=cl02_open target=2 mapped=10.0 count=1 mean_rank=9.00 mean_nearest_seed_similarity=0.964
+- open strategy=cl03_open target=3 mapped=1.0 count=1 mean_rank=3.00 mean_nearest_seed_similarity=0.991
+- open strategy=cl03_open target=3 mapped=6.0 count=1 mean_rank=3.00 mean_nearest_seed_similarity=0.987
+- open strategy=cl06_open target=6 mapped=0.0 count=1 mean_rank=5.00 mean_nearest_seed_similarity=0.995
+- open strategy=cl06_open target=6 mapped=2.0 count=1 mean_rank=3.00 mean_nearest_seed_similarity=0.959
+- open strategy=cl06_open target=6 mapped=7.0 count=1 mean_rank=11.00 mean_nearest_seed_similarity=1.000
+- open strategy=cl06_open target=6 mapped=11.0 count=1 mean_rank=5.00 mean_nearest_seed_similarity=0.999
+- open strategy=cl07_open target=7 mapped=10.0 count=1 mean_rank=4.00 mean_nearest_seed_similarity=0.993
+- open strategy=cl08_open target=8 mapped=4.0 count=1 mean_rank=3.00 mean_nearest_seed_similarity=0.997
+- open strategy=cl11_open target=11 mapped=4.0 count=1 mean_rank=5.00 mean_nearest_seed_similarity=1.000
+
+## PubChem Validation
+- found: 3489
+- not_found: 6326
+- pending: 45
+- skipped_local_fail: 35470
+
+## Failure Reasons
+- copied_seed;duplicate_candidate: 16669
+- duplicate_candidate: 16096
+- pubchem_not_found: 6326
+- copied_seed: 1968
+- parse_error;canonicalization_failed: 392
+- parse_error;shorthand_notation;canonicalization_failed: 160
+- missing_fluorine: 91
+- pubchem_pending: 45
+
+## Mapper Mode
+- smiles_transformer_real_v1
+
+## LLM4OPT Position
+- v1 keeps `selector.py` as the decision layer. The default backend is heuristic, and the `llm4opt` role is reserved for future multi-objective budget allocation, seed recycling, and boundary-candidate ranking.

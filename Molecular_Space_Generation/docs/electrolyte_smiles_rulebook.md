@@ -15,51 +15,51 @@
 - Allowed edits: single_site_fluorination_shift, chain_length_tuning, branching_switch, ring_substituent_tuning
 - Forbidden boundaries: salt_like_disconnection, polymer_repeat_unit, multi_fragment_output
 - Cluster 2
-  size=75, dominant_families=ester:22; other:16; carbonate:13
-  dominant_roles=solvent:43; additive:26; co-solvent:18
-  representatives=mol_0151 O=C1OC(F)C(F)C(F)O1; mol_0552 CC1OCOC1C(F)(F)F; mol_0538 O=C1CC(F)OC(F)O1
+  size=50, dominant_families=other:33; sulfoxide:9; ether:4
+  dominant_roles=additive:30; solvent:17; co-solvent:8
+  representatives=mol_0595 CO[Si](C)(OC)C(F)(F)F; mol_0633 CO[Si](C)(CC(F)(F)F)OC; mol_0614 C[Si](C)(C)OC(=O)C(F)(F)F
 - Cluster 7
-  size=90, dominant_families=other:47; ether:33; nitrile:8
-  dominant_roles=solvent:46; co-solvent:45; additive:19
-  representatives=mol_0171 COC(F)(F)C(F)(F)F; mol_0232 FC(F)CC(F)(F)F; mol_0299 COC(F)(F)C(F)F
+  size=49, dominant_families=ether:47; acetal:2
+  dominant_roles=solvent:38; co-solvent:30; diluent:27
+  representatives=mol_0563 FC(F)(F)COCC(F)(F)F; mol_0702 FC(F)C(F)OCC(F)(F)F; mol_0697 FC(F)COC(F)(F)C(F)F
 - Cluster 9
-  size=66, dominant_families=ether:55; other:8; acetal:3
-  dominant_roles=solvent:46; co-solvent:34; diluent:11
-  representatives=mol_0020 CC(F)(F)C(F)(F)OC(F)F; mol_0211 COC(C(F)(F)F)C(F)(F)F; mol_0595 COC(F)C(F)(F)C(F)(F)F
+  size=58, dominant_families=ether:24; other:20; ester:5
+  dominant_roles=solvent:44; co-solvent:12; other:9
+  representatives=mol_0203 OCCF; mol_0730 COCC(F)F; mol_0167 CCOC(F)F
 
 ### Strategy B - bridge_expansion
 - Target clusters: 4, 6
 - Allowed edits: ether_bridge_recombination, ester_carboxylate_grafting, carbonate_bridge_design, dual_seed_fragment_stitching
 - Forbidden boundaries: high_charge_bridge, reactive_acyl_halide, multi_fragment_output
 - Cluster 4
-  size=47, dominant_families=other:18; ether:17; ester:5
-  dominant_roles=solvent:40; co-solvent:13; other:6
-  representatives=mol_0651 OCCF; mol_0155 CCOC(F)CF; mol_0212 OCC(F)F
+  size=135, dominant_families=ester:50; carbonate:34; other:24
+  dominant_roles=solvent:89; additive:47; co-solvent:42
+  representatives=mol_0334 CCOC(=O)C(F)(F)F; mol_0437 COC(=O)CC(F)(F)F; mol_0147 CC(=O)OCC(F)(F)F
 - Cluster 6
-  size=64, dominant_families=ester:28; carbonate:16; sulfone:11
-  dominant_roles=solvent:41; additive:24; co-solvent:24
-  representatives=mol_0286 CCOC(=O)C(F)(F)F; mol_0404 COC(=O)CC(F)(F)F; mol_0036 CC(=O)OCC(F)(F)F
+  size=44, dominant_families=ether:38; acetal:6
+  dominant_roles=co-solvent:29; solvent:28; diluent:9
+  representatives=mol_0619 FC(F)C(F)OC(F)(F)C(F)C(F)F; mol_0707 FC(F)C(F)OC(C(F)F)C(F)(F)F; mol_0754 FC(F)(F)COCC(F)(F)C(F)(F)F
 
 ### Strategy C - frontier_exploration
 - Target clusters: 1, 3, 5, 8
 - Allowed edits: specialist_additive_scaffold_shift, high_fluorination_variation, heteroatom_motif_exploration, larger_fragment_replacement
 - Forbidden boundaries: noise_cluster_copying, polymer_repeat_unit, multi_fragment_output
 - Cluster 1
-  size=27, dominant_families=other:24; ether:3
-  dominant_roles=additive:19; solvent:11; co-solvent:3
-  representatives=mol_0674 FC(F)(F)C1COP(OCC(F)(F)C(F)(F)F)O1; mol_0043 O=P(OCC(F)(F)F)(OCC(F)(F)F)OCC(F)(F)F; mol_0263 FC(F)(F)COP(OCC(F)(F)F)OCC(F)(F)F
+  size=43, dominant_families=phosphate:23; other:14; phosphite:6
+  dominant_roles=additive:33; solvent:14; co-solvent:10
+  representatives=mol_0815 O=P(O)(OCC(F)(F)F)OCC(F)(F)F; mol_0778 COP(=O)(OCC(F)(F)F)OCC(F)(F)F; mol_0263 CP(=O)(OCC(F)(F)F)OCC(F)(F)F
 - Cluster 3
-  size=47, dominant_families=sulfone:24; sulfoxide:12; other:11
-  dominant_roles=additive:26; solvent:21; co-solvent:7
-  representatives=mol_0255 O=S(=O)(NS(=O)(=O)C(F)(F)C(F)F)C(F)(F)F; mol_0305 O=S(=O)(C(F)F)N(C(F)(F)F)S(=O)(=O)C(F)(F)F; mol_0429 CN(C)S(=O)(=O)C(F)(F)F
+  size=86, dominant_families=ester:25; ether:16; carbonate:15
+  dominant_roles=solvent:53; additive:29; co-solvent:21
+  representatives=mol_0608 O=C1OCC(C(F)(F)F)O1; mol_0280 O=C1COC(C(F)(F)F)O1; mol_0356 O=C1OC(F)C(F)C(F)O1
 - Cluster 5
-  size=26, dominant_families=ester:13; ether:5; carbonate:4
-  dominant_roles=solvent:16; co-solvent:8; additive:7
-  representatives=mol_0032 CCOC(=O)C(F)(F)C(F)(F)F; mol_0031 COC(=O)C(F)(F)C(F)(F)F; mol_0140 COC(=O)OC(F)(F)C(C)(F)F
+  size=89, dominant_families=other:79; nitrile:10
+  dominant_roles=solvent:37; co-solvent:36; additive:25
+  representatives=mol_0022 FC(C(F)(F)F)C(F)(F)F; mol_0395 FC(F)C(F)(F)C(F)(F)F; mol_0480 FC(F)(F)C(F)(F)C(F)(F)F
 - Cluster 8
-  size=53, dominant_families=other:29; ether:18; ester:5
-  dominant_roles=co-solvent:22; solvent:17; additive:16
-  representatives=mol_0621 FC(F)(F)CC(F)(F)C(F)(F)OC(F)(F)C(F)(F)CC(F)(F)F; mol_0368 OCC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F; mol_0616 CC(F)(F)C(F)(F)OC(F)(F)C(F)(F)C(F)(F)C(F)(F)F
+  size=110, dominant_families=ether:80; other:22; acetal:7
+  dominant_roles=solvent:63; co-solvent:53; additive:19
+  representatives=mol_0037 COC(C(F)F)C(F)(F)F; mol_0687 COCC(F)(F)C(F)(F)F; mol_0603 CC(F)(F)OCC(F)C(F)F
 
 ## Output Schema
 - JSON array with fixed keys: `source_seed_ids`, `target_strategy`, `target_cluster`, `new_smiles`, `design_rationale`.

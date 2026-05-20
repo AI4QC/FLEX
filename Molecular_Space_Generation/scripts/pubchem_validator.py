@@ -2,8 +2,10 @@ from __future__ import annotations
 
 import json
 import http.client
+import logging
 import ssl
 import time
+import threading
 from dataclasses import dataclass
 from typing import Any, Dict, List
 from urllib.error import HTTPError, URLError
@@ -16,6 +18,7 @@ from .io_utils import append_jsonl, path_exists, read_jsonl
 
 PUBCHEM_BASE_URL = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound"
 TRANSIENT_HTTP_CODES = {408, 409, 429, 500, 502, 503, 504}
+logger = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -172,6 +175,46 @@ class PubChemValidator:
         self.enabled = pubchem_validation_enabled(config)
         self.cache = _load_cache(config) if path_exists(_cache_path(config)) else {}
         self._new_cache: Dict[str, PubChemValidationResult] = {}
+        self._transient_error_streak = 0
+        self._circuit_open_until = 0.0
+        self._lock = threading.Lock()
+        self._rate_lock = threading.Lock()
+        self._next_query_at = 0.0
+
+    def circuit_is_open(self) -> bool:
+        return time.time() < self._circuit_open_until
+
+    def _pending_due_to_circuit(self, query_smiles: str) -> PubChemValidationResult:
+        remaining = max(0, int(self._circuit_open_until - time.time()))
+        return PubChemValidationResult(
+            status="pending",
+            cids=[],
+            error=f"pubchem_circuit_open_retry_after_{remaining}s",
+            query_smiles=query_smiles,
+            checked=True,
+        )
+
+    def _record_network_result(self, result: PubChemValidationResult) -> None:
+        if result.status in {"found", "not_found"}:
+            self._transient_error_streak = 0
+            return
+        if result.status != "pending":
+            return
+        error_text = str(result.error)
+        transient_markers = ("HTTP 408", "HTTP 409", "HTTP 429", "HTTP 500", "HTTP 502", "HTTP 503", "HTTP 504")
+        if not any(marker in error_text for marker in transient_markers):
+            return
+        self._transient_error_streak += 1
+        threshold = int(getattr(self.config, "pubchem_circuit_breaker_errors", 0))
+        if threshold > 0 and self._transient_error_streak >= threshold:
+            cooldown = max(0.0, float(getattr(self.config, "pubchem_circuit_breaker_cooldown_sec", 0.0)))
+            self._circuit_open_until = time.time() + cooldown
+            self._transient_error_streak = 0
+            logger.warning(
+                "PubChem circuit breaker opened for %.1f seconds after %d consecutive transient errors.",
+                cooldown,
+                threshold,
+            )
 
     def validate(self, smiles: str, local_rule_pass: bool) -> PubChemValidationResult:
         query_smiles = smiles.strip()
@@ -189,18 +232,37 @@ class PubChemValidator:
                 query_smiles=query_smiles,
                 checked=False,
             )
-        if query_smiles in self._new_cache:
-            return self._new_cache[query_smiles]
-        if query_smiles in self.cache:
-            return self.cache[query_smiles]
+        with self._lock:
+            if query_smiles in self._new_cache:
+                return self._new_cache[query_smiles]
+            if query_smiles in self.cache:
+                return self.cache[query_smiles]
+        if self.circuit_is_open():
+            result = self._pending_due_to_circuit(query_smiles)
+            with self._lock:
+                _write_pending_result(self.config, result)
+            return result
 
+        self._wait_for_rate_limit()
         result = query_pubchem_cids(query_smiles, self.config)
-        if result.status in {"found", "not_found"}:
-            self.cache[query_smiles] = result
-            self._new_cache[query_smiles] = result
-            _write_cache_result(self.config, result)
-        elif result.status == "pending":
-            _write_pending_result(self.config, result)
-        if self.config.pubchem_rate_limit_sec > 0:
-            time.sleep(float(self.config.pubchem_rate_limit_sec))
+        with self._lock:
+            self._record_network_result(result)
+            if result.status in {"found", "not_found"}:
+                self.cache[query_smiles] = result
+                self._new_cache[query_smiles] = result
+                _write_cache_result(self.config, result)
+            elif result.status == "pending":
+                _write_pending_result(self.config, result)
         return result
+
+    def _wait_for_rate_limit(self) -> None:
+        interval = max(0.0, float(getattr(self.config, "pubchem_rate_limit_sec", 0.0)))
+        if interval <= 0:
+            return
+        with self._rate_lock:
+            now = time.monotonic()
+            wait = self._next_query_at - now
+            if wait > 0:
+                time.sleep(wait)
+                now = time.monotonic()
+            self._next_query_at = now + interval

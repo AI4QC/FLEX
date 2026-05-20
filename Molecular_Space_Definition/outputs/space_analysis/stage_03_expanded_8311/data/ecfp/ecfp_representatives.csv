@@ -1,0 +1,34 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+ecfp,0,1,mol_0121,"1,4-difluorobenzene",Fc1ccc(F)cc1,other,co-solvent,1,2.2110238075256348,0.203059121966362
+ecfp,0,2,mol_0734,"1,4-bis(trifluoromethyl)benzene",FC(F)(F)c1ccc(C(F)(F)F)cc1,other,other,1,2.315556526184082,0.23446011543273926
+ecfp,0,3,mol_0094,"1,2,4,5-tetrafluorobenzene",Fc1cc(F)c(F)cc1F,other,co-solvent;solvent,2,2.514122724533081,0.16875968873500824
+ecfp,1,1,mol_1079,stage_03_expanded generated 000257,FC1(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,2.2182631492614746,0.12020522356033325
+ecfp,1,2,mol_1084,stage_03_expanded generated 000262,FC1(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,2.2182631492614746,0.12020522356033325
+ecfp,1,3,mol_1089,stage_03_expanded generated 000267,FC1(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,2.2182631492614746,0.12020522356033325
+ecfp,2,1,mol_0622,"tris(2,2,2-trifluoroethyl) phosphate",O=P(OCC(F)(F)F)(OCC(F)(F)F)OCC(F)(F)F,phosphate,additive;co-solvent;diluent;solvent,30,2.2752325534820557,0.3910670578479767
+ecfp,2,2,mol_6303,stage_03_expanded generated 003481,O=P(F)(F)C(F)(F)F,other,other,0,2.523685932159424,0.2749277353286743
+ecfp,2,3,mol_4812,stage_03_expanded generated 001990,O=P(O)(O)C(F)(F)F,phosphate,phosphate,0,2.5331931114196777,0.29048213362693787
+ecfp,3,1,mol_5498,stage_03_expanded generated 002676,O=S(=O)(F)C(F)(F)F,sulfone,sulfoxide,0,2.0920615196228027,0.29039227962493896
+ecfp,3,2,mol_2794,stage_03_expanded generated 001972,CS(=O)(=O)C(F)(F)F,sulfone,sulfoxide,0,2.130307912826538,0.2993932068347931
+ecfp,3,3,mol_6241,stage_03_expanded generated 003419,O=S(=O)(C(F)(F)F)C(F)(F)F,sulfone,other,0,2.170742988586426,0.2788046598434448
+ecfp,4,1,mol_0013,(trifluoromethyl)trimethylsilane,C[Si](C)(C)C(F)(F)F,other,additive;co-solvent;solvent,4,2.2360482215881348,0.2879370152950287
+ecfp,4,2,mol_0599,Trifluoromethylsilyl methanesulfonate,C[Si](F)(F)F,other,co-solvent,1,2.3579463958740234,0.21305130422115326
+ecfp,4,3,mol_3122,stage_03_expanded generated 000300,C[Si](C)(F)F,other,other,0,2.366413116455078,0.2125316858291626
+ecfp,5,1,mol_0314,Difluoromethane,FCF,other,co-solvent;solvent,5,2.0371901988983154,0.13204646110534668
+ecfp,5,2,mol_0583,Trifluoromethane,FC(F)F,other,co-solvent;other;solvent,5,2.1603000164031982,0.11462195962667465
+ecfp,5,3,mol_0372,Fluoroethane,CCF,other,by-product;co-solvent;other;solvent,4,2.306565999984741,0.14191214740276337
+ecfp,6,1,mol_0021,"1,1,1,2,2-Pentafluoroethane",FC(F)C(F)(F)F,other,co-solvent;solvent,3,1.7448276281356812,0.3129601776599884
+ecfp,6,2,mol_4579,stage_03_expanded generated 001757,FC(F)C(F)(F)C(F)(F)C(F)F,other,nitrile,0,1.9599807262420654,0.3039831817150116
+ecfp,6,3,mol_0022,"1,1,1,2,3,3,3-heptafluoropropane",FC(C(F)(F)F)C(F)(F)F,other,co-solvent,1,2.0801520347595215,0.28420981764793396
+ecfp,7,1,mol_0416,Hexafluoroisopropyl,FC(F)(F)CC(F)(F)F,other,co-solvent,2,2.017737865447998,0.2971089780330658
+ecfp,7,2,mol_0144,"2,2,2-trifluoroethanol",OCC(F)(F)F,other,additive;co-solvent;other;solvent,9,2.0196287631988525,0.31424394249916077
+ecfp,7,3,mol_0049,"1,1,1-trifluoropropane",CCC(F)(F)F,other,co-solvent,1,2.115619659423828,0.2982579469680786
+ecfp,8,1,mol_0476,Octafluorobutane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,solvent,1,1.214293122291565,0.4103766083717346
+ecfp,8,2,mol_0414,Hexafluoroethane,FC(F)(F)C(F)(F)F,other,co-solvent;diluent;solvent,11,1.4127223491668701,0.3261968791484833
+ecfp,8,3,mol_0480,Octafluoropropane,FC(F)(F)C(F)(F)C(F)(F)F,other,additive;solvent,2,1.427703619003296,0.3747648000717163
+ecfp,9,1,mol_0334,ethyl trifluoroacetate,CCOC(=O)C(F)(F)F,ester,additive;co-solvent;solvent,9,2.6535024642944336,0.33956992626190186
+ecfp,9,2,mol_0882,stage_03_expanded generated 000060,CCOC(=O)C(F)(F)C(F)(F)C(=O)OCC,ester,ester,0,2.6709423065185547,0.3371681571006775
+ecfp,9,3,mol_0335,Ethyl trifluoroacetate-fluoroethylene carbonate,COC(=O)C(F)(F)F,ester,additive;co-solvent;solvent,5,2.6718335151672363,0.3029344975948334
+ecfp,10,1,mol_0760,carbonyl fluoride,O=C(F)F,other,other,1,1.9634803533554077,0.222591370344162
+ecfp,10,2,mol_2763,stage_03_expanded generated 001941,O=C(F)C(F)(F)F,other,acetal,0,1.9879711866378784,0.2981002628803253
+ecfp,10,3,mol_0794,Trifluoroacetic acid,O=C(O)C(F)(F)F,other,additive;co-solvent;other,3,2.1076886653900146,0.2834186255931854

@@ -61,13 +61,14 @@ python Molecular_Space_Definition/scripts/analysis/publish_space_analysis_output
 
 ## Key Outputs
 
-- `outputs/space_analysis/selected_best_methods/`: main reading folder.
-- `outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv`: default `680`-molecule analysis dataset.
-- `outputs/space_analysis/selected_best_methods/data/method_summary.json`: selected method summary.
-- `outputs/space_analysis/selected_best_methods/data/quality_assessment/method_quality_summary.csv`: method comparison table.
+- `outputs/space_analysis/current_822_light/`: lightweight 822-molecule seed-space review package.
+- `outputs/space_analysis/current_822/`: full local 822-molecule seed-space analysis with runtime matrices.
+- `outputs/space_analysis/stage_10_expanded_24327/`: final 24,327-molecule staged-expansion space.
+- `outputs/space_analysis/stage_*_expanded_*/`: canonical cumulative stage spaces used for true stage-wise cluster growth.
 
 ## Environment
 
 - Original tested environment: Python `3.10`.
 - Install `rdkit` with Conda, then install `requirements.txt`.
 - Model files under `models/` are local assets and are intentionally not committed.
+- Large `.npy` feature and similarity matrices are local reproducibility assets and are ignored by Git. Keep CSV, JSON, Markdown, and figure summaries for review and manuscript use.

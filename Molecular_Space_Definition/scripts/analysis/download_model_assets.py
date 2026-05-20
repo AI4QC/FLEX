@@ -155,7 +155,12 @@ def download_gdown_assets(spec: Dict[str, object], force: bool) -> Path:
         target_path = local_dir / filename
         if target_path.exists() and not force:
             continue
-        gdown.download(url, str(target_path), quiet=False, fuzzy=True)
+        try:
+            gdown.download(url, str(target_path), quiet=False, fuzzy=True)
+        except TypeError:
+            # gdown >= 6 removed the fuzzy argument; the Google Drive URL is
+            # already normalized enough for direct download.
+            gdown.download(url, str(target_path), quiet=False)
     return local_dir
 
 

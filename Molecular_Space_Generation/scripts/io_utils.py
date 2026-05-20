@@ -15,11 +15,17 @@ def resolve_io_path(path: Path) -> str:
     if text.startswith("\\\\?\\"):
         return text
     absolute = str(path.resolve(strict=False))
+    if absolute.startswith("\\\\?\\"):
+        return absolute
     return "\\\\?\\" + absolute
 
 
 def path_exists(path: Path) -> bool:
     return os.path.exists(resolve_io_path(path))
+
+
+def mkdir_path(path: Path) -> None:
+    os.makedirs(resolve_io_path(path), exist_ok=True)
 
 
 def read_json(path: Path) -> Dict[str, Any]:
@@ -28,20 +34,20 @@ def read_json(path: Path) -> Dict[str, Any]:
 
 
 def write_json(data: Dict[str, Any], path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    mkdir_path(path.parent)
     with open(resolve_io_path(path), "w", encoding="utf-8") as handle:
         json.dump(data, handle, ensure_ascii=False, indent=2)
 
 
 def write_jsonl(records: Iterable[Dict[str, Any]], path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    mkdir_path(path.parent)
     with open(resolve_io_path(path), "w", encoding="utf-8") as handle:
         for record in records:
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
 def append_jsonl(record: Dict[str, Any], path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    mkdir_path(path.parent)
     with open(resolve_io_path(path), "a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
 
@@ -64,11 +70,11 @@ def read_csv(path: Path) -> pd.DataFrame:
 
 
 def write_csv(df: pd.DataFrame, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    mkdir_path(path.parent)
     df.to_csv(resolve_io_path(path), index=False)
 
 
 def write_markdown(text: str, path: Path) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
+    mkdir_path(path.parent)
     with open(resolve_io_path(path), "w", encoding="utf-8") as handle:
         handle.write(text)

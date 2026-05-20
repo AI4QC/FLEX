@@ -1,0 +1,18 @@
+{
+  "comparisons": [
+    {
+      "left_method": "ecfp",
+      "right_method": "gnn",
+      "neighbor_overlap": {
+        "mean_jaccard_overlap": 0.23181943595409393,
+        "median_jaccard_overlap": 0.25,
+        "min_jaccard_overlap": 0.0,
+        "max_jaccard_overlap": 1.0
+      },
+      "cluster_agreement": {
+        "adjusted_rand_score": 0.051061132462268295,
+        "normalized_mutual_info": 0.48845514823200664
+      }
+    }
+  ]
+}

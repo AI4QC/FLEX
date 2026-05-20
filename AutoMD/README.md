@@ -293,9 +293,21 @@ Each work directory also records per-job execution state in:
 
 ## Current Result Summary
 
-The current reusable snapshot contains `623` rows in `AutoMD/output/Master_Results.csv`. The pipeline state records `625` completed jobs, with the small difference caused by entries that finished workflow bookkeeping but still need final property collection or re-analysis.
+The current reusable snapshot is aligned with the final `822`-molecule
+LLM_RAG_V3 clean library and uses the final dataset ID namespace
+`mol_0001` to `mol_0822`.
 
-The remaining molecules are mainly pending, running, queued, or waiting for analysis. They are not treated as final chemical failures. The observed reduction in available MD property rows is therefore caused by incomplete or interrupted HPC workflow stages rather than by systematic molecular invalidity.
+The authoritative MD result table is:
+
+```text
+AutoMD/output/Master_Results.csv
+```
+
+It contains `822` rows with core thermodynamic properties plus optional
+self-diffusion and RDF-derived descriptors where available. Runtime state files
+such as `pipeline_state.json` are not part of the final reusable snapshot
+because they describe a specific interrupted HPC launcher session rather than
+the curated result table.
 
 ## Reported Properties
 

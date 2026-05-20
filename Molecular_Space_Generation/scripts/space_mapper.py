@@ -15,7 +15,7 @@ from Molecular_Space_Definition.scripts.analysis.space_analysis import (
 )
 
 from .config import GenerationConfig
-from .io_utils import read_csv, resolve_io_path, write_csv
+from .io_utils import path_exists, read_csv, resolve_io_path, write_csv
 from .space_data import resolve_smiles_space_file
 
 
@@ -64,17 +64,26 @@ def _compute_candidate_smiles_transformer_features(
 
 def _load_seed_assets(config: GenerationConfig) -> Dict[str, object]:
     data_dir = config.space_dir / "data"
-    ecfp_projection = read_csv(data_dir / "ecfp" / "ecfp_projection.csv")
     smiles_projection = read_csv(resolve_smiles_space_file(config, "smiles_transformer_projection.csv"))
 
-    ecfp_features = np.load(resolve_io_path(data_dir / "ecfp" / "ecfp_features.npy"))
     smiles_features = np.load(resolve_io_path(resolve_smiles_space_file(config, "smiles_transformer_features.npy")))
     smiles_features = _normalize_rows(np.asarray(smiles_features, dtype=np.float32))
 
-    ecfp_ids = ecfp_projection["analysis_id"].astype(str).tolist()
+    ecfp_projection_path = data_dir / "ecfp" / "ecfp_projection.csv"
+    ecfp_features_path = data_dir / "ecfp" / "ecfp_features.npy"
+    has_ecfp = path_exists(ecfp_projection_path) and path_exists(ecfp_features_path)
+    ecfp_ids: List[str] = []
+    ecfp_features = np.zeros((0, 2048), dtype=np.float32)
+    ecfp_cluster_map: Dict[str, object] = {}
+    if has_ecfp:
+        ecfp_projection = read_csv(ecfp_projection_path)
+        ecfp_features = np.load(resolve_io_path(ecfp_features_path))
+        ecfp_ids = ecfp_projection["analysis_id"].astype(str).tolist()
+        if ecfp_features.shape[0] != len(ecfp_ids):
+            raise ValueError("ECFP feature rows do not match ecfp_projection.csv analysis_id order.")
+        ecfp_cluster_map = dict(zip(ecfp_projection["analysis_id"], ecfp_projection["cluster_label"]))
+
     smiles_ids = smiles_projection["analysis_id"].astype(str).tolist()
-    if ecfp_features.shape[0] != len(ecfp_ids):
-        raise ValueError("ECFP feature rows do not match ecfp_projection.csv analysis_id order.")
     if smiles_features.shape[0] != len(smiles_ids):
         raise ValueError("SMILES Transformer feature rows do not match smiles_transformer_projection.csv analysis_id order.")
 
@@ -90,7 +99,8 @@ def _load_seed_assets(config: GenerationConfig) -> Dict[str, object]:
     return {
         "ecfp_ids": ecfp_ids,
         "ecfp_features": np.asarray(ecfp_features, dtype=np.float32),
-        "ecfp_cluster_map": dict(zip(ecfp_projection["analysis_id"], ecfp_projection["cluster_label"])),
+        "ecfp_cluster_map": ecfp_cluster_map,
+        "has_ecfp": has_ecfp,
         "smiles_ids": smiles_ids,
         "smiles_features": smiles_features,
         "smiles_cluster_map": dict(zip(smiles_projection["analysis_id"], smiles_projection["cluster_label"])),
@@ -140,7 +150,6 @@ def map_candidates_to_space(filtered_df: pd.DataFrame, config: GenerationConfig)
         return work
 
     candidate_smiles = work.loc[valid_mask, "smiles_canonical"].astype(str).tolist()
-    candidate_ecfp = np.vstack([_ecfp_feature(smiles) for smiles in candidate_smiles]).astype(np.float32)
     candidate_smiles_features = _compute_candidate_smiles_transformer_features(
         candidate_smiles,
         device=getattr(config, "smiles_transformer_device", "auto"),
@@ -151,11 +160,17 @@ def map_candidates_to_space(filtered_df: pd.DataFrame, config: GenerationConfig)
             "Candidate SMILES Transformer embedding dimension does not match the published seed feature dimension."
         )
 
-    ecfp_sims = cosine_similarity(candidate_ecfp, seed_assets["ecfp_features"])
+    has_ecfp = bool(seed_assets.get("has_ecfp", False))
+    if has_ecfp:
+        candidate_ecfp = np.vstack([_ecfp_feature(smiles) for smiles in candidate_smiles]).astype(np.float32)
+        ecfp_sims = cosine_similarity(candidate_ecfp, seed_assets["ecfp_features"])
+        ecfp_nn = np.argmax(ecfp_sims, axis=1)
+    else:
+        ecfp_sims = np.zeros((len(candidate_smiles), 1), dtype=np.float32)
+        ecfp_nn = np.zeros((len(candidate_smiles),), dtype=int)
     smiles_sims = cosine_similarity(candidate_smiles_features, seed_assets["smiles_features"])
     centroid_sims = cosine_similarity(candidate_smiles_features, seed_assets["cluster_centroids"])
 
-    ecfp_nn = np.argmax(ecfp_sims, axis=1)
     smiles_nn = np.argmax(smiles_sims, axis=1)
     centroid_nn = np.argmax(centroid_sims, axis=1)
 
@@ -169,16 +184,16 @@ def map_candidates_to_space(filtered_df: pd.DataFrame, config: GenerationConfig)
             cluster_labels=cluster_labels,
             target_cluster=target_cluster,
         )
-        ecfp_seed_id = str(seed_assets["ecfp_ids"][int(ecfp_nn[row_pos])])
+        ecfp_seed_id = str(seed_assets["ecfp_ids"][int(ecfp_nn[row_pos])]) if has_ecfp else ""
         smiles_seed_id = str(seed_assets["smiles_ids"][int(smiles_nn[row_pos])])
 
         work.at[df_index, "nearest_seed_ecfp"] = ecfp_seed_id
         work.at[df_index, "nearest_seed_smiles_transformer"] = smiles_seed_id
         work.at[df_index, "nearest_seed_gnn"] = ""
-        work.at[df_index, "ecfp_similarity"] = float(ecfp_sims[row_pos, int(ecfp_nn[row_pos])])
+        work.at[df_index, "ecfp_similarity"] = float(ecfp_sims[row_pos, int(ecfp_nn[row_pos])]) if has_ecfp else 0.0
         work.at[df_index, "smiles_transformer_similarity"] = float(smiles_sims[row_pos, int(smiles_nn[row_pos])])
         work.at[df_index, "gnn_similarity"] = np.nan
-        work.at[df_index, "ecfp_cluster"] = seed_assets["ecfp_cluster_map"].get(ecfp_seed_id)
+        work.at[df_index, "ecfp_cluster"] = seed_assets["ecfp_cluster_map"].get(ecfp_seed_id) if has_ecfp else np.nan
         work.at[df_index, "smiles_transformer_cluster"] = mapped_cluster
         work.at[df_index, "gnn_cluster"] = np.nan
         work.at[df_index, "target_cluster_centroid_similarity"] = target_centroid_similarity
