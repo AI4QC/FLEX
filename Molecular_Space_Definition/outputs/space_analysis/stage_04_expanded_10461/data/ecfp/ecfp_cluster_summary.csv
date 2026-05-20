@@ -1,0 +1,14 @@
+﻿cluster_label,size,fraction,median_mw,median_n_fluorine,dominant_families,dominant_roles
+-1,652,0.06232673740560176,166.04499999999996,4.0,ether:237; other:224; nitrile:105,other:269; ether:188; solvent:42
+0,4324,0.41334480451199695,234.1015,3.0,other:2079; ether:1100; nitrile:483,other:2449; ether:870; nitrile:438
+1,923,0.08823248255424912,160.085,3.0,other:376; ether:183; ester:107,other:249; ester:216; ether:151
+2,235,0.02246439154956505,276.06899999999996,6.0,phosphate:187; other:47; phosphite:1,phosphate:95; other:75; phosphite:24
+3,1527,0.1459707484944078,192.114,4.0,ester:661; other:504; carbonate:141,other:451; ester:438; carbonate:165
+4,347,0.03317082496893223,217.08999999999995,5.0,sulfone:298; other:47; sulfoxide:2,other:87; ester:83; sulfone:62
+5,191,0.018258292706242234,242.20999999999995,5.0,other:189; ether:2,other:156; additive:12; sulfoxide:7
+6,292,0.027913201414778703,284.0679999999999,10.0,other:291; sulfoxide:1,other:206; ether:28; nitrile:20
+7,167,0.015964056973520695,199.06899999999996,6.0,other:163; nitrile:3; ether:1,other:86; ether:45; co-solvent:11
+8,291,0.027817608259248637,212.94299999999996,7.0,other:287; ether:2; nitrile:2,other:168; ether:74; nitrile:15
+9,344,0.03288404550234203,250.05999999999995,9.0,ether:305; acetal:27; other:6,ether:183; other:66; solvent:35
+10,582,0.055635216518497274,122.15800000000002,2.0,ether:263; other:258; nitrile:33,other:228; ether:220; nitrile:48
+11,586,0.05601758914061753,200.05299999999997,6.0,ether:509; acetal:40; other:19,ether:310; other:93; solvent:67

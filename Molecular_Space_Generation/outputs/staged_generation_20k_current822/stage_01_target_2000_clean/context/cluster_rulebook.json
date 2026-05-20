@@ -1,0 +1,2620 @@
+{
+  "global_rules": [
+    "Return only neutral, single-component, closed-shell molecules that RDKit can parse and sanitize.",
+    "Stay near the current electrolyte seed space; do not free-drift into unrelated chemistry.",
+    "Do not output salts, metals, radicals, isotopic labels, wildcard atoms, placeholders, or multi-fragment molecules.",
+    "Do not use chemistry shorthand such as CF3, CF2H, Et, Ph, SiMe3, FCH2, or F2C. Output full valid SMILES only.",
+    "Avoid copying seed molecules unchanged.",
+    "Return a strict JSON array with fixed keys: source_seed_ids, target_strategy, target_cluster, new_smiles, design_rationale.",
+    "Keep design_rationale short and chemistry-focused."
+  ],
+  "strategies": [
+    {
+      "strategy": "cl00_local",
+      "name": "cluster_0_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 119,
+          "cluster_fraction": 0.1447688564476885,
+          "median_mw": 192.99,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:75; ether:20; ester:8",
+          "dominant_roles": "additive:53; co-solvent:32; solvent:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0596",
+              "name": "Trifluoromethylphenyl methanol",
+              "smiles_canonical": "FC(F)(F)c1ccccc1",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0485",
+              "name": "pentafluorobenzaldehyde",
+              "smiles_canonical": "O=Cc1c(F)c(F)c(F)c(F)c1F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0803",
+              "name": "trifluorotoluene",
+              "smiles_canonical": "Fc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl00_boundary",
+      "name": "cluster_0_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 119,
+          "cluster_fraction": 0.1447688564476885,
+          "median_mw": 192.99,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:75; ether:20; ester:8",
+          "dominant_roles": "additive:53; co-solvent:32; solvent:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0596",
+              "name": "Trifluoromethylphenyl methanol",
+              "smiles_canonical": "FC(F)(F)c1ccccc1",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0485",
+              "name": "pentafluorobenzaldehyde",
+              "smiles_canonical": "O=Cc1c(F)c(F)c(F)c(F)c1F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0803",
+              "name": "trifluorotoluene",
+              "smiles_canonical": "Fc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl00_frontier",
+      "name": "cluster_0_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 119,
+          "cluster_fraction": 0.1447688564476885,
+          "median_mw": 192.99,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:75; ether:20; ester:8",
+          "dominant_roles": "additive:53; co-solvent:32; solvent:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0596",
+              "name": "Trifluoromethylphenyl methanol",
+              "smiles_canonical": "FC(F)(F)c1ccccc1",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0485",
+              "name": "pentafluorobenzaldehyde",
+              "smiles_canonical": "O=Cc1c(F)c(F)c(F)c(F)c1F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0803",
+              "name": "trifluorotoluene",
+              "smiles_canonical": "Fc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl00_open",
+      "name": "cluster_0_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 119,
+          "cluster_fraction": 0.1447688564476885,
+          "median_mw": 192.99,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:75; ether:20; ester:8",
+          "dominant_roles": "additive:53; co-solvent:32; solvent:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0596",
+              "name": "Trifluoromethylphenyl methanol",
+              "smiles_canonical": "FC(F)(F)c1ccccc1",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0485",
+              "name": "pentafluorobenzaldehyde",
+              "smiles_canonical": "O=Cc1c(F)c(F)c(F)c(F)c1F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0803",
+              "name": "trifluorotoluene",
+              "smiles_canonical": "Fc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_local",
+      "name": "cluster_1_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 43,
+          "cluster_fraction": 0.0523114355231143,
+          "median_mw": 290.09599999999995,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:23; other:14; phosphite:6",
+          "dominant_roles": "additive:33; solvent:14; co-solvent:10",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0815",
+              "name": "tris(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0778",
+              "name": "methyl bis(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "COP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0263",
+              "name": "Bis(2,2,2-trifluoroethyl)methylphosphonate",
+              "smiles_canonical": "CP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_boundary",
+      "name": "cluster_1_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 43,
+          "cluster_fraction": 0.0523114355231143,
+          "median_mw": 290.09599999999995,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:23; other:14; phosphite:6",
+          "dominant_roles": "additive:33; solvent:14; co-solvent:10",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0815",
+              "name": "tris(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0778",
+              "name": "methyl bis(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "COP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0263",
+              "name": "Bis(2,2,2-trifluoroethyl)methylphosphonate",
+              "smiles_canonical": "CP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_frontier",
+      "name": "cluster_1_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 43,
+          "cluster_fraction": 0.0523114355231143,
+          "median_mw": 290.09599999999995,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:23; other:14; phosphite:6",
+          "dominant_roles": "additive:33; solvent:14; co-solvent:10",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0815",
+              "name": "tris(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0778",
+              "name": "methyl bis(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "COP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0263",
+              "name": "Bis(2,2,2-trifluoroethyl)methylphosphonate",
+              "smiles_canonical": "CP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_open",
+      "name": "cluster_1_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 43,
+          "cluster_fraction": 0.0523114355231143,
+          "median_mw": 290.09599999999995,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:23; other:14; phosphite:6",
+          "dominant_roles": "additive:33; solvent:14; co-solvent:10",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0815",
+              "name": "tris(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0778",
+              "name": "methyl bis(2,2,2-trifluoroethyl) phosphate",
+              "smiles_canonical": "COP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_0263",
+              "name": "Bis(2,2,2-trifluoroethyl)methylphosphonate",
+              "smiles_canonical": "CP(=O)(OCC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_local",
+      "name": "cluster_2_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 50,
+          "cluster_fraction": 0.0608272506082725,
+          "median_mw": 200.748,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:33; sulfoxide:9; ether:4",
+          "dominant_roles": "additive:30; solvent:17; co-solvent:8",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0595",
+              "name": "Trifluoromethyldimethoxysilane",
+              "smiles_canonical": "CO[Si](C)(OC)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0633",
+              "name": "tris(trimethylsilyl) trifluoromethylsilane",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0614",
+              "name": "trimethylsilyl trifluoroacetate",
+              "smiles_canonical": "C[Si](C)(C)OC(=O)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_boundary",
+      "name": "cluster_2_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 50,
+          "cluster_fraction": 0.0608272506082725,
+          "median_mw": 200.748,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:33; sulfoxide:9; ether:4",
+          "dominant_roles": "additive:30; solvent:17; co-solvent:8",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0595",
+              "name": "Trifluoromethyldimethoxysilane",
+              "smiles_canonical": "CO[Si](C)(OC)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0633",
+              "name": "tris(trimethylsilyl) trifluoromethylsilane",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0614",
+              "name": "trimethylsilyl trifluoroacetate",
+              "smiles_canonical": "C[Si](C)(C)OC(=O)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_frontier",
+      "name": "cluster_2_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 50,
+          "cluster_fraction": 0.0608272506082725,
+          "median_mw": 200.748,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:33; sulfoxide:9; ether:4",
+          "dominant_roles": "additive:30; solvent:17; co-solvent:8",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0595",
+              "name": "Trifluoromethyldimethoxysilane",
+              "smiles_canonical": "CO[Si](C)(OC)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0633",
+              "name": "tris(trimethylsilyl) trifluoromethylsilane",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0614",
+              "name": "trimethylsilyl trifluoroacetate",
+              "smiles_canonical": "C[Si](C)(C)OC(=O)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_open",
+      "name": "cluster_2_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 50,
+          "cluster_fraction": 0.0608272506082725,
+          "median_mw": 200.748,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:33; sulfoxide:9; ether:4",
+          "dominant_roles": "additive:30; solvent:17; co-solvent:8",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0595",
+              "name": "Trifluoromethyldimethoxysilane",
+              "smiles_canonical": "CO[Si](C)(OC)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0633",
+              "name": "tris(trimethylsilyl) trifluoromethylsilane",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0614",
+              "name": "trimethylsilyl trifluoroacetate",
+              "smiles_canonical": "C[Si](C)(C)OC(=O)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_local",
+      "name": "cluster_3_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 86,
+          "cluster_fraction": 0.1046228710462287,
+          "median_mw": 151.10049999999998,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:25; ether:16; carbonate:15",
+          "dominant_roles": "solvent:53; additive:29; co-solvent:21",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0608",
+              "name": "Trifluoropropylene carbonate",
+              "smiles_canonical": "O=C1OCC(C(F)(F)F)O1",
+              "electrolyte_family": "carbonate"
+            },
+            {
+              "analysis_id": "mol_0280",
+              "name": "Bis(trifluoromethyl) carbonate",
+              "smiles_canonical": "O=C1COC(C(F)(F)F)O1",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0356",
+              "name": "fluorinated ethylene carbonate (tri-fluorinated)",
+              "smiles_canonical": "O=C1OC(F)C(F)C(F)O1",
+              "electrolyte_family": "carbonate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_boundary",
+      "name": "cluster_3_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 86,
+          "cluster_fraction": 0.1046228710462287,
+          "median_mw": 151.10049999999998,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:25; ether:16; carbonate:15",
+          "dominant_roles": "solvent:53; additive:29; co-solvent:21",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0608",
+              "name": "Trifluoropropylene carbonate",
+              "smiles_canonical": "O=C1OCC(C(F)(F)F)O1",
+              "electrolyte_family": "carbonate"
+            },
+            {
+              "analysis_id": "mol_0280",
+              "name": "Bis(trifluoromethyl) carbonate",
+              "smiles_canonical": "O=C1COC(C(F)(F)F)O1",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0356",
+              "name": "fluorinated ethylene carbonate (tri-fluorinated)",
+              "smiles_canonical": "O=C1OC(F)C(F)C(F)O1",
+              "electrolyte_family": "carbonate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_frontier",
+      "name": "cluster_3_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 86,
+          "cluster_fraction": 0.1046228710462287,
+          "median_mw": 151.10049999999998,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:25; ether:16; carbonate:15",
+          "dominant_roles": "solvent:53; additive:29; co-solvent:21",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0608",
+              "name": "Trifluoropropylene carbonate",
+              "smiles_canonical": "O=C1OCC(C(F)(F)F)O1",
+              "electrolyte_family": "carbonate"
+            },
+            {
+              "analysis_id": "mol_0280",
+              "name": "Bis(trifluoromethyl) carbonate",
+              "smiles_canonical": "O=C1COC(C(F)(F)F)O1",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0356",
+              "name": "fluorinated ethylene carbonate (tri-fluorinated)",
+              "smiles_canonical": "O=C1OC(F)C(F)C(F)O1",
+              "electrolyte_family": "carbonate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_open",
+      "name": "cluster_3_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 86,
+          "cluster_fraction": 0.1046228710462287,
+          "median_mw": 151.10049999999998,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:25; ether:16; carbonate:15",
+          "dominant_roles": "solvent:53; additive:29; co-solvent:21",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0608",
+              "name": "Trifluoropropylene carbonate",
+              "smiles_canonical": "O=C1OCC(C(F)(F)F)O1",
+              "electrolyte_family": "carbonate"
+            },
+            {
+              "analysis_id": "mol_0280",
+              "name": "Bis(trifluoromethyl) carbonate",
+              "smiles_canonical": "O=C1COC(C(F)(F)F)O1",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0356",
+              "name": "fluorinated ethylene carbonate (tri-fluorinated)",
+              "smiles_canonical": "O=C1OC(F)C(F)C(F)O1",
+              "electrolyte_family": "carbonate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_local",
+      "name": "cluster_4_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 135,
+          "cluster_fraction": 0.1642335766423357,
+          "median_mw": 170.12999999999997,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:50; carbonate:34; other:24",
+          "dominant_roles": "solvent:89; additive:47; co-solvent:42",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0334",
+              "name": "ethyl trifluoroacetate",
+              "smiles_canonical": "CCOC(=O)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0437",
+              "name": "methyl 3,3,3-trifluoropropionate",
+              "smiles_canonical": "COC(=O)CC(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0147",
+              "name": "2,2,2-Trifluoroethyl acetate",
+              "smiles_canonical": "CC(=O)OCC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_boundary",
+      "name": "cluster_4_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 135,
+          "cluster_fraction": 0.1642335766423357,
+          "median_mw": 170.12999999999997,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:50; carbonate:34; other:24",
+          "dominant_roles": "solvent:89; additive:47; co-solvent:42",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0334",
+              "name": "ethyl trifluoroacetate",
+              "smiles_canonical": "CCOC(=O)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0437",
+              "name": "methyl 3,3,3-trifluoropropionate",
+              "smiles_canonical": "COC(=O)CC(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0147",
+              "name": "2,2,2-Trifluoroethyl acetate",
+              "smiles_canonical": "CC(=O)OCC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_frontier",
+      "name": "cluster_4_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 135,
+          "cluster_fraction": 0.1642335766423357,
+          "median_mw": 170.12999999999997,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:50; carbonate:34; other:24",
+          "dominant_roles": "solvent:89; additive:47; co-solvent:42",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0334",
+              "name": "ethyl trifluoroacetate",
+              "smiles_canonical": "CCOC(=O)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0437",
+              "name": "methyl 3,3,3-trifluoropropionate",
+              "smiles_canonical": "COC(=O)CC(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0147",
+              "name": "2,2,2-Trifluoroethyl acetate",
+              "smiles_canonical": "CC(=O)OCC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_open",
+      "name": "cluster_4_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 135,
+          "cluster_fraction": 0.1642335766423357,
+          "median_mw": 170.12999999999997,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "ester:50; carbonate:34; other:24",
+          "dominant_roles": "solvent:89; additive:47; co-solvent:42",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0334",
+              "name": "ethyl trifluoroacetate",
+              "smiles_canonical": "CCOC(=O)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0437",
+              "name": "methyl 3,3,3-trifluoropropionate",
+              "smiles_canonical": "COC(=O)CC(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_0147",
+              "name": "2,2,2-Trifluoroethyl acetate",
+              "smiles_canonical": "CC(=O)OCC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_local",
+      "name": "cluster_5_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 89,
+          "cluster_fraction": 0.108272506082725,
+          "median_mw": 195.037,
+          "median_n_fluorine": 7.0,
+          "dominant_families": "other:79; nitrile:10",
+          "dominant_roles": "solvent:37; co-solvent:36; additive:25",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0022",
+              "name": "1,1,1,2,3,3,3-heptafluoropropane",
+              "smiles_canonical": "FC(C(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0395",
+              "name": "Heptafluoropropane",
+              "smiles_canonical": "FC(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0480",
+              "name": "Octafluoropropane",
+              "smiles_canonical": "FC(F)(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_boundary",
+      "name": "cluster_5_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 89,
+          "cluster_fraction": 0.108272506082725,
+          "median_mw": 195.037,
+          "median_n_fluorine": 7.0,
+          "dominant_families": "other:79; nitrile:10",
+          "dominant_roles": "solvent:37; co-solvent:36; additive:25",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0022",
+              "name": "1,1,1,2,3,3,3-heptafluoropropane",
+              "smiles_canonical": "FC(C(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0395",
+              "name": "Heptafluoropropane",
+              "smiles_canonical": "FC(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0480",
+              "name": "Octafluoropropane",
+              "smiles_canonical": "FC(F)(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_frontier",
+      "name": "cluster_5_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 89,
+          "cluster_fraction": 0.108272506082725,
+          "median_mw": 195.037,
+          "median_n_fluorine": 7.0,
+          "dominant_families": "other:79; nitrile:10",
+          "dominant_roles": "solvent:37; co-solvent:36; additive:25",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0022",
+              "name": "1,1,1,2,3,3,3-heptafluoropropane",
+              "smiles_canonical": "FC(C(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0395",
+              "name": "Heptafluoropropane",
+              "smiles_canonical": "FC(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0480",
+              "name": "Octafluoropropane",
+              "smiles_canonical": "FC(F)(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_open",
+      "name": "cluster_5_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 89,
+          "cluster_fraction": 0.108272506082725,
+          "median_mw": 195.037,
+          "median_n_fluorine": 7.0,
+          "dominant_families": "other:79; nitrile:10",
+          "dominant_roles": "solvent:37; co-solvent:36; additive:25",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0022",
+              "name": "1,1,1,2,3,3,3-heptafluoropropane",
+              "smiles_canonical": "FC(C(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0395",
+              "name": "Heptafluoropropane",
+              "smiles_canonical": "FC(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0480",
+              "name": "Octafluoropropane",
+              "smiles_canonical": "FC(F)(F)C(F)(F)C(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_local",
+      "name": "cluster_6_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 44,
+          "cluster_fraction": 0.0535279805352798,
+          "median_mw": 250.05999999999997,
+          "median_n_fluorine": 8.5,
+          "dominant_families": "ether:38; acetal:6",
+          "dominant_roles": "co-solvent:29; solvent:28; diluent:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0619",
+              "name": "Tris(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)C(F)OC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0707",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0754",
+              "name": "bis(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_boundary",
+      "name": "cluster_6_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 44,
+          "cluster_fraction": 0.0535279805352798,
+          "median_mw": 250.05999999999997,
+          "median_n_fluorine": 8.5,
+          "dominant_families": "ether:38; acetal:6",
+          "dominant_roles": "co-solvent:29; solvent:28; diluent:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0619",
+              "name": "Tris(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)C(F)OC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0707",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0754",
+              "name": "bis(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_frontier",
+      "name": "cluster_6_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 44,
+          "cluster_fraction": 0.0535279805352798,
+          "median_mw": 250.05999999999997,
+          "median_n_fluorine": 8.5,
+          "dominant_families": "ether:38; acetal:6",
+          "dominant_roles": "co-solvent:29; solvent:28; diluent:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0619",
+              "name": "Tris(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)C(F)OC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0707",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0754",
+              "name": "bis(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_open",
+      "name": "cluster_6_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 44,
+          "cluster_fraction": 0.0535279805352798,
+          "median_mw": 250.05999999999997,
+          "median_n_fluorine": 8.5,
+          "dominant_families": "ether:38; acetal:6",
+          "dominant_roles": "co-solvent:29; solvent:28; diluent:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0619",
+              "name": "Tris(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)C(F)OC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0707",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0754",
+              "name": "bis(2,2,2-trifluoroethyl) ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_local",
+      "name": "cluster_7_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 49,
+          "cluster_fraction": 0.059610705596107,
+          "median_mw": 196.09,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "ether:47; acetal:2",
+          "dominant_roles": "solvent:38; co-solvent:30; diluent:27",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0563",
+              "name": "Trifluoroethyl ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0702",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0697",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_boundary",
+      "name": "cluster_7_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 49,
+          "cluster_fraction": 0.059610705596107,
+          "median_mw": 196.09,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "ether:47; acetal:2",
+          "dominant_roles": "solvent:38; co-solvent:30; diluent:27",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0563",
+              "name": "Trifluoroethyl ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0702",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0697",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_frontier",
+      "name": "cluster_7_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 49,
+          "cluster_fraction": 0.059610705596107,
+          "median_mw": 196.09,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "ether:47; acetal:2",
+          "dominant_roles": "solvent:38; co-solvent:30; diluent:27",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0563",
+              "name": "Trifluoroethyl ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0702",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0697",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_open",
+      "name": "cluster_7_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 49,
+          "cluster_fraction": 0.059610705596107,
+          "median_mw": 196.09,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "ether:47; acetal:2",
+          "dominant_roles": "solvent:38; co-solvent:30; diluent:27",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0563",
+              "name": "Trifluoroethyl ether",
+              "smiles_canonical": "FC(F)(F)COCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0702",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)C(F)OCC(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0697",
+              "name": "1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FC(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_local",
+      "name": "cluster_8_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 110,
+          "cluster_fraction": 0.1338199513381995,
+          "median_mw": 172.14599999999996,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "ether:80; other:22; acetal:7",
+          "dominant_roles": "solvent:63; co-solvent:53; additive:19",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0037",
+              "name": "1,1,1,3,3-pentafluoro-2-methoxypropane",
+              "smiles_canonical": "COC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0687",
+              "name": "1,1,1,2,2-pentafluorodiethyl ether",
+              "smiles_canonical": "COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0603",
+              "name": "Trifluoropropyl ether",
+              "smiles_canonical": "CC(F)(F)OCC(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_boundary",
+      "name": "cluster_8_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 110,
+          "cluster_fraction": 0.1338199513381995,
+          "median_mw": 172.14599999999996,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "ether:80; other:22; acetal:7",
+          "dominant_roles": "solvent:63; co-solvent:53; additive:19",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0037",
+              "name": "1,1,1,3,3-pentafluoro-2-methoxypropane",
+              "smiles_canonical": "COC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0687",
+              "name": "1,1,1,2,2-pentafluorodiethyl ether",
+              "smiles_canonical": "COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0603",
+              "name": "Trifluoropropyl ether",
+              "smiles_canonical": "CC(F)(F)OCC(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_frontier",
+      "name": "cluster_8_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 110,
+          "cluster_fraction": 0.1338199513381995,
+          "median_mw": 172.14599999999996,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "ether:80; other:22; acetal:7",
+          "dominant_roles": "solvent:63; co-solvent:53; additive:19",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0037",
+              "name": "1,1,1,3,3-pentafluoro-2-methoxypropane",
+              "smiles_canonical": "COC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0687",
+              "name": "1,1,1,2,2-pentafluorodiethyl ether",
+              "smiles_canonical": "COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0603",
+              "name": "Trifluoropropyl ether",
+              "smiles_canonical": "CC(F)(F)OCC(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_open",
+      "name": "cluster_8_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 110,
+          "cluster_fraction": 0.1338199513381995,
+          "median_mw": 172.14599999999996,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "ether:80; other:22; acetal:7",
+          "dominant_roles": "solvent:63; co-solvent:53; additive:19",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0037",
+              "name": "1,1,1,3,3-pentafluoro-2-methoxypropane",
+              "smiles_canonical": "COC(C(F)F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0687",
+              "name": "1,1,1,2,2-pentafluorodiethyl ether",
+              "smiles_canonical": "COCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0603",
+              "name": "Trifluoropropyl ether",
+              "smiles_canonical": "CC(F)(F)OCC(F)C(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_local",
+      "name": "cluster_9_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 58,
+          "cluster_fraction": 0.0705596107055961,
+          "median_mw": 101.086,
+          "median_n_fluorine": 2.0,
+          "dominant_families": "ether:24; other:20; ester:5",
+          "dominant_roles": "solvent:44; co-solvent:12; other:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0203",
+              "name": "2-fluoroethanol",
+              "smiles_canonical": "OCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0730",
+              "name": "1,1-difluoroethyl methyl ether",
+              "smiles_canonical": "COCC(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0167",
+              "name": "2,2-Difluoroethyl ether",
+              "smiles_canonical": "CCOC(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_boundary",
+      "name": "cluster_9_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 58,
+          "cluster_fraction": 0.0705596107055961,
+          "median_mw": 101.086,
+          "median_n_fluorine": 2.0,
+          "dominant_families": "ether:24; other:20; ester:5",
+          "dominant_roles": "solvent:44; co-solvent:12; other:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0203",
+              "name": "2-fluoroethanol",
+              "smiles_canonical": "OCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0730",
+              "name": "1,1-difluoroethyl methyl ether",
+              "smiles_canonical": "COCC(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0167",
+              "name": "2,2-Difluoroethyl ether",
+              "smiles_canonical": "CCOC(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_frontier",
+      "name": "cluster_9_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 58,
+          "cluster_fraction": 0.0705596107055961,
+          "median_mw": 101.086,
+          "median_n_fluorine": 2.0,
+          "dominant_families": "ether:24; other:20; ester:5",
+          "dominant_roles": "solvent:44; co-solvent:12; other:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0203",
+              "name": "2-fluoroethanol",
+              "smiles_canonical": "OCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0730",
+              "name": "1,1-difluoroethyl methyl ether",
+              "smiles_canonical": "COCC(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0167",
+              "name": "2,2-Difluoroethyl ether",
+              "smiles_canonical": "CCOC(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_open",
+      "name": "cluster_9_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled blank-space exploration",
+        "seed molecules are loose context, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 58,
+          "cluster_fraction": 0.0705596107055961,
+          "median_mw": 101.086,
+          "median_n_fluorine": 2.0,
+          "dominant_families": "ether:24; other:20; ester:5",
+          "dominant_roles": "solvent:44; co-solvent:12; other:9",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0203",
+              "name": "2-fluoroethanol",
+              "smiles_canonical": "OCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0730",
+              "name": "1,1-difluoroethyl methyl ether",
+              "smiles_canonical": "COCC(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0167",
+              "name": "2,2-Difluoroethyl ether",
+              "smiles_canonical": "CCOC(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled blank-space exploration",
+            "seed molecules are loose context, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    }
+  ],
+  "llm_output_schema": [
+    "source_seed_ids",
+    "target_strategy",
+    "target_cluster",
+    "new_smiles",
+    "design_rationale"
+  ]
+}

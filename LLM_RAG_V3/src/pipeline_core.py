@@ -287,11 +287,10 @@ def run_pipeline(
     downloader = PublisherTDMDownloader(api_keys=api_keys, request_interval=request_interval)
 
     client = create_siliconflow_client()
-    model = os.environ.get("QWEN_VL_MODEL", "YOUR_QWEN_VL_MODEL_NAME")
-    if model == "YOUR_QWEN_VL_MODEL_NAME":
+    model = os.environ.get("SILICONFLOW_MODEL", "")
+    if not model:
         raise RuntimeError(
-            "Set QWEN_VL_MODEL to the desired Qwen-VL model name "
-            "(for example Qwen/Qwen-VL-Chat)."
+            "Set SILICONFLOW_MODEL to the desired SiliconFlow model name."
         )
 
     os.makedirs(os.path.dirname(molecules_output_path), exist_ok=True)

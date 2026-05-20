@@ -1,0 +1,55 @@
+{
+  "n_input_records": 822,
+  "n_analysis_records": 822,
+  "skipped": {
+    "empty_smiles": 0,
+    "parse_error": 0,
+    "charged": 0,
+    "multifragment": 0
+  },
+  "role_counts": {
+    "solvent": 424,
+    "co-solvent": 286,
+    "additive": 264,
+    "diluent": 67,
+    "other": 54,
+    "antisolvent": 7,
+    "by-product": 5,
+    "unknown": 3,
+    "telogen": 2,
+    "precursor": 2,
+    "model compound": 2,
+    "monomer": 2,
+    "cosolvent": 2,
+    "anti-solvent": 1,
+    "dilutant": 1,
+    "intermediate": 1,
+    "reactant": 1,
+    "organic ligand": 1,
+    "cosolventization diluent": 1,
+    "cofactor": 1,
+    "plasticizer": 1,
+    "decomposition_product": 1,
+    "nonsolvating solvent": 1,
+    "non-solvent": 1,
+    "solvent/co-solvent": 1,
+    "linker": 1
+  },
+  "family_counts": {
+    "other": 289,
+    "ether": 260,
+    "ester": 93,
+    "carbonate": 53,
+    "sulfone": 33,
+    "acetal": 33,
+    "phosphate": 23,
+    "nitrile": 20,
+    "sulfoxide": 10,
+    "phosphite": 8
+  },
+  "mw_stats": {
+    "min": 34.033,
+    "median": 184.719,
+    "max": 1057.3620000000003
+  }
+}

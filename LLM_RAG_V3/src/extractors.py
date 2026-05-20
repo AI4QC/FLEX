@@ -4,8 +4,8 @@ import mimetypes
 from typing import Any, Dict, Iterable, List
 
 from .llm_siliconflow import (
-    call_qwen_vl_for_image,
-    call_qwen_vl_for_text,
+    call_siliconflow_image,
+    call_siliconflow_text,
     safe_parse_json_array,
 )
 
@@ -66,7 +66,7 @@ def build_text_user_prompt(
         "- band_gap_eV: Number. Energy gap value.\n"
         "- esp_description: String. One-sentence summary of Electrostatic Potential (ESP) analysis if present.\n\n"
         "### 3. Physical Properties (extract value, unit, and condition separately)\n"
-        "// Use the object format: {\"value\": Number, \"unit\": String, \"condition\": String (e.g., '25°C')}\n"
+        "// Use the object format: {\"value\": Number, \"unit\": String, \"condition\": String (e.g., '25 deg C')}\n"
         "- melting_point: Object. e.g., {\"value\": -10, \"unit\": \"C\", \"condition\": null}.\n"
         "- boiling_point: Object.\n"
         "- flash_point: Object.\n"
@@ -214,7 +214,7 @@ def extract_molecules_from_chunks(
 
         user_prompt = build_text_user_prompt(ch["text"], metadata, context_type=context_type)
         try:
-            # For figure chunks with an attached image, use multimodal Qwen-VL.
+            # For figure chunks with an attached image, use a multimodal chat model.
             if context_type == "figure" and metadata.get("image_path"):
                 image_path = metadata.get("image_path")
                 logger.info(
@@ -227,7 +227,7 @@ def extract_molecules_from_chunks(
                     b64 = base64.b64encode(f_img.read()).decode("ascii")
                 data_url = f"data:{mime};base64,{b64}"
 
-                content = call_qwen_vl_for_image(
+                content = call_siliconflow_image(
                     client=client,
                     model=model,
                     system_prompt=TEXT_SYSTEM_PROMPT,
@@ -244,7 +244,7 @@ def extract_molecules_from_chunks(
                     ch.get("chunk_id"),
                     metadata["image_url"],
                 )
-                content = call_qwen_vl_for_image(
+                content = call_siliconflow_image(
                     client=client,
                     model=model,
                     system_prompt=TEXT_SYSTEM_PROMPT,
@@ -257,7 +257,7 @@ def extract_molecules_from_chunks(
                         "Figure chunk %s has no attached image; using caption text only",
                         ch.get("chunk_id"),
                     )
-                content = call_qwen_vl_for_text(
+                content = call_siliconflow_text(
                     client=client,
                     model=model,
                     system_prompt=TEXT_SYSTEM_PROMPT,

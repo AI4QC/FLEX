@@ -1,197 +1,221 @@
-# 基于分子空间分析结果的分子生成策略计划
+# 基于分子空间分析结果的分子生成实施方案
 
-## 1. 研究目标
-目前分子空间分析已完成。基于 `718` 个文献提取分子，主分析数据集中保留了 `680` 个中性、单组分有机分子，并在三类表征空间中完成了聚类、邻域和跨空间对比分析。综合结果表明，`ECFP / Morgan`、`SMILES Transformer` 和 `GROVER` 可分别作为结构相似性基线、细粒度化学空间划分工具和图结构交叉验证工具，用于支持后续分子生成策略设计 [1-4]。
+## 1. 当前项目状态
 
-下一阶段的研究目标是：基于现有分子空间分析结果，设计三种具有明确空间导向的分子生成策略，构建三个可比较的候选分子库，并系统评估不同策略在分子质量、多样性、新颖性与空间覆盖上的差异。其核心问题包括：
-- 如何在已有高密度区域内进行保守而有效的分子扩充。
-- 如何利用簇间过渡带设计桥接型候选分子。
-- 如何在稀疏前沿区域开展探索性扩充，同时保持基本化学合理性。
+- 文献挖掘模块 `LLM_RAG_V3/` 已完成，得到 `718` 个氟代电解液相关分子。
+- 分子空间定义模块 `Molecular_Space_Definition/` 已完成，主分析数据集为 `680` 个中性、单组分、RDKit 可解析分子。
+- 当前最重要的空间分析结论已经明确：
+  - `SMILES Transformer` 是主空间。
+  - `GROVER` 是图空间交叉验证。
+  - `ECFP / Morgan` 是保守结构基线。
+- 旧的 `Molecular_Space_Expansion/scripts/expansion/` 已不再保留；生成工作已迁移到新的并列模块 `Molecular_Space_Generation/`。
 
-## 2. 分子空间分析对后续生成策略的启示
+## 2. 生成阶段的总体目标
 
-### 2.1 当前空间已具备可用于生成设计的区域结构
-空间分析结果显示，现有氟代电解液分子并非单一连续分布，而是在多个表征空间中形成了可重复识别的稳定区域。尤其在 `SMILES Transformer` 与 `GROVER` 中，下列区域具有较强一致性：
-- 芳香含氟添加剂区域。
-- 氟代环状碳酸酯与 dioxolane 类区域。
-- 多个不同类型的 ether 溶剂区域，包括短链、长链、轻度氟化与高氟化子区。
-- 磷酸酯 / 亚磷酸酯添加剂区域。
-- sulfone / imide 类添加剂区域。
-- 若干 ester / carbonate 过渡区域。
+下一阶段不再做“无差别扩充”，而是做“空间分析驱动生成”。
 
-这说明当前分子空间已经能够支持后续“分区域生成”，而不再仅适合做无差别扩充 [2-4]。
+核心目标：
 
-### 2.2 三类表征方法在策略设计中的角色分工较明确
-- `ECFP / Morgan`
-  - 适合刻画局部结构邻域，可作为保守编辑与近邻控制的基线 [1]。
-- `SMILES Transformer`
-  - 对细粒度子区和功能型簇的分辨能力最强，适合作为生成区域划分的主参考空间 [2]。
-- `GROVER`
-  - 可从图拓扑角度验证候选区域是否具有独立结构意义，从而减少仅由序列表达造成的假分离 [4]。
+1. 在生成前先向 LLM 注入电解液样分子的 SMILES 规则与改写规则。
+2. 基于空间结果设计三种不同目标函数的生成策略。
+3. 通过后过滤、空间回映射和多目标选择，得到去重后 `20000+` 候选分子。
+4. 为后续的 DFT、MD 和主动学习阶段提供结构清晰、策略可解释的候选库。
 
-### 2.3 后续扩充可划分为三类目标区域
-基于当前空间结构，后续生成任务可自然划分为三类：
-- 高密度已知区域：
-  用于保守扩充，优先追求生成质量与成功率。
-- 簇间过渡区域：
-  用于桥接扩充，优先寻找兼具两侧结构特征的新分子。
-- 稀疏前沿区域：
-  用于探索扩充，优先追求新颖性，但需附加更严格的筛选条件。
+## 3. 生成模块的结构
 
-## 3. 总体方案
-下一阶段拟并行构建三个策略性分子库：
-- Library A：已知区域强化库。
-- Library B：跨区域桥接库。
-- Library C：稀疏前沿探索库。
+`Molecular_Space_Generation/` 采用四阶段流程：
 
-三类分子库将采用统一的分析框架进行比较，其基本流程包括：
-1. 从已完成的空间分析结果中选取对应区域的 seed 分子。
-2. 按照各自策略定义生成规则或片段重组规则。
-3. 对生成结果进行统一的结构合法性与基础性质筛选。
-4. 将生成结果重新映射回 `ECFP`、`SMILES Transformer` 和 `GROVER` 空间，比较其覆盖行为与分布差异。
+1. `context`
+   - 读取 `analysis_dataset.csv`
+   - 读取聚类摘要、代表分子、方法比较结果
+   - 生成机器可读的上下文
+2. `generate`
+   - 按策略构建提示词
+   - 调用 LLM 或本地模板后端产出原始候选
+3. `select`
+   - 进行 RDKit 过滤、去重、空间回映射和多目标打分
+   - 输出最终候选表
+4. `report`
+   - 输出策略配额、空间覆盖和选择摘要
 
-该方案的重点不在于单纯增加候选分子数量，而在于比较不同空间导向策略对分子库质量与结构分布的影响。
+主入口：
 
-## 4. 策略一：已知高密度区域强化
+```bash
+python Molecular_Space_Generation/run_generation.py --stage all
+```
 
-### 4.1 策略目标
-围绕当前空间中最稳定、最密集且化学意义最清晰的已知区域进行局部扩充，生成与已有优质电解液分子保持近邻关系的新候选分子。
+## 4. 规则注入方案
 
-### 4.2 主要依据区域
-- `ECFP Cluster 1`
-  - 小型含氟烃、ether 及低复杂度氟代溶剂主区域。
-- `SMILES Transformer Cluster 2 / 7 / 9`
-  - 环状碳酸酯区、小分子氟代 ether 区、中等尺寸或支化 ether 区。
-- `GROVER Cluster 1 / 4 / 6 / 9`
-  - 碳酸酯、短链 ether、轻度氟化 ether 等稳定溶剂区域。
+本项目采用“规则手册 + 后过滤”的双层方案。
 
-### 4.3 生成思路
-该策略拟采用受限的局部结构编辑方式，保持主骨架基本不变，仅对取代基、氟化程度、链长、支化方式和含氧位点进行小步修改。具体可包括：
-- `H -> F` 或不同含氟取代基之间的替换。
-- 线性链与支链之间的有限切换。
-- ether 氧原子位置的局部调整。
-- 环状碳酸酯与 dioxolane 类取代基的保守微调。
+### 4.1 LLM 前置规则手册
 
-该类设计属于“骨架受限的局部扩充”，与基于分子框架的保守优化思路一致，适合作为高成功率生成基线 [1,5]。
+规则手册文件：
 
-### 4.4 预期作用
-- 生成质量较高，结构风险较低。
-- 更容易保留与已知有效区域的相似性。
-- 可作为后续桥接策略与探索策略的比较基线。
+- `Molecular_Space_Generation/docs/electrolyte_smiles_rulebook.md`
 
-## 5. 策略二：跨区域桥接生成
+规则重点不是单纯的 SMILES 语法，而是电解液样分子的写法与修改方式，包括：
 
-### 5.1 策略目标
-针对当前空间中可解释的过渡区域或相邻子簇，设计兼具两侧结构特征的桥接型分子，以扩展已知簇之间的连接带。
+- 只允许单分子、闭壳层、中性结构。
+- 禁止盐、金属、自由基、多片段、同位素标记和占位符原子。
+- 优先围绕已有电解液家族做局部改写，而不是发散式生成。
+- 每条输出必须带简短设计理由。
+- 输出必须是固定 JSON schema。
 
-### 5.2 主要依据区域
-- `ECFP Cluster 4`
-  - 小氧环 / acetal-like bridge 区域。
-- `SMILES Transformer Cluster 4 / 6`
-  - 轻质 ether-bridge 区域、短 ester / carbonate 过渡区域。
-- `GROVER Cluster 5 / 8 / 9`
-  - ester / carbonate 过渡区、phosphonate 与 glycol-ether bridge 区域、轻度氟化 ether 区域。
+### 4.2 后过滤逻辑
 
-### 5.3 生成思路
-该策略不再局限于单一簇内的近邻编辑，而是从两个相邻簇中分别选取代表片段或代表分子，构造具有中间性质的新候选。可采用的方式包括：
-- 双片段重组。
-- scaffold grafting。
-- 基于 cluster representative 的中间体设计。
+后过滤不再依赖简单的固定元素白名单，而以以下约束为主：
 
-其核心思想是在不完全脱离现有化学空间的前提下，向簇间过渡带引入新的结构组合，从而测试当前空间边界是否可被连续扩展 [3,5]。
+- 当前种子空间中真实出现的结构类型
+- 中性、单组分、RDKit sanitize 成功
+- 策略级描述符包络
+- 明显反应性结构剔除
+- 去重与原始种子排重
 
-### 5.4 预期作用
-- 兼顾一定的新颖性与合理性。
-- 有助于发现跨家族过渡分子。
-- 能更直接体现“空间分析驱动生成”的研究价值。
+## 5. 三类生成策略
 
-## 6. 策略三：稀疏前沿探索
+### 5.1 Strategy A：保守强化
 
-### 6.1 策略目标
-面向当前空间中样本较少、氟化程度较高或 specialist 性质较强的区域进行探索，主动扩展现有文献分子空间的边界。
+- 目标数量：`12000`
+- 主簇：`SMILES Transformer 2 / 7 / 9`
+- 交叉参考：`GROVER 1 / 4 / 6 / 9`，`ECFP 1 / 3 / 4`
+- 设计重点：
+  - 局部取代
+  - 轻度氟化变化
+  - 链长微调
+  - 支链切换
+  - 环上保守改写
 
-### 6.2 主要依据区域
-- `SMILES Transformer Cluster 1 / 3 / 5 / 8`
-  - 磷酸酯 / 亚磷酸酯添加剂区、sulfone / sulfonimide 区、高氟 ester 区、长链高氟 ether 区。
-- `GROVER Cluster 2 / 3 / 7 / 10`
-  - 紧凑高氟 ester 区、长链高氟 ether 区、sulfone / imide specialist 区、高氟 heteroatom-rich 区。
-- 各方法中的 `noise cluster`
-  - 仅作为低优先级 exploratory source，不作为主要扩充来源。
+该策略优先追求高质量、高成功率和与已知有效区域的邻近性。
 
-### 6.3 生成思路
-该策略允许较大步长的结构修改或更激进的片段替换，重点探索高氟 co-solvent、specialist additive、高氟 ester / carbonate 及多杂原子含氟骨架等当前文献覆盖不足的区域。与前两类策略相比，该策略更适合采用“少量高质量候选”的生成方式，而非大规模批量扩增。
+### 5.2 Strategy B：桥接扩充
 
-该方向可用于验证空间分析是否不仅能描述已有分布，还能为新区域探索提供具有化学意义的启发 [2-4]。
+- 目标数量：`6000`
+- 主簇：`SMILES Transformer 4 / 6`
+- 交叉参考：`GROVER 5 / 8 / 9`，`ECFP 4`
+- 设计重点：
+  - ether/ester/carbonate bridge
+  - scaffold grafting
+  - 双源片段拼接
 
-### 6.4 预期作用
-- 新颖性最高。
-- 对扩展当前分子空间边界最有价值。
-- 但其化学合理性、稳定性与可合成性风险也最高，必须采用更严格的后筛选标准。
+该策略用于探索簇间过渡带，兼顾合理性与新颖性。
 
-## 7. 三类策略的统一比较方案
-后续比较的重点不应仅是分子数量，而应系统评估三个分子库在以下方面的差异：
+### 5.3 Strategy C：前沿探索
 
-### 7.1 基础质量
-- RDKit 可解析率。
-- 去重后有效分子比例。
-- 基本化学规则通过率。
-- 是否出现明显不合理价态或异常结构。
+- 目标数量：`2000`
+- 主簇：`SMILES Transformer 1 / 3 / 5 / 8`
+- 交叉参考：`GROVER 2 / 3 / 7 / 10`
+- 默认不把 noise cluster 作为主来源
+- 设计重点：
+  - specialist additive
+  - 高氟区域探索
+  - 多杂原子含氟骨架
+  - 较大步长结构修改
 
-### 7.2 空间行为
-- 与最近已知分子的距离分布。
-- 在 `ECFP`、`SMILES Transformer` 和 `GROVER` 空间中的投影位置。
-- 是否进入预设目标区域。
-- 是否形成新的局部子簇，或仅堆积在旧簇中心。
+该策略新颖性最高，但过滤应最严格。
 
-### 7.3 多样性与新颖性
-- 分子库内部平均相似性。
-- 相对已知分子的 novelty。
-- cluster coverage 的提升情况。
-- 是否覆盖多个目标区域，而非集中于单一区域。
+## 6. 空间回映射与选择
 
-### 7.4 策略层面的预期差异
-- 策略一：
-  预计分子质量最高，但新颖性最低。
-- 策略二：
-  预计在质量与新颖性之间较为平衡。
-- 策略三：
-  预计新颖性最高，但失败率与筛选成本也最高。
+每个通过基础过滤的候选都需要重新映射回三种空间，并记录：
 
-## 8. 实施顺序与预期产出
+- 最近邻 seed
+- 最近簇
+- 与最近 seed 的相似度
+- 是否命中预设目标区域
 
-### 8.1 建议实施顺序
-建议按以下顺序推进：
-1. 先完成策略一，建立保守扩充基线库。
-2. 再完成策略二，评估桥接策略对空间覆盖的增益。
-3. 最后以较小规模开展策略三，作为探索性增强实验。
+最终选择器需要综合考虑：
 
-这一顺序有助于先建立稳定对照，再逐步提高生成策略的探索强度。
+- 结构有效性
+- 去重唯一性
+- 区域命中度
+- novelty
+- 跨空间一致性
+- cluster coverage 增益
+- 描述符包络合理性
 
-### 8.2 预期产出
-- 一份三策略并行的分子生成方案说明。
-- 三个可独立生成和比较的候选分子库。
-- 一套统一的生成后筛选标准。
-- 一份三策略比较报告，用于回答：
-  - 哪种策略生成质量最高。
-  - 哪种策略空间覆盖最广。
-  - 哪种策略新颖性最好。
-  - 哪种策略最适合作为后续主扩充路线。
+输出的最终候选表至少包括：
 
-## 9. 小结
-基于当前分子空间分析结果，后续分子扩充已具备从“无差别生成”转向“区域感知生成”的条件。综合来看，下一阶段最合理的设计不是单一路径扩充，而是并行构建三类具有不同目标函数的分子库：
-- 面向已知有效区域的强化型生成。
-- 面向簇间过渡带的桥接型生成。
-- 面向稀疏前沿区域的探索型生成。
+- `candidate_id`
+- `smiles_canonical`
+- `target_strategy`
+- `source_seed_ids`
+- `target_cluster`
+- `rule_pass`
+- `novelty_score`
+- `coverage_score`
+- `selector_score`
+- `selection_reason`
 
-该方案选择了三种路径：“强化已有区域”，“探索新区域”和“桥接扩充”。若三类分子库能够在统一空间分析框架下完成比较，也可以更好得出结论：何种空间导向的生成策略更适合当前氟代电解液分子库的后续扩充。但可能工作量会变大，也可以只选择目前看上去最好的Smiles Transformer来完成。
+## 7. LLM4OPT 在本项目中的位置
 
-## 参考文献
-[1] Rogers D, Hahn M. Extended-Connectivity Fingerprints. *Journal of Chemical Information and Modeling*. 2010, 50(5): 742-754. https://doi.org/10.1021/ci100050t
+本项目中的 `LLM4OPT` 不定义为新的分子表示模型，而定义为“优化与决策层”。
 
-[2] Honda S, Shi S, Ueda HR. SMILES Transformer: Pre-trained Molecular Fingerprint for Low Data Drug Discovery. *arXiv*. 2019. https://arxiv.org/abs/1911.04738
+在 v1 中：
 
-[3] Chithrananda S, Grand G, Ramsundar B. ChemBERTa: Large-Scale Self-Supervised Pretraining for Molecular Property Prediction. *arXiv*. 2020. https://arxiv.org/abs/2010.09885
+- 默认后端是 `heuristic`
+- 预留 `llm4opt` 接口
 
-[4] Rong Y, Bian Y, Xu T, et al. Self-Supervised Graph Transformer on Large-Scale Molecular Data. *Advances in Neural Information Processing Systems*. 2020, 33. https://papers.nips.cc/paper/2020/hash/94aef38441efa3380a3bed3faf1f9d5d-Abstract.html
+其未来职责包括：
 
-[5] Bemis GW, Murcko MA. The Properties of Known Drugs. 1. Molecular Frameworks. *Journal of Medicinal Chemistry*. 1996, 39(15): 2887-2893. https://doi.org/10.1021/jm9602928
+- 汇总当前轮的覆盖缺口
+- 给下一轮分配策略预算
+- 对边界候选排序
+- 选择回流 seed
+
+也就是说，`LLM4OPT` 更适合放在“候选选择与轮次调度”阶段，而不是直接替代 LLM 做 SMILES 生成。
+
+## 8. 当前实现说明
+
+`Molecular_Space_Generation/` 已经实现：
+
+- 上下文构建
+- 规则手册生成
+- 提示词构建
+- 原始候选生成
+- RDKit 后过滤
+- 空间回映射
+- 选择与报告输出
+- `heuristic` 选择后端
+- `llm4opt` 接口占位
+
+目前还提供一个 `template` 生成后端，用于本地 smoke test。
+
+注意：
+
+- `template` 后端只是验证工作流是否能跑通。
+- 真正要得到去重后 `20000+` 的研究级候选库，必须使用 `llm` 后端。
+
+## 9. 建议执行顺序
+
+1. 使用 `template` 后端跑通本地测试与小规模流程。
+2. 检查 `cluster_rulebook.json` 和 `electrolyte_smiles_rulebook.md` 是否符合导师预期。
+3. 使用真实 LLM 后端开展大规模过采样生成。
+4. 运行选择器，得到三策略最终库。
+5. 抽样人工检查候选分子质量。
+6. 将最终库送入后续 DFT / MD / active learning 阶段。
+
+## 10. 参考命令
+
+小规模流程验证：
+
+```bash
+python Molecular_Space_Generation/run_generation.py \
+  --stage all \
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods \
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv \
+  --target-unique 100 \
+  --generator-backend template \
+  --selector-backend heuristic
+```
+
+研究级生成：
+
+```bash
+python Molecular_Space_Generation/run_generation.py \
+  --stage all \
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods \
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv \
+  --target-unique 20000 \
+  --generator-backend llm \
+  --selector-backend heuristic
+```

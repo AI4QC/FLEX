@@ -1,0 +1,46 @@
+{
+  "methods": [
+    {
+      "method": "gnn",
+      "feature_dim": 936,
+      "n_clusters": 165,
+      "clustered_fraction": 0.9355067328136074,
+      "noise_fraction": 0.06449326718639259,
+      "core_clustered_fraction": 0.9355067328136074,
+      "border_reassigned_fraction": 0.0,
+      "largest_cluster_fraction": 0.01628787878787879,
+      "silhouette_non_noise": 0.2882996201515198,
+      "weighted_family_purity": 0.8776515151515152,
+      "weighted_primary_role_purity": 0.4946969696969697,
+      "family_nmi": 0.4245245604146016,
+      "primary_role_nmi": 0.21996425355167837,
+      "mean_within_cluster_similarity": 0.9830251010981473,
+      "mean_nearest_cluster_similarity": 0.971208164547429,
+      "cluster_similarity_gap": 0.01181693655071836,
+      "mean_local_density_score": 0.9919535741211908,
+      "notes": "local_mpnn:deterministic_untrained_message_passing;cluster_space:umap_10d_nn10;cluster_metric:euclidean;min_cluster_size:8;min_samples:1;reassigned_border_points:0;candidate_score:0.621;family_purity:0.878;role_purity:0.495;family_nmi:0.425",
+      "heuristic_overall_score": 0.712215247544801
+    },
+    {
+      "method": "ecfp",
+      "feature_dim": 2048,
+      "n_clusters": 12,
+      "clustered_fraction": 0.9737774627923459,
+      "noise_fraction": 0.026222537207654106,
+      "core_clustered_fraction": 0.9737774627923459,
+      "border_reassigned_fraction": 0.0,
+      "largest_cluster_fraction": 0.23326055312954877,
+      "silhouette_non_noise": 0.05038815286333469,
+      "weighted_family_purity": 0.6120815138282387,
+      "weighted_primary_role_purity": 0.39810771470160117,
+      "family_nmi": 0.3434371239595208,
+      "primary_role_nmi": 0.1515237155346302,
+      "mean_within_cluster_similarity": 0.2495879828929901,
+      "mean_nearest_cluster_similarity": 0.16720189712941647,
+      "cluster_similarity_gap": 0.08238608576357365,
+      "mean_local_density_score": 0.54163813088944,
+      "notes": "cluster_space:umap_10d_nn15;cluster_metric:euclidean;min_cluster_size:40;min_samples:10;reassigned_border_points:0;candidate_score:0.659;family_purity:0.612;role_purity:0.398;family_nmi:0.343",
+      "heuristic_overall_score": 0.37482535182747795
+    }
+  ]
+}
