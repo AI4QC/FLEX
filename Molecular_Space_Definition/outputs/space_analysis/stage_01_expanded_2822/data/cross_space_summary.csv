@@ -1,0 +1,2 @@
+﻿left_method,right_method,mean_jaccard_overlap,median_jaccard_overlap,adjusted_rand_score,normalized_mutual_info
+ecfp,gnn,0.23181943595409393,0.25,0.051061132462268295,0.48845514823200664

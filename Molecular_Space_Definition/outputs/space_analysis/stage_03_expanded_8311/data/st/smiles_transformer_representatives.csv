@@ -1,0 +1,37 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+smiles_transformer,0,1,mol_3009,stage_03_expanded generated 000187,COc1ccc(-c2ccc(F)cc2)cc1C(F)(F)F,ether,ether,0,0.1837572306394577,0.9233934879302979
+smiles_transformer,0,2,mol_3418,stage_03_expanded generated 000596,Oc1cc(C(F)(F)F)ccc1F,other,other,0,0.18861247599124908,0.9224894642829895
+smiles_transformer,0,3,mol_4740,stage_03_expanded generated 001918,CC(=O)c1c(F)cc(F)cc1F,other,other,0,0.18992377817630768,0.9222413301467896
+smiles_transformer,1,1,mol_6492,stage_03_expanded generated 000181,CCOCF,ether,ether,0,0.14857600629329681,0.9535295963287354
+smiles_transformer,1,2,mol_6384,stage_03_expanded generated 000073,CCOCCF,ether,other,0,0.14979484677314758,0.9533478021621704
+smiles_transformer,1,3,mol_2160,stage_03_expanded generated 001338,OCCCF,other,other,0,0.15083014965057373,0.9531921148300171
+smiles_transformer,2,1,mol_1908,stage_03_expanded generated 001086,C[Si](C)(C)OC(F)(F)F,other,other,0,0.14533458650112152,0.9409255981445312
+smiles_transformer,2,2,mol_1362,stage_03_expanded generated 000540,CO[Si](OC)(OC)C(F)(F)C(F)(F)F,other,other,0,0.15146532654762268,0.9400156736373901
+smiles_transformer,2,3,mol_0595,Trifluoromethyldimethoxysilane,CO[Si](C)(OC)C(F)(F)F,other,solvent,1,0.17301565408706665,0.9365195631980896
+smiles_transformer,3,1,mol_1356,stage_03_expanded generated 000534,CCC(=O)OC(F)(F)C(F)F,ester,ester,0,0.1261671483516693,0.9611788988113403
+smiles_transformer,3,2,mol_1378,stage_03_expanded generated 000556,CC(=O)OC(F)(F)C(F)F,ester,carbonate,0,0.1394614279270172,0.9594133496284485
+smiles_transformer,3,3,mol_0822,undecafluorohexanoic acid,O=C(O)C(F)C(F)C(F)C(F)C(F)F,other,other,1,0.13953034579753876,0.9594037532806396
+smiles_transformer,4,1,mol_4380,stage_03_expanded generated 001558,O=C(O)C(F)C(F)C(F)F,other,other,0,0.08232738077640533,0.9761325120925903
+smiles_transformer,4,2,mol_0792,perfluorovaleric acid,O=C(O)C(F)C(F)C(F)C(F)F,other,other,1,0.08713249862194061,0.9757251739501953
+smiles_transformer,4,3,mol_0783,pentafluoromethyl propionate,CCC(=O)OC(F)(F)C(F)(F)F,ester,additive,1,0.08771159499883652,0.9756747484207153
+smiles_transformer,5,1,mol_2330,stage_03_expanded generated 001508,OCC(F)C(F)C(F)(F)F,other,other,0,0.07967765629291534,0.9689690470695496
+smiles_transformer,5,2,mol_1566,stage_03_expanded generated 000744,CC(F)(F)OC(F)C(F)F,ether,acetal,0,0.08021868020296097,0.9689256548881531
+smiles_transformer,5,3,mol_2071,stage_03_expanded generated 001249,CCCOC(F)(F)C(F)(F)F,ether,ester,0,0.08072766661643982,0.9688847064971924
+smiles_transformer,6,1,mol_0523,Perfluorotetraethylsilane,FC(F)(F)CC(F)(F)C(F)(F)C(F)(F)F,other,co-solvent,1,0.07852791249752045,0.9771127700805664
+smiles_transformer,6,2,mol_1539,stage_03_expanded generated 000717,FC(F)(F)C(F)(C(F)(F)F)C(F)(F)F,other,other,0,0.08037236332893372,0.9769662022590637
+smiles_transformer,6,3,mol_2576,stage_03_expanded generated 001754,FC(C(F)(F)F)C(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.08760886639356613,0.9763584136962891
+smiles_transformer,7,1,mol_1078,stage_03_expanded generated 000256,COC(C(F)(F)F)C(F)(F)C(F)F,ether,ether,0,0.09925882518291473,0.9639120101928711
+smiles_transformer,7,2,mol_4945,stage_03_expanded generated 002123,FC(F)OC(F)(F)C(F)CC(F)(F)F,ether,acetal,0,0.10443450510501862,0.9633851647377014
+smiles_transformer,7,3,mol_2621,stage_03_expanded generated 001799,FCOC(F)(C(F)(F)F)C(F)(F)F,ether,ether,0,0.10642421990633011,0.963175356388092
+smiles_transformer,8,1,mol_6464,stage_03_expanded generated 000153,O=C1COC(C(F)F)C1,ether,acetal,0,0.15620659291744232,0.9472038745880127
+smiles_transformer,8,2,mol_2362,stage_03_expanded generated 001540,O=C1OC(F)(F)CC1(F)F,ester,ester,0,0.16855229437351227,0.9451992511749268
+smiles_transformer,8,3,mol_3957,stage_03_expanded generated 001135,CC1OC(=O)CC1C(F)(F)F,ester,ether,0,0.1709751933813095,0.9447878003120422
+smiles_transformer,9,1,mol_2103,stage_03_expanded generated 001281,O=P(O)(OCC(F)(F)F)C(F)(F)F,phosphate,phosphate,0,0.12729288637638092,0.9592639207839966
+smiles_transformer,9,2,mol_0887,stage_03_expanded generated 000065,O=P(O)(OCC(F)(F)F)OCC(F)(F)C(F)(F)F,phosphate,other,0,0.12748953700065613,0.9592388868331909
+smiles_transformer,9,3,mol_3163,stage_03_expanded generated 000341,CCP(=O)(OCC(F)(F)F)OCC(F)(F)F,phosphate,phosphate,0,0.13476476073265076,0.9582849144935608
+smiles_transformer,10,1,mol_2539,stage_03_expanded generated 001717,CC(=O)OC(F)C(F)(F)F,ester,carbonate,0,0.10948780924081802,0.9586762189865112
+smiles_transformer,10,2,mol_2500,stage_03_expanded generated 001678,CC(F)C(=O)OCC(F)(F)F,ester,ester,0,0.1229313537478447,0.9571139216423035
+smiles_transformer,10,3,mol_7107,stage_03_expanded generated 000796,O=C(O)C(F)(F)OC(F)F,ether,other,0,0.12650880217552185,0.9566676616668701
+smiles_transformer,11,1,mol_0705,"1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",FC(COC(F)C(F)(F)F)C(F)(F)F,ether,co-solvent;solvent,5,0.11317289620637894,0.9534999132156372
+smiles_transformer,11,2,mol_6340,stage_03_expanded generated 000029,FC(F)C(F)(F)OCC(F)(F)Cl,ether,ether,0,0.11353343725204468,0.9534590244293213
+smiles_transformer,11,3,mol_0689,"1,1,1,3,3,3-hexafluoro-2-(fluoromethoxy)propane",FC(F)OC(C(F)(F)F)C(F)(F)F,ether,co-solvent,1,0.11432348191738129,0.9533690810203552

@@ -1,0 +1,37 @@
+{
+  "methods": [
+    {
+      "name": "ecfp",
+      "feature_dim": 2048,
+      "n_molecules": 12835,
+      "reduction_method": "umap",
+      "cluster_method": "hdbscan_refined",
+      "artifact_prefix": "ecfp/ecfp",
+      "n_clusters": 10,
+      "n_noise": 281,
+      "notes": "cluster_space:umap_10d_nn50;cluster_metric:euclidean;min_cluster_size:125;min_samples:25;reassigned_border_points:0;candidate_score:0.606;family_purity:0.535;role_purity:0.474;family_nmi:0.227"
+    },
+    {
+      "name": "smiles_transformer",
+      "feature_dim": 1024,
+      "n_molecules": 12835,
+      "reduction_method": "umap",
+      "cluster_method": "hdbscan_refined",
+      "artifact_prefix": "smiles_transformer/smiles_transformer",
+      "n_clusters": 14,
+      "n_noise": 365,
+      "notes": "smiles_transformer:device:cpu;weights:trfm_12_23000.pkl;cluster_space:umap_10d_nn15;cluster_metric:euclidean;min_cluster_size:160;min_samples:30;reassigned_border_points:0;candidate_score:0.606;family_purity:0.565;role_purity:0.456;family_nmi:0.297"
+    },
+    {
+      "name": "gnn",
+      "feature_dim": 936,
+      "n_molecules": 12835,
+      "reduction_method": "umap",
+      "cluster_method": "hdbscan_refined",
+      "artifact_prefix": "gnn/gnn",
+      "n_clusters": 29,
+      "n_noise": 792,
+      "notes": "local_mpnn:deterministic_untrained_message_passing;cluster_space:umap_10d_nn50;cluster_metric:euclidean;min_cluster_size:160;min_samples:30;reassigned_border_points:0;candidate_score:0.590;family_purity:0.725;role_purity:0.497;family_nmi:0.374"
+    }
+  ]
+}

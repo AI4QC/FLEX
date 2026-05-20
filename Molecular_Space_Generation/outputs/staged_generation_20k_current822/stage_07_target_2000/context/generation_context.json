@@ -1,0 +1,926 @@
+{
+  "seed_csv": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_06_expanded_15338\\data\\analysis_dataset.csv",
+  "n_seed_molecules": 15338,
+  "family_counts": {
+    "acetal": 207,
+    "carbonate": 223,
+    "ester": 1442,
+    "ether": 3986,
+    "nitrile": 1060,
+    "other": 6788,
+    "phosphate": 272,
+    "phosphite": 28,
+    "sulfone": 1252,
+    "sulfoxide": 80
+  },
+  "dataset_summary": {
+    "n_input_records": 15338,
+    "n_analysis_records": 15338,
+    "skipped": {
+      "empty_smiles": 0,
+      "parse_error": 0,
+      "charged": 0,
+      "multifragment": 0
+    },
+    "role_counts": {
+      "other": 6956,
+      "ether": 3337,
+      "ester": 1424,
+      "nitrile": 959,
+      "sulfone": 906,
+      "solvent": 424,
+      "carbonate": 376,
+      "acetal": 296,
+      "co-solvent": 286,
+      "additive": 264,
+      "phosphate": 205,
+      "sulfoxide": 67,
+      "diluent": 67,
+      "phosphite": 44,
+      "antisolvent": 7,
+      "by-product": 5,
+      "unknown": 3,
+      "monomer": 2,
+      "model compound": 2,
+      "telogen": 2,
+      "precursor": 2,
+      "cosolvent": 2,
+      "cofactor": 1,
+      "anti-solvent": 1,
+      "reactant": 1,
+      "dilutant": 1,
+      "intermediate": 1,
+      "decomposition_product": 1,
+      "cosolventization diluent": 1,
+      "organic ligand": 1,
+      "solvent/co-solvent": 1,
+      "plasticizer": 1,
+      "linker": 1,
+      "nonsolvating solvent": 1,
+      "non-solvent": 1
+    },
+    "family_counts": {
+      "other": 6788,
+      "ether": 3986,
+      "ester": 1442,
+      "sulfone": 1252,
+      "nitrile": 1060,
+      "phosphate": 272,
+      "carbonate": 223,
+      "acetal": 207,
+      "sulfoxide": 80,
+      "phosphite": 28
+    },
+    "mw_stats": {
+      "min": 34.033,
+      "median": 220.94949999999997,
+      "max": 1057.3620000000003
+    }
+  },
+  "method_summary": {
+    "methods": [
+      {
+        "name": "smiles_transformer",
+        "feature_dim": 1024,
+        "n_molecules": 15338,
+        "reduction_method": "umap",
+        "cluster_method": "hdbscan_refined",
+        "artifact_prefix": "smiles_transformer/smiles_transformer",
+        "n_clusters": 16,
+        "n_noise": 118,
+        "notes": "smiles_transformer:device:cpu;weights:trfm_12_23000.pkl;cluster_space:umap_10d_nn30;cluster_metric:euclidean;min_cluster_size:160;min_samples:30;reassigned_border_points:0;candidate_score:0.583;family_purity:0.636;role_purity:0.513;family_nmi:0.328"
+      }
+    ]
+  },
+  "quality_summary": {
+    "methods": [
+      {
+        "method": "smiles_transformer",
+        "display_name": "smiles_transformer",
+        "status": "primary",
+        "feature_dim": 1024,
+        "n_clusters": 16,
+        "n_noise": 118,
+        "notes": "smiles_transformer:device:cpu;weights:trfm_12_23000.pkl;cluster_space:umap_10d_nn30;cluster_metric:euclidean;min_cluster_size:160;min_samples:30;reassigned_border_points:0;candidate_score:0.583;family_purity:0.636;role_purity:0.513;family_nmi:0.328"
+      }
+    ],
+    "source": "derived_from_method_summary"
+  },
+  "cluster_summaries": {
+    "smiles_transformer": [
+      {
+        "cluster_label": -1,
+        "size": 118,
+        "fraction": 0.0076933107315164,
+        "median_mw": 226.206,
+        "median_n_fluorine": 3.0,
+        "dominant_families": "other:85; ether:20; sulfone:5",
+        "dominant_roles": "other:71; ether:22; additive:10"
+      },
+      {
+        "cluster_label": 0,
+        "size": 388,
+        "fraction": 0.0252966488460033,
+        "median_mw": 110.33100000000002,
+        "median_n_fluorine": 1.0,
+        "dominant_families": "other:200; ether:152; nitrile:25",
+        "dominant_roles": "other:195; ether:126; nitrile:32"
+      },
+      {
+        "cluster_label": 1,
+        "size": 906,
+        "fraction": 0.0590689790063893,
+        "median_mw": 225.6725,
+        "median_n_fluorine": 3.0,
+        "dominant_families": "nitrile:810; sulfone:43; other:32",
+        "dominant_roles": "nitrile:411; other:294; ether:110"
+      },
+      {
+        "cluster_label": 2,
+        "size": 371,
+        "fraction": 0.0241882905202764,
+        "median_mw": 274.097,
+        "median_n_fluorine": 6.0,
+        "dominant_families": "phosphate:230; other:117; phosphite:22",
+        "dominant_roles": "phosphate:144; other:117; additive:32"
+      },
+      {
+        "cluster_label": 3,
+        "size": 1210,
+        "fraction": 0.0788890337723301,
+        "median_mw": 160.06599999999997,
+        "median_n_fluorine": 3.0,
+        "dominant_families": "other:540; ether:245; sulfone:127",
+        "dominant_roles": "other:363; ester:248; ether:206"
+      },
+      {
+        "cluster_label": 4,
+        "size": 371,
+        "fraction": 0.0241882905202764,
+        "median_mw": 238.22799999999995,
+        "median_n_fluorine": 5.0,
+        "dominant_families": "other:329; sulfone:23; sulfoxide:9",
+        "dominant_roles": "other:283; additive:25; solvent:18"
+      },
+      {
+        "cluster_label": 5,
+        "size": 199,
+        "fraction": 0.0129743121658625,
+        "median_mw": 234.29299999999995,
+        "median_n_fluorine": 3.0,
+        "dominant_families": "other:167; ether:30; sulfone:2",
+        "dominant_roles": "other:133; ether:32; nitrile:8"
+      },
+      {
+        "cluster_label": 6,
+        "size": 1953,
+        "fraction": 0.1273308123614552,
+        "median_mw": 237.15199999999996,
+        "median_n_fluorine": 4.0,
+        "dominant_families": "other:956; ether:482; ester:440",
+        "dominant_roles": "other:1145; ether:346; ester:264"
+      },
+      {
+        "cluster_label": 7,
+        "size": 593,
+        "fraction": 0.038662146303299,
+        "median_mw": 267.22799999999995,
+        "median_n_fluorine": 3.0,
+        "dominant_families": "sulfone:557; sulfoxide:18; other:15",
+        "dominant_roles": "sulfone:274; other:177; ether:56"
+      },
+      {
+        "cluster_label": 8,
+        "size": 1746,
+        "fraction": 0.1138349198070152,
+        "median_mw": 188.12,
+        "median_n_fluorine": 4.0,
+        "dominant_families": "ester:780; other:541; ether:261",
+        "dominant_roles": "ester:578; other:494; ether:194"
+      },
+      {
+        "cluster_label": 9,
+        "size": 1741,
+        "fraction": 0.1135089320641543,
+        "median_mw": 190.136,
+        "median_n_fluorine": 5.0,
+        "dominant_families": "ether:1279; other:341; acetal:100",
+        "dominant_roles": "ether:928; other:389; solvent:150"
+      },
+      {
+        "cluster_label": 10,
+        "size": 1358,
+        "fraction": 0.0885382709610118,
+        "median_mw": 202.088,
+        "median_n_fluorine": 6.0,
+        "dominant_families": "other:1121; nitrile:192; ether:16",
+        "dominant_roles": "other:913; ether:183; nitrile:119"
+      },
+      {
+        "cluster_label": 11,
+        "size": 367,
+        "fraction": 0.0239275003259877,
+        "median_mw": 230.085,
+        "median_n_fluorine": 5.0,
+        "dominant_families": "sulfone:299; other:42; sulfoxide:23",
+        "dominant_roles": "sulfone:119; ester:79; other:69"
+      },
+      {
+        "cluster_label": 12,
+        "size": 169,
+        "fraction": 0.0110183857086973,
+        "median_mw": 210.104,
+        "median_n_fluorine": 4.0,
+        "dominant_families": "sulfone:133; other:26; sulfoxide:9",
+        "dominant_roles": "sulfone:56; ester:36; other:35"
+      },
+      {
+        "cluster_label": 13,
+        "size": 858,
+        "fraction": 0.055939496674925,
+        "median_mw": 282.47950000000003,
+        "median_n_fluorine": 3.0,
+        "dominant_families": "other:441; ether:370; ester:41",
+        "dominant_roles": "other:479; ether:254; ester:42"
+      },
+      {
+        "cluster_label": 14,
+        "size": 2039,
+        "fraction": 0.1329378015386621,
+        "median_mw": 215.14900000000003,
+        "median_n_fluorine": 4.0,
+        "dominant_families": "other:1134; ether:900; ester:3",
+        "dominant_roles": "other:1189; ether:608; nitrile:104"
+      },
+      {
+        "cluster_label": 15,
+        "size": 951,
+        "fraction": 0.0620028686921371,
+        "median_mw": 258.189,
+        "median_n_fluorine": 3.0,
+        "dominant_families": "other:701; ether:204; ester:29",
+        "dominant_roles": "other:610; ether:206; nitrile:53"
+      }
+    ]
+  },
+  "representatives": {
+    "smiles_transformer": {
+      "0": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 0,
+          "representative_rank": 1,
+          "analysis_id": "mol_2895",
+          "name": "stage_06_expanded generated 000073",
+          "smiles_canonical": "FCCCOCCF",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1305363029241562,
+          "mean_within_cluster_similarity": 0.9589504599571228
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 0,
+          "representative_rank": 2,
+          "analysis_id": "mol_2934",
+          "name": "stage_06_expanded generated 000112",
+          "smiles_canonical": "OCCCCF",
+          "electrolyte_family": "other",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1478824317455291,
+          "mean_within_cluster_similarity": 0.9565357565879822
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 0,
+          "representative_rank": 3,
+          "analysis_id": "mol_9676",
+          "name": "stage_06_expanded generated 001365",
+          "smiles_canonical": "FCCCCOCCCCF",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1611793041229248,
+          "mean_within_cluster_similarity": 0.9544808864593506
+        }
+      ],
+      "1": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 1,
+          "representative_rank": 1,
+          "analysis_id": "mol_4819",
+          "name": "stage_06_expanded generated 001997",
+          "smiles_canonical": "N#Cc1ccc(C(F)(F)F)cc1OC(F)F",
+          "electrolyte_family": "nitrile",
+          "roles": "nitrile",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1243952214717865,
+          "mean_within_cluster_similarity": 0.9564432501792908
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 1,
+          "representative_rank": 2,
+          "analysis_id": "mol_12586",
+          "name": "stage_06_expanded generated 002125",
+          "smiles_canonical": "N#CCc1ccc(F)c(OC(F)(F)F)c1",
+          "electrolyte_family": "nitrile",
+          "roles": "sulfone",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1397019028663635,
+          "mean_within_cluster_similarity": 0.9544222354888916
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 1,
+          "representative_rank": 3,
+          "analysis_id": "mol_3660",
+          "name": "stage_06_expanded generated 000838",
+          "smiles_canonical": "N#CCCOc1ccc(F)c(C(F)(F)F)c1",
+          "electrolyte_family": "nitrile",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1486953794956207,
+          "mean_within_cluster_similarity": 0.9531254172325134
+        }
+      ],
+      "2": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 2,
+          "representative_rank": 1,
+          "analysis_id": "mol_5299",
+          "name": "stage_06_expanded generated 002477",
+          "smiles_canonical": "COP(=O)(CC(F)(F)F)OCC(F)(F)F",
+          "electrolyte_family": "phosphate",
+          "roles": "phosphate",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1100793555378913,
+          "mean_within_cluster_similarity": 0.9562538266181946
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 2,
+          "representative_rank": 2,
+          "analysis_id": "mol_3787",
+          "name": "stage_06_expanded generated 000965",
+          "smiles_canonical": "CCOP(=O)(F)OCC(F)(F)C(F)(F)F",
+          "electrolyte_family": "phosphate",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1101254969835281,
+          "mean_within_cluster_similarity": 0.9562488198280334
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 2,
+          "representative_rank": 3,
+          "analysis_id": "mol_3001",
+          "name": "stage_06_expanded generated 000179",
+          "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)C(F)F",
+          "electrolyte_family": "phosphate",
+          "roles": "phosphate",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1238937601447105,
+          "mean_within_cluster_similarity": 0.9546378254890442
+        }
+      ],
+      "3": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 3,
+          "representative_rank": 1,
+          "analysis_id": "mol_11562",
+          "name": "stage_06_expanded generated 001101",
+          "smiles_canonical": "OCC1CC1C(F)(F)F",
+          "electrolyte_family": "other",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1466919332742691,
+          "mean_within_cluster_similarity": 0.9414474368095398
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 3,
+          "representative_rank": 2,
+          "analysis_id": "mol_1203",
+          "name": "stage_06_expanded generated 000381",
+          "smiles_canonical": "FC(F)(F)C1CCOC1",
+          "electrolyte_family": "ether",
+          "roles": "acetal",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1512225568294525,
+          "mean_within_cluster_similarity": 0.9407725930213928
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 3,
+          "representative_rank": 3,
+          "analysis_id": "mol_0043",
+          "name": "1,1,1-trifluoro-2,3-epoxypropane",
+          "smiles_canonical": "FC(F)(F)C1COC1",
+          "electrolyte_family": "ether",
+          "roles": "co-solvent",
+          "doi_count": 1,
+          "distance_to_cluster_centroid": 0.1539302319288253,
+          "mean_within_cluster_similarity": 0.9403594732284546
+        }
+      ],
+      "4": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 4,
+          "representative_rank": 1,
+          "analysis_id": "mol_2475",
+          "name": "stage_06_expanded generated 001653",
+          "smiles_canonical": "CO[Si](C)(CC(F)(F)C(F)(F)F)OC",
+          "electrolyte_family": "other",
+          "roles": "sulfoxide",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1272223740816116,
+          "mean_within_cluster_similarity": 0.9469152092933656
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 4,
+          "representative_rank": 2,
+          "analysis_id": "mol_9388",
+          "name": "stage_06_expanded generated 001077",
+          "smiles_canonical": "C[Si](C)(C)OCC(F)(F)CC(F)(F)F",
+          "electrolyte_family": "other",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1545712947845459,
+          "mean_within_cluster_similarity": 0.943061590194702
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 4,
+          "representative_rank": 3,
+          "analysis_id": "mol_1448",
+          "name": "stage_06_expanded generated 000626",
+          "smiles_canonical": "CO[Si](C)(OC)C(F)(F)C(F)(F)C(F)(F)F",
+          "electrolyte_family": "other",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.157560646533966,
+          "mean_within_cluster_similarity": 0.9425951838493348
+        }
+      ],
+      "5": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 5,
+          "representative_rank": 1,
+          "analysis_id": "mol_11469",
+          "name": "stage_06_expanded generated 001008",
+          "smiles_canonical": "CCOc1ccc2[nH]c(C(F)(F)F)cc2c1",
+          "electrolyte_family": "ether",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1812693625688552,
+          "mean_within_cluster_similarity": 0.9314250349998474
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 5,
+          "representative_rank": 2,
+          "analysis_id": "mol_13757",
+          "name": "stage_06_expanded generated 000922",
+          "smiles_canonical": "CCOc1ccc2nc(C(F)(F)F)[nH]c2c1",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.2060709148645401,
+          "mean_within_cluster_similarity": 0.9266216158866882
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 5,
+          "representative_rank": 3,
+          "analysis_id": "mol_14434",
+          "name": "stage_06_expanded generated 001599",
+          "smiles_canonical": "COc1ccc2nc(C(F)(F)F)[nH]c2c1",
+          "electrolyte_family": "ether",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.2099921852350235,
+          "mean_within_cluster_similarity": 0.925805926322937
+        }
+      ],
+      "6": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 6,
+          "representative_rank": 1,
+          "analysis_id": "mol_3384",
+          "name": "stage_06_expanded generated 000562",
+          "smiles_canonical": "COC(=O)c1ccc(C(F)(F)F)cc1F",
+          "electrolyte_family": "ester",
+          "roles": "nitrile",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1021467223763465,
+          "mean_within_cluster_similarity": 0.9631841778755188
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 6,
+          "representative_rank": 2,
+          "analysis_id": "mol_13112",
+          "name": "stage_06_expanded generated 000277",
+          "smiles_canonical": "CC(=O)c1cc(F)ccc1OC(F)(F)F",
+          "electrolyte_family": "ether",
+          "roles": "ester",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1021467596292495,
+          "mean_within_cluster_similarity": 0.9631839990615844
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 6,
+          "representative_rank": 3,
+          "analysis_id": "mol_3387",
+          "name": "stage_06_expanded generated 000565",
+          "smiles_canonical": "CC(=O)Oc1ccc(C(F)(F)F)cc1F",
+          "electrolyte_family": "ester",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1047479063272476,
+          "mean_within_cluster_similarity": 0.9629151225090028
+        }
+      ],
+      "7": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 7,
+          "representative_rank": 1,
+          "analysis_id": "mol_6809",
+          "name": "stage_06_expanded generated 000498",
+          "smiles_canonical": "CS(=O)(=O)Oc1ccc(F)c(C(F)(F)F)c1",
+          "electrolyte_family": "sulfone",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1298373788595199,
+          "mean_within_cluster_similarity": 0.9622184038162231
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 7,
+          "representative_rank": 2,
+          "analysis_id": "mol_3773",
+          "name": "stage_06_expanded generated 000951",
+          "smiles_canonical": "Nc1ccc(S(=O)(=O)C(F)(F)F)cc1F",
+          "electrolyte_family": "sulfone",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1394019126892089,
+          "mean_within_cluster_similarity": 0.96093088388443
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 7,
+          "representative_rank": 3,
+          "analysis_id": "mol_12985",
+          "name": "stage_06_expanded generated 000150",
+          "smiles_canonical": "CS(=O)(=O)Oc1cc(C(F)(F)F)ccc1F",
+          "electrolyte_family": "sulfone",
+          "roles": "sulfone",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1397034227848053,
+          "mean_within_cluster_similarity": 0.960888683795929
+        }
+      ],
+      "8": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 8,
+          "representative_rank": 1,
+          "analysis_id": "mol_2865",
+          "name": "stage_06_expanded generated 000043",
+          "smiles_canonical": "CCOC(=O)C(F)C(F)C(F)F",
+          "electrolyte_family": "ester",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1160757318139076,
+          "mean_within_cluster_similarity": 0.9559844732284546
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 8,
+          "representative_rank": 2,
+          "analysis_id": "mol_1195",
+          "name": "stage_06_expanded generated 000373",
+          "smiles_canonical": "CCOC(=O)C(F)(F)C(F)F",
+          "electrolyte_family": "ester",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1163637563586235,
+          "mean_within_cluster_similarity": 0.9559510946273804
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 8,
+          "representative_rank": 3,
+          "analysis_id": "mol_7115",
+          "name": "stage_06_expanded generated 000804",
+          "smiles_canonical": "CC(F)(F)C(=O)OCC(F)F",
+          "electrolyte_family": "ester",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1176985874772071,
+          "mean_within_cluster_similarity": 0.955794870853424
+        }
+      ],
+      "9": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 9,
+          "representative_rank": 1,
+          "analysis_id": "mol_4653",
+          "name": "stage_06_expanded generated 001831",
+          "smiles_canonical": "OCCOCC(F)(F)C(F)(F)F",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1073114499449729,
+          "mean_within_cluster_similarity": 0.957574725151062
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 9,
+          "representative_rank": 2,
+          "analysis_id": "mol_0072",
+          "name": "1,1,2,2-tetrafluoropropyl 2,2,2-trifluoroethyl ether",
+          "smiles_canonical": "CC(F)(F)COC(F)(F)CF",
+          "electrolyte_family": "ether",
+          "roles": "co-solvent",
+          "doi_count": 1,
+          "distance_to_cluster_centroid": 0.1128429844975471,
+          "mean_within_cluster_similarity": 0.9569657444953918
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 9,
+          "representative_rank": 3,
+          "analysis_id": "mol_1098",
+          "name": "stage_06_expanded generated 000276",
+          "smiles_canonical": "CCOC(F)C(F)(F)C(F)F",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1197325438261032,
+          "mean_within_cluster_similarity": 0.9561645984649658
+        }
+      ],
+      "10": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 10,
+          "representative_rank": 1,
+          "analysis_id": "mol_6187",
+          "name": "stage_06_expanded generated 003365",
+          "smiles_canonical": "FC(CCC(F)(F)F)C(F)(F)F",
+          "electrolyte_family": "other",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1360969841480255,
+          "mean_within_cluster_similarity": 0.9439024925231934
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 10,
+          "representative_rank": 2,
+          "analysis_id": "mol_13886",
+          "name": "stage_06_expanded generated 001051",
+          "smiles_canonical": "FC(F)CC(F)(F)C(F)C(F)F",
+          "electrolyte_family": "other",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1365917325019836,
+          "mean_within_cluster_similarity": 0.9438349604606628
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 10,
+          "representative_rank": 3,
+          "analysis_id": "mol_7864",
+          "name": "stage_06_expanded generated 001553",
+          "smiles_canonical": "FC(F)C(F)C(F)C(F)F",
+          "electrolyte_family": "other",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1431608945131302,
+          "mean_within_cluster_similarity": 0.942916214466095
+        }
+      ],
+      "11": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 11,
+          "representative_rank": 1,
+          "analysis_id": "mol_8139",
+          "name": "stage_06_expanded generated 001828",
+          "smiles_canonical": "O=S(=O)(F)C(F)(F)C(F)(F)OC(F)F",
+          "electrolyte_family": "sulfone",
+          "roles": "sulfone",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1046099662780761,
+          "mean_within_cluster_similarity": 0.9699289798736572
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 11,
+          "representative_rank": 2,
+          "analysis_id": "mol_8156",
+          "name": "stage_06_expanded generated 001845",
+          "smiles_canonical": "CCOS(=O)(=O)C(F)(F)C(F)(F)F",
+          "electrolyte_family": "sulfone",
+          "roles": "sulfone",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1053488329052925,
+          "mean_within_cluster_similarity": 0.9698513150215148
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 11,
+          "representative_rank": 3,
+          "analysis_id": "mol_2155",
+          "name": "stage_06_expanded generated 001333",
+          "smiles_canonical": "CS(=O)(=O)CC(F)(F)C(F)(F)F",
+          "electrolyte_family": "sulfone",
+          "roles": "carbonate",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1096785962581634,
+          "mean_within_cluster_similarity": 0.969385862350464
+        }
+      ],
+      "12": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 12,
+          "representative_rank": 1,
+          "analysis_id": "mol_10395",
+          "name": "stage_06_expanded generated 002084",
+          "smiles_canonical": "CCOS(=O)(=O)C(F)C(F)(F)F",
+          "electrolyte_family": "sulfone",
+          "roles": "ester",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.0749948024749755,
+          "mean_within_cluster_similarity": 0.978379726409912
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 12,
+          "representative_rank": 2,
+          "analysis_id": "mol_1054",
+          "name": "stage_06_expanded generated 000232",
+          "smiles_canonical": "CS(=O)(=O)OCC(F)(F)C(F)(F)F",
+          "electrolyte_family": "sulfone",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.0803973451256752,
+          "mean_within_cluster_similarity": 0.9779598116874696
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 12,
+          "representative_rank": 3,
+          "analysis_id": "mol_6280",
+          "name": "stage_06_expanded generated 003458",
+          "smiles_canonical": "O=S(=O)(O)CC(F)(F)C(F)(F)F",
+          "electrolyte_family": "sulfone",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.0822553411126136,
+          "mean_within_cluster_similarity": 0.9778088331222534
+        }
+      ],
+      "13": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 13,
+          "representative_rank": 1,
+          "analysis_id": "mol_1212",
+          "name": "stage_06_expanded generated 000390",
+          "smiles_canonical": "FC(F)(F)c1ccc(Oc2ccccc2)cc1",
+          "electrolyte_family": "ether",
+          "roles": "nitrile",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1539846658706665,
+          "mean_within_cluster_similarity": 0.9474788904190063
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 13,
+          "representative_rank": 2,
+          "analysis_id": "mol_10952",
+          "name": "stage_06_expanded generated 000491",
+          "smiles_canonical": "O=Cc1ccc(Oc2ccc(F)c(C(F)(F)F)c2)cc1",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1540278792381286,
+          "mean_within_cluster_similarity": 0.9474722146987916
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 13,
+          "representative_rank": 3,
+          "analysis_id": "mol_0178",
+          "name": "2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",
+          "smiles_canonical": "CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1",
+          "electrolyte_family": "ether",
+          "roles": "solvent",
+          "doi_count": 1,
+          "distance_to_cluster_centroid": 0.1547462791204452,
+          "mean_within_cluster_similarity": 0.9473614692687988
+        }
+      ],
+      "14": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 14,
+          "representative_rank": 1,
+          "analysis_id": "mol_6450",
+          "name": "stage_06_expanded generated 000139",
+          "smiles_canonical": "FC(F)c1cccc(OC(F)(F)F)c1",
+          "electrolyte_family": "ether",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1213429272174835,
+          "mean_within_cluster_similarity": 0.9516733288764954
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 14,
+          "representative_rank": 2,
+          "analysis_id": "mol_12722",
+          "name": "stage_06_expanded generated 002261",
+          "smiles_canonical": "COc1ccc(F)c(C(F)(F)F)c1F",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.121343046426773,
+          "mean_within_cluster_similarity": 0.9516733288764954
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 14,
+          "representative_rank": 3,
+          "analysis_id": "mol_1329",
+          "name": "stage_06_expanded generated 000507",
+          "smiles_canonical": "FC(F)Oc1ccc(C(F)(F)F)cc1",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1225304678082466,
+          "mean_within_cluster_similarity": 0.951528549194336
+        }
+      ],
+      "15": [
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 15,
+          "representative_rank": 1,
+          "analysis_id": "mol_3248",
+          "name": "stage_06_expanded generated 000426",
+          "smiles_canonical": "Fc1cccc(-c2ccc(OC(F)(F)F)cc2)c1",
+          "electrolyte_family": "ether",
+          "roles": "ether",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1322832405567169,
+          "mean_within_cluster_similarity": 0.9497345685958862
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 15,
+          "representative_rank": 2,
+          "analysis_id": "mol_14516",
+          "name": "stage_06_expanded generated 001681",
+          "smiles_canonical": "COc1ccc(-c2cc(F)c(F)cc2F)cc1",
+          "electrolyte_family": "ether",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.1347445994615554,
+          "mean_within_cluster_similarity": 0.949406087398529
+        },
+        {
+          "method": "smiles_transformer",
+          "cluster_label": 15,
+          "representative_rank": 3,
+          "analysis_id": "mol_13226",
+          "name": "stage_06_expanded generated 000391",
+          "smiles_canonical": "Oc1cc(-c2ccc(F)cc2)ccc1C(F)(F)F",
+          "electrolyte_family": "other",
+          "roles": "other",
+          "doi_count": 0,
+          "distance_to_cluster_centroid": 0.142712727189064,
+          "mean_within_cluster_similarity": 0.9483006596565248
+        }
+      ]
+    }
+  }
+}

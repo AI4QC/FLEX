@@ -1,0 +1,3660 @@
+{
+  "global_rules": [
+    "Return only neutral, single-component, closed-shell molecules that RDKit can parse and sanitize.",
+    "Stay near the current electrolyte seed space; do not free-drift into unrelated chemistry.",
+    "Do not output salts, metals, radicals, isotopic labels, wildcard atoms, placeholders, or multi-fragment molecules.",
+    "Do not use chemistry shorthand such as CF3, CF2H, Et, Ph, SiMe3, FCH2, or F2C. Output full valid SMILES only.",
+    "Avoid copying seed molecules unchanged.",
+    "Return a strict JSON array with fixed keys: source_seed_ids, target_strategy, target_cluster, new_smiles, design_rationale.",
+    "Keep design_rationale short and chemistry-focused."
+  ],
+  "strategies": [
+    {
+      "strategy": "cl00_local",
+      "name": "cluster_0_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 735,
+          "cluster_fraction": 0.057265290222049,
+          "median_mw": 219.59299999999996,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "nitrile:653; sulfone:32; other:31",
+          "dominant_roles": "other:283; nitrile:264; ether:107",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_4819",
+              "name": "stage_05_expanded generated 001997",
+              "smiles_canonical": "N#Cc1ccc(C(F)(F)F)cc1OC(F)F",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_12586",
+              "name": "stage_05_expanded generated 002125",
+              "smiles_canonical": "N#CCc1ccc(F)c(OC(F)(F)F)c1",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_3540",
+              "name": "stage_05_expanded generated 000718",
+              "smiles_canonical": "COc1ccc(C#N)cc1C(F)(F)F",
+              "electrolyte_family": "nitrile"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl00_boundary",
+      "name": "cluster_0_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 735,
+          "cluster_fraction": 0.057265290222049,
+          "median_mw": 219.59299999999996,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "nitrile:653; sulfone:32; other:31",
+          "dominant_roles": "other:283; nitrile:264; ether:107",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_4819",
+              "name": "stage_05_expanded generated 001997",
+              "smiles_canonical": "N#Cc1ccc(C(F)(F)F)cc1OC(F)F",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_12586",
+              "name": "stage_05_expanded generated 002125",
+              "smiles_canonical": "N#CCc1ccc(F)c(OC(F)(F)F)c1",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_3540",
+              "name": "stage_05_expanded generated 000718",
+              "smiles_canonical": "COc1ccc(C#N)cc1C(F)(F)F",
+              "electrolyte_family": "nitrile"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl00_frontier",
+      "name": "cluster_0_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 735,
+          "cluster_fraction": 0.057265290222049,
+          "median_mw": 219.59299999999996,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "nitrile:653; sulfone:32; other:31",
+          "dominant_roles": "other:283; nitrile:264; ether:107",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_4819",
+              "name": "stage_05_expanded generated 001997",
+              "smiles_canonical": "N#Cc1ccc(C(F)(F)F)cc1OC(F)F",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_12586",
+              "name": "stage_05_expanded generated 002125",
+              "smiles_canonical": "N#CCc1ccc(F)c(OC(F)(F)F)c1",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_3540",
+              "name": "stage_05_expanded generated 000718",
+              "smiles_canonical": "COc1ccc(C#N)cc1C(F)(F)F",
+              "electrolyte_family": "nitrile"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl00_open",
+      "name": "cluster_0_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        0
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 0,
+          "cluster_size": 735,
+          "cluster_fraction": 0.057265290222049,
+          "median_mw": 219.59299999999996,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "nitrile:653; sulfone:32; other:31",
+          "dominant_roles": "other:283; nitrile:264; ether:107",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_4819",
+              "name": "stage_05_expanded generated 001997",
+              "smiles_canonical": "N#Cc1ccc(C(F)(F)F)cc1OC(F)F",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_12586",
+              "name": "stage_05_expanded generated 002125",
+              "smiles_canonical": "N#CCc1ccc(F)c(OC(F)(F)F)c1",
+              "electrolyte_family": "nitrile"
+            },
+            {
+              "analysis_id": "mol_3540",
+              "name": "stage_05_expanded generated 000718",
+              "smiles_canonical": "COc1ccc(C#N)cc1C(F)(F)F",
+              "electrolyte_family": "nitrile"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_local",
+      "name": "cluster_1_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 109.119,
+          "median_n_fluorine": 1.0,
+          "dominant_families": "other:182; ether:145; nitrile:23",
+          "dominant_roles": "other:180; ether:119; nitrile:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2895",
+              "name": "stage_05_expanded generated 000073",
+              "smiles_canonical": "FCCCOCCF",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_2934",
+              "name": "stage_05_expanded generated 000112",
+              "smiles_canonical": "OCCCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9676",
+              "name": "stage_05_expanded generated 001365",
+              "smiles_canonical": "FCCCCOCCCCF",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_boundary",
+      "name": "cluster_1_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 109.119,
+          "median_n_fluorine": 1.0,
+          "dominant_families": "other:182; ether:145; nitrile:23",
+          "dominant_roles": "other:180; ether:119; nitrile:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2895",
+              "name": "stage_05_expanded generated 000073",
+              "smiles_canonical": "FCCCOCCF",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_2934",
+              "name": "stage_05_expanded generated 000112",
+              "smiles_canonical": "OCCCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9676",
+              "name": "stage_05_expanded generated 001365",
+              "smiles_canonical": "FCCCCOCCCCF",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_frontier",
+      "name": "cluster_1_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 109.119,
+          "median_n_fluorine": 1.0,
+          "dominant_families": "other:182; ether:145; nitrile:23",
+          "dominant_roles": "other:180; ether:119; nitrile:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2895",
+              "name": "stage_05_expanded generated 000073",
+              "smiles_canonical": "FCCCOCCF",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_2934",
+              "name": "stage_05_expanded generated 000112",
+              "smiles_canonical": "OCCCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9676",
+              "name": "stage_05_expanded generated 001365",
+              "smiles_canonical": "FCCCCOCCCCF",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl01_open",
+      "name": "cluster_1_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        1
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 1,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 109.119,
+          "median_n_fluorine": 1.0,
+          "dominant_families": "other:182; ether:145; nitrile:23",
+          "dominant_roles": "other:180; ether:119; nitrile:29",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2895",
+              "name": "stage_05_expanded generated 000073",
+              "smiles_canonical": "FCCCOCCF",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_2934",
+              "name": "stage_05_expanded generated 000112",
+              "smiles_canonical": "OCCCCF",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9676",
+              "name": "stage_05_expanded generated 001365",
+              "smiles_canonical": "FCCCCOCCCCF",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_local",
+      "name": "cluster_2_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 485,
+          "cluster_fraction": 0.0377873003506038,
+          "median_mw": 234.274,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:416; ether:28; sulfone:25",
+          "dominant_roles": "other:346; ether:34; additive:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2475",
+              "name": "stage_05_expanded generated 001653",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)C(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1747",
+              "name": "stage_05_expanded generated 000925",
+              "smiles_canonical": "C[Si](C)(OCC(F)F)OCC(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9388",
+              "name": "stage_05_expanded generated 001077",
+              "smiles_canonical": "C[Si](C)(C)OCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_boundary",
+      "name": "cluster_2_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 485,
+          "cluster_fraction": 0.0377873003506038,
+          "median_mw": 234.274,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:416; ether:28; sulfone:25",
+          "dominant_roles": "other:346; ether:34; additive:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2475",
+              "name": "stage_05_expanded generated 001653",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)C(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1747",
+              "name": "stage_05_expanded generated 000925",
+              "smiles_canonical": "C[Si](C)(OCC(F)F)OCC(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9388",
+              "name": "stage_05_expanded generated 001077",
+              "smiles_canonical": "C[Si](C)(C)OCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_frontier",
+      "name": "cluster_2_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 485,
+          "cluster_fraction": 0.0377873003506038,
+          "median_mw": 234.274,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:416; ether:28; sulfone:25",
+          "dominant_roles": "other:346; ether:34; additive:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2475",
+              "name": "stage_05_expanded generated 001653",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)C(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1747",
+              "name": "stage_05_expanded generated 000925",
+              "smiles_canonical": "C[Si](C)(OCC(F)F)OCC(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9388",
+              "name": "stage_05_expanded generated 001077",
+              "smiles_canonical": "C[Si](C)(C)OCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl02_open",
+      "name": "cluster_2_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        2
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 2,
+          "cluster_size": 485,
+          "cluster_fraction": 0.0377873003506038,
+          "median_mw": 234.274,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:416; ether:28; sulfone:25",
+          "dominant_roles": "other:346; ether:34; additive:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_2475",
+              "name": "stage_05_expanded generated 001653",
+              "smiles_canonical": "CO[Si](C)(CC(F)(F)C(F)(F)F)OC",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1747",
+              "name": "stage_05_expanded generated 000925",
+              "smiles_canonical": "C[Si](C)(OCC(F)F)OCC(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_9388",
+              "name": "stage_05_expanded generated 001077",
+              "smiles_canonical": "C[Si](C)(C)OCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_local",
+      "name": "cluster_3_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 274.0969999999999,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:218; other:118; phosphite:23",
+          "dominant_roles": "phosphate:134; other:117; additive:32",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3787",
+              "name": "stage_05_expanded generated 000965",
+              "smiles_canonical": "CCOP(=O)(F)OCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_5299",
+              "name": "stage_05_expanded generated 002477",
+              "smiles_canonical": "COP(=O)(CC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_3001",
+              "name": "stage_05_expanded generated 000179",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)C(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_boundary",
+      "name": "cluster_3_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 274.0969999999999,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:218; other:118; phosphite:23",
+          "dominant_roles": "phosphate:134; other:117; additive:32",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3787",
+              "name": "stage_05_expanded generated 000965",
+              "smiles_canonical": "CCOP(=O)(F)OCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_5299",
+              "name": "stage_05_expanded generated 002477",
+              "smiles_canonical": "COP(=O)(CC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_3001",
+              "name": "stage_05_expanded generated 000179",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)C(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_frontier",
+      "name": "cluster_3_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 274.0969999999999,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:218; other:118; phosphite:23",
+          "dominant_roles": "phosphate:134; other:117; additive:32",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3787",
+              "name": "stage_05_expanded generated 000965",
+              "smiles_canonical": "CCOP(=O)(F)OCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_5299",
+              "name": "stage_05_expanded generated 002477",
+              "smiles_canonical": "COP(=O)(CC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_3001",
+              "name": "stage_05_expanded generated 000179",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)C(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl03_open",
+      "name": "cluster_3_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        3
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 3,
+          "cluster_size": 361,
+          "cluster_fraction": 0.0281262173743669,
+          "median_mw": 274.0969999999999,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "phosphate:218; other:118; phosphite:23",
+          "dominant_roles": "phosphate:134; other:117; additive:32",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3787",
+              "name": "stage_05_expanded generated 000965",
+              "smiles_canonical": "CCOP(=O)(F)OCC(F)(F)C(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_5299",
+              "name": "stage_05_expanded generated 002477",
+              "smiles_canonical": "COP(=O)(CC(F)(F)F)OCC(F)(F)F",
+              "electrolyte_family": "phosphate"
+            },
+            {
+              "analysis_id": "mol_3001",
+              "name": "stage_05_expanded generated 000179",
+              "smiles_canonical": "O=P(O)(OCC(F)(F)F)OCC(F)(F)C(F)F",
+              "electrolyte_family": "phosphate"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_local",
+      "name": "cluster_4_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 1580,
+          "cluster_fraction": 0.123100895987534,
+          "median_mw": 213.333,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:880; ether:698; acetal:1",
+          "dominant_roles": "other:943; ether:402; nitrile:104",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_6450",
+              "name": "stage_05_expanded generated 000139",
+              "smiles_canonical": "FC(F)c1cccc(OC(F)(F)F)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_12722",
+              "name": "stage_05_expanded generated 002261",
+              "smiles_canonical": "COc1ccc(F)c(C(F)(F)F)c1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1329",
+              "name": "stage_05_expanded generated 000507",
+              "smiles_canonical": "FC(F)Oc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_boundary",
+      "name": "cluster_4_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 1580,
+          "cluster_fraction": 0.123100895987534,
+          "median_mw": 213.333,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:880; ether:698; acetal:1",
+          "dominant_roles": "other:943; ether:402; nitrile:104",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_6450",
+              "name": "stage_05_expanded generated 000139",
+              "smiles_canonical": "FC(F)c1cccc(OC(F)(F)F)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_12722",
+              "name": "stage_05_expanded generated 002261",
+              "smiles_canonical": "COc1ccc(F)c(C(F)(F)F)c1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1329",
+              "name": "stage_05_expanded generated 000507",
+              "smiles_canonical": "FC(F)Oc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_frontier",
+      "name": "cluster_4_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 1580,
+          "cluster_fraction": 0.123100895987534,
+          "median_mw": 213.333,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:880; ether:698; acetal:1",
+          "dominant_roles": "other:943; ether:402; nitrile:104",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_6450",
+              "name": "stage_05_expanded generated 000139",
+              "smiles_canonical": "FC(F)c1cccc(OC(F)(F)F)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_12722",
+              "name": "stage_05_expanded generated 002261",
+              "smiles_canonical": "COc1ccc(F)c(C(F)(F)F)c1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1329",
+              "name": "stage_05_expanded generated 000507",
+              "smiles_canonical": "FC(F)Oc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl04_open",
+      "name": "cluster_4_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        4
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 4,
+          "cluster_size": 1580,
+          "cluster_fraction": 0.123100895987534,
+          "median_mw": 213.333,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:880; ether:698; acetal:1",
+          "dominant_roles": "other:943; ether:402; nitrile:104",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_6450",
+              "name": "stage_05_expanded generated 000139",
+              "smiles_canonical": "FC(F)c1cccc(OC(F)(F)F)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_12722",
+              "name": "stage_05_expanded generated 002261",
+              "smiles_canonical": "COc1ccc(F)c(C(F)(F)F)c1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1329",
+              "name": "stage_05_expanded generated 000507",
+              "smiles_canonical": "FC(F)Oc1ccc(C(F)(F)F)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_local",
+      "name": "cluster_5_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 1040,
+          "cluster_fraction": 0.0810284378652123,
+          "median_mw": 158.125,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:445; ether:211; ester:114",
+          "dominant_roles": "other:296; ester:225; ether:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_11562",
+              "name": "stage_05_expanded generated 001101",
+              "smiles_canonical": "OCC1CC1C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1203",
+              "name": "stage_05_expanded generated 000381",
+              "smiles_canonical": "FC(F)(F)C1CCOC1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0043",
+              "name": "1,1,1-trifluoro-2,3-epoxypropane",
+              "smiles_canonical": "FC(F)(F)C1COC1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_boundary",
+      "name": "cluster_5_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 1040,
+          "cluster_fraction": 0.0810284378652123,
+          "median_mw": 158.125,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:445; ether:211; ester:114",
+          "dominant_roles": "other:296; ester:225; ether:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_11562",
+              "name": "stage_05_expanded generated 001101",
+              "smiles_canonical": "OCC1CC1C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1203",
+              "name": "stage_05_expanded generated 000381",
+              "smiles_canonical": "FC(F)(F)C1CCOC1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0043",
+              "name": "1,1,1-trifluoro-2,3-epoxypropane",
+              "smiles_canonical": "FC(F)(F)C1COC1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_frontier",
+      "name": "cluster_5_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 1040,
+          "cluster_fraction": 0.0810284378652123,
+          "median_mw": 158.125,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:445; ether:211; ester:114",
+          "dominant_roles": "other:296; ester:225; ether:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_11562",
+              "name": "stage_05_expanded generated 001101",
+              "smiles_canonical": "OCC1CC1C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1203",
+              "name": "stage_05_expanded generated 000381",
+              "smiles_canonical": "FC(F)(F)C1CCOC1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0043",
+              "name": "1,1,1-trifluoro-2,3-epoxypropane",
+              "smiles_canonical": "FC(F)(F)C1COC1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl05_open",
+      "name": "cluster_5_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        5
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 5,
+          "cluster_size": 1040,
+          "cluster_fraction": 0.0810284378652123,
+          "median_mw": 158.125,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:445; ether:211; ester:114",
+          "dominant_roles": "other:296; ester:225; ether:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_11562",
+              "name": "stage_05_expanded generated 001101",
+              "smiles_canonical": "OCC1CC1C(F)(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_1203",
+              "name": "stage_05_expanded generated 000381",
+              "smiles_canonical": "FC(F)(F)C1CCOC1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0043",
+              "name": "1,1,1-trifluoro-2,3-epoxypropane",
+              "smiles_canonical": "FC(F)(F)C1COC1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_local",
+      "name": "cluster_6_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 2879,
+          "cluster_fraction": 0.2243085313595637,
+          "median_mw": 194.118,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "other:1311; ether:1239; nitrile:194",
+          "dominant_roles": "other:1172; ether:1033; solvent:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0717",
+              "name": "1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FCC(F)(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1099",
+              "name": "stage_05_expanded generated 000277",
+              "smiles_canonical": "CCOC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_8237",
+              "name": "stage_05_expanded generated 001926",
+              "smiles_canonical": "COCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_boundary",
+      "name": "cluster_6_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 2879,
+          "cluster_fraction": 0.2243085313595637,
+          "median_mw": 194.118,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "other:1311; ether:1239; nitrile:194",
+          "dominant_roles": "other:1172; ether:1033; solvent:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0717",
+              "name": "1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FCC(F)(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1099",
+              "name": "stage_05_expanded generated 000277",
+              "smiles_canonical": "CCOC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_8237",
+              "name": "stage_05_expanded generated 001926",
+              "smiles_canonical": "COCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_frontier",
+      "name": "cluster_6_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 2879,
+          "cluster_fraction": 0.2243085313595637,
+          "median_mw": 194.118,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "other:1311; ether:1239; nitrile:194",
+          "dominant_roles": "other:1172; ether:1033; solvent:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0717",
+              "name": "1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FCC(F)(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1099",
+              "name": "stage_05_expanded generated 000277",
+              "smiles_canonical": "CCOC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_8237",
+              "name": "stage_05_expanded generated 001926",
+              "smiles_canonical": "COCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl06_open",
+      "name": "cluster_6_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        6
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 6,
+          "cluster_size": 2879,
+          "cluster_fraction": 0.2243085313595637,
+          "median_mw": 194.118,
+          "median_n_fluorine": 6.0,
+          "dominant_families": "other:1311; ether:1239; nitrile:194",
+          "dominant_roles": "other:1172; ether:1033; solvent:181",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0717",
+              "name": "1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",
+              "smiles_canonical": "FCC(F)(F)COC(F)(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1099",
+              "name": "stage_05_expanded generated 000277",
+              "smiles_canonical": "CCOC(F)(F)C(F)C(F)F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_8237",
+              "name": "stage_05_expanded generated 001926",
+              "smiles_canonical": "COCC(F)(F)CC(F)(F)F",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_local",
+      "name": "cluster_7_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 290,
+          "cluster_fraction": 0.0225944682508765,
+          "median_mw": 254.229,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "sulfone:273; sulfoxide:9; other:6",
+          "dominant_roles": "sulfone:115; other:96; nitrile:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_10664",
+              "name": "stage_05_expanded generated 000203",
+              "smiles_canonical": "CS(=O)(=O)Oc1cc(F)ccc1C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6809",
+              "name": "stage_05_expanded generated 000498",
+              "smiles_canonical": "CS(=O)(=O)Oc1ccc(F)c(C(F)(F)F)c1",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_11048",
+              "name": "stage_05_expanded generated 000587",
+              "smiles_canonical": "COc1ccc(OS(=O)(=O)C(F)(F)F)c(F)c1",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_boundary",
+      "name": "cluster_7_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 290,
+          "cluster_fraction": 0.0225944682508765,
+          "median_mw": 254.229,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "sulfone:273; sulfoxide:9; other:6",
+          "dominant_roles": "sulfone:115; other:96; nitrile:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_10664",
+              "name": "stage_05_expanded generated 000203",
+              "smiles_canonical": "CS(=O)(=O)Oc1cc(F)ccc1C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6809",
+              "name": "stage_05_expanded generated 000498",
+              "smiles_canonical": "CS(=O)(=O)Oc1ccc(F)c(C(F)(F)F)c1",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_11048",
+              "name": "stage_05_expanded generated 000587",
+              "smiles_canonical": "COc1ccc(OS(=O)(=O)C(F)(F)F)c(F)c1",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_frontier",
+      "name": "cluster_7_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 290,
+          "cluster_fraction": 0.0225944682508765,
+          "median_mw": 254.229,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "sulfone:273; sulfoxide:9; other:6",
+          "dominant_roles": "sulfone:115; other:96; nitrile:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_10664",
+              "name": "stage_05_expanded generated 000203",
+              "smiles_canonical": "CS(=O)(=O)Oc1cc(F)ccc1C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6809",
+              "name": "stage_05_expanded generated 000498",
+              "smiles_canonical": "CS(=O)(=O)Oc1ccc(F)c(C(F)(F)F)c1",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_11048",
+              "name": "stage_05_expanded generated 000587",
+              "smiles_canonical": "COc1ccc(OS(=O)(=O)C(F)(F)F)c(F)c1",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl07_open",
+      "name": "cluster_7_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        7
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 7,
+          "cluster_size": 290,
+          "cluster_fraction": 0.0225944682508765,
+          "median_mw": 254.229,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "sulfone:273; sulfoxide:9; other:6",
+          "dominant_roles": "sulfone:115; other:96; nitrile:30",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_10664",
+              "name": "stage_05_expanded generated 000203",
+              "smiles_canonical": "CS(=O)(=O)Oc1cc(F)ccc1C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6809",
+              "name": "stage_05_expanded generated 000498",
+              "smiles_canonical": "CS(=O)(=O)Oc1ccc(F)c(C(F)(F)F)c1",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_11048",
+              "name": "stage_05_expanded generated 000587",
+              "smiles_canonical": "COc1ccc(OS(=O)(=O)C(F)(F)F)c(F)c1",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_local",
+      "name": "cluster_8_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 1419,
+          "cluster_fraction": 0.1105570705103233,
+          "median_mw": 233.036,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:715; ether:335; ester:326",
+          "dominant_roles": "other:848; ether:246; ester:150",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3384",
+              "name": "stage_05_expanded generated 000562",
+              "smiles_canonical": "COC(=O)c1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_3756",
+              "name": "stage_05_expanded generated 000934",
+              "smiles_canonical": "CC(=O)c1ccc(OC(F)(F)F)cc1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_3387",
+              "name": "stage_05_expanded generated 000565",
+              "smiles_canonical": "CC(=O)Oc1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_boundary",
+      "name": "cluster_8_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 1419,
+          "cluster_fraction": 0.1105570705103233,
+          "median_mw": 233.036,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:715; ether:335; ester:326",
+          "dominant_roles": "other:848; ether:246; ester:150",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3384",
+              "name": "stage_05_expanded generated 000562",
+              "smiles_canonical": "COC(=O)c1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_3756",
+              "name": "stage_05_expanded generated 000934",
+              "smiles_canonical": "CC(=O)c1ccc(OC(F)(F)F)cc1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_3387",
+              "name": "stage_05_expanded generated 000565",
+              "smiles_canonical": "CC(=O)Oc1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_frontier",
+      "name": "cluster_8_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 1419,
+          "cluster_fraction": 0.1105570705103233,
+          "median_mw": 233.036,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:715; ether:335; ester:326",
+          "dominant_roles": "other:848; ether:246; ester:150",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3384",
+              "name": "stage_05_expanded generated 000562",
+              "smiles_canonical": "COC(=O)c1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_3756",
+              "name": "stage_05_expanded generated 000934",
+              "smiles_canonical": "CC(=O)c1ccc(OC(F)(F)F)cc1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_3387",
+              "name": "stage_05_expanded generated 000565",
+              "smiles_canonical": "CC(=O)Oc1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl08_open",
+      "name": "cluster_8_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        8
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 8,
+          "cluster_size": 1419,
+          "cluster_fraction": 0.1105570705103233,
+          "median_mw": 233.036,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "other:715; ether:335; ester:326",
+          "dominant_roles": "other:848; ether:246; ester:150",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3384",
+              "name": "stage_05_expanded generated 000562",
+              "smiles_canonical": "COC(=O)c1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_3756",
+              "name": "stage_05_expanded generated 000934",
+              "smiles_canonical": "CC(=O)c1ccc(OC(F)(F)F)cc1F",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_3387",
+              "name": "stage_05_expanded generated 000565",
+              "smiles_canonical": "CC(=O)Oc1ccc(C(F)(F)F)cc1F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_local",
+      "name": "cluster_9_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 690,
+          "cluster_fraction": 0.0537592520451889,
+          "median_mw": 256.202,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:526; ether:135; ester:18",
+          "dominant_roles": "other:411; ether:151; nitrile:53",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3248",
+              "name": "stage_05_expanded generated 000426",
+              "smiles_canonical": "Fc1cccc(-c2ccc(OC(F)(F)F)cc2)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_5416",
+              "name": "stage_05_expanded generated 002594",
+              "smiles_canonical": "Fc1ccc(-c2ccc(OC(F)(F)F)cc2)cn1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0863",
+              "name": "stage_05_expanded generated 000041",
+              "smiles_canonical": "Fc1ccc(-c2ccc(C(F)(F)F)cc2)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_boundary",
+      "name": "cluster_9_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 690,
+          "cluster_fraction": 0.0537592520451889,
+          "median_mw": 256.202,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:526; ether:135; ester:18",
+          "dominant_roles": "other:411; ether:151; nitrile:53",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3248",
+              "name": "stage_05_expanded generated 000426",
+              "smiles_canonical": "Fc1cccc(-c2ccc(OC(F)(F)F)cc2)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_5416",
+              "name": "stage_05_expanded generated 002594",
+              "smiles_canonical": "Fc1ccc(-c2ccc(OC(F)(F)F)cc2)cn1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0863",
+              "name": "stage_05_expanded generated 000041",
+              "smiles_canonical": "Fc1ccc(-c2ccc(C(F)(F)F)cc2)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_frontier",
+      "name": "cluster_9_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 690,
+          "cluster_fraction": 0.0537592520451889,
+          "median_mw": 256.202,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:526; ether:135; ester:18",
+          "dominant_roles": "other:411; ether:151; nitrile:53",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3248",
+              "name": "stage_05_expanded generated 000426",
+              "smiles_canonical": "Fc1cccc(-c2ccc(OC(F)(F)F)cc2)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_5416",
+              "name": "stage_05_expanded generated 002594",
+              "smiles_canonical": "Fc1ccc(-c2ccc(OC(F)(F)F)cc2)cn1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0863",
+              "name": "stage_05_expanded generated 000041",
+              "smiles_canonical": "Fc1ccc(-c2ccc(C(F)(F)F)cc2)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl09_open",
+      "name": "cluster_9_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        9
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 9,
+          "cluster_size": 690,
+          "cluster_fraction": 0.0537592520451889,
+          "median_mw": 256.202,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:526; ether:135; ester:18",
+          "dominant_roles": "other:411; ether:151; nitrile:53",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_3248",
+              "name": "stage_05_expanded generated 000426",
+              "smiles_canonical": "Fc1cccc(-c2ccc(OC(F)(F)F)cc2)c1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_5416",
+              "name": "stage_05_expanded generated 002594",
+              "smiles_canonical": "Fc1ccc(-c2ccc(OC(F)(F)F)cc2)cn1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_0863",
+              "name": "stage_05_expanded generated 000041",
+              "smiles_canonical": "Fc1ccc(-c2ccc(C(F)(F)F)cc2)cc1",
+              "electrolyte_family": "other"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl10_local",
+      "name": "cluster_10_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        10
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 10,
+          "cluster_size": 668,
+          "cluster_fraction": 0.0520451889365017,
+          "median_mw": 280.291,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:355; ether:281; ester:31",
+          "dominant_roles": "other:372; ether:187; nitrile:39",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0178",
+              "name": "2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",
+              "smiles_canonical": "CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1212",
+              "name": "stage_05_expanded generated 000390",
+              "smiles_canonical": "FC(F)(F)c1ccc(Oc2ccccc2)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_10952",
+              "name": "stage_05_expanded generated 000491",
+              "smiles_canonical": "O=Cc1ccc(Oc2ccc(F)c(C(F)(F)F)c2)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl10_boundary",
+      "name": "cluster_10_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        10
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 10,
+          "cluster_size": 668,
+          "cluster_fraction": 0.0520451889365017,
+          "median_mw": 280.291,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:355; ether:281; ester:31",
+          "dominant_roles": "other:372; ether:187; nitrile:39",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0178",
+              "name": "2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",
+              "smiles_canonical": "CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1212",
+              "name": "stage_05_expanded generated 000390",
+              "smiles_canonical": "FC(F)(F)c1ccc(Oc2ccccc2)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_10952",
+              "name": "stage_05_expanded generated 000491",
+              "smiles_canonical": "O=Cc1ccc(Oc2ccc(F)c(C(F)(F)F)c2)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl10_frontier",
+      "name": "cluster_10_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        10
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 10,
+          "cluster_size": 668,
+          "cluster_fraction": 0.0520451889365017,
+          "median_mw": 280.291,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:355; ether:281; ester:31",
+          "dominant_roles": "other:372; ether:187; nitrile:39",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0178",
+              "name": "2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",
+              "smiles_canonical": "CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1212",
+              "name": "stage_05_expanded generated 000390",
+              "smiles_canonical": "FC(F)(F)c1ccc(Oc2ccccc2)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_10952",
+              "name": "stage_05_expanded generated 000491",
+              "smiles_canonical": "O=Cc1ccc(Oc2ccc(F)c(C(F)(F)F)c2)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl10_open",
+      "name": "cluster_10_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        10
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 10,
+          "cluster_size": 668,
+          "cluster_fraction": 0.0520451889365017,
+          "median_mw": 280.291,
+          "median_n_fluorine": 3.0,
+          "dominant_families": "other:355; ether:281; ester:31",
+          "dominant_roles": "other:372; ether:187; nitrile:39",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0178",
+              "name": "2,3,5,6-tetrafluoro-1,4-bis(4-methylphenoxy)benzene",
+              "smiles_canonical": "CCc1ccc(Oc2cc(F)c(F)c(F)c2F)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_1212",
+              "name": "stage_05_expanded generated 000390",
+              "smiles_canonical": "FC(F)(F)c1ccc(Oc2ccccc2)cc1",
+              "electrolyte_family": "ether"
+            },
+            {
+              "analysis_id": "mol_10952",
+              "name": "stage_05_expanded generated 000491",
+              "smiles_canonical": "O=Cc1ccc(Oc2ccc(F)c(C(F)(F)F)c2)cc1",
+              "electrolyte_family": "ether"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl11_local",
+      "name": "cluster_11_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        11
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 11,
+          "cluster_size": 486,
+          "cluster_fraction": 0.0378652123100896,
+          "median_mw": 216.10199999999995,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "sulfone:389; other:61; sulfoxide:30",
+          "dominant_roles": "sulfone:133; ester:114; other:99",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_1318",
+              "name": "stage_05_expanded generated 000496",
+              "smiles_canonical": "CC(F)(F)OS(=O)(=O)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_8139",
+              "name": "stage_05_expanded generated 001828",
+              "smiles_canonical": "O=S(=O)(F)C(F)(F)C(F)(F)OC(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6079",
+              "name": "stage_05_expanded generated 003257",
+              "smiles_canonical": "O=S(=O)(COC(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl11_boundary",
+      "name": "cluster_11_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        11
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 11,
+          "cluster_size": 486,
+          "cluster_fraction": 0.0378652123100896,
+          "median_mw": 216.10199999999995,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "sulfone:389; other:61; sulfoxide:30",
+          "dominant_roles": "sulfone:133; ester:114; other:99",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_1318",
+              "name": "stage_05_expanded generated 000496",
+              "smiles_canonical": "CC(F)(F)OS(=O)(=O)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_8139",
+              "name": "stage_05_expanded generated 001828",
+              "smiles_canonical": "O=S(=O)(F)C(F)(F)C(F)(F)OC(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6079",
+              "name": "stage_05_expanded generated 003257",
+              "smiles_canonical": "O=S(=O)(COC(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl11_frontier",
+      "name": "cluster_11_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        11
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 11,
+          "cluster_size": 486,
+          "cluster_fraction": 0.0378652123100896,
+          "median_mw": 216.10199999999995,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "sulfone:389; other:61; sulfoxide:30",
+          "dominant_roles": "sulfone:133; ester:114; other:99",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_1318",
+              "name": "stage_05_expanded generated 000496",
+              "smiles_canonical": "CC(F)(F)OS(=O)(=O)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_8139",
+              "name": "stage_05_expanded generated 001828",
+              "smiles_canonical": "O=S(=O)(F)C(F)(F)C(F)(F)OC(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6079",
+              "name": "stage_05_expanded generated 003257",
+              "smiles_canonical": "O=S(=O)(COC(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl11_open",
+      "name": "cluster_11_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        11
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 11,
+          "cluster_size": 486,
+          "cluster_fraction": 0.0378652123100896,
+          "median_mw": 216.10199999999995,
+          "median_n_fluorine": 5.0,
+          "dominant_families": "sulfone:389; other:61; sulfoxide:30",
+          "dominant_roles": "sulfone:133; ester:114; other:99",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_1318",
+              "name": "stage_05_expanded generated 000496",
+              "smiles_canonical": "CC(F)(F)OS(=O)(=O)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_8139",
+              "name": "stage_05_expanded generated 001828",
+              "smiles_canonical": "O=S(=O)(F)C(F)(F)C(F)(F)OC(F)F",
+              "electrolyte_family": "sulfone"
+            },
+            {
+              "analysis_id": "mol_6079",
+              "name": "stage_05_expanded generated 003257",
+              "smiles_canonical": "O=S(=O)(COC(F)(F)F)C(F)(F)F",
+              "electrolyte_family": "sulfone"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl12_local",
+      "name": "cluster_12_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        12
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 12,
+          "cluster_size": 392,
+          "cluster_fraction": 0.0305414881184261,
+          "median_mw": 193.069,
+          "median_n_fluorine": 4.5,
+          "dominant_families": "ester:182; other:116; ether:50",
+          "dominant_roles": "ester:121; other:100; carbonate:49",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0792",
+              "name": "perfluorovaleric acid",
+              "smiles_canonical": "O=C(O)C(F)C(F)C(F)C(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0783",
+              "name": "pentafluoromethyl propionate",
+              "smiles_canonical": "CCC(=O)OC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_1056",
+              "name": "stage_05_expanded generated 000234",
+              "smiles_canonical": "COC(=O)CC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl12_boundary",
+      "name": "cluster_12_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        12
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 12,
+          "cluster_size": 392,
+          "cluster_fraction": 0.0305414881184261,
+          "median_mw": 193.069,
+          "median_n_fluorine": 4.5,
+          "dominant_families": "ester:182; other:116; ether:50",
+          "dominant_roles": "ester:121; other:100; carbonate:49",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0792",
+              "name": "perfluorovaleric acid",
+              "smiles_canonical": "O=C(O)C(F)C(F)C(F)C(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0783",
+              "name": "pentafluoromethyl propionate",
+              "smiles_canonical": "CCC(=O)OC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_1056",
+              "name": "stage_05_expanded generated 000234",
+              "smiles_canonical": "COC(=O)CC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl12_frontier",
+      "name": "cluster_12_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        12
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 12,
+          "cluster_size": 392,
+          "cluster_fraction": 0.0305414881184261,
+          "median_mw": 193.069,
+          "median_n_fluorine": 4.5,
+          "dominant_families": "ester:182; other:116; ether:50",
+          "dominant_roles": "ester:121; other:100; carbonate:49",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0792",
+              "name": "perfluorovaleric acid",
+              "smiles_canonical": "O=C(O)C(F)C(F)C(F)C(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0783",
+              "name": "pentafluoromethyl propionate",
+              "smiles_canonical": "CCC(=O)OC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_1056",
+              "name": "stage_05_expanded generated 000234",
+              "smiles_canonical": "COC(=O)CC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl12_open",
+      "name": "cluster_12_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        12
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 12,
+          "cluster_size": 392,
+          "cluster_fraction": 0.0305414881184261,
+          "median_mw": 193.069,
+          "median_n_fluorine": 4.5,
+          "dominant_families": "ester:182; other:116; ether:50",
+          "dominant_roles": "ester:121; other:100; carbonate:49",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_0792",
+              "name": "perfluorovaleric acid",
+              "smiles_canonical": "O=C(O)C(F)C(F)C(F)C(F)F",
+              "electrolyte_family": "other"
+            },
+            {
+              "analysis_id": "mol_0783",
+              "name": "pentafluoromethyl propionate",
+              "smiles_canonical": "CCC(=O)OC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_1056",
+              "name": "stage_05_expanded generated 000234",
+              "smiles_canonical": "COC(=O)CC(F)(F)C(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl13_local",
+      "name": "cluster_13_local",
+      "generation_depth": "local",
+      "target_clusters": [
+        13
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-neighborhood generation",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 13,
+          "cluster_size": 1084,
+          "cluster_fraction": 0.0844565640825866,
+          "median_mw": 186.129,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "ester:501; other:322; ether:154",
+          "dominant_roles": "ester:354; other:300; carbonate:113",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_8501",
+              "name": "stage_05_expanded generated 000190",
+              "smiles_canonical": "CC(=O)OC(F)C(F)C(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_7115",
+              "name": "stage_05_expanded generated 000804",
+              "smiles_canonical": "CC(F)(F)C(=O)OCC(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_2249",
+              "name": "stage_05_expanded generated 001427",
+              "smiles_canonical": "CC(F)C(=O)OC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-neighborhood generation",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl13_boundary",
+      "name": "cluster_13_boundary",
+      "generation_depth": "boundary",
+      "target_clusters": [
+        13
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "adjacent chemical-space exploration",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 13,
+          "cluster_size": 1084,
+          "cluster_fraction": 0.0844565640825866,
+          "median_mw": 186.129,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "ester:501; other:322; ether:154",
+          "dominant_roles": "ester:354; other:300; carbonate:113",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_8501",
+              "name": "stage_05_expanded generated 000190",
+              "smiles_canonical": "CC(=O)OC(F)C(F)C(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_7115",
+              "name": "stage_05_expanded generated 000804",
+              "smiles_canonical": "CC(F)(F)C(=O)OCC(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_2249",
+              "name": "stage_05_expanded generated 001427",
+              "smiles_canonical": "CC(F)C(=O)OC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "adjacent chemical-space exploration",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl13_frontier",
+      "name": "cluster_13_frontier",
+      "generation_depth": "frontier",
+      "target_clusters": [
+        13
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "cluster-edge low-density probing",
+        "cluster-aware molecular variation"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 13,
+          "cluster_size": 1084,
+          "cluster_fraction": 0.0844565640825866,
+          "median_mw": 186.129,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "ester:501; other:322; ether:154",
+          "dominant_roles": "ester:354; other:300; carbonate:113",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_8501",
+              "name": "stage_05_expanded generated 000190",
+              "smiles_canonical": "CC(=O)OC(F)C(F)C(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_7115",
+              "name": "stage_05_expanded generated 000804",
+              "smiles_canonical": "CC(F)(F)C(=O)OCC(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_2249",
+              "name": "stage_05_expanded generated 001427",
+              "smiles_canonical": "CC(F)C(=O)OC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "cluster-edge low-density probing",
+            "cluster-aware molecular variation"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    },
+    {
+      "strategy": "cl13_open",
+      "name": "cluster_13_open",
+      "generation_depth": "open",
+      "target_clusters": [
+        13
+      ],
+      "allowed_edits": [
+        "valid fluorinated electrolyte-like SMILES generation",
+        "controlled sparse-space exploration",
+        "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+      ],
+      "forbidden_patterns": [
+        "invalid_smiles",
+        "charged_or_salt_like_output",
+        "multi_fragment_output",
+        "exact_seed_copy"
+      ],
+      "corroboration": {
+        "gnn": [],
+        "ecfp": []
+      },
+      "cluster_rules": [
+        {
+          "target_cluster": 13,
+          "cluster_size": 1084,
+          "cluster_fraction": 0.0844565640825866,
+          "median_mw": 186.129,
+          "median_n_fluorine": 4.0,
+          "dominant_families": "ester:501; other:322; ether:154",
+          "dominant_roles": "ester:354; other:300; carbonate:113",
+          "representative_examples": [
+            {
+              "analysis_id": "mol_8501",
+              "name": "stage_05_expanded generated 000190",
+              "smiles_canonical": "CC(=O)OC(F)C(F)C(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_7115",
+              "name": "stage_05_expanded generated 000804",
+              "smiles_canonical": "CC(F)(F)C(=O)OCC(F)F",
+              "electrolyte_family": "ester"
+            },
+            {
+              "analysis_id": "mol_2249",
+              "name": "stage_05_expanded generated 001427",
+              "smiles_canonical": "CC(F)C(=O)OC(F)(F)F",
+              "electrolyte_family": "ester"
+            }
+          ],
+          "allowed_edits": [
+            "valid fluorinated electrolyte-like SMILES generation",
+            "controlled sparse-space exploration",
+            "sparse-region PubChem-like exploration; seed molecules define relevance, not templates"
+          ],
+          "forbidden_boundaries": [
+            "invalid_smiles",
+            "charged_or_salt_like_output",
+            "multi_fragment_output",
+            "exact_seed_copy"
+          ]
+        }
+      ]
+    }
+  ],
+  "llm_output_schema": [
+    "source_seed_ids",
+    "target_strategy",
+    "target_cluster",
+    "new_smiles",
+    "design_rationale"
+  ]
+}

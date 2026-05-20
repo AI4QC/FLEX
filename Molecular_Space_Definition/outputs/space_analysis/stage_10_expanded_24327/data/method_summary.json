@@ -1,0 +1,15 @@
+{
+  "methods": [
+    {
+      "name": "smiles_transformer",
+      "feature_dim": 1024,
+      "n_molecules": 24327,
+      "reduction_method": "umap",
+      "cluster_method": "hdbscan_refined",
+      "artifact_prefix": "smiles_transformer/smiles_transformer",
+      "n_clusters": 29,
+      "n_noise": 676,
+      "notes": "smiles_transformer:device:cpu;weights:trfm_12_23000.pkl;cluster_space:umap_10d_nn50;cluster_metric:euclidean;min_cluster_size:160;min_samples:30;reassigned_border_points:0;candidate_score:0.555;family_purity:0.644;role_purity:0.529;family_nmi:0.291"
+    }
+  ]
+}

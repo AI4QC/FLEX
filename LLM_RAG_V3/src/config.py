@@ -33,7 +33,7 @@ def load_api_keys(path: str = API_TXT_PATH) -> Dict[str, str]:
     """
     keys: Dict[str, str] = {}
     if not os.path.exists(path):
-        raise FileNotFoundError(f"API key file not found: {path}")
+        return keys
 
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
