@@ -231,6 +231,30 @@ Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/run_logs/
 
 # Local API credentials
 LLM_RAG_V3/API.txt
+LLM_Virtual_Screening/API.txt
+LLM_Virtual_Screening/.local/
+**/API.txt
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.template
+**/id_rsa*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Virtual-screening local runtime artifacts
+LLM_Virtual_Screening/artifacts/runs/
+LLM_Virtual_Screening/reports/prompt_runs/
+LLM_Virtual_Screening/reports/validation/
+LLM_Virtual_Screening/data/dft_labels/**/*.csv
+LLM_Virtual_Screening/data/candidate_pool/rebuilt_*/
+LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/**
+!LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/
+!LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/reconstruction_manifest_*.json
+LLM_Virtual_Screening/_archive/**
+!LLM_Virtual_Screening/_archive/README.md
 
 # Local agent/editor settings
 .claude/

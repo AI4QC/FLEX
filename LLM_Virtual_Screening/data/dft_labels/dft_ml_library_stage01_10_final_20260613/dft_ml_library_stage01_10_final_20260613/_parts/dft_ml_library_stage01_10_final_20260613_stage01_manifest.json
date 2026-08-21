@@ -1,0 +1,105 @@
+{
+  "created_at": "20260613_050710",
+  "input_root": "/sh3/ysuanbase/home/yeesuan14134/YHX/upload",
+  "dft_root": "/sh3/ysuanbase/home/yeesuan14134/YHX/AutoDFT_stage_expansion",
+  "included_batches": [
+    {
+      "stage": "stage_01",
+      "batch": "batch_01"
+    },
+    {
+      "stage": "stage_01",
+      "batch": "batch_02"
+    }
+  ],
+  "identity_rule": {
+    "ml_id": "gen_{generated_pool_index:05d}",
+    "generated_pool_index": "stage_offset + stage_pool_index",
+    "pool_id": "pool_{822 + generated_pool_index:05d}",
+    "global_compute_key": "stage_batch_local_molecule_id",
+    "note": "local_molecule_id repeats in every batch and is never used alone as a global key."
+  },
+  "stage_offsets": {
+    "stage_01": 0,
+    "stage_02": 2000,
+    "stage_03": 5489,
+    "stage_04": 7489,
+    "stage_05": 9639,
+    "stage_06": 12013,
+    "stage_07": 14516,
+    "stage_08": 16728,
+    "stage_09": 19044,
+    "stage_10": 21490
+  },
+  "checks": {
+    "rows": 2000,
+    "generated_pool_index_min": 1,
+    "generated_pool_index_max": 2000,
+    "generated_pool_index_unique": true,
+    "generated_pool_index_monotonic": true,
+    "generated_pool_index_continuous": true,
+    "ml_id_unique": true,
+    "global_compute_key_unique": true,
+    "status_counts": {
+      "complete_sp_esp": 1852,
+      "no_valid_opt": 104,
+      "complete_opt_only": 41,
+      "complete_sp_no_esp": 3
+    },
+    "success_rows": 0,
+    "placeholder_or_incomplete_rows": 2000
+  },
+  "batch_stats": [
+    {
+      "stage": "stage_01",
+      "batch": "batch_01",
+      "manifest_molecule_count": 1000,
+      "stage_pool_start_index": 1,
+      "stage_pool_end_index": 1000,
+      "manifest_count_matches_input_rows": true,
+      "input_rows": 1000,
+      "rows_in_output": 1000,
+      "success_complete_sp_esp": 931,
+      "placeholder_or_incomplete": 69,
+      "status_counts": {
+        "complete_sp_esp": 931,
+        "no_valid_opt": 54,
+        "complete_opt_only": 14,
+        "complete_sp_no_esp": 1
+      },
+      "opt_audit": {
+        "completed": 932,
+        "running_or_queued": 20
+      },
+      "sp_audit": {
+        "completed": 932
+      }
+    },
+    {
+      "stage": "stage_01",
+      "batch": "batch_02",
+      "manifest_molecule_count": 1000,
+      "stage_pool_start_index": 1001,
+      "stage_pool_end_index": 2000,
+      "manifest_count_matches_input_rows": true,
+      "input_rows": 1000,
+      "rows_in_output": 1000,
+      "success_complete_sp_esp": 921,
+      "placeholder_or_incomplete": 79,
+      "status_counts": {
+        "complete_sp_esp": 921,
+        "no_valid_opt": 50,
+        "complete_opt_only": 27,
+        "complete_sp_no_esp": 2
+      },
+      "opt_audit": {
+        "completed": 923,
+        "failed_link_error": 1,
+        "permanent_failed": 30
+      },
+      "sp_audit": {
+        "completed": 923
+      }
+    }
+  ]
+}

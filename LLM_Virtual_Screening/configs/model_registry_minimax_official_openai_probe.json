@@ -1,0 +1,52 @@
+{
+  "provider": {
+    "name": "minimax_official_openai_probe",
+    "base_url": "https://api.minimax.io/v1",
+    "endpoint": "/chat/completions",
+    "api_key_env": "MINIMAX_API_KEY",
+    "api_shape": "openai_chat_completions",
+    "source_notes": [
+      "Official MiniMax OpenAI-compatible diagnostic registry.",
+      "Source: https://platform.minimax.io/docs/api-reference/text-openai-api.md",
+      "Use only after loading a real official MINIMAX_API_KEY; do not use MicuAPI keys here."
+    ]
+  },
+  "models": [
+    {
+      "tag": "minimax_official_disabled_stream",
+      "vendor": "MiniMax",
+      "model_id": "MiniMax-M3",
+      "verified": false,
+      "stream": true,
+      "omit_request_fields": [
+        "response_format"
+      ],
+      "extra_request_fields": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_split": false
+      },
+      "copy_max_tokens_to_max_completion_tokens": true,
+      "notes": "Official OpenAI-compatible stream route with thinking disabled."
+    },
+    {
+      "tag": "minimax_official_disabled_nonstream",
+      "vendor": "MiniMax",
+      "model_id": "MiniMax-M3",
+      "verified": false,
+      "stream": false,
+      "omit_request_fields": [
+        "response_format"
+      ],
+      "extra_request_fields": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "reasoning_split": false
+      },
+      "copy_max_tokens_to_max_completion_tokens": true,
+      "notes": "Official OpenAI-compatible non-stream route with thinking disabled."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "status": "offline_reconstruction_verified",
+  "target_id": "long_life_li_metal_battery_additive",
+  "candidate_pool": {
+    "rows": 24327,
+    "seed_rows": 822,
+    "generated_rows": 23505,
+    "candidate_ids_unique": true,
+    "csv_sha256": "f176b5a5e2fc15eb41d1b812aa9c69b3ea25136070166c4f24ecbf332a8552b1",
+    "jsonl_sha256": "878486caa503f113a81aef664823eb1cc71ec8c7cc41b52018ddc7fbe520efcb",
+    "historical_hashes_match": true
+  },
+  "model_facing_batch": {
+    "rows": 21131,
+    "unique_candidate_ids": 21131,
+    "seed_rows": 0,
+    "non_complete_sp_esp_rows": 0,
+    "jsonl_sha256": "d73519bbe486a7434f57a0b0361c86c48d2dfb0c38dcecbacef035bd5928977d"
+  },
+  "split": {
+    "shuffle": true,
+    "random_seed": 20260615,
+    "chunk_size": 100,
+    "part_count": 212,
+    "part_size_counts": {"100": 211, "31": 1},
+    "shuffle_replay_exact": true,
+    "sha256_of_ordered_part_name_hash_lines": "c3f2be274135cb22843ac070d2affd1e28aa9e76d3099bc264e4ab8ab34fc9c0"
+  }
+}

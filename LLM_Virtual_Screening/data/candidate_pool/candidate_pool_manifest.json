@@ -1,0 +1,39 @@
+{
+  "manifest_version": 2,
+  "version": "v004",
+  "target_id": "long_life_li_metal_battery_additive",
+  "n_candidates": 24327,
+  "identity_map_sha256": "6a658c7335d3cf45a2a9e0f8ac343775994bcc1c92ba3863da2c1af646bde5ed",
+  "sources": {
+    "analysis_csv": {
+      "path": "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/analysis_dataset.csv",
+      "sha256": "d98495b9caa9caaf95f24b92c8d120ee3482dd6a7a36a2ce32334c61e92360f6"
+    },
+    "projection_csv": {
+      "path": "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/st/smiles_transformer_projection.csv",
+      "sha256": "2ebaf4994d3e43d26d662427bc929e257ae9b7ee3d0ab0ca5f54701429bf3eef"
+    },
+    "autodft_csv": {
+      "path": "AutoDFT/data_out/dataset_exports/autodft_database_clean.csv",
+      "sha256": "dbaef62f37e9626d16433b82f5fb628f5bd2af64d7fd587eb0941f790c97c9b3"
+    },
+    "stage_dft_csv": {
+      "path": "LLM_Virtual_Screening/data/dft_labels/stage01_10_dft_ml_ready_20260613.csv",
+      "sha256": "5a4e0abb0228c1591ba2327713f42cdef55f00498685c083c659635085cbfce9"
+    },
+    "automd_csv": {
+      "path": "AutoMD/output/Master_Results.csv",
+      "sha256": "83e04e4f3f710f3d64d1bdb62f205783f0488d901758bc1bbe05e9848cd73f30"
+    }
+  },
+  "outputs": {
+    "csv": {
+      "path": "LLM_Virtual_Screening/data/candidate_pool/candidate_cards_v004.csv",
+      "sha256": "f176b5a5e2fc15eb41d1b812aa9c69b3ea25136070166c4f24ecbf332a8552b1"
+    },
+    "jsonl": {
+      "path": "LLM_Virtual_Screening/data/candidate_pool/candidate_cards_v004.jsonl",
+      "sha256": "878486caa503f113a81aef664823eb1cc71ec8c7cc41b52018ddc7fbe520efcb"
+    }
+  }
+}

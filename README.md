@@ -15,11 +15,17 @@ Electrolyte_ML_Project/
 |-- Molecular_Space_Generation/  # Space-guided molecule generation and selection
 |-- AutoDFT/                     # High-throughput quantum calculations
 |-- AutoMD/                      # Liquid-phase MD workflow
+|-- LLM_Virtual_Screening/       # Constrained P0-P4 multimodel screening
 |-- ideas/                       # Research notes and strategy documents
 `-- old_unused/                  # Historical scripts kept only for reference
 ```
 
 ## Current Status
+
+> Reconstruction note (2026-08-22): GitHub content was restored at `d3956a3`.
+> `LLM_Virtual_Screening` was absent from the remote branches and has been
+> reconstructed from exact Codex session patches. Source, prompts, schemas, and
+> tests are restored; missing paid model outputs remain explicitly missing.
 
 1. `LLM_RAG_V3/`
    Literature extraction is complete. The cleaned seed file contains `718` literature molecules.
