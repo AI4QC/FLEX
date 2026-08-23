@@ -4,8 +4,6 @@ An auditable workflow for fluorinated liquid-electrolyte discovery, from
 literature-derived molecules and design insights to molecular-space expansion
 and multi-model virtual screening.
 
-![Electrolyte discovery workflow](Scheme.png)
-
 ## Workflow
 
 ```text
