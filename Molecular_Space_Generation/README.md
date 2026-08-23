@@ -52,7 +52,7 @@ pip install -r Molecular_Space_Generation/requirements.txt
 Configure SiliconFlow credentials:
 
 ```text
-LLM_RAG_V3/API.txt
+Literature_Mining/molecule_extraction/API.txt
 siliconflow:YOUR_SILICONFLOW_API_KEY
 ```
 

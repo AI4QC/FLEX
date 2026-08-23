@@ -1,0 +1,62 @@
+{
+  "provider": {
+    "name": "aicodemirror",
+    "base_url": "https://api.aicodemirror.com/api/codex/backend-api/codex/v1",
+    "endpoint": "/chat/completions",
+    "api_key_env": "AICODEMIRROR_GPT_API_KEY",
+    "api_shape": "openai_chat_completions",
+    "dashboard_docs_url": "https://www.aicodemirror.com/dashboard/openai-sdk-docs",
+    "codex_cli_local_config": {
+      "base_url": "https://api.aicodemirror.com/api/codex/backend-api/codex",
+      "wire_api": "responses",
+      "model_provider": "aicodemirror",
+      "model": "gpt-5.5"
+    },
+    "supported_endpoints": {
+      "chat_completions": "/chat/completions",
+      "responses": "/responses"
+    },
+    "source_notes": [
+      "Split-provider registry for the approved route: AICodeMirror handles GPT only.",
+      "User-provided logged-in AICodeMirror dashboard screenshots on 2026-06-15 confirm OPENAI_BASE_URL=https://api.aicodemirror.com/api/codex/backend-api/codex/v1.",
+      "The same screenshots list supported paths /v1/chat/completions and /v1/responses relative to the API host, and show Chat Completions and Responses examples.",
+      "A user-provided local Codex config guide screenshot on 2026-06-15 uses model=gpt-5.5 with model_provider=aicodemirror and wire_api=responses.",
+      "For Codex CLI local config, the guide uses base_url=https://api.aicodemirror.com/api/codex/backend-api/codex without /v1 because wire_api=responses appends its own route. For this virtual-screening Chat Completions runner, keep base_url ending in /v1 and endpoint=/chat/completions.",
+      "Use Chat Completions for the current v006 virtual-screening runner; Responses can be added later if we intentionally support reasoning controls.",
+      "Keep verified=false until a small account-specific canary confirms model access, parseable JSON output, context length, output length, and usage accounting.",
+      "Use a GPT-specific environment variable so Gemini can use a separate AICodeMirror key."
+    ]
+  },
+  "defaults": {
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "timeout_sec": 2400,
+    "workers": 4,
+    "delay_sec": 1.0,
+    "min_candidates": 12,
+    "max_candidates": 20
+  },
+  "models": [
+    {
+      "tag": "gpt",
+      "vendor": "OpenAI",
+      "model_id": "gpt-5.5",
+      "verified": false,
+      "model_id_confirmed_from_user_codex_config_screenshot": true,
+      "alternate_model_ids": [
+        "gpt-5.1",
+        "gpt-5.1-codex"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "notes": "Use AICodeMirror only for GPT in the split-provider plan. The user selected gpt-5.5 and provided the local AICodeMirror config guide showing model=gpt-5.5. Keep verified=false until an account canary proves Chat Completions JSON behavior for this model."
+    }
+  ],
+  "pre_api_stop_gate": [
+    "Do not call AICodeMirror until the user provides an API key and approves a canary.",
+    "Confirm the dashboard OpenAI SDK base URL and model ID match this registry.",
+    "Do not commit API keys; load AICODEMIRROR_GPT_API_KEY from the shell environment only.",
+    "Set verified=true only after a tiny canary validates parseable JSON output under the frozen v006 prompt."
+  ]
+}

@@ -1,8 +1,0 @@
-# Python dependencies for AutoMD scripts
-# External CLI tools (GROMACS, Packmol, Open Babel, Antechamber, ACPYPE)
-# must be installed separately via your HPC environment (modules, spack, conda, etc.).
-
-numpy
-pandas
-rdkit-pypi
-

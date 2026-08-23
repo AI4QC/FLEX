@@ -1,4 +1,4 @@
--r ../LLM_RAG_V3/requirements.txt
+-r ../Literature_Mining/molecule_extraction/requirements.txt
 numpy<2
 scikit-learn>=1.5.2
 torch>=2.5.1
