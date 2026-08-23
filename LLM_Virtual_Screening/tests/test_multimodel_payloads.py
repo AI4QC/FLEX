@@ -6,6 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 from unittest import TestCase
+from unittest.mock import MagicMock, patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -253,6 +254,14 @@ class MultiModelPayloadTests(TestCase):
 
             self.assertFalse(runner.success_manifest_is_valid(manifest))
             self.assertTrue(runner.success_manifest_is_valid(manifest, allow_skipped=True))
+
+    def test_stale_success_manifest_is_fail_closed(self) -> None:
+        runner = load_runner_module()
+        with tempfile.TemporaryDirectory() as temp_dir:
+            manifest = Path(temp_dir) / "request.success.json"
+            manifest.write_text('{"ok":true,"validation_status":"passed"}', encoding="utf-8")
+            self.assertTrue(runner.stale_success_manifest_exists(manifest))
+            self.assertFalse(runner.stale_success_manifest_exists(Path(temp_dir) / "missing.success.json"))
 
     def test_write_success_manifest_records_validation_state(self) -> None:
         runner = load_runner_module()
@@ -682,6 +691,10 @@ class MultiModelPayloadTests(TestCase):
         self.assertEqual(runner.classify_provider_error("HTTP 401: invalid api key"), "authentication")
         self.assertEqual(runner.classify_provider_error("HTTP 429: rate limit"), "rate_limit")
         self.assertEqual(runner.classify_provider_error("HTTP 429: insufficient_quota"), "billing_or_quota")
+        self.assertEqual(
+            runner.classify_provider_error('HTTP 400: {"code":"Arrearage","message":"overdue-payment"}'),
+            "billing_or_quota",
+        )
         self.assertEqual(runner.classify_provider_error("HTTP 503: unavailable"), "provider_server_error")
         self.assertEqual(
             runner.classify_provider_error("SSLError: UNEXPECTED_EOF_WHILE_READING"),
@@ -825,6 +838,52 @@ class MultiModelPayloadTests(TestCase):
 
         no_mime = runner.build_gemini_generate_content_payload(payload, response_mime_type=None)
         self.assertNotIn("responseMimeType", no_mime["generationConfig"])
+
+    def test_gemini_generate_content_can_ignore_system_proxy(self) -> None:
+        runner = load_runner_module()
+        response = MagicMock()
+        response.status_code = 200
+        response.text = '{"candidates":[]}'
+        response.json.return_value = {
+            "candidates": [
+                {
+                    "content": {"parts": [{"text": '{"ok":true}'}]},
+                    "finishReason": "STOP",
+                }
+            ]
+        }
+        session = MagicMock()
+        session.__enter__.return_value = session
+        session.post.return_value = response
+        with patch("requests.Session", return_value=session):
+            result = runner.post_gemini_generate_content(
+                {"model": "gemini-test", "messages": [{"role": "user", "content": "test"}]},
+                "secret",
+                {
+                    "url": "https://example.invalid/generateContent",
+                    "ignore_environment_proxy": True,
+                },
+                10,
+            )
+        self.assertFalse(session.trust_env)
+        self.assertEqual(result["provider_response_shape"], "gemini_generate_content")
+
+    def test_strict_provider_smoke_keeps_schema_without_candidate_binding(self) -> None:
+        smoke = load_smoke_module()
+        model = smoke.smoke_model_config(
+            {
+                "tag": "minimax",
+                "strict_json_schema": True,
+                "bind_candidate_identity_schema": True,
+                "append_candidate_id_whitelist": True,
+                "final_output_guardrail": "candidate-only",
+            }
+        )
+        self.assertTrue(model["strict_json_schema"])
+        self.assertFalse(model["bind_candidate_identity_schema"])
+        self.assertFalse(model["append_candidate_id_whitelist"])
+        self.assertNotIn("final_output_guardrail", model)
+        self.assertTrue(smoke.smoke_base_payload(2048)["metadata"]["expected_output_schema"].endswith("provider_smoke.schema.json"))
 
     def test_anthropic_messages_payload_uses_messages_shape(self) -> None:
         runner = load_runner_module()

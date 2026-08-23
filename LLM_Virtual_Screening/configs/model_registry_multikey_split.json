@@ -67,14 +67,15 @@
       "vendor": "Google",
       "model_id": "gemini-3.1-pro-preview",
       "verified": true,
-      "base_url": "https://api.aicodemirror.com/api/gemini",
+      "base_url": "https://api.aicodemirror.ai/api/gemini",
       "endpoint": "/v1beta/models/{model}:generateContent",
       "api_key_env": "GEMINI_API_KEY",
       "api_shape": "gemini_generate_content",
+      "ignore_environment_proxy": true,
       "gemini_send_key_query": false,
       "gemini_response_mime_type": "application/json",
       "gemini_thinking_level": "low",
-      "notes": "AICodeMirror Gemini-compatible route from dashboard screenshots. The HTTP examples use x-goog-api-key header auth without a key query parameter. The streaming 100-card route returned truncated JSON even with responseMimeType=application/json; the non-stream route reached the model but spent the tiny smoke budget on thoughtSignature and stopped at MAX_TOKENS, so the active route uses generateContent with application/json and Gemini thinkingLevel=low."
+      "notes": "AICodeMirror global Gemini route from the user-supplied current route panel. Use x-goog-api-key header auth without a key query parameter, direct non-stream generateContent, application/json, and Gemini thinkingLevel=low."
     },
     {
       "tag": "qwen",
@@ -89,7 +90,7 @@
       ],
       "api_shape": "openai_chat_completions",
       "stream": false,
-      "notes": "DashScope Beijing/mainland OpenAI-compatible Chat Completions route. The project-specific Qwen key variable is preferred; DASHSCOPE_API_KEY is accepted only as a fallback alias matching Alibaba Cloud examples. Keep thinking disabled and use non-stream responses so usage metadata is retained for the formal campaign."
+      "notes": "DashScope Beijing/mainland OpenAI-compatible Chat Completions route using qwen3.7-max. The project-specific Qwen key variable is preferred; DASHSCOPE_API_KEY is accepted only as a fallback. Keep thinking disabled and use non-stream responses so usage metadata is retained."
     },
     {
       "tag": "minimax",
@@ -104,7 +105,7 @@
       "strict_json_schema": true,
       "bind_candidate_identity_schema": true,
       "append_candidate_id_whitelist": true,
-      "final_output_guardrail": "Final output validation before responding: use only candidate_id values printed in the current Candidate cards above and copy each paired smiles verbatim. Never invent, alter, suffix, sequence, echo, replace, or add placeholder IDs. Return 12 to 20 distinct candidates with consecutive ranks and exact schema keys and enum values; if uncertain, omit that candidate and choose another current-card candidate.",
+      "final_output_guardrail": "Final output validation before responding: use only candidate_id values printed in the current Candidate cards above and treat each candidate_id plus smiles as one indivisible copied pair. Never invent, alter, canonicalize, suffix, sequence, echo, replace, or add placeholder IDs. Return 12 to 20 distinct candidates with consecutive ranks and exact schema keys and enum values. Common failure audit: every candidate must use the required key main_mechanism, never primary_mechanism; the number of unique candidate_id values must equal the candidate array length; every smiles must be the verbatim value paired with that same ID. If uncertain, omit that candidate and choose another current-card candidate.",
       "notes": "AI-Galaxy OpenAI-compatible Token-market route supplied by the user: minimax-m3 at https://token.ai-galaxy.com/v1/chat/completions. Keep non-stream mode for usage retention. Provider-enforced strict json_schema Canary passed on 2026-08-20 and is required for formal runs."
     }
   ],

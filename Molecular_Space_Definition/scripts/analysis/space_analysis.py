@@ -46,7 +46,12 @@ MODEL_DIR = PROJECT_DIR / "models"
 THIRD_PARTY_DIR = PROJECT_DIR / "third_party"
 
 DEFAULT_SEED_JSONL = (
-    PROJECT_ROOT / "LLM_RAG_V3" / "results" / "clean_data_result" / "fluorinated_electrolytes_clean.jsonl"
+    PROJECT_ROOT
+    / "Literature_Mining"
+    / "molecule_extraction"
+    / "results"
+    / "clean_data_result"
+    / "fluorinated_electrolytes_clean.jsonl"
 )
 DEFAULT_OUTPUT_DIR = PROJECT_DIR / "outputs" / "space_analysis_working" / "latest_run"
 

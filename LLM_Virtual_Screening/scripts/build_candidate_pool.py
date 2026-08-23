@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 DEFAULT_ANALYSIS = ROOT / "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/analysis_dataset.csv"
 DEFAULT_PROJECTION = ROOT / "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/st/smiles_transformer_projection.csv"
-DEFAULT_AUTODFT = ROOT / "AutoDFT/data_out/dataset_exports/autodft_database_clean.csv"
-DEFAULT_AUTOMD = ROOT / "AutoMD/output/Master_Results.csv"
+DEFAULT_AUTODFT = ROOT / "LLM_Virtual_Screening/data/external/autodft_database_clean.csv"
+DEFAULT_AUTOMD = ROOT / "LLM_Virtual_Screening/data/external/automd_master_results.csv"
 DEFAULT_STAGE_DFT = ROOT / (
     "LLM_Virtual_Screening/data/dft_labels/"
     "dft_ml_library_stage01_10_final_20260613/"

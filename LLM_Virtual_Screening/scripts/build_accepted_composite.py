@@ -11,6 +11,7 @@ from pathlib import Path
 
 
 PART_RE = re.compile(r"p(\d{3})")
+PHASE_ORDER = ("P0", "P1", "P2", "P3", "P4")
 
 
 def sha256(path: Path) -> str:
@@ -23,9 +24,10 @@ def sha256(path: Path) -> str:
 
 def load_layers(path: Path) -> dict[str, list[dict[str, str]]]:
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    if set(data) != {"P0", "P1", "P2", "P3", "P4"}:
-        raise ValueError("source config must contain exactly P0-P4")
-    return data
+    phases = set(data)
+    if not phases or not phases.issubset(PHASE_ORDER):
+        raise ValueError("source config must contain a non-empty subset of P0-P4")
+    return {phase: data[phase] for phase in PHASE_ORDER if phase in data}
 
 
 def build_rows(
@@ -99,7 +101,8 @@ def main() -> None:
         "accepted_batch_count": len(rows),
         "phase_counts": {
             phase: sum(row["phase"] == phase for row in rows)
-            for phase in ("P0", "P1", "P2", "P3", "P4")
+            for phase in PHASE_ORDER
+            if phase in {row["phase"] for row in rows}
         },
         "accepted_parts_csv": csv_path.as_posix(),
         "accepted_parts_csv_sha256": sha256(csv_path),

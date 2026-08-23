@@ -5,13 +5,14 @@ Prompt/context variants, provider payloads, strict candidate-ID/SMILES
 validation, resumable model execution, usage reporting, and accepted-result
 aggregation for lithium-metal electrolyte additive screening.
 
-## Evidence status
+## Evidence and run status
 
 - Source code, schemas, configs, and tests were rebuilt from exact Codex session
   file content and chronological patches.
 - GitHub `main` and the only remote feature branch did not contain this module.
-- Historical raw requests/responses, selections, and complete accepted
-  composites were not recovered.
+- Historical raw requests/responses and complete accepted composites were not
+  recovered. A new P1-P4 five-model campaign is running under the restored
+  fixed protocol; see `IN_PROGRESS.md`.
 - The v004 candidate cards were rebuilt byte-for-byte: both CSV and JSONL
   SHA256 values match the historical manifest. The generated-only 21,131-card
   batch and deterministic 212-part split were also restored.
@@ -64,9 +65,10 @@ missing decisions to `uncertain`. See `docs/first_round_reference.md`.
 python -m unittest LLM_Virtual_Screening.tests.test_multimodel_payloads
 ```
 
-The reconstructed suite passes 76/76 tests with no provider calls.
+The focused offline suite currently contains 79 tests and makes no paid
+provider calls.
 
-## Run gate
+## Run and publication gate
 
 Do not call a provider until all of the following are restored and approved:
 
@@ -77,3 +79,6 @@ Do not call a provider until all of the following are restored and approved:
 Keep raw responses, provider caches, secrets, and private blind-review maps out
 of ordinary Git. Preserve exact requests, selections, validations, repair
 receipts, and accepted manifests for every newly approved campaign.
+
+Only consolidated strict-valid selections, summaries, and provenance manifests
+belong under `results/second_round/`. Runtime artifacts remain ignored.

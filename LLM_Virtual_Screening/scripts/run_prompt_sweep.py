@@ -814,13 +814,15 @@ def post_gemini_generate_content(
         config.get("gemini_thinking_level"),
         config.get("gemini_thinking_budget"),
     )
-    response = requests.post(
-        config["url"],
-        params=gemini_query_params(api_key, bool(config.get("gemini_send_key_query"))),
-        json=request_payload,
-        headers=gemini_auth_headers(api_key),
-        timeout=timeout_sec,
-    )
+    with requests.Session() as session:
+        session.trust_env = not bool(config.get("ignore_environment_proxy"))
+        response = session.post(
+            config["url"],
+            params=gemini_query_params(api_key, bool(config.get("gemini_send_key_query"))),
+            json=request_payload,
+            headers=gemini_auth_headers(api_key),
+            timeout=timeout_sec,
+        )
     text = response.text
     if not text.strip():
         raise RuntimeError(f"empty response body from Gemini API; HTTP status={response.status_code}")
@@ -882,7 +884,9 @@ def post_gemini_stream_generate_content(
         config.get("gemini_thinking_level"),
         config.get("gemini_thinking_budget"),
     )
-    response = requests.post(
+    session = requests.Session()
+    session.trust_env = not bool(config.get("ignore_environment_proxy"))
+    response = session.post(
         config["url"],
         params=gemini_query_params(api_key, bool(config.get("gemini_send_key_query"))),
         json=request_payload,
@@ -891,6 +895,7 @@ def post_gemini_stream_generate_content(
         stream=True,
     )
     if response.status_code >= 400:
+        session.close()
         raise RuntimeError(f"HTTP {response.status_code}: {response.text}")
 
     content_parts: list[str] = []
@@ -909,6 +914,7 @@ def post_gemini_stream_generate_content(
             finish_reason = event_finish_reason
 
     content = "".join(content_parts).strip()
+    session.close()
     if not content:
         sample = json.dumps(event_samples, ensure_ascii=False)[:1200]
         raise RuntimeError(f"Gemini stream ended without text; chunks={len(events)}; sample_events={sample}")
@@ -1289,6 +1295,10 @@ def success_manifest_is_valid(path: Path, *, allow_skipped: bool = False) -> boo
     return not expected_validation_hash or file_sha256(validation_path) == expected_validation_hash
 
 
+def stale_success_manifest_exists(path: Path) -> bool:
+    return filesystem_path(path).is_file() and not success_manifest_is_valid(path)
+
+
 def write_success_manifest(
     path: Path,
     request_path: Path,
@@ -1412,6 +1422,7 @@ def classify_provider_error(message: str) -> str:
         for term in (
             "insufficient balance", "insufficient_balance", "insufficient quota",
             "insufficient_quota", "quota exceeded", "payment required",
+            "arrearage", "overdue-payment", "account is in good standing",
             "billing", "credit exhausted", "credits exhausted", "余额不足", "欠费",
         )
     ):
@@ -1569,6 +1580,12 @@ def run_one_request(
         with print_lock:
             print(f"Skipping [{tag}] {request_path.name} repeat {repeat_index}/{args.repeats}; success={success_path}")
         return 0, None, tag
+    if not getattr(args, "rerun_successful", False) and stale_success_manifest_exists(success_path):
+        return (
+            1,
+            f"{request_path.name}: refusing to overwrite stale or invalid success manifest: {success_path}",
+            tag,
+        )
     if getattr(args, "skip_attempted", False) and request_attempt_exists(report_dir, request_path, repeat_index):
         with print_lock:
             print(f"Skipping [{tag}] {request_path.name} repeat {repeat_index}/{args.repeats}; prior attempt retained")

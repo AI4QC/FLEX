@@ -45,8 +45,20 @@ def smoke_base_payload(max_tokens: int) -> dict[str, Any]:
                 "content": 'Provider smoke test. Return exactly {"ok":true,"message":"ready"}.',
             },
         ],
-        "metadata": {"smoke_test": True},
+        "metadata": {
+            "smoke_test": True,
+            "expected_output_schema": "LLM_Virtual_Screening/schemas/provider_smoke.schema.json",
+        },
     }
+
+
+def smoke_model_config(model: dict[str, Any]) -> dict[str, Any]:
+    """Keep provider strict JSON while removing candidate-only constraints."""
+    result = dict(model)
+    result["bind_candidate_identity_schema"] = False
+    result["append_candidate_id_whitelist"] = False
+    result.pop("final_output_guardrail", None)
+    return result
 
 
 def fallback_args() -> SimpleNamespace:
@@ -110,7 +122,7 @@ def run_smoke_for_model(
         smoke_base_payload(args.max_tokens),
         Path("provider_smoke.request.json"),
         provider,
-        model,
+        smoke_model_config(model),
     )
     payload["max_tokens"] = args.max_tokens
     config = run_prompt_sweep.api_config_from_payload(payload, fallback_args())

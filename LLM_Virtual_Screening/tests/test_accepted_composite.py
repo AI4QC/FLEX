@@ -3,10 +3,19 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from LLM_Virtual_Screening.scripts.build_accepted_composite import build_rows
+from LLM_Virtual_Screening.scripts.build_accepted_composite import build_rows, load_layers
 
 
 class AcceptedCompositeTests(unittest.TestCase):
+    def test_second_round_config_accepts_p1_to_p4(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "sources.json"
+            path.write_text(
+                json.dumps({phase: [] for phase in ("P1", "P2", "P3", "P4")}),
+                encoding="utf-8",
+            )
+            self.assertEqual(tuple(load_layers(path)), ("P1", "P2", "P3", "P4"))
+
     def test_ordered_layers_fill_each_phase_once(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

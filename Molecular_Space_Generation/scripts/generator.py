@@ -24,8 +24,15 @@ from Molecular_Space_Definition.scripts.common.chemistry_utils import (
     classify_electrolyte_family,
 )
 
-from LLM_RAG_V3.src.config import SILICONFLOW_BASE_URL, get_siliconflow_api_key, load_api_keys
-from LLM_RAG_V3.src.llm_siliconflow import call_siliconflow_text, safe_parse_json_array
+from Literature_Mining.molecule_extraction.src.config import (
+    SILICONFLOW_BASE_URL,
+    get_siliconflow_api_key,
+    load_api_keys,
+)
+from Literature_Mining.molecule_extraction.src.llm_siliconflow import (
+    call_siliconflow_text,
+    safe_parse_json_array,
+)
 
 from .config import GenerationConfig
 from .io_utils import append_jsonl, mkdir_path, path_exists, read_jsonl, resolve_io_path, write_json, write_jsonl
