@@ -26,14 +26,42 @@ P0-P4 multi-model virtual screening
 
 ## Repository layout
 
+Every module follows one convention: `src/` is importable library code,
+`scripts/` is standalone CLI tools, `tests/` is offline unit tests, `examples/`
+is runnable demonstrations, and a `run_*.py` at the module root is the module's
+primary entry point. `docs/repository_conventions.md` is normative.
+
 ```text
 FLEX/
 |-- Literature_Mining/
-|   |-- molecule_extraction/   # literature molecules and cleaned seed library
-|   `-- insight_mining/        # electrolyte and ML-method insight extraction
+|   |-- molecule_extraction/     # literature molecules and cleaned seed library
+|   |   |-- src/                 # DOI discovery, TDM download, parsing, extraction
+|   |   |-- scripts/             # CLI: doi_discovery, run_pipeline, ...
+|   |   |-- examples/            # end-to-end demo (makes real, billed calls)
+|   |   `-- results/
+|   `-- insight_mining/          # electrolyte and ML-method insight extraction
+|       |-- src/
+|       |-- run_ml_paper_scan.py
+|       |-- run_electrolyte_insight.py
+|       `-- results/
 |-- Molecular_Space_Definition/
+|   |-- src/                     # analysis/ (space analysis) and common/ (chemistry utils)
+|   |-- scripts/                 # CLI: model assets, quality assessment, publishing
+|   |-- run_space_analysis.py
+|   `-- outputs/                 # curated spaces, projections, clusters, reports
 |-- Molecular_Space_Generation/
+|   |-- src/                     # pipeline, generator, filters, selector, space mapper
+|   |-- tests/
+|   |-- configs/
+|   |-- run_generation.py
+|   `-- outputs/                 # staged generation runs and manifests
 |-- LLM_Virtual_Screening/
+|   |-- scripts/                 # CLI: card building, payloads, sweep, validation
+|   |-- tests/
+|   |-- prompts/                 # P0-P4 prompt variants
+|   |-- schemas/                 # strict output contracts
+|   |-- configs/                 # provider and model registries
+|   `-- results/
 |-- docs/
 `-- README.md
 ```
@@ -42,18 +70,42 @@ AutoDFT and AutoMD implementations are maintained separately. This repository
 records their exported property tables only as external, hash-traceable inputs
 when required by the screening workflow.
 
+## Running anything
+
+Run every command from the repository root. Entry points insert the repository
+root on `sys.path`, and all cross-module imports are absolute, so nothing depends
+on the working directory. Module-specific setup and commands are documented in
+each module README.
+
+Install the shared chemistry stack, whose requirements chain covers literature
+mining and both molecular-space modules:
+
+```bash
+pip install -r Molecular_Space_Generation/requirements.txt
+```
+
+`rdkit` is easiest to install with conda. `LLM_Virtual_Screening` has no
+requirements file of its own; its scripts use `requests`, `pandas`, `numpy`,
+`matplotlib`, `rdkit`, and `Pillow`. The command above provides all of them except
+`Pillow`, which only the figure-building scripts need:
+
+```bash
+pip install Pillow
+```
+
 ## Maintained outputs
 
-- Literature mining: cleaned fluorinated-electrolyte seed library and insight
-  summaries.
-- Molecular-space definition: curated representations, projections, clusters,
-  and review reports.
-- Molecular-space generation: the final 23,505 generated molecules and staged
+- Literature mining: the cleaned 822-molecule fluorinated-electrolyte seed
+  library and insight summaries.
+- Molecular-space definition: curated representations, projections, clusters, and
+  review reports.
+- Molecular-space generation: the 23,505 generated molecules and staged
   provenance, combined with the 822-molecule seed library into the 24,327-row
   final space.
-- Virtual screening: paired P0-P4 Prompts, strict candidate validation,
+- Virtual screening: paired P0-P4 prompts, strict candidate validation,
   provider-safe execution, accepted-result aggregation, and comparative review
-  outputs.
+  outputs. The formal screening set is the 21,131 generated molecules with
+  complete SP/ESP labels; seed rows are excluded from model cards.
 
 ## Current status
 
@@ -62,18 +114,34 @@ failed-batch recovery. Source code and frozen successes are maintained, but the
 final five-model composites and comparison reports are not yet publication
 complete. See `LLM_Virtual_Screening/IN_PROGRESS.md`.
 
-Runtime payloads, raw responses, retry logs, API credentials, local model
-assets, and large external computation tables are intentionally excluded from
-ordinary Git. Final accepted JSONL files, summaries, and SHA256 manifests will
-be added under `LLM_Virtual_Screening/results/second_round/`.
+Runtime payloads, raw responses, retry logs, API credentials, local model assets,
+and large external computation tables are intentionally excluded from ordinary
+Git. Final accepted JSONL files, summaries, and SHA256 manifests will be added
+under `LLM_Virtual_Screening/results/second_round/`.
 
 ## Validation
 
-Run the focused checks from the repository root:
+Both suites are offline and call no provider, so they are always safe to run:
 
 ```bash
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
+```
+
+```bash
 python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 ```
 
-Module-specific setup and commands are documented in each module README.
+Expected on a fresh clone: the screening suite reports `Ran 80 tests ... OK`. The
+generation suite reports `Ran 53 tests` with **3 errors**, all of them
+`FileNotFoundError` on `smiles_transformer_features.npy`. Those three need the
+local SMILES Transformer feature matrices, which are large reproducibility assets
+excluded from Git; fetch the model assets to clear them:
+
+```bash
+python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer
+```
+
+Nothing under `tests/` costs money or touches the network. `examples/` is the
+opposite: `Literature_Mining/molecule_extraction/examples/run_pipeline_example.py`
+performs real publisher downloads and billed LLM calls. Paid screening runs are
+additionally gated by the checklist in `LLM_Virtual_Screening/README.md`.
