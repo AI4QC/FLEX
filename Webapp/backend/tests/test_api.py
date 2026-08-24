@@ -23,10 +23,17 @@ def test_reads_are_public(client: TestClient) -> None:
         assert client.get(path).status_code == 200, path
 
 
-def test_review_reads_still_require_login(client: TestClient) -> None:
-    """Public review reads would break mutual blindness: a reviewer could sign out
-    and read everyone else's verdicts."""
-    assert client.get("/api/review/rounds").status_code == 401
+def test_only_attributable_review_reads_require_login(client: TestClient) -> None:
+    """Aggregated results and the round list are public; anything that says who
+    voted which way is not, because that is what would break mutual blindness."""
+    assert client.get("/api/review/rounds").status_code == 200
+    for path in (
+        "/api/review/rounds/round-a/items",
+        "/api/review/rounds/round-a/my-scores",
+        "/api/review/rounds/round-a/progress",
+        "/api/review/rounds/round-a/unblinded",
+    ):
+        assert client.get(path).status_code == 401, path
 
 
 def test_writes_require_login(client: TestClient, fixture_data) -> None:
@@ -209,3 +216,58 @@ def select_molecules():
     from Webapp.backend.flex_api.models import Molecule
 
     return select(Molecule).order_by(Molecule.id)
+
+
+def test_results_are_public_but_carry_no_attribution(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    lxj = login(client, "lxj", "pw-lxj")
+    for headers, priority, decision in ((gh, 5, "accept"), (lxj, 1, "reject")):
+        client.put(
+            "/api/review/rounds/round-a/scores",
+            headers=headers,
+            json={"blind_label": "B001", "overall_priority": priority, "decision": decision},
+        )
+
+    results = client.get("/api/review/rounds/round-a/results")
+    assert results.status_code == 200, "results must not require a login"
+    body = results.json()
+    b001 = next(item for item in body["items"] if item["blind_label"] == "B001")
+    assert b001["n_reviewers"] == 2 and b001["withheld"] is False
+    assert b001["mean_overall_priority"] == 3.0
+    assert (b001["accept"], b001["reject"]) == (1, 1)
+    # No handle anywhere: attribution is what would break the blind.
+    for handle in ("gh", "lxj", "boss"):
+        assert handle not in str(body)
+
+
+def test_single_reviewer_aggregate_is_withheld_while_blinded(
+    client: TestClient, fixture_data
+) -> None:
+    gh = login(client, "gh", "pw-gh")
+    client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=gh,
+        json={"blind_label": "B002", "overall_priority": 4, "decision": "accept"},
+    )
+    body = client.get("/api/review/rounds/round-a/results").json()
+    b002 = next(item for item in body["items"] if item["blind_label"] == "B002")
+    # One submission means the "average" would be that reviewer's raw score.
+    assert b002["n_reviewers"] == 1 and b002["withheld"] is True
+    assert b002["mean_overall_priority"] is None
+    assert (b002["accept"], b002["reject"], b002["uncertain"]) == (0, 0, 0)
+
+
+def test_closing_the_round_releases_single_reviewer_items(
+    client: TestClient, fixture_data
+) -> None:
+    gh = login(client, "gh", "pw-gh")
+    client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=gh,
+        json={"blind_label": "B002", "overall_priority": 4, "decision": "accept"},
+    )
+    boss = login(client, "boss", "pw-boss")
+    client.post("/api/review/rounds/round-a/unblind", headers=boss)
+    body = client.get("/api/review/rounds/round-a/results").json()
+    b002 = next(item for item in body["items"] if item["blind_label"] == "B002")
+    assert b002["withheld"] is False and b002["mean_overall_priority"] == 4.0

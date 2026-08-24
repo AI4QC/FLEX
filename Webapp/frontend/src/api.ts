@@ -85,6 +85,31 @@ export interface BlindReviewItem {
   dft: DftLabel | null;
 }
 
+export interface ItemAggregate {
+  blind_label: string;
+  n_reviewers: number;
+  mean_plausibility: number | null;
+  mean_oxidative_stability: number | null;
+  mean_interphase_forming: number | null;
+  mean_synthetic_accessibility: number | null;
+  mean_safety_concern: number | null;
+  mean_overall_priority: number | null;
+  accept: number;
+  reject: number;
+  uncertain: number;
+  withheld: boolean;
+}
+
+export interface ReviewResults {
+  round: string;
+  blinded: boolean;
+  is_open: boolean;
+  n_items: number;
+  n_reviewers_submitted: number;
+  min_reviewers_for_release: number;
+  items: ItemAggregate[];
+}
+
 export interface ScoreSubmission {
   blind_label: string;
   plausibility?: number | null;
@@ -240,4 +265,8 @@ export function spaceSummary(space: string): Promise<SpaceSummary> {
 
 export function listFamilies(space: string): Promise<FamilyCount[]> {
   return request<FamilyCount[]>(`/api/spaces/${encodeURIComponent(space)}/families`);
+}
+
+export function reviewResults(round: string): Promise<ReviewResults> {
+  return request<ReviewResults>(`/api/review/rounds/${encodeURIComponent(round)}/results`);
 }

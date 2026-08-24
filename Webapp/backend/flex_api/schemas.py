@@ -168,6 +168,35 @@ class ScoreSubmission(BaseModel):
     notes: str | None = None
 
 
+class ItemAggregate(BaseModel):
+    """Aggregated verdicts for one blinded item. No reviewer attribution."""
+
+    blind_label: str
+    n_reviewers: int
+    mean_plausibility: float | None = None
+    mean_oxidative_stability: float | None = None
+    mean_interphase_forming: float | None = None
+    mean_synthetic_accessibility: float | None = None
+    mean_safety_concern: float | None = None
+    mean_overall_priority: float | None = None
+    accept: int = 0
+    reject: int = 0
+    uncertain: int = 0
+    # True when the round is still blinded and too few reviewers have submitted
+    # for an average to hide any individual's score. Every mean is null then.
+    withheld: bool = False
+
+
+class ReviewResults(BaseModel):
+    round: str
+    blinded: bool
+    is_open: bool
+    n_items: int
+    n_reviewers_submitted: int
+    min_reviewers_for_release: int
+    items: list[ItemAggregate]
+
+
 class ScoreOut(BaseModel):
     blind_label: str
     decision: str

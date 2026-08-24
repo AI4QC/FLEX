@@ -10,6 +10,7 @@ import type { CSSProperties, FormEvent } from "react";
 
 import { ApiError, Session, SpaceVersion, listSpaces, login, logout } from "./api";
 import PublicLanding from "./pages/PublicLanding";
+import ReviewResultsPage from "./pages/ReviewResults";
 import ReviewScoring from "./pages/ReviewScoring";
 import SpaceExplorer from "./pages/SpaceExplorer";
 
@@ -24,7 +25,7 @@ function Lockup({ width }: { width: number }) {
   );
 }
 
-type Tab = "overview" | "space" | "review";
+type Tab = "overview" | "space" | "results" | "review";
 
 // `signedInOnly` marks a tab that needs a session. Review is the only one:
 // reads are public everywhere else, but public review reads would let a reviewer
@@ -32,7 +33,8 @@ type Tab = "overview" | "space" | "review";
 const TABS: { id: Tab; label: string; signedInOnly?: boolean }[] = [
   { id: "overview", label: "Overview" },
   { id: "space", label: "Space explorer" },
-  { id: "review", label: "Review", signedInOnly: true },
+  { id: "results", label: "Review results" },
+  { id: "review", label: "Score", signedInOnly: true },
 ];
 
 function LoginForm({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
@@ -226,6 +228,8 @@ export default function App() {
             <PublicLanding />
           ) : tab === "space" ? (
             <SpaceExplorer space={spaces[0].name} />
+          ) : tab === "results" ? (
+            <ReviewResultsPage />
           ) : session ? (
             <ReviewScoring />
           ) : (

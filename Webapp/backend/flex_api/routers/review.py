@@ -31,6 +31,8 @@ from ..models import (
 from ..schemas import (
     BlindReviewItem,
     DftLabelOut,
+    ItemAggregate,
+    ReviewResults,
     ReviewRoundOut,
     ScoreOut,
     ScoreSubmission,
@@ -39,6 +41,20 @@ from ..schemas import (
 from ..security import current_admin, current_reviewer
 
 router = APIRouter(prefix="/api/review", tags=["review"])
+
+# With one submission an "average" is that reviewer's raw score, so aggregates for
+# a still-blinded round are held back until a second reviewer has submitted. A
+# closed round releases everything: there is nothing left to protect.
+MIN_REVIEWERS_FOR_RELEASE = 2
+
+SCORE_FIELDS = (
+    "plausibility",
+    "oxidative_stability",
+    "interphase_forming",
+    "synthetic_accessibility",
+    "safety_concern",
+    "overall_priority",
+)
 
 
 def _load_round(session: Session, name: str) -> ReviewRound:
@@ -60,10 +76,12 @@ def _blind_item(item: ReviewItem, label: DftLabel | None) -> BlindReviewItem:
 
 
 @router.get("/rounds", response_model=list[ReviewRoundOut])
-def list_rounds(
-    session: Session = Depends(get_session),
-    _: Reviewer = Depends(current_reviewer),
-) -> list[ReviewRound]:
+def list_rounds(session: Session = Depends(get_session)) -> list[ReviewRound]:
+    """Open: the results page needs to name a round before anyone signs in.
+
+    A round's name, target, and open/blinded flags carry no verdict and no
+    molecule identity.
+    """
     return list(session.scalars(select(ReviewRound).order_by(ReviewRound.created_at)))
 
 
@@ -88,6 +106,65 @@ def round_items(
         .order_by(ReviewItem.blind_label)
     )
     return [_blind_item(item, label) for item, label in rows]
+
+
+@router.get("/rounds/{name}/results", response_model=ReviewResults)
+def round_results(name: str, session: Session = Depends(get_session)) -> ReviewResults:
+    """Aggregated results. Public - no login.
+
+    Means and decision tallies only, never who said what: attribution is what
+    would break mutual blindness, and it stays on the admin routes. While the
+    round is blinded, items with fewer than MIN_REVIEWERS_FOR_RELEASE submissions
+    are withheld, because an average over one reviewer is that reviewer's score.
+    """
+    round_ = _load_round(session, name)
+    rows = session.execute(
+        select(ReviewItem, ReviewScore)
+        .outerjoin(ReviewScore, ReviewScore.item_id == ReviewItem.id)
+        .where(ReviewItem.round_id == round_.id)
+        .order_by(ReviewItem.blind_label)
+    ).all()
+
+    grouped: dict[str, list[ReviewScore]] = {}
+    for item, score in rows:
+        grouped.setdefault(item.blind_label, [])
+        if score is not None:
+            grouped[item.blind_label].append(score)
+
+    reviewers_submitted = session.scalar(
+        select(func.count(func.distinct(ReviewScore.reviewer_id)))
+        .join(ReviewItem, ReviewItem.id == ReviewScore.item_id)
+        .where(ReviewItem.round_id == round_.id)
+    ) or 0
+
+    aggregates: list[ItemAggregate] = []
+    for label in sorted(grouped):
+        scores = grouped[label]
+        withheld = round_.blinded and len(scores) < MIN_REVIEWERS_FOR_RELEASE
+        entry = ItemAggregate(
+            blind_label=label, n_reviewers=len(scores), withheld=withheld
+        )
+        if not withheld:
+            for field in SCORE_FIELDS:
+                values = [
+                    getattr(score, field) for score in scores if getattr(score, field) is not None
+                ]
+                if values:
+                    setattr(entry, f"mean_{field}", round(sum(values) / len(values), 2))
+            for score in scores:
+                if score.decision in {"accept", "reject", "uncertain"}:
+                    setattr(entry, score.decision, getattr(entry, score.decision) + 1)
+        aggregates.append(entry)
+
+    return ReviewResults(
+        round=round_.name,
+        blinded=round_.blinded,
+        is_open=round_.is_open,
+        n_items=len(grouped),
+        n_reviewers_submitted=int(reviewers_submitted),
+        min_reviewers_for_release=MIN_REVIEWERS_FOR_RELEASE,
+        items=aggregates,
+    )
 
 
 @router.get("/rounds/{name}/my-scores", response_model=list[ScoreOut])
