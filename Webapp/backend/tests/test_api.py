@@ -369,3 +369,77 @@ def test_results_reveal_identity_only_after_unblinding(client: TestClient, fixtu
     revealed = client.get("/api/review/rounds/round-a/results").json()
     b001 = next(item for item in revealed["items"] if item["blind_label"] == "B001")
     assert b001["analysis_id"] == "mol_0001"
+
+
+def _graph_fixture(session):
+    from Webapp.backend.flex_api.models import (
+        GraphTerm,
+        InsightDocument,
+        StructureInsight,
+        TermLink,
+    )
+
+    # Rebuild rather than append: both graph tests call this, and fixture_data
+    # only clears the review tables, so appending would double every row.
+    for table in (TermLink, StructureInsight, GraphTerm, InsightDocument):
+        session.query(table).delete()
+    session.commit()
+
+    conductivity = GraphTerm(kind="target", name="ionic conductivity", n_documents=9)
+    stability = GraphTerm(kind="target", name="oxidation stability", n_documents=5)
+    homo = GraphTerm(kind="descriptor", name="homo", n_documents=7)
+    session.add_all([conductivity, stability, homo])
+    session.flush()
+    session.add_all(
+        [
+            TermLink(target_id=conductivity.id, descriptor_id=homo.id, n_documents=6),
+            TermLink(target_id=stability.id, descriptor_id=homo.id, n_documents=4),
+        ]
+    )
+    document = InsightDocument(
+        doc_id="10.1000_test.1", doi="10.1000/test.1", application="LIB", confidence="high"
+    )
+    session.add(document)
+    session.flush()
+    session.add(
+        StructureInsight(
+            document_id=document.id,
+            structural_feature="fluorination degree",
+            effect_on_property="raises oxidative stability",
+        )
+    )
+    session.commit()
+
+
+def test_graph_endpoints_are_public_and_traverse_both_ways(
+    client: TestClient, fixture_data, session
+) -> None:
+    _graph_fixture(session)
+
+    summary = client.get("/api/graph/summary")
+    assert summary.status_code == 200, "graph reads are public like the rest"
+    assert summary.json()["n_links"] >= 2
+
+    targets = client.get("/api/graph/terms?kind=target").json()
+    assert targets[0]["name"] == "ionic conductivity", "ordered by document count"
+
+    # target -> descriptor
+    forward = client.get("/api/graph/links?target=ionic+conductivity").json()
+    assert [(row["descriptor"], row["n_documents"]) for row in forward] == [("homo", 6)]
+
+    # descriptor -> target, the reverse direction the graph view walks
+    back = client.get("/api/graph/links?descriptor=homo").json()
+    assert [row["target"] for row in back] == ["ionic conductivity", "oxidation stability"]
+    assert [row["n_documents"] for row in back] == [6, 4], "heaviest edge first"
+
+
+def test_structure_insights_are_searchable_with_their_source(
+    client: TestClient, fixture_data, session
+) -> None:
+    _graph_fixture(session)
+    hits = client.get("/api/graph/insights?q=fluorination").json()
+    assert len(hits) == 1
+    assert hits[0]["effect_on_property"] == "raises oxidative stability"
+    # Every statement carries the paper it came from, since it is evidence, not a fact.
+    assert hits[0]["doi"] == "10.1000/test.1"
+    assert client.get("/api/graph/insights?q=nothing-matches-this").json() == []

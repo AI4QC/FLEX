@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 
 import { ApiError, Session, SpaceVersion, listSpaces, login, logout } from "./api";
+import KnowledgePage from "./pages/KnowledgePage";
 import MoleculePage from "./pages/MoleculePage";
 import PublicLanding from "./pages/PublicLanding";
 import ReviewResultsPage from "./pages/ReviewResults";
@@ -26,7 +27,7 @@ function Lockup({ width }: { width: number }) {
   );
 }
 
-type Tab = "overview" | "space" | "results" | "review";
+type Tab = "overview" | "space" | "knowledge" | "results" | "review";
 
 // `signedInOnly` marks a tab that needs a session. Review is the only one:
 // reads are public everywhere else, but public review reads would let a reviewer
@@ -34,6 +35,7 @@ type Tab = "overview" | "space" | "results" | "review";
 const TABS: { id: Tab; label: string; signedInOnly?: boolean }[] = [
   { id: "overview", label: "Overview" },
   { id: "space", label: "Space explorer" },
+  { id: "knowledge", label: "Knowledge" },
   { id: "results", label: "Review results" },
   { id: "review", label: "Score", signedInOnly: true },
 ];
@@ -237,6 +239,8 @@ export default function App() {
             <PublicLanding />
           ) : tab === "space" ? (
             <SpaceExplorer space={spaces[0].name} onOpenMolecule={setFocused} />
+          ) : tab === "knowledge" ? (
+            <KnowledgePage />
           ) : tab === "results" ? (
             <ReviewResultsPage onOpenMolecule={setFocused} />
           ) : session ? (

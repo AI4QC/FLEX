@@ -176,6 +176,39 @@ export interface FamilyCount {
   count: number;
 }
 
+export interface GraphTerm {
+  kind: "target" | "descriptor";
+  name: string;
+  n_documents: number;
+}
+
+export interface GraphLink {
+  target: string;
+  descriptor: string;
+  n_documents: number;
+}
+
+export interface GraphSummary {
+  n_documents: number;
+  n_targets: number;
+  n_descriptors: number;
+  n_links: number;
+  n_structure_insights: number;
+  min_term_documents: number;
+  min_link_documents: number;
+  dropped_target_terms: number;
+  dropped_descriptor_terms: number;
+}
+
+export interface StructureInsight {
+  structural_feature: string;
+  effect_on_property: string | null;
+  evidence: string | null;
+  doi: string | null;
+  application: string | null;
+  electrolyte_type: string | null;
+}
+
 export interface Session {
   handle: string;
   role: string;
@@ -329,4 +362,32 @@ export async function fetchStructure(path: string): Promise<string> {
   const response = await fetch(path, { headers });
   if (!response.ok) throw new ApiError(response.statusText, response.status);
   return URL.createObjectURL(await response.blob());
+}
+
+export function graphSummary(): Promise<GraphSummary> {
+  return request<GraphSummary>("/api/graph/summary");
+}
+
+export function graphTerms(kind: "target" | "descriptor", limit = 25): Promise<GraphTerm[]> {
+  return request<GraphTerm[]>(`/api/graph/terms?kind=${kind}&limit=${limit}`);
+}
+
+export function graphLinks(
+  params: { target?: string; descriptor?: string; limit?: number } = {},
+): Promise<GraphLink[]> {
+  const search = new URLSearchParams();
+  if (params.target) search.set("target", params.target);
+  if (params.descriptor) search.set("descriptor", params.descriptor);
+  search.set("limit", String(params.limit ?? 60));
+  return request<GraphLink[]>(`/api/graph/links?${search.toString()}`);
+}
+
+export function structureInsights(
+  params: { q?: string; doi?: string; limit?: number } = {},
+): Promise<StructureInsight[]> {
+  const search = new URLSearchParams();
+  if (params.q) search.set("q", params.q);
+  if (params.doi) search.set("doi", params.doi);
+  search.set("limit", String(params.limit ?? 40));
+  return request<StructureInsight[]>(`/api/graph/insights?${search.toString()}`);
 }

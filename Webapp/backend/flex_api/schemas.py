@@ -108,6 +108,43 @@ class DftLabelOut(ORMModel):
     source_export: str | None = None
 
 
+class GraphTermOut(ORMModel):
+    kind: str
+    name: str
+    n_documents: int
+
+
+class GraphLinkOut(BaseModel):
+    """A target-descriptor co-occurrence. The weight is a document count, so it
+    says which descriptors papers pursuing a target actually computed - a
+    literature-usage association, not a physical or causal claim."""
+
+    target: str
+    descriptor: str
+    n_documents: int
+
+
+class GraphSummary(BaseModel):
+    n_documents: int
+    n_targets: int
+    n_descriptors: int
+    n_links: int
+    n_structure_insights: int
+    min_term_documents: int
+    min_link_documents: int
+    dropped_target_terms: int
+    dropped_descriptor_terms: int
+
+
+class StructureInsightOut(BaseModel):
+    structural_feature: str
+    effect_on_property: str | None = None
+    evidence: str | None = None
+    doi: str | None = None
+    application: str | None = None
+    electrolyte_type: str | None = None
+
+
 class LoginRequest(BaseModel):
     handle: str
     password: str

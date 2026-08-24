@@ -310,3 +310,81 @@ class ReviewScore(Base):
 
     item: Mapped[ReviewItem] = relationship(back_populates="scores")
     reviewer: Mapped[Reviewer] = relationship(back_populates="scores")
+
+
+class InsightDocument(Base):
+    """One paper from insight mining. `doc_id` is a DOI with dots as underscores.
+
+    Kept as its own table rather than joined onto Molecule: a paper describes
+    design knowledge, and only some papers also yielded a seed molecule.
+    """
+
+    __tablename__ = "insight_document"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    doc_id: Mapped[str] = mapped_column(String(128), unique=True, index=True)
+    doi: Mapped[str | None] = mapped_column(String(128), index=True)
+    electrolyte_type: Mapped[str | None] = mapped_column(String(48), index=True)
+    application: Mapped[str | None] = mapped_column(String(48), index=True)
+    confidence: Mapped[str | None] = mapped_column(String(16))
+
+
+class GraphTerm(Base):
+    """A normalized vocabulary term: a performance target or a computed descriptor.
+
+    `n_documents` is stored because the head of this vocabulary is what carries
+    signal - the top twenty targets account for 46% of all mentions, while 76% of
+    target strings appear exactly once.
+    """
+
+    __tablename__ = "graph_term"
+    __table_args__ = (UniqueConstraint("kind", "name", name="uq_graph_term"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    kind: Mapped[str] = mapped_column(String(16), index=True)  # target | descriptor
+    name: Mapped[str] = mapped_column(String(160), index=True)
+    n_documents: Mapped[int] = mapped_column(Integer, default=0, index=True)
+
+
+class TermLink(Base):
+    """Co-occurrence of a target and a descriptor within the same paper.
+
+    The edge weight is a document count, so it says "papers pursuing this target
+    tended to compute this descriptor" - a literature-usage association, not a
+    causal or physical claim.
+    """
+
+    __tablename__ = "term_link"
+    __table_args__ = (UniqueConstraint("target_id", "descriptor_id", name="uq_term_link"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    target_id: Mapped[int] = mapped_column(
+        ForeignKey("graph_term.id", ondelete="CASCADE"), index=True
+    )
+    descriptor_id: Mapped[int] = mapped_column(
+        ForeignKey("graph_term.id", ondelete="CASCADE"), index=True
+    )
+    n_documents: Mapped[int] = mapped_column(Integer, default=0, index=True)
+
+
+class StructureInsight(Base):
+    """A structure-property statement extracted from one paper.
+
+    Deliberately NOT modelled as graph nodes. 97% of the 12,270 extracted
+    structural-feature strings appear exactly once and the top twenty cover 3% of
+    mentions, so this is free text, not a controlled vocabulary. Presented as
+    searchable evidence with its source; turning it into a graph requires
+    normalizing the vocabulary first.
+    """
+
+    __tablename__ = "structure_insight"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    document_id: Mapped[int] = mapped_column(
+        ForeignKey("insight_document.id", ondelete="CASCADE"), index=True
+    )
+    structural_feature: Mapped[str] = mapped_column(Text, index=True)
+    effect_on_property: Mapped[str | None] = mapped_column(Text)
+    evidence: Mapped[str | None] = mapped_column(Text)
+
+    document: Mapped[InsightDocument] = relationship()

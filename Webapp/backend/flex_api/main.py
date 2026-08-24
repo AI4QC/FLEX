@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
 from .db import Base, engine
-from .routers import auth, molecules, review
+from .routers import auth, graph, molecules, review
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -44,6 +44,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(graph.router)
 app.include_router(molecules.router)
 app.include_router(review.router)
 
