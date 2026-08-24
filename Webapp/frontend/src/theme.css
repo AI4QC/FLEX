@@ -76,6 +76,13 @@
     --border-strong: var(--flex-green-500);
     --brand: var(--flex-green-500);
     --brand-hover: var(--flex-green-300);
+    /* Status colours are tuned for a white page; on the dark surface the originals
+     * measure 2.7-3.4:1, below the 4.5 needed for body text. These lift them to
+     * 7.3-9.4:1. They are used as fills too - decision bars, reviewer cells - and
+     * a lighter fill is right there as well. */
+    --flex-ok: #5fd0a9;
+    --flex-warn: #e8a54f;
+    --flex-danger: #f4877d;
   }
 }
 
@@ -89,6 +96,13 @@
     --border-strong: var(--flex-green-500);
     --brand: var(--flex-green-500);
     --brand-hover: var(--flex-green-300);
+    /* Status colours are tuned for a white page; on the dark surface the originals
+     * measure 2.7-3.4:1, below the 4.5 needed for body text. These lift them to
+     * 7.3-9.4:1. They are used as fills too - decision bars, reviewer cells - and
+     * a lighter fill is right there as well. */
+    --flex-ok: #5fd0a9;
+    --flex-warn: #e8a54f;
+    --flex-danger: #f4877d;
   }
 
 * {

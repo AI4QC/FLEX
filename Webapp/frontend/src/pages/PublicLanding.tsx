@@ -52,7 +52,9 @@ function Scatter({
     if (!context) return;
 
     // Canvas cannot parse var(...), so resolve the tokens to literal colours first.
-    const dimColour = cssVar("--flex-ink-200", "#d7e0de");
+    // Fallback only fires if the token is missing; kept mid-grey so it is
+    // visible on either surface rather than invisible on one.
+    const dimColour = cssVar("--flex-ink-200", "#8a9a97");
 
     const draw = () => {
       const cssWidth = canvas.clientWidth;
