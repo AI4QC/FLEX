@@ -1,7 +1,8 @@
 """Molecule and molecular-space reads.
 
-These serve pipeline data that already exists in the repository, so they need a
-login but no special role.
+Open, no login. Reads are public by design: this is the published science, and the
+site is meant to be browsable. A login is required only to write, and separately
+for review data - see routers/review.py, where public reads would break the blind.
 """
 
 from __future__ import annotations
@@ -14,14 +15,17 @@ from ..db import get_session
 from ..models import DftLabel, Molecule, Projection, SpaceVersion
 from ..schemas import (
     DftLabelOut,
+    FamilyCount,
+    LiteratureSummary,
     MoleculeDetail,
     MoleculeSummary,
     ProjectionPoint,
+    RoleCount,
+    SpaceSummary,
     SpaceVersionOut,
 )
-from ..security import current_reviewer
 
-router = APIRouter(prefix="/api", tags=["molecules"], dependencies=[Depends(current_reviewer)])
+router = APIRouter(prefix="/api", tags=["molecules"])
 
 
 @router.get("/spaces", response_model=list[SpaceVersionOut])
@@ -87,7 +91,13 @@ def space_points(
     if version is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="unknown space")
     stmt = (
-        select(Molecule.analysis_id, Projection.x, Projection.y, Projection.cluster_label)
+        select(
+            Molecule.analysis_id,
+            Projection.x,
+            Projection.y,
+            Projection.cluster_label,
+            Molecule.electrolyte_family,
+        )
         .join(Projection, Projection.molecule_id == Molecule.id)
         .where(Projection.space_version_id == version.id)
     )
@@ -95,8 +105,8 @@ def space_points(
         stmt = stmt.where(Projection.cluster_label == cluster)
     stmt = stmt.order_by(Molecule.id).limit(limit).offset(offset)
     return [
-        ProjectionPoint(analysis_id=a, x=x, y=y, cluster_label=c)
-        for a, x, y, c in session.execute(stmt)
+        ProjectionPoint(analysis_id=a, x=x, y=y, cluster_label=c, electrolyte_family=f)
+        for a, x, y, c, f in session.execute(stmt)
     ]
 
 
@@ -131,3 +141,104 @@ def space_clusters(
         }
         for label, size, f, mw in session.execute(stmt)
     ]
+
+
+@router.get("/spaces/{name}/summary", response_model=SpaceSummary)
+def space_summary(
+    name: str, session: Session = Depends(get_session), method: str = "smiles_transformer"
+) -> SpaceSummary:
+    version = session.scalar(
+        select(SpaceVersion).where(SpaceVersion.name == name, SpaceVersion.method == method)
+    )
+    if version is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="unknown space")
+    total = (
+        session.scalar(
+            select(func.count(Projection.id)).where(Projection.space_version_id == version.id)
+        )
+        or 0
+    )
+    n_noise = (
+        session.scalar(
+            select(func.count(Projection.id)).where(
+                Projection.space_version_id == version.id, Projection.cluster_label == -1
+            )
+        )
+        or 0
+    )
+    by_origin = dict(
+        session.execute(
+            select(Molecule.origin, func.count(Molecule.id))
+            .join(Projection, Projection.molecule_id == Molecule.id)
+            .where(Projection.space_version_id == version.id)
+            .group_by(Molecule.origin)
+        ).all()
+    )
+    return SpaceSummary(
+        name=version.name,
+        method=version.method,
+        n_molecules=version.n_molecules,
+        n_clusters=version.n_clusters,
+        n_noise=n_noise,
+        noise_fraction=round(n_noise / total, 4) if total else 0.0,
+        n_seed=int(by_origin.get("seed", 0)),
+        n_generated=int(by_origin.get("generated", 0)),
+    )
+
+
+@router.get("/spaces/{name}/families", response_model=list[FamilyCount])
+def space_families(
+    name: str, session: Session = Depends(get_session), method: str = "smiles_transformer"
+) -> list[FamilyCount]:
+    version = session.scalar(
+        select(SpaceVersion).where(SpaceVersion.name == name, SpaceVersion.method == method)
+    )
+    if version is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="unknown space")
+    rows = session.execute(
+        select(Molecule.electrolyte_family, func.count(Molecule.id))
+        .join(Projection, Projection.molecule_id == Molecule.id)
+        .where(Projection.space_version_id == version.id)
+        .group_by(Molecule.electrolyte_family)
+        .order_by(func.count(Molecule.id).desc())
+    )
+    return [FamilyCount(electrolyte_family=f, count=c) for f, c in rows]
+
+
+@router.get("/literature/summary", response_model=LiteratureSummary)
+def literature_summary(session: Session = Depends(get_session)) -> LiteratureSummary:
+    """Aggregates over the literature-derived seed library.
+
+    Roles and DOIs are semicolon-separated text rather than relations, so the
+    counting happens here in Python. At 822 rows that is cheaper than the schema
+    a proper many-to-many would need.
+    """
+    rows = session.execute(
+        select(Molecule.roles, Molecule.dois, Molecule.doi_count).where(
+            Molecule.origin == "seed"
+        )
+    ).all()
+    role_counts: dict[str, int] = {}
+    unique_dois: set[str] = set()
+    doi_counts: list[int] = []
+    for roles, dois, doi_count in rows:
+        for role in (roles or "").split(";"):
+            role = role.strip()
+            if role:
+                role_counts[role] = role_counts.get(role, 0) + 1
+        for doi in (dois or "").split(";"):
+            doi = doi.strip()
+            if doi:
+                unique_dois.add(doi)
+        if doi_count:
+            doi_counts.append(int(doi_count))
+    return LiteratureSummary(
+        n_molecules=len(rows),
+        n_unique_dois=len(unique_dois),
+        n_single_paper_molecules=sum(1 for count in doi_counts if count == 1),
+        max_doi_count=max(doi_counts) if doi_counts else 0,
+        roles=[
+            RoleCount(role=role, count=count)
+            for role, count in sorted(role_counts.items(), key=lambda kv: -kv[1])
+        ],
+    )

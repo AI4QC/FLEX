@@ -7,7 +7,7 @@
  * path, so a click just walks the point list once to find the nearest.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, MouseEvent } from "react";
+import type { CSSProperties, MouseEvent, WheelEvent } from "react";
 
 import {
   ApiError,
@@ -21,21 +21,20 @@ import {
   listPoints,
 } from "../api";
 
-const CLUSTER_PALETTE = [
-  "--flex-green-700",
-  "--flex-accent-amber",
-  "--flex-accent-violet",
-  "--flex-accent-rose",
-  "--flex-green-500",
-  "--flex-green-900",
-  "--flex-green-300",
-  "--flex-green-600",
-];
-
 const NOISE_LABEL = -1;
-const POINT_RADIUS = 2.4;
-const NOISE_RADIUS = 1.3;
-const HIT_RADIUS_PX = 14;
+const POINT_RADIUS = 1.5;
+const NOISE_RADIUS = 1.0;
+/* 8px, not 14. At 24k points a 14px radius swallows dozens of neighbours in the
+ * dense regions, so the selection was effectively arbitrary. Even 8 is ambiguous
+ * when zoomed out, which is why the hover readout reports how many other points
+ * are in range instead of hiding the ambiguity. */
+const HIT_RADIUS_PX = 8;
+
+interface Hit {
+  point: ProjectionPoint;
+  distance: number;
+  contenders: number;
+}
 
 /* Canvas fillStyle needs a resolved colour, not a raw `var(...)` string -
  * the CSS custom-property syntax is only resolved when applied through an
@@ -50,9 +49,25 @@ function resolveVar(name: string): string {
   return value;
 }
 
-function clusterVar(label: number, order: number[]): string {
-  const index = order.indexOf(label);
-  return CLUSTER_PALETTE[index % CLUSTER_PALETTE.length];
+/* This space has 29 clusters. Cycling a handful of brand tokens gives several
+ * clusters the same colour, which is the one thing a categorical scatter must not
+ * do, so hues are generated instead: the golden angle spreads 29 of them about as
+ * far apart as a circle allows, and alternating lightness separates neighbours
+ * that still land close. Brand colours stay for chrome; data gets its own scale. */
+const GOLDEN_ANGLE = 137.508;
+
+function colorAt(index: number): string {
+  const hue = (index * GOLDEN_ANGLE) % 360;
+  const lightness = index % 2 === 0 ? 42 : 58;
+  const saturation = index % 3 === 0 ? 68 : 52;
+  return `hsl(${hue.toFixed(1)} ${saturation}% ${lightness}%)`;
+}
+
+/* Built once per cluster set. The previous version called Array.indexOf inside
+ * the per-point draw loop, which is 24,327 x 29 lookups on every frame - enough
+ * to lock the tab up during a wheel zoom. */
+function buildPalette(order: number[]): Map<number, string> {
+  return new Map(order.map((label, index) => [label, colorAt(index)]));
 }
 
 interface Transform {
@@ -63,6 +78,18 @@ interface Transform {
   width: number;
   height: number;
 }
+
+/* Zoom/pan applied after the fit transform, so resetting is just view = IDENTITY
+ * and the fit never has to be recomputed. */
+interface View {
+  zoom: number;
+  panX: number;
+  panY: number;
+}
+
+const IDENTITY_VIEW: View = { zoom: 1, panX: 0, panY: 0 };
+const MIN_ZOOM = 1;
+const MAX_ZOOM = 60;
 
 function buildTransform(points: ProjectionPoint[], width: number, height: number): Transform {
   const padding = 24;
@@ -85,10 +112,36 @@ function buildTransform(points: ProjectionPoint[], width: number, height: number
   return { minX, minY, scale, padding, width, height };
 }
 
-function toPixel(t: Transform, x: number, y: number): [number, number] {
-  const px = t.padding + (x - t.minX) * t.scale;
-  const py = t.height - (t.padding + (y - t.minY) * t.scale);
-  return [px, py];
+function toPixel(t: Transform, v: View, x: number, y: number): [number, number] {
+  const baseX = t.padding + (x - t.minX) * t.scale;
+  const baseY = t.height - (t.padding + (y - t.minY) * t.scale);
+  return [baseX * v.zoom + v.panX, baseY * v.zoom + v.panY];
+}
+
+function findHit(
+  points: ProjectionPoint[],
+  hidden: Set<number>,
+  transform: Transform,
+  view: View,
+  cursorX: number,
+  cursorY: number,
+): Hit | null {
+  let nearest: ProjectionPoint | null = null;
+  let nearestDist = Infinity;
+  let contenders = 0;
+  for (const point of points) {
+    if (hidden.has(point.cluster_label)) continue;
+    const [px, py] = toPixel(transform, view, point.x, point.y);
+    const dist = Math.hypot(px - cursorX, py - cursorY);
+    if (dist <= HIT_RADIUS_PX) contenders += 1;
+    if (dist < nearestDist) {
+      nearestDist = dist;
+      nearest = point;
+    }
+  }
+  if (!nearest || nearestDist > HIT_RADIUS_PX) return null;
+  // contenders counts the winner too; report only the others.
+  return { point: nearest, distance: nearestDist, contenders: Math.max(0, contenders - 1) };
 }
 
 function fmt(value: number | null | undefined, digits = 2): string {
@@ -107,6 +160,9 @@ export default function SpaceExplorer({ space }: { space: string }) {
   const [dft, setDft] = useState<DftLabel | null>(null);
   const [detailError, setDetailError] = useState<string | null>(null);
 
+  const [view, setView] = useState<View>(IDENTITY_VIEW);
+  const [hover, setHover] = useState<(Hit & { cursorX: number; cursorY: number }) | null>(null);
+  const dragRef = useRef<{ x: number; y: number; panX: number; panY: number } | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const transformRef = useRef<Transform | null>(null);
@@ -136,6 +192,10 @@ export default function SpaceExplorer({ space }: { space: string }) {
     };
   }, [space]);
 
+  useEffect(() => {
+    setView(IDENTITY_VIEW);
+  }, [space]);
+
   const clusterOrder = useMemo(
     () =>
       clusters
@@ -144,6 +204,8 @@ export default function SpaceExplorer({ space }: { space: string }) {
         .sort((a, b) => a - b),
     [clusters],
   );
+
+  const palette = useMemo(() => buildPalette(clusterOrder), [clusterOrder]);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
@@ -170,30 +232,46 @@ export default function SpaceExplorer({ space }: { space: string }) {
     for (const point of points) {
       if (hidden.has(point.cluster_label)) continue;
       const isNoise = point.cluster_label === NOISE_LABEL;
-      const [px, py] = toPixel(transform, point.x, point.y);
+      const [px, py] = toPixel(transform, view, point.x, point.y);
+      if (px < -8 || px > width + 8 || py < -8 || py > height + 8) continue;
       ctx.beginPath();
-      ctx.arc(px, py, isNoise ? NOISE_RADIUS : POINT_RADIUS, 0, Math.PI * 2);
-      ctx.fillStyle = isNoise ? noiseColor : resolveVar(clusterVar(point.cluster_label, clusterOrder));
+      // Grow dots a little when zoomed in, but sub-linearly so a deep zoom does
+      // not turn a cluster into one solid blob.
+      const radius = (isNoise ? NOISE_RADIUS : POINT_RADIUS) * Math.min(2.2, view.zoom ** 0.35);
+      ctx.arc(px, py, radius, 0, Math.PI * 2);
+      ctx.fillStyle = isNoise ? noiseColor : palette.get(point.cluster_label) ?? noiseColor;
       ctx.globalAlpha = isNoise ? 0.35 : 0.85;
       ctx.fill();
     }
     ctx.globalAlpha = 1;
 
+    if (hover) {
+      const [px, py] = toPixel(transform, view, hover.point.x, hover.point.y);
+      ctx.beginPath();
+      ctx.arc(px, py, POINT_RADIUS * Math.min(2.2, view.zoom ** 0.35) + 5, 0, Math.PI * 2);
+      ctx.strokeStyle = resolveVar("--text");
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
     if (selectedId) {
       const selected = points.find((p) => p.analysis_id === selectedId);
       if (selected) {
-        const [px, py] = toPixel(transform, selected.x, selected.y);
+        const [px, py] = toPixel(transform, view, selected.x, selected.y);
         ctx.beginPath();
-        ctx.arc(px, py, POINT_RADIUS + 4, 0, Math.PI * 2);
+        ctx.arc(px, py, POINT_RADIUS * Math.min(2.2, view.zoom ** 0.35) + 4, 0, Math.PI * 2);
         ctx.strokeStyle = resolveVar("--brand");
         ctx.lineWidth = 2;
         ctx.stroke();
       }
     }
-  }, [points, hidden, clusterOrder, selectedId]);
+  }, [points, hidden, palette, selectedId, view, hover]);
 
   useEffect(() => {
-    draw();
+    // Wheel events arrive faster than a 24k-point redraw completes, so collapse
+    // whatever piles up into a single frame.
+    const handle = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(handle);
   }, [draw]);
 
   useEffect(() => {
@@ -230,27 +308,75 @@ export default function SpaceExplorer({ space }: { space: string }) {
     };
   }, [selectedId]);
 
-  function handleCanvasClick(event: MouseEvent<HTMLCanvasElement>) {
+  function handleWheel(event: WheelEvent<HTMLCanvasElement>) {
+    event.preventDefault();
+    const rect = event.currentTarget.getBoundingClientRect();
+    const cursorX = event.clientX - rect.left;
+    const cursorY = event.clientY - rect.top;
+    setView((current) => {
+      const next = Math.min(
+        MAX_ZOOM,
+        Math.max(MIN_ZOOM, current.zoom * Math.exp(-event.deltaY * 0.0015)),
+      );
+      const ratio = next / current.zoom;
+      // Keep whatever sits under the cursor fixed while the scale changes.
+      return {
+        zoom: next,
+        panX: cursorX - (cursorX - current.panX) * ratio,
+        panY: cursorY - (cursorY - current.panY) * ratio,
+      };
+    });
+  }
+
+  function handleMouseDown(event: MouseEvent<HTMLCanvasElement>) {
+    dragRef.current = { x: event.clientX, y: event.clientY, panX: view.panX, panY: view.panY };
+  }
+
+  function handleMouseMove(event: MouseEvent<HTMLCanvasElement>) {
+    const drag = dragRef.current;
+    if (drag) {
+      setHover(null);
+      setView((current) => ({
+        ...current,
+        panX: drag.panX + (event.clientX - drag.x),
+        panY: drag.panY + (event.clientY - drag.y),
+      }));
+      return;
+    }
     const transform = transformRef.current;
     if (!transform) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const clickX = event.clientX - rect.left;
-    const clickY = event.clientY - rect.top;
+    const cursorX = event.clientX - rect.left;
+    const cursorY = event.clientY - rect.top;
+    const hit = findHit(points, hidden, transform, view, cursorX, cursorY);
+    setHover(hit ? { ...hit, cursorX, cursorY } : null);
+  }
 
-    let nearest: ProjectionPoint | null = null;
-    let nearestDist = Infinity;
-    for (const point of points) {
-      if (hidden.has(point.cluster_label)) continue;
-      const [px, py] = toPixel(transform, point.x, point.y);
-      const dist = Math.hypot(px - clickX, py - clickY);
-      if (dist < nearestDist) {
-        nearestDist = dist;
-        nearest = point;
-      }
-    }
-    if (nearest && nearestDist <= HIT_RADIUS_PX) {
-      setSelectedId(nearest.analysis_id);
-    }
+  function endDrag() {
+    dragRef.current = null;
+  }
+
+  function handleMouseLeave() {
+    dragRef.current = null;
+    setHover(null);
+  }
+
+  function handleCanvasClick(event: MouseEvent<HTMLCanvasElement>) {
+    // A drag that moved more than a few pixels was a pan, not a selection.
+    const drag = dragRef.current;
+    if (drag && Math.abs(event.clientX - drag.x) + Math.abs(event.clientY - drag.y) > 4) return;
+    const transform = transformRef.current;
+    if (!transform) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const hit = findHit(
+      points,
+      hidden,
+      transform,
+      view,
+      event.clientX - rect.left,
+      event.clientY - rect.top,
+    );
+    if (hit) setSelectedId(hit.point.analysis_id);
   }
 
   function toggleCluster(label: number) {
@@ -271,18 +397,89 @@ export default function SpaceExplorer({ space }: { space: string }) {
         {points.length === 0 ? (
           <p style={{ color: "var(--text-muted)" }}>No points in this space.</p>
         ) : (
+          <>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "var(--space-3)",
+              marginBottom: "var(--space-2)",
+              fontSize: 13,
+              color: "var(--text-muted)",
+            }}
+          >
+            <span>Scroll to zoom, drag to pan. Hover shows the point a click would select.</span>
+            <span style={{ marginLeft: "auto" }}>{view.zoom.toFixed(1)}x</span>
+            <button
+              type="button"
+              onClick={() => setView(IDENTITY_VIEW)}
+              disabled={view.zoom === 1 && view.panX === 0 && view.panY === 0}
+              style={{
+                border: "1px solid var(--border)",
+                borderRadius: "var(--radius)",
+                background: "var(--surface)",
+                color: "var(--brand)",
+                font: "inherit",
+                fontSize: 13,
+                padding: "2px var(--space-2)",
+                cursor: "pointer",
+              }}
+            >
+              Reset view
+            </button>
+          </div>
+          <div style={{ position: "relative" }}>
           <canvas
             ref={canvasRef}
             onClick={handleCanvasClick}
+            onWheel={handleWheel}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={endDrag}
+            onMouseLeave={handleMouseLeave}
             style={{
+              cursor: dragRef.current ? "grabbing" : "grab",
               display: "block",
               width: "100%",
               height: 520,
               border: "1px solid var(--border)",
               borderRadius: "var(--radius-card)",
-              cursor: "crosshair",
             }}
           />
+          {hover ? (
+            <div
+              style={{
+                position: "absolute",
+                left: Math.min(hover.cursorX + 12, 520),
+                top: hover.cursorY + 12,
+                pointerEvents: "none",
+                background: "var(--surface)",
+                border: "1px solid var(--border-strong)",
+                borderRadius: "var(--radius)",
+                padding: "var(--space-1) var(--space-2)",
+                fontSize: 12,
+                lineHeight: 1.5,
+                boxShadow: "0 1px 4px rgba(0,0,0,0.12)",
+                maxWidth: 240,
+              }}
+            >
+              <div className="mono">{hover.point.analysis_id}</div>
+              <div style={{ color: "var(--text-muted)" }}>
+                {hover.point.electrolyte_family ?? "unclassified"} ·{" "}
+                {hover.point.cluster_label === NOISE_LABEL
+                  ? "noise"
+                  : `c${hover.point.cluster_label}`}
+              </div>
+              {hover.contenders > 0 ? (
+                <div style={{ color: "var(--flex-warn)" }}>
+                  {hover.contenders} other point{hover.contenders > 1 ? "s" : ""} within 8px — zoom
+                  in to be sure
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+          </div>
+          </>
         )}
       </div>
 
@@ -293,7 +490,9 @@ export default function SpaceExplorer({ space }: { space: string }) {
           .map((cluster) => {
             const isNoise = cluster.cluster_label === NOISE_LABEL;
             const isHidden = hidden.has(cluster.cluster_label);
-            const swatch = isNoise ? "var(--flex-ink-400)" : `var(${clusterVar(cluster.cluster_label, clusterOrder)})`;
+            const swatch = isNoise
+              ? "var(--flex-ink-400)"
+              : palette.get(cluster.cluster_label) ?? "var(--flex-ink-400)";
             return (
               <button
                 key={cluster.cluster_label}
@@ -358,8 +557,49 @@ export default function SpaceExplorer({ space }: { space: string }) {
                   ["cluster", String(points.find((p) => p.analysis_id === selectedId)?.cluster_label ?? "—")],
                   ["MW", fmt(detail.mw)],
                   ["fluorine", detail.n_fluorine ?? "—"],
+                  ["roles", detail.roles ?? "—"],
                 ]}
               />
+              <div>
+                <h4
+                  style={{ margin: "var(--space-2) 0 4px", fontSize: 14, color: "var(--text-muted)" }}
+                >
+                  Literature source
+                </h4>
+                {detail.origin !== "seed" ? (
+                  <p style={{ margin: 0, color: "var(--text-muted)", fontSize: 13 }}>
+                    Generated molecule — no literature source by construction.
+                  </p>
+                ) : !detail.dois ? (
+                  <p style={{ margin: 0, color: "var(--text-muted)", fontSize: 13 }}>
+                    No DOI recorded.
+                  </p>
+                ) : (
+                  <ul style={{ margin: 0, paddingLeft: "var(--space-4)", fontSize: 13 }}>
+                    {detail.dois
+                      .split(";")
+                      .map((doi) => doi.trim())
+                      .filter(Boolean)
+                      .slice(0, 12)
+                      .map((doi) => (
+                        <li key={doi}>
+                          <a
+                            href={`https://doi.org/${doi}`}
+                            className="mono"
+                            style={{ color: "var(--brand)" }}
+                          >
+                            {doi}
+                          </a>
+                        </li>
+                      ))}
+                    {(detail.doi_count ?? 0) > 12 ? (
+                      <li style={{ color: "var(--text-muted)", listStyle: "none" }}>
+                        + {(detail.doi_count ?? 0) - 12} more of {detail.doi_count} papers
+                      </li>
+                    ) : null}
+                  </ul>
+                )}
+              </div>
               <div>
                 <h4 style={{ margin: "var(--space-2) 0 4px", fontSize: 14, color: "var(--text-muted)" }}>
                   DFT descriptors

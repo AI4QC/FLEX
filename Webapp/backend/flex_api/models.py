@@ -62,6 +62,10 @@ class Molecule(Base):
     verified_by: Mapped[str | None] = mapped_column(String(64))
     roles: Mapped[str | None] = mapped_column(Text)
     doi_count: Mapped[int | None] = mapped_column(Integer)
+    # Semicolon-separated DOIs this molecule was extracted from. Seed molecules
+    # only: generated molecules have no literature source by definition.
+    dois: Mapped[str | None] = mapped_column(Text)
+    smiles_raw: Mapped[str | None] = mapped_column(Text, index=True)
 
     projections: Mapped[list["Projection"]] = relationship(back_populates="molecule")
     dft_label: Mapped["DftLabel | None"] = relationship(back_populates="molecule")

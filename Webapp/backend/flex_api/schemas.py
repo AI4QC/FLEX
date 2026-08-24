@@ -39,6 +39,22 @@ class MoleculeDetail(MoleculeSummary):
     verified_by: str | None = None
     roles: str | None = None
     doi_count: int | None = None
+    dois: str | None = None
+
+
+class LiteratureSummary(BaseModel):
+    """The evidence base behind the seed library."""
+
+    n_molecules: int
+    n_unique_dois: int
+    n_single_paper_molecules: int
+    max_doi_count: int
+    roles: list["RoleCount"]
+
+
+class RoleCount(BaseModel):
+    role: str
+    count: int
 
 
 class ProjectionPoint(BaseModel):
@@ -48,6 +64,27 @@ class ProjectionPoint(BaseModel):
     x: float
     y: float
     cluster_label: int
+    # Carried here so the scatter can colour by family without fetching 24,327
+    # molecule records one page at a time.
+    electrolyte_family: str | None = None
+
+
+class SpaceSummary(BaseModel):
+    """Space-level aggregates for the landing page."""
+
+    name: str
+    method: str
+    n_molecules: int | None = None
+    n_clusters: int | None = None
+    n_noise: int
+    noise_fraction: float
+    n_seed: int
+    n_generated: int
+
+
+class FamilyCount(BaseModel):
+    electrolyte_family: str | None = None
+    count: int
 
 
 class SpaceVersionOut(ORMModel):

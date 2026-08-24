@@ -36,6 +36,7 @@ export interface ProjectionPoint {
   x: number;
   y: number;
   cluster_label: number;
+  electrolyte_family: string | null;
 }
 
 export interface MoleculeDetail extends MoleculeSummary {
@@ -50,6 +51,8 @@ export interface MoleculeDetail extends MoleculeSummary {
   verified_by: string | null;
   roles: string | null;
   doi_count: number | null;
+  /** Semicolon-separated DOIs. Seed molecules only. */
+  dois: string | null;
 }
 
 export interface DftLabel {
@@ -97,6 +100,22 @@ export interface ScoreSubmission {
 export interface ScoreOut extends Omit<ScoreSubmission, "decision"> {
   decision: string;
   submitted_at: string;
+}
+
+export interface SpaceSummary {
+  name: string;
+  method: string;
+  n_molecules: number | null;
+  n_clusters: number | null;
+  n_noise: number;
+  noise_fraction: number;
+  n_seed: number;
+  n_generated: number;
+}
+
+export interface FamilyCount {
+  electrolyte_family: string | null;
+  count: number;
 }
 
 export interface Session {
@@ -213,4 +232,12 @@ export function submitScore(round: string, payload: ScoreSubmission): Promise<Sc
     method: "PUT",
     body: JSON.stringify(payload),
   });
+}
+
+export function spaceSummary(space: string): Promise<SpaceSummary> {
+  return request<SpaceSummary>(`/api/spaces/${encodeURIComponent(space)}/summary`);
+}
+
+export function listFamilies(space: string): Promise<FamilyCount[]> {
+  return request<FamilyCount[]>(`/api/spaces/${encodeURIComponent(space)}/families`);
 }

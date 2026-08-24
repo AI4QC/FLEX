@@ -40,6 +40,14 @@ from Webapp.backend.flex_api.models import (  # noqa: E402
 )
 from Webapp.backend.flex_api.security import hash_password  # noqa: E402
 
+DEFAULT_LITERATURE = (
+    ROOT
+    / "Literature_Mining"
+    / "molecule_extraction"
+    / "results"
+    / "clean_data_result"
+    / "fluorinated_electrolytes_clean.csv"
+)
 DEFAULT_PROJECTION = (
     ROOT
     / "Molecular_Space_Definition"
@@ -128,6 +136,7 @@ def ingest_projection(session: Session, path: Path, space_name: str, method: str
         molecule.n_nitrogen = _num(row.get("n_nitrogen"), int)
         molecule.n_sulfur = _num(row.get("n_sulfur"), int)
         molecule.formal_charge = _num(row.get("formal_charge"), int)
+        molecule.smiles_raw = row.get("smiles_raw") or None
         molecule.verified_by = row.get("verified_by") or None
         molecule.roles = row.get("roles") or None
         molecule.doi_count = _num(row.get("doi_count"), int)
@@ -158,6 +167,34 @@ def ingest_projection(session: Session, path: Path, space_name: str, method: str
     }
 
 
+def ingest_literature(session: Session, path: Path) -> dict[str, int]:
+    """Attach the DOIs each seed molecule was extracted from.
+
+    Joins on raw SMILES, not name: the literature table has 822 rows but only 713
+    distinct names, so a name join would mismatch 109 of them. Raw SMILES is
+    unique across all 822.
+    """
+    with path.open(encoding="utf-8-sig") as handle:
+        rows = list(csv.DictReader(handle))
+    by_smiles = {r["smiles"].strip(): r for r in rows if r.get("smiles")}
+    if len(by_smiles) != len(rows):
+        raise RuntimeError(
+            f"{path} has {len(rows)} rows but only {len(by_smiles)} distinct SMILES; "
+            "the join key is not unique"
+        )
+
+    matched = 0
+    for molecule in session.scalars(select(Molecule).where(Molecule.origin == "seed")):
+        record = by_smiles.get((molecule.smiles_raw or "").strip())
+        if record is None:
+            continue
+        molecule.dois = record.get("dois") or None
+        molecule.roles = record.get("roles") or molecule.roles
+        matched += 1
+    session.commit()
+    return {"literature_rows": len(rows), "seed_molecules_matched": matched}
+
+
 def create_admin(session: Session, handle: str) -> None:
     if session.scalar(select(Reviewer).where(Reviewer.handle == handle)) is not None:
         print(f"  account {handle!r} already exists; leaving it alone")
@@ -176,6 +213,7 @@ def create_admin(session: Session, handle: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--projection", type=Path, default=DEFAULT_PROJECTION)
+    parser.add_argument("--literature", type=Path, default=DEFAULT_LITERATURE)
     parser.add_argument("--space-name", default="stage_10_expanded_24327")
     parser.add_argument("--method", default="smiles_transformer")
     parser.add_argument("--create-admin", metavar="HANDLE", default=None)
@@ -188,6 +226,10 @@ def main() -> None:
         if not args.skip_projection:
             stats = ingest_projection(session, args.projection, args.space_name, args.method)
             print(f"ingested {args.projection.relative_to(ROOT)}")
+            for key, value in stats.items():
+                print(f"  {key}: {value}")
+            stats = ingest_literature(session, args.literature)
+            print(f"attached literature provenance from {args.literature.relative_to(ROOT)}")
             for key, value in stats.items():
                 print(f"  {key}: {value}")
         if args.create_admin:

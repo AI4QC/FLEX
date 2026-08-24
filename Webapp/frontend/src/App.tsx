@@ -8,27 +8,31 @@
 import { useCallback, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 
-import {
-  ApiError,
-  ClusterSummary,
-  MoleculeSummary,
-  Session,
-  SpaceVersion,
-  listClusters,
-  listMolecules,
-  listSpaces,
-  login,
-  logout,
-} from "./api";
+import { ApiError, Session, SpaceVersion, listSpaces, login, logout } from "./api";
+import PublicLanding from "./pages/PublicLanding";
 import ReviewScoring from "./pages/ReviewScoring";
 import SpaceExplorer from "./pages/SpaceExplorer";
 
+function Lockup({ width }: { width: number }) {
+  // Two files rather than currentColor: the wordmark has to stay legible on both
+  // a white and a near-black background, and an <img> cannot inherit page colour.
+  return (
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcSet="/flex-lockup-dark.svg" />
+      <img src="/flex-lockup.svg" alt="FLEX" width={width} />
+    </picture>
+  );
+}
+
 type Tab = "overview" | "space" | "review";
 
-const TABS: { id: Tab; label: string }[] = [
+// `signedInOnly` marks a tab that needs a session. Review is the only one:
+// reads are public everywhere else, but public review reads would let a reviewer
+// sign out and read everyone else's verdicts.
+const TABS: { id: Tab; label: string; signedInOnly?: boolean }[] = [
   { id: "overview", label: "Overview" },
   { id: "space", label: "Space explorer" },
-  { id: "review", label: "Review" },
+  { id: "review", label: "Review", signedInOnly: true },
 ];
 
 function LoginForm({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
@@ -55,7 +59,16 @@ function LoginForm({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
   }
 
   return (
-    <form onSubmit={submit} style={{ maxWidth: 320, display: "grid", gap: "var(--space-3)" }}>
+    <form
+      onSubmit={submit}
+      style={{ maxWidth: 320, display: "grid", gap: "var(--space-3)", margin: "0 auto" }}
+    >
+      <div style={{ textAlign: "center", marginBottom: "var(--space-2)" }}>
+        <Lockup width={220} />
+        <p style={{ margin: "var(--space-2) 0 0", color: "var(--text-muted)", fontSize: 14 }}>
+          Traceable fluorinated liquid-electrolyte discovery
+        </p>
+      </div>
       <label style={{ display: "grid", gap: "var(--space-1)" }}>
         Handle
         <input
@@ -102,111 +115,20 @@ const buttonStyle: CSSProperties = {
   cursor: "pointer",
 };
 
-function SpacePanel({ space }: { space: SpaceVersion }) {
-  const [clusters, setClusters] = useState<ClusterSummary[]>([]);
-  const [molecules, setMolecules] = useState<MoleculeSummary[]>([]);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    let live = true;
-    Promise.all([listClusters(space.name), listMolecules({ limit: 10 })])
-      .then(([nextClusters, nextMolecules]) => {
-        if (!live) return;
-        setClusters(nextClusters);
-        setMolecules(nextMolecules);
-      })
-      .catch((cause) => live && setError(cause instanceof ApiError ? cause.message : "Load failed."));
-    return () => {
-      live = false;
-    };
-  }, [space.name]);
-
-  if (error) return <p style={{ color: "var(--flex-danger)" }}>{error}</p>;
-
-  const noise = clusters.find((cluster) => cluster.is_noise);
-  return (
-    <div style={{ display: "grid", gap: "var(--space-5)" }}>
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 500 }}>Space</h2>
-        <p style={{ color: "var(--text-muted)", margin: 0 }}>
-          {space.name} · {space.method} · {space.n_molecules?.toLocaleString()} molecules ·{" "}
-          {space.n_clusters} clusters
-          {noise ? ` · ${noise.size} noise points` : ""}
-        </p>
-        {space.source_sha256 ? (
-          <p className="mono" style={{ color: "var(--text-muted)", margin: 0, fontSize: 13 }}>
-            source sha256 {space.source_sha256.slice(0, 16)}…
-          </p>
-        ) : null}
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 500 }}>Clusters</h2>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
-          {clusters.map((cluster) => (
-            <span
-              key={cluster.cluster_label}
-              style={{
-                padding: "2px var(--space-2)",
-                borderRadius: "var(--radius)",
-                background: cluster.is_noise ? "var(--flex-ink-100)" : "var(--flex-green-100)",
-                color: cluster.is_noise ? "var(--flex-ink-700)" : "var(--flex-green-900)",
-                fontSize: 13,
-              }}
-            >
-              {cluster.is_noise ? "noise" : `c${cluster.cluster_label}`} · {cluster.size}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 18, fontWeight: 500 }}>Molecules</h2>
-        <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
-          <thead>
-            <tr style={{ textAlign: "left", borderBottom: "1px solid var(--border)" }}>
-              <th style={cellStyle}>id</th>
-              <th style={cellStyle}>smiles</th>
-              <th style={cellStyle}>family</th>
-              <th style={cellStyle}>F</th>
-            </tr>
-          </thead>
-          <tbody>
-            {molecules.map((molecule) => (
-              <tr key={molecule.analysis_id} style={{ borderBottom: "1px solid var(--border)" }}>
-                <td style={cellStyle} className="mono">
-                  {molecule.analysis_id}
-                </td>
-                <td style={cellStyle} className="mono">
-                  {molecule.smiles_canonical}
-                </td>
-                <td style={cellStyle}>{molecule.electrolyte_family ?? "—"}</td>
-                <td style={cellStyle}>{molecule.n_fluorine ?? "—"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
-    </div>
-  );
-}
-
-const cellStyle: CSSProperties = { padding: "var(--space-2)", verticalAlign: "top" };
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [spaces, setSpaces] = useState<SpaceVersion[]>([]);
   const [tab, setTab] = useState<Tab>("overview");
+  const [showLogin, setShowLogin] = useState(false);
 
   useEffect(() => {
-    if (!session) return;
     listSpaces().then(setSpaces).catch(() => setSpaces([]));
-  }, [session]);
+  }, []);
 
   const signOut = useCallback(() => {
     logout().finally(() => {
       setSession(null);
-      setSpaces([]);
       setTab("overview");
     });
   }, []);
@@ -223,8 +145,10 @@ export default function App() {
         }}
       >
         <div>
-          <h1 style={{ fontSize: 22, fontWeight: 500, margin: 0, color: "var(--brand)" }}>FLEX</h1>
-          <p style={{ margin: 0, color: "var(--text-muted)" }}>
+          <h1 style={{ margin: 0, lineHeight: 1 }}>
+            <Lockup width={168} />
+          </h1>
+          <p style={{ margin: "var(--space-1) 0 0", color: "var(--text-muted)", fontSize: 14 }}>
             Traceable fluorinated liquid-electrolyte discovery
           </p>
         </div>
@@ -241,10 +165,29 @@ export default function App() {
               Sign out
             </button>
           </div>
-        ) : null}
+        ) : (
+          <button
+            type="button"
+            onClick={() => setShowLogin((open) => !open)}
+            style={{ ...buttonStyle, background: "transparent", color: "var(--brand)", padding: 0 }}
+          >
+            {showLogin ? "Cancel" : "Sign in"}
+          </button>
+        )}
       </header>
 
-      {session ? (
+      {showLogin && !session ? (
+        <div style={{ marginBottom: "var(--space-6)" }}>
+          <LoginForm
+            onSignedIn={(next) => {
+              setSession(next);
+              setShowLogin(false);
+            }}
+          />
+        </div>
+      ) : null}
+
+      {(
         <>
           <nav
             style={{
@@ -254,7 +197,7 @@ export default function App() {
               marginBottom: "var(--space-5)",
             }}
           >
-            {TABS.map((entry) => (
+            {TABS.filter((entry) => !entry.signedInOnly || session).map((entry) => (
               <button
                 key={entry.id}
                 type="button"
@@ -280,15 +223,15 @@ export default function App() {
               No space ingested yet. Run <code>python Webapp/backend/scripts/ingest.py</code>.
             </p>
           ) : tab === "overview" ? (
-            <SpacePanel space={spaces[0]} />
+            <PublicLanding />
           ) : tab === "space" ? (
             <SpaceExplorer space={spaces[0].name} />
-          ) : (
+          ) : session ? (
             <ReviewScoring />
+          ) : (
+            <p style={{ color: "var(--text-muted)" }}>Sign in to score candidates.</p>
           )}
         </>
-      ) : (
-        <LoginForm onSignedIn={setSession} />
       )}
     </main>
   );

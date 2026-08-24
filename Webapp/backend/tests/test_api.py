@@ -17,9 +17,24 @@ def test_health_needs_no_auth(client: TestClient) -> None:
     assert client.get("/api/health").json()["status"] == "ok"
 
 
-def test_protected_routes_reject_anonymous(client: TestClient) -> None:
-    for path in ("/api/molecules", "/api/spaces", "/api/review/rounds"):
-        assert client.get(path).status_code == 401, path
+def test_reads_are_public(client: TestClient) -> None:
+    """Molecular-space reads need no login; the site is meant to be browsable."""
+    for path in ("/api/molecules", "/api/spaces"):
+        assert client.get(path).status_code == 200, path
+
+
+def test_review_reads_still_require_login(client: TestClient) -> None:
+    """Public review reads would break mutual blindness: a reviewer could sign out
+    and read everyone else's verdicts."""
+    assert client.get("/api/review/rounds").status_code == 401
+
+
+def test_writes_require_login(client: TestClient, fixture_data) -> None:
+    response = client.put(
+        "/api/review/rounds/round-a/scores",
+        json={"blind_label": "B001", "decision": "accept"},
+    )
+    assert response.status_code == 401
 
 
 def test_login_rejects_bad_password_and_unknown_handle(client: TestClient, fixture_data) -> None:
@@ -157,3 +172,40 @@ def test_unknown_molecule_and_missing_dft(client: TestClient, fixture_data) -> N
     headers = login(client, "gh", "pw-gh")
     assert client.get("/api/molecules/mol_0000", headers=headers).status_code == 404
     assert client.get("/api/molecules/mol_0001/dft", headers=headers).status_code == 404
+
+
+def test_space_summary_and_families_are_public(client: TestClient, fixture_data, session) -> None:
+    from Webapp.backend.flex_api.models import Molecule, Projection, SpaceVersion
+
+    version = SpaceVersion(name="sum-space", method="smiles_transformer", n_molecules=2, n_clusters=1)
+    session.add(version)
+    session.flush()
+    for molecule in session.scalars(select_molecules()):
+        session.add(
+            Projection(
+                space_version_id=version.id,
+                molecule_id=molecule.id,
+                x=1.0,
+                y=2.0,
+                cluster_label=-1 if molecule.origin == "generated" else 0,
+            )
+        )
+    session.commit()
+
+    summary = client.get("/api/spaces/sum-space/summary")
+    assert summary.status_code == 200
+    body = summary.json()
+    assert body["n_seed"] == 1 and body["n_generated"] == 1
+    assert body["n_noise"] == 1 and body["noise_fraction"] == 0.5
+
+    families = client.get("/api/spaces/sum-space/families")
+    assert families.status_code == 200
+    assert {entry["electrolyte_family"] for entry in families.json()} == {"ether", "sulfone"}
+
+
+def select_molecules():
+    from sqlalchemy import select
+
+    from Webapp.backend.flex_api.models import Molecule
+
+    return select(Molecule).order_by(Molecule.id)
