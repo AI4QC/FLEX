@@ -296,7 +296,12 @@ class MultiModelPayloadTests(TestCase):
             self.assertEqual(data["validation_status"], "passed")
             self.assertEqual(data["repeat_index"], 1)
             self.assertEqual(data["model_tag"], "minimax")
-            self.assertEqual(data["selection_path"], str(selection_path))
+            # resolve() both sides: on macOS /var is a symlink to /private/var,
+            # so the production code's resolved path differs textually from the
+            # raw tempfile path while pointing at the same file.
+            self.assertEqual(
+                Path(data["selection_path"]).resolve(), selection_path.resolve()
+            )
             self.assertEqual(set(data["sha256"]), {"request", "selection", "raw_response", "validation"})
 
     def test_workers_per_model_derive_total_worker_count(self) -> None:

@@ -17,7 +17,7 @@ manifests. Secrets are read from ignored local files or environment variables.
 
 ## Offline checks
 
-```powershell
+```bash
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 ```

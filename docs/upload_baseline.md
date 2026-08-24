@@ -28,5 +28,7 @@ closes, only consolidated strict-valid JSONL, comparison summaries, usage/cost
 tables, and SHA256 manifests are added under
 `LLM_Virtual_Screening/results/second_round/`.
 
-This baseline intentionally defers detailed FLEX package naming and module APIs
-until the repository owner supplies the final format.
+FLEX naming and repository conventions are now fixed at the project-identity and
+directory-layout level; see `docs/repository_conventions.md`. A Python package
+namespace (`flex.*`) and packaging metadata are deliberately still deferred, so
+modules remain importable only from the repository root.

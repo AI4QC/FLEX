@@ -61,7 +61,7 @@ missing decisions to `uncertain`. See `docs/first_round_reference.md`.
 
 ## Current verification
 
-```powershell
+```bash
 python -m unittest LLM_Virtual_Screening.tests.test_multimodel_payloads
 ```
 

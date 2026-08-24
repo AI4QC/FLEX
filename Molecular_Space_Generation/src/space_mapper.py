@@ -9,7 +9,7 @@ from rdkit import Chem, DataStructs
 from rdkit.Chem import rdFingerprintGenerator
 from sklearn.metrics.pairwise import cosine_similarity
 
-from Molecular_Space_Definition.scripts.analysis.space_analysis import (
+from Molecular_Space_Definition.src.analysis.space_analysis import (
     DEFAULT_SMILES_TRANSFORMER_DIR,
     compute_smiles_transformer_features,
 )
@@ -56,7 +56,7 @@ def _compute_candidate_smiles_transformer_features(
     except Exception as exc:
         raise RuntimeError(
             "SMILES Transformer candidate remapping requires local model assets. "
-            "Run `python Molecular_Space_Definition/scripts/analysis/download_model_assets.py --assets smiles_transformer` "
+            "Run `python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer` "
             "and ensure the helper files are present under `Molecular_Space_Definition/models/smiles_transformer/`."
         ) from exc
     return _normalize_rows(np.asarray(features, dtype=np.float32))

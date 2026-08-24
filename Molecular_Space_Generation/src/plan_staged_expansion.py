@@ -130,7 +130,7 @@ def _build_seed_command(
     iteration: int,
 ) -> str:
     parts = [
-        "python -m Molecular_Space_Generation.scripts.build_iteration_seed_space",
+        "python -m Molecular_Space_Generation.src.build_iteration_seed_space",
         f'--original-seed-csv "{original_seed_csv}"',
         f'--space-dir "{space_dir}"',
     ]

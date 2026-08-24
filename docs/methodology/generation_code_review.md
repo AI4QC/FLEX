@@ -4,18 +4,18 @@
 
 The review focused on the generation pipeline and its interface with the space-definition module:
 
-- `Molecular_Space_Generation/scripts/pipeline.py`
-- `Molecular_Space_Generation/scripts/config.py`
-- `Molecular_Space_Generation/scripts/context_builder.py`
-- `Molecular_Space_Generation/scripts/rulebook_builder.py`
-- `Molecular_Space_Generation/scripts/prompt_builder.py`
-- `Molecular_Space_Generation/scripts/generator.py`
-- `Molecular_Space_Generation/scripts/filters.py`
-- `Molecular_Space_Generation/scripts/space_mapper.py`
-- `Molecular_Space_Generation/scripts/selector.py`
+- `Molecular_Space_Generation/src/pipeline.py`
+- `Molecular_Space_Generation/src/config.py`
+- `Molecular_Space_Generation/src/context_builder.py`
+- `Molecular_Space_Generation/src/rulebook_builder.py`
+- `Molecular_Space_Generation/src/prompt_builder.py`
+- `Molecular_Space_Generation/src/generator.py`
+- `Molecular_Space_Generation/src/filters.py`
+- `Molecular_Space_Generation/src/space_mapper.py`
+- `Molecular_Space_Generation/src/selector.py`
 - `Molecular_Space_Generation/tests/test_generation_pipeline.py`
 - `Literature_Mining/molecule_extraction/src/llm_siliconflow.py`
-- `Molecular_Space_Definition/scripts/analysis/space_analysis.py`
+- `Molecular_Space_Definition/src/analysis/space_analysis.py`
 
 The latest pilot outputs were also checked:
 
@@ -67,7 +67,7 @@ The overall architecture is reasonable. The main failure is concentrated in step
 
 #### Current issue
 
-In `Molecular_Space_Generation/scripts/space_mapper.py`, each candidate is first converted to ECFP, then the same ECFP vector is reused for all spaces:
+In `Molecular_Space_Generation/src/space_mapper.py`, each candidate is first converted to ECFP, then the same ECFP vector is reused for all spaces:
 
 - `ecfp_feat` is used for ECFP nearest neighbor
 - `ecfp_feat[: gnn_seed.shape[1]]` is used against GNN seed features
@@ -107,7 +107,7 @@ Recommended minimum path:
    - target-cluster rank among all centroids
 4. Delay full GNN remapping if needed; it is secondary to fixing the main space first.
 
-Implementation should reuse existing feature functions from `Molecular_Space_Definition/scripts/analysis/space_analysis.py`:
+Implementation should reuse existing feature functions from `Molecular_Space_Definition/src/analysis/space_analysis.py`:
 
 - `compute_smiles_transformer_features`
 - `compute_smiles_lm_features`
@@ -131,7 +131,7 @@ Then phase out the current pseudo-mapping columns.
 
 #### Current issue
 
-In `Molecular_Space_Generation/scripts/selector.py`, coverage is currently:
+In `Molecular_Space_Generation/src/selector.py`, coverage is currently:
 
 - `target_cluster == smiles_transformer_cluster`
 
@@ -173,14 +173,14 @@ If only SMILES Transformer remapping is fixed in the first iteration, then `cons
 
 #### Current issue
 
-`Molecular_Space_Generation/scripts/context_builder.py` already loads:
+`Molecular_Space_Generation/src/context_builder.py` already loads:
 
 - `cluster_summaries`
 - `representatives`
 
-`Molecular_Space_Generation/scripts/rulebook_builder.py` already stores representative examples under `cluster_rules`.
+`Molecular_Space_Generation/src/rulebook_builder.py` already stores representative examples under `cluster_rules`.
 
-But `Molecular_Space_Generation/scripts/prompt_builder.py` currently uses only:
+But `Molecular_Space_Generation/src/prompt_builder.py` currently uses only:
 
 - strategy
 - target clusters
@@ -212,7 +212,7 @@ Prompt assembly should read more directly from the rulebook rather than duplicat
 
 #### Current issue
 
-`Molecular_Space_Generation/scripts/filters.py` currently applies only basic filtering:
+`Molecular_Space_Generation/src/filters.py` currently applies only basic filtering:
 
 - three `REACTIVE_SMARTS`
 - seed element-union restriction
@@ -263,7 +263,7 @@ This will make chemistry triage much easier after each pilot.
 
 #### Current issue
 
-`Molecular_Space_Generation/scripts/generator.py` already saves prompt, response, success checkpoint, and failure logs, which is good.
+`Molecular_Space_Generation/src/generator.py` already saves prompt, response, success checkpoint, and failure logs, which is good.
 
 But terminal feedback is still weak for the most important runtime questions:
 
@@ -329,7 +329,7 @@ Add tests for:
 
 #### Current issue
 
-`Molecular_Space_Generation/scripts/rulebook_builder.py` contains garbled Chinese strings. This may not block generation directly, but it does hurt:
+`Molecular_Space_Generation/src/rulebook_builder.py` contains garbled Chinese strings. This may not block generation directly, but it does hurt:
 
 - human review of the rulebook
 - maintenance

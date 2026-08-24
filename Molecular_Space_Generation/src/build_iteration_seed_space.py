@@ -7,7 +7,7 @@ from typing import Iterable, List
 
 import pandas as pd
 
-from Molecular_Space_Definition.scripts.common.chemistry_utils import canonicalize_smiles
+from Molecular_Space_Definition.src.common.chemistry_utils import canonicalize_smiles
 
 from .io_utils import mkdir_path, read_csv, resolve_io_path, write_json
 from .space_data import load_seed_dataset_with_smiles_clusters

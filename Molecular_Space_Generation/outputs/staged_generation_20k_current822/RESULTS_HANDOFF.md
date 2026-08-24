@@ -15,7 +15,7 @@ Read these files first:
 
 Project root:
 
-`H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion`
+All paths in this document are relative to the repository root.
 
 ## Final Outputs
 
@@ -104,4 +104,4 @@ Each contains PNG/PDF/SVG plus source CSV files.
 
 ## Windows Path Note
 
-Use `Molecular_Space_Generation/scripts/io_utils.py` helpers such as `read_csv`, `path_exists`, `resolve_io_path`, and `mkdir_path` for long paths.
+Use `Molecular_Space_Generation/src/io_utils.py` helpers such as `read_csv`, `path_exists`, `resolve_io_path`, and `mkdir_path` for long paths.
