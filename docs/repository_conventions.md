@@ -1,0 +1,88 @@
+# Repository Conventions
+
+**FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
+discovery.
+
+`FLEX` is the project name. It is used in documentation and prose only. There is
+deliberately no `flex.*` Python package namespace and no packaging metadata yet:
+modules are imported by their directory names from the repository root.
+
+## Directory layout
+
+Every module follows one layout:
+
+| Directory | Contents |
+|---|---|
+| `src/` | importable library code; no `__main__` block |
+| `scripts/` | CLI entry points; argparse plus `__main__` |
+| `tests/` | offline unit tests; never makes a network or provider call |
+| `examples/` | runnable demonstrations; **may** cost money or hit the network |
+| `run_*.py` at module root | the module's primary entry point, a thin shim |
+| `outputs/`, `results/`, `data/` | produced artifacts; see the provenance rule |
+
+`examples/` is separated from `tests/` on purpose. Anything under `tests/` must be
+safe to run blind; anything that spends money or downloads full text belongs in
+`examples/` and must say so in its module docstring.
+
+## Imports
+
+All cross-module imports are absolute from the repository root:
+
+```python
+from Molecular_Space_Definition.src.common.chemistry_utils import canonicalize_smiles
+```
+
+Within a package, relative imports (`from .config import GenerationConfig`) are
+fine and preferred.
+
+Do not use bare `from src.x import y` with a `sys.path` insertion of the module
+directory. That form loads the same file under two different module names
+depending on the entry point, giving one module two independent copies of its
+state. `molecule_extraction/src/config.py` holds API-key loading state and was
+previously exposed to exactly this hazard.
+
+Every module carries `__init__.py` so packages are explicit rather than relying
+on PEP 420 implicit namespace packages.
+
+`sys.path` may be modified in only two places:
+
+1. a `run_*.py` shim inserting the repository root, so `python Module/run_x.py`
+   works without `PYTHONPATH`;
+2. runtime loading of vendored third-party source, as in
+   `Molecular_Space_Definition/src/analysis/space_analysis.py` for GROVER /
+   `huggingmolecules` and the SMILES Transformer helpers.
+
+## Running things
+
+Run everything from the repository root:
+
+```bash
+python Molecular_Space_Generation/run_generation.py --help
+python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
+```
+
+Documentation uses `bash` fenced blocks. Use a `powershell` block only where the
+command is genuinely PowerShell-only, such as the `.ps1` runners under
+`LLM_Virtual_Screening/scripts/`.
+
+## Provenance rule
+
+Frozen run records are evidence, not code. Do not rewrite them during a refactor,
+a rename, or a cleanup:
+
+- `Molecular_Space_Generation/outputs/**/*.manifest.json`
+- `Molecular_Space_Generation/outputs/**/stage_*/context/generation_context.json`
+- `Molecular_Space_Generation/outputs/**/stage_orchestration_manifest.json`,
+  `staged_auto_run_manifest.json`
+- `Molecular_Space_Definition/outputs/**/generation_space_manifest.json`
+
+These record the paths that were actually used at run time, including paths to
+`AutoDFT/` and `AutoMD/` tables that now live outside this repository, and they
+participate in the SHA256 chain checked by
+`LLM_Virtual_Screening/data/candidate_pool/candidate_pool_manifest.json`.
+`docs/data_provenance.md` states the same rule from the data side.
+
+Human-written reports under `outputs/` carry no hashes and may be edited for
+correctness - for example to remove workstation-specific absolute paths, which
+`LLM_Virtual_Screening/data/dft_labels/README.md` already forbids as portable
+provenance.

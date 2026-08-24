@@ -1,8 +1,13 @@
-# Electrolyte ML Project
+# FLEX
 
-An auditable workflow for fluorinated liquid-electrolyte discovery, from
-literature-derived molecules and design insights to molecular-space expansion
-and multi-model virtual screening.
+**FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
+discovery.
+
+The pipeline runs from literature-derived molecules and design insights, through
+molecular-space definition and expansion, to multi-model virtual screening. Every
+stage keeps its evidence separable: outputs carry source paths and SHA256
+manifests, and a claim made at one stage is never silently promoted to another.
+See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
 
 ## Workflow
 
@@ -22,7 +27,7 @@ P0-P4 multi-model virtual screening
 ## Repository layout
 
 ```text
-Electrolyte_ML_Project/
+FLEX/
 |-- Literature_Mining/
 |   |-- molecule_extraction/   # literature molecules and cleaned seed library
 |   `-- insight_mining/        # electrolyte and ML-method insight extraction
@@ -30,7 +35,6 @@ Electrolyte_ML_Project/
 |-- Molecular_Space_Generation/
 |-- LLM_Virtual_Screening/
 |-- docs/
-|-- Scheme.png
 `-- README.md
 ```
 

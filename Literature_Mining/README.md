@@ -9,5 +9,7 @@ discovery workflow:
   machine-learning method summaries used to inform downstream analysis and
   screening Prompts.
 
-The subdirectories retain their existing entry points and result layouts to
-avoid a deep refactor before the FLEX repository format is finalized.
+Both subdirectories follow the FLEX repository conventions: `src/` holds
+importable library code, `scripts/` holds CLI entry points, and all imports are
+absolute from the repository root. Result layouts under `results/` are unchanged
+so that existing manifests stay valid. See `docs/repository_conventions.md`.
