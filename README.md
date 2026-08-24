@@ -1,4 +1,9 @@
-# FLEX
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/flex-lockup-dark.svg">
+    <img src="assets/logo/flex-lockup.svg" alt="FLEX" width="296">
+  </picture>
+</h1>
 
 **FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
 discovery.
@@ -62,6 +67,7 @@ FLEX/
 |   |-- schemas/                 # strict output contracts
 |   |-- configs/                 # provider and model registries
 |   `-- results/
+|-- assets/logo/                 # mark, icon, lockups, and the generator
 |-- docs/
 `-- README.md
 ```
