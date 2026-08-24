@@ -8,6 +8,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
+import { onThemeChange } from "../theme";
+
 import {
   ApiError,
   FamilyCount,
@@ -94,7 +96,12 @@ function Scatter({
 
     draw();
     window.addEventListener("resize", draw);
-    return () => window.removeEventListener("resize", draw);
+    // cssVar() is read at draw time here, so a redraw is all the theme needs.
+    const unsubscribe = onThemeChange(draw);
+    return () => {
+      window.removeEventListener("resize", draw);
+      unsubscribe();
+    };
   }, [points, colorFor]);
 
   return (

@@ -9,6 +9,13 @@ import { useCallback, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 
 import { ApiError, Session, SpaceVersion, listSpaces, login, logout } from "./api";
+import {
+  ThemeChoice,
+  applyThemeChoice,
+  isDarkActive,
+  onThemeChange,
+  readThemeChoice,
+} from "./theme";
 import KnowledgePage from "./pages/KnowledgePage";
 import MoleculePage from "./pages/MoleculePage";
 import PublicLanding from "./pages/PublicLanding";
@@ -16,14 +23,68 @@ import ReviewResultsPage from "./pages/ReviewResults";
 import ReviewScoring from "./pages/ReviewScoring";
 import SpaceExplorer from "./pages/SpaceExplorer";
 
-function Lockup({ width }: { width: number }) {
+function Lockup({ width, dark }: { width: number; dark: boolean }) {
   // Two files rather than currentColor: the wordmark has to stay legible on both
   // a white and a near-black background, and an <img> cannot inherit page colour.
+  // Driven by state rather than a <picture> media query, because a manual theme
+  // choice has to override what the OS asks for.
   return (
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcSet="/flex-lockup-dark.svg" />
-      <img src="/flex-lockup.svg" alt="FLEX" width={width} />
-    </picture>
+    <img
+      src={dark ? "/flex-lockup-dark.svg" : "/flex-lockup.svg"}
+      alt="FLEX"
+      width={width}
+    />
+  );
+}
+
+const THEME_OPTIONS: { id: ThemeChoice; label: string; title: string }[] = [
+  { id: "light", label: "Light", title: "Always light" },
+  { id: "dark", label: "Dark", title: "Always dark" },
+  { id: "system", label: "Auto", title: "Follow the operating system" },
+];
+
+function ThemeToggle({
+  choice,
+  onChoose,
+}: {
+  choice: ThemeChoice;
+  onChoose: (next: ThemeChoice) => void;
+}) {
+  return (
+    <div
+      role="group"
+      aria-label="Colour theme"
+      style={{
+        display: "inline-flex",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius)",
+        overflow: "hidden",
+      }}
+    >
+      {THEME_OPTIONS.map((option) => {
+        const active = option.id === choice;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            title={option.title}
+            aria-pressed={active}
+            onClick={() => onChoose(option.id)}
+            style={{
+              border: "none",
+              padding: "2px var(--space-2)",
+              background: active ? "var(--brand)" : "transparent",
+              color: active ? "var(--text-on-inverse)" : "var(--text-muted)",
+              font: "inherit",
+              fontSize: 12,
+              cursor: "pointer",
+            }}
+          >
+            {option.label}
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -40,7 +101,13 @@ const TABS: { id: Tab; label: string; signedInOnly?: boolean }[] = [
   { id: "review", label: "Score", signedInOnly: true },
 ];
 
-function LoginForm({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
+function LoginForm({
+  onSignedIn,
+  dark,
+}: {
+  onSignedIn: (session: Session) => void;
+  dark: boolean;
+}) {
   const [handle, setHandle] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +136,7 @@ function LoginForm({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
       style={{ maxWidth: 320, display: "grid", gap: "var(--space-3)", margin: "0 auto" }}
     >
       <div style={{ textAlign: "center", marginBottom: "var(--space-2)" }}>
-        <Lockup width={220} />
+        <Lockup width={220} dark={dark} />
         <p style={{ margin: "var(--space-2) 0 0", color: "var(--text-muted)", fontSize: 14 }}>
           Traceable fluorinated liquid-electrolyte discovery
         </p>
@@ -129,6 +196,15 @@ export default function App() {
   // Which molecule has its own page open. A single piece of state rather than a
   // router: three tabs and a detail view do not need one.
   const [focused, setFocused] = useState<string | null>(null);
+  const [theme, setTheme] = useState<ThemeChoice>(() => readThemeChoice());
+  const [dark, setDark] = useState<boolean>(() => isDarkActive());
+
+  useEffect(() => onThemeChange(() => setDark(isDarkActive())), []);
+
+  function chooseTheme(next: ThemeChoice) {
+    setTheme(next);
+    applyThemeChoice(next);
+  }
 
   useEffect(() => {
     listSpaces().then(setSpaces).catch(() => setSpaces([]));
@@ -154,12 +230,14 @@ export default function App() {
       >
         <div>
           <h1 style={{ margin: 0, lineHeight: 1 }}>
-            <Lockup width={168} />
+            <Lockup width={168} dark={dark} />
           </h1>
           <p style={{ margin: "var(--space-1) 0 0", color: "var(--text-muted)", fontSize: 14 }}>
             Traceable fluorinated liquid-electrolyte discovery
           </p>
         </div>
+        <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+        <ThemeToggle choice={theme} onChoose={chooseTheme} />
         {session ? (
           <div style={{ textAlign: "right" }}>
             <p style={{ margin: 0, fontSize: 14 }}>
@@ -182,11 +260,13 @@ export default function App() {
             {showLogin ? "Cancel" : "Sign in"}
           </button>
         )}
+        </div>
       </header>
 
       {showLogin && !session ? (
         <div style={{ marginBottom: "var(--space-6)" }}>
           <LoginForm
+            dark={dark}
             onSignedIn={(next) => {
               setSession(next);
               setShowLogin(false);

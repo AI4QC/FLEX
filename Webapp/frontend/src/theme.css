@@ -59,8 +59,14 @@
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
 }
 
+/*
+ * Dark values live in one place and are applied two ways: automatically when the
+ * OS asks for dark and no choice has been made, and explicitly when the user
+ * picks dark. `[data-theme="light"]` exists so an explicit light choice wins over
+ * an OS set to dark - without it the media query would override the user.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --surface: #0f1a18;
     --surface-sunken: #16241f;
     --surface-inverse: var(--flex-green-700);
@@ -72,6 +78,18 @@
     --brand-hover: var(--flex-green-300);
   }
 }
+
+:root[data-theme="dark"] {
+    --surface: #0f1a18;
+    --surface-sunken: #16241f;
+    --surface-inverse: var(--flex-green-700);
+    --text: #e9f2f0;
+    --text-muted: #9fb3b0;
+    --border: #24382f;
+    --border-strong: var(--flex-green-500);
+    --brand: var(--flex-green-500);
+    --brand-hover: var(--flex-green-300);
+  }
 
 * {
   box-sizing: border-box;

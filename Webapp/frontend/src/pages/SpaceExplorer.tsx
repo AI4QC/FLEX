@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent, WheelEvent } from "react";
 
+import { onThemeChange } from "../theme";
 import {
   ApiError,
   ClusterSummary,
@@ -40,7 +41,15 @@ interface Hit {
 /* Canvas fillStyle needs a resolved colour, not a raw `var(...)` string -
  * the CSS custom-property syntax is only resolved when applied through an
  * actual stylesheet/inline style, not when assigned to a canvas 2D context. */
-const colorCache = new Map<string, string>();
+let colorCache = new Map<string, string>();
+
+/* Dropped whenever the theme changes: these are literal colours resolved from CSS
+ * variables, so a cached value survives a theme switch and the canvas keeps
+ * drawing in the old palette. */
+export function clearColorCache(): void {
+  colorCache = new Map();
+}
+
 function resolveVar(name: string): string {
   let value = colorCache.get(name);
   if (!value) {
@@ -286,6 +295,15 @@ export default function SpaceExplorer({
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [draw]);
+
+  useEffect(
+    () =>
+      onThemeChange(() => {
+        clearColorCache();
+        draw();
+      }),
+    [draw],
+  );
 
   useEffect(() => {
     if (!selectedId) {
