@@ -283,3 +283,20 @@ LLM_Virtual_Screening/_archive/**
 *.tar.gz
 *.out
 *.err
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.fseventsd
+.com.apple.timemachine.donotpresent
+Icon?
+
+# Private proposal and grant materials (never push)
+proposal/

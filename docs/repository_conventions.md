@@ -75,6 +75,8 @@ a rename, or a cleanup:
 - `Molecular_Space_Generation/outputs/**/stage_orchestration_manifest.json`,
   `staged_auto_run_manifest.json`
 - `Molecular_Space_Definition/outputs/**/generation_space_manifest.json`
+- `Molecular_Space_Generation/outputs/**/commands/*.ps1` - the literal commands
+  that were executed per stage, workstation paths included
 
 These record the paths that were actually used at run time, including paths to
 `AutoDFT/` and `AutoMD/` tables that now live outside this repository, and they

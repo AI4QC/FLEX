@@ -78,8 +78,8 @@ pip install requests pandas matplotlib seaborn PyMuPDF
 
 Set the API key:
 
-```powershell
-$env:SILICONFLOW_API_KEY="your_key"
+```bash
+export SILICONFLOW_API_KEY="your_key"
 ```
 
 Run the main scans:

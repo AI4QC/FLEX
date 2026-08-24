@@ -71,7 +71,7 @@ be added under `LLM_Virtual_Screening/results/second_round/`.
 
 Run the focused checks from the repository root:
 
-```powershell
+```bash
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 ```

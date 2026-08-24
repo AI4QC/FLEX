@@ -50,8 +50,8 @@ siliconflow:YOUR_SILICONFLOW_API_KEY
 
 Configure the model if needed:
 
-```powershell
-$env:SILICONFLOW_MODEL="deepseek-ai/DeepSeek-V4-Flash"
+```bash
+export SILICONFLOW_MODEL="deepseek-ai/DeepSeek-V4-Flash"
 ```
 
 ## Install

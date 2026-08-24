@@ -15,7 +15,7 @@ Read these files first:
 
 Project root:
 
-`H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion`
+All paths in this document are relative to the repository root.
 
 ## Final Outputs
 

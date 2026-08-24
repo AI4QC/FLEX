@@ -20,7 +20,7 @@ Typical layout:
 
 Reconstruct the supported assets locally with:
 
-```powershell
+```bash
 python Molecular_Space_Definition/scripts/analysis/download_model_assets.py --assets all
 ```
 
