@@ -9,7 +9,16 @@
 
 import { useEffect, useState } from "react";
 
-import { ApiError, ItemAggregate, ReviewResults, ReviewRound, listRounds, reviewResults } from "../api";
+import {
+  ApiError,
+  ItemAggregate,
+  ReviewByReviewer,
+  ReviewResults,
+  ReviewRound,
+  listRounds,
+  reviewByReviewer,
+  reviewResults,
+} from "../api";
 
 const SCORE_COLUMNS: { key: keyof ItemAggregate; label: string }[] = [
   { key: "mean_plausibility", label: "Plaus." },
@@ -46,11 +55,84 @@ function Bar({ accept, reject, uncertain }: { accept: number; reject: number; un
   );
 }
 
+function ByReviewer({ data }: { data: ReviewByReviewer }) {
+  const reviewers = data.reviewers.map((entry) => entry.reviewer);
+  return (
+    <div style={{ display: "grid", gap: "var(--space-3)" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)" }}>
+        {data.reviewers.map((entry) => (
+          <span
+            key={entry.reviewer}
+            style={{
+              padding: "var(--space-1) var(--space-2)",
+              border: "1px solid var(--border)",
+              borderRadius: "var(--radius)",
+              fontSize: 13,
+            }}
+          >
+            <strong style={{ fontWeight: 500 }}>{entry.reviewer}</strong> · {entry.n_scored} scored ·
+            mean priority {entry.mean_overall_priority ?? "—"} · {entry.accept}A/{entry.reject}R/
+            {entry.uncertain}U
+          </span>
+        ))}
+      </div>
+      <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13 }}>
+        <thead>
+          <tr>
+            <th style={{ ...cell, textAlign: "left" }}>Item</th>
+            {reviewers.map((reviewer) => (
+              <th key={reviewer} style={cell}>
+                {reviewer}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {data.items.map((item) => (
+            <tr key={item.blind_label}>
+              <td style={{ ...cell, textAlign: "left" }} className="mono">
+                {item.blind_label}
+              </td>
+              {reviewers.map((reviewer) => {
+                const scored = item.scores.find((entry) => entry.reviewer === reviewer);
+                if (!scored) {
+                  return (
+                    <td key={reviewer} style={{ ...cell, color: "var(--text-muted)" }}>
+                      —
+                    </td>
+                  );
+                }
+                const tone =
+                  scored.decision === "accept"
+                    ? "var(--flex-ok)"
+                    : scored.decision === "reject"
+                      ? "var(--flex-danger)"
+                      : "var(--flex-warn)";
+                return (
+                  <td key={reviewer} style={cell} title={scored.notes ?? undefined}>
+                    <span style={{ color: tone }}>{scored.overall_priority ?? "—"}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p style={{ margin: 0, fontSize: 12, color: "var(--text-muted)" }}>
+        Cells show overall priority, coloured by decision: green accept, amber uncertain, red
+        reject. Hover a cell for that reviewer's notes.
+      </p>
+    </div>
+  );
+}
+
 export default function ReviewResultsPage() {
   const [rounds, setRounds] = useState<ReviewRound[]>([]);
   const [selected, setSelected] = useState<string>("");
   const [results, setResults] = useState<ReviewResults | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [byReviewer, setByReviewer] = useState<ReviewByReviewer | null>(null);
+  const [byReviewerNote, setByReviewerNote] = useState<string | null>(null);
 
   useEffect(() => {
     listRounds()
@@ -72,6 +154,26 @@ export default function ReviewResultsPage() {
       .catch((cause) =>
         live && setError(cause instanceof ApiError ? cause.message : "Could not load results."),
       );
+    return () => {
+      live = false;
+    };
+  }, [selected]);
+
+  useEffect(() => {
+    if (!selected) return;
+    let live = true;
+    setByReviewer(null);
+    setByReviewerNote(null);
+    // 401 and 403 just mean "not an admin", 409 means the round is still
+    // blinded. None of those are errors worth a red banner on a public page.
+    reviewByReviewer(selected)
+      .then((next) => live && setByReviewer(next))
+      .catch((cause) => {
+        if (!live) return;
+        if (cause instanceof ApiError && cause.status === 409) {
+          setByReviewerNote("Per-reviewer comparison unlocks once an admin unblinds this round.");
+        }
+      });
     return () => {
       live = false;
     };
@@ -166,6 +268,15 @@ export default function ReviewResultsPage() {
           </tbody>
         </table>
       )}
+
+      {byReviewer ? (
+        <section style={{ display: "grid", gap: "var(--space-2)" }}>
+          <h2 style={{ fontSize: 18, fontWeight: 500, margin: 0 }}>By reviewer</h2>
+          <ByReviewer data={byReviewer} />
+        </section>
+      ) : byReviewerNote ? (
+        <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)" }}>{byReviewerNote}</p>
+      ) : null}
     </div>
   );
 }

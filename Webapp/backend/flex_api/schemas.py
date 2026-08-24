@@ -187,6 +187,42 @@ class ItemAggregate(BaseModel):
     withheld: bool = False
 
 
+class ReviewerScoreCell(BaseModel):
+    """One reviewer's verdict on one item, with attribution. Admin only."""
+
+    reviewer: str
+    plausibility: int | None = None
+    oxidative_stability: int | None = None
+    interphase_forming: int | None = None
+    synthetic_accessibility: int | None = None
+    safety_concern: int | None = None
+    overall_priority: int | None = None
+    decision: str
+    notes: str | None = None
+
+
+class ItemByReviewer(BaseModel):
+    blind_label: str
+    scores: list[ReviewerScoreCell]
+
+
+class ReviewerSummary(BaseModel):
+    """How one reviewer scored overall - surfaces a harsh or lenient panellist."""
+
+    reviewer: str
+    n_scored: int
+    mean_overall_priority: float | None = None
+    accept: int = 0
+    reject: int = 0
+    uncertain: int = 0
+
+
+class ReviewByReviewer(BaseModel):
+    round: str
+    reviewers: list[ReviewerSummary]
+    items: list[ItemByReviewer]
+
+
 class ReviewResults(BaseModel):
     round: str
     blinded: bool

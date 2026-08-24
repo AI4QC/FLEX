@@ -271,3 +271,47 @@ def test_closing_the_round_releases_single_reviewer_items(
     body = client.get("/api/review/rounds/round-a/results").json()
     b002 = next(item for item in body["items"] if item["blind_label"] == "B002")
     assert b002["withheld"] is False and b002["mean_overall_priority"] == 4.0
+
+
+def _score(client: TestClient, headers: dict[str, str], label: str, priority: int, decision: str):
+    return client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=headers,
+        json={"blind_label": label, "overall_priority": priority, "decision": decision},
+    )
+
+
+def test_by_reviewer_is_admin_only_and_needs_unblinding(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    _score(client, gh, "B001", 5, "accept")
+
+    assert client.get("/api/review/rounds/round-a/by-reviewer").status_code == 401
+    assert client.get("/api/review/rounds/round-a/by-reviewer", headers=gh).status_code == 403
+
+    boss = login(client, "boss", "pw-boss")
+    # Blinded rounds refuse: reports are frozen before they are compared.
+    assert client.get("/api/review/rounds/round-a/by-reviewer", headers=boss).status_code == 409
+
+
+def test_by_reviewer_attributes_each_expert_after_unblinding(
+    client: TestClient, fixture_data
+) -> None:
+    gh = login(client, "gh", "pw-gh")
+    lxj = login(client, "lxj", "pw-lxj")
+    _score(client, gh, "B001", 5, "accept")
+    _score(client, lxj, "B001", 1, "reject")
+    _score(client, gh, "B002", 3, "uncertain")
+
+    boss = login(client, "boss", "pw-boss")
+    client.post("/api/review/rounds/round-a/unblind", headers=boss)
+    body = client.get("/api/review/rounds/round-a/by-reviewer", headers=boss).json()
+
+    b001 = next(item for item in body["items"] if item["blind_label"] == "B001")
+    assert {cell["reviewer"] for cell in b001["scores"]} == {"gh", "lxj"}
+    gh_cell = next(cell for cell in b001["scores"] if cell["reviewer"] == "gh")
+    assert (gh_cell["overall_priority"], gh_cell["decision"]) == (5, "accept")
+
+    summaries = {entry["reviewer"]: entry for entry in body["reviewers"]}
+    assert summaries["gh"]["n_scored"] == 2
+    assert summaries["gh"]["mean_overall_priority"] == 4.0
+    assert summaries["lxj"]["n_scored"] == 1 and summaries["lxj"]["reject"] == 1

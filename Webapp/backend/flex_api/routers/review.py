@@ -32,6 +32,10 @@ from ..schemas import (
     BlindReviewItem,
     DftLabelOut,
     ItemAggregate,
+    ItemByReviewer,
+    ReviewByReviewer,
+    ReviewerScoreCell,
+    ReviewerSummary,
     ReviewResults,
     ReviewRoundOut,
     ScoreOut,
@@ -293,6 +297,77 @@ def round_progress(
         "items": total,
         "scored_by_reviewer": {handle: count for handle, count in rows},
     }
+
+
+@router.get("/rounds/{name}/by-reviewer", response_model=ReviewByReviewer)
+def scores_by_reviewer(
+    name: str,
+    session: Session = Depends(get_session),
+    _: Reviewer = Depends(current_admin),
+) -> ReviewByReviewer:
+    """Per-reviewer verdicts, attributed. Admin only, and only after unblinding.
+
+    The unblind gate is the same one /unblinded uses, and for the same reason: the
+    protocol is to freeze every reviewer's report before comparing them. An admin
+    who is also a panellist could otherwise read the others mid-round, which ends
+    mutual blindness in practice even though no reviewer route leaked anything.
+    """
+    round_ = _load_round(session, name)
+    if round_.blinded:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="round is still blinded; unblind it before comparing reviewers",
+        )
+
+    rows = session.execute(
+        select(ReviewItem.blind_label, Reviewer.handle, ReviewScore)
+        .join(ReviewScore, ReviewScore.item_id == ReviewItem.id)
+        .join(Reviewer, Reviewer.id == ReviewScore.reviewer_id)
+        .where(ReviewItem.round_id == round_.id)
+        .order_by(ReviewItem.blind_label, Reviewer.handle)
+    ).all()
+
+    by_item: dict[str, list[ReviewerScoreCell]] = {}
+    per_reviewer: dict[str, list[ReviewScore]] = {}
+    for label, handle, score in rows:
+        by_item.setdefault(label, []).append(
+            ReviewerScoreCell(
+                reviewer=handle,
+                plausibility=score.plausibility,
+                oxidative_stability=score.oxidative_stability,
+                interphase_forming=score.interphase_forming,
+                synthetic_accessibility=score.synthetic_accessibility,
+                safety_concern=score.safety_concern,
+                overall_priority=score.overall_priority,
+                decision=score.decision,
+                notes=score.notes,
+            )
+        )
+        per_reviewer.setdefault(handle, []).append(score)
+
+    summaries: list[ReviewerSummary] = []
+    for handle in sorted(per_reviewer):
+        scores = per_reviewer[handle]
+        priorities = [s.overall_priority for s in scores if s.overall_priority is not None]
+        summary = ReviewerSummary(
+            reviewer=handle,
+            n_scored=len(scores),
+            mean_overall_priority=(
+                round(sum(priorities) / len(priorities), 2) if priorities else None
+            ),
+        )
+        for score in scores:
+            if score.decision in {"accept", "reject", "uncertain"}:
+                setattr(summary, score.decision, getattr(summary, score.decision) + 1)
+        summaries.append(summary)
+
+    return ReviewByReviewer(
+        round=round_.name,
+        reviewers=summaries,
+        items=[
+            ItemByReviewer(blind_label=label, scores=by_item[label]) for label in sorted(by_item)
+        ],
+    )
 
 
 @router.post("/rounds/{name}/unblind", response_model=ReviewRoundOut)

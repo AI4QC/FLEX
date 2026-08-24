@@ -110,6 +110,33 @@ export interface ReviewResults {
   items: ItemAggregate[];
 }
 
+export interface ReviewerScoreCell {
+  reviewer: string;
+  plausibility: number | null;
+  oxidative_stability: number | null;
+  interphase_forming: number | null;
+  synthetic_accessibility: number | null;
+  safety_concern: number | null;
+  overall_priority: number | null;
+  decision: string;
+  notes: string | null;
+}
+
+export interface ReviewerSummary {
+  reviewer: string;
+  n_scored: number;
+  mean_overall_priority: number | null;
+  accept: number;
+  reject: number;
+  uncertain: number;
+}
+
+export interface ReviewByReviewer {
+  round: string;
+  reviewers: ReviewerSummary[];
+  items: { blind_label: string; scores: ReviewerScoreCell[] }[];
+}
+
 export interface ScoreSubmission {
   blind_label: string;
   plausibility?: number | null;
@@ -269,4 +296,10 @@ export function listFamilies(space: string): Promise<FamilyCount[]> {
 
 export function reviewResults(round: string): Promise<ReviewResults> {
   return request<ReviewResults>(`/api/review/rounds/${encodeURIComponent(round)}/results`);
+}
+
+export function reviewByReviewer(round: string): Promise<ReviewByReviewer> {
+  return request<ReviewByReviewer>(
+    `/api/review/rounds/${encodeURIComponent(round)}/by-reviewer`,
+  );
 }
