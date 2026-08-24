@@ -1,0 +1,159 @@
+"""
+API tests, weighted towards the two properties that matter most:
+a blinded round must not leak molecule identity, and reviewers must not be able
+to read each other's scores.
+"""
+
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+from .conftest import login
+
+IDENTIFYING_FIELDS = ("analysis_id", "smiles_canonical", "name", "formula", "molecule_id")
+
+
+def test_health_needs_no_auth(client: TestClient) -> None:
+    assert client.get("/api/health").json()["status"] == "ok"
+
+
+def test_protected_routes_reject_anonymous(client: TestClient) -> None:
+    for path in ("/api/molecules", "/api/spaces", "/api/review/rounds"):
+        assert client.get(path).status_code == 401, path
+
+
+def test_login_rejects_bad_password_and_unknown_handle(client: TestClient, fixture_data) -> None:
+    bad_pw = client.post("/api/auth/login", json={"handle": "gh", "password": "wrong"})
+    unknown = client.post("/api/auth/login", json={"handle": "nobody", "password": "wrong"})
+    assert bad_pw.status_code == unknown.status_code == 401
+    # Identical message, so the response does not reveal which handles exist.
+    assert bad_pw.json()["detail"] == unknown.json()["detail"]
+
+
+def test_logout_revokes_the_session(client: TestClient, fixture_data) -> None:
+    headers = login(client, "gh", "pw-gh")
+    assert client.get("/api/auth/me", headers=headers).status_code == 200
+    assert client.post("/api/auth/logout", headers=headers).status_code == 204
+    assert client.get("/api/auth/me", headers=headers).status_code == 401
+
+
+def test_blinded_items_carry_no_identity(client: TestClient, fixture_data) -> None:
+    headers = login(client, "gh", "pw-gh")
+    items = client.get("/api/review/rounds/round-a/items", headers=headers).json()
+    assert {item["blind_label"] for item in items} == {"B001", "B002"}
+    for item in items:
+        for field in IDENTIFYING_FIELDS:
+            assert field not in item, f"{field} leaked into a blinded item"
+
+
+def test_reviewer_cannot_read_another_reviewers_scores(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    lxj = login(client, "lxj", "pw-lxj")
+    client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=gh,
+        json={"blind_label": "B001", "overall_priority": 5, "decision": "accept"},
+    )
+    assert len(client.get("/api/review/rounds/round-a/my-scores", headers=gh).json()) == 1
+    # lxj scored nothing, so lxj sees nothing - not gh's verdict.
+    assert client.get("/api/review/rounds/round-a/my-scores", headers=lxj).json() == []
+
+
+def test_score_upsert_is_idempotent_per_reviewer(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    for priority in (2, 4):
+        response = client.put(
+            "/api/review/rounds/round-a/scores",
+            headers=gh,
+            json={"blind_label": "B001", "overall_priority": priority, "decision": "uncertain"},
+        )
+        assert response.status_code == 200
+    scores = client.get("/api/review/rounds/round-a/my-scores", headers=gh).json()
+    assert len(scores) == 1 and scores[0]["overall_priority"] == 4
+
+
+def test_score_rejects_bad_decision_and_unknown_label(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    bad_decision = client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=gh,
+        json={"blind_label": "B001", "decision": "maybe"},
+    )
+    unknown_label = client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=gh,
+        json={"blind_label": "B999", "decision": "accept"},
+    )
+    assert bad_decision.status_code == 422
+    assert unknown_label.status_code == 404
+
+
+def test_reviewer_cannot_reach_admin_routes(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    for path in (
+        "/api/review/rounds/round-a/progress",
+        "/api/review/rounds/round-a/unblinded",
+    ):
+        assert client.get(path, headers=gh).status_code == 403, path
+    assert client.post("/api/review/rounds/round-a/unblind", headers=gh).status_code == 403
+
+
+def test_admin_progress_reports_coverage_without_verdicts(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=gh,
+        json={"blind_label": "B001", "decision": "accept"},
+    )
+    boss = login(client, "boss", "pw-boss")
+    progress = client.get("/api/review/rounds/round-a/progress", headers=boss).json()
+    assert progress["items"] == 2
+    assert progress["scored_by_reviewer"] == {"gh": 1}
+    # Coverage only: no decision or score value anywhere in the payload.
+    assert "accept" not in str(progress)
+
+
+def test_unblinded_map_is_refused_until_the_round_is_unblinded(
+    client: TestClient, fixture_data
+) -> None:
+    boss = login(client, "boss", "pw-boss")
+    assert client.get("/api/review/rounds/round-a/unblinded", headers=boss).status_code == 409
+    assert client.post("/api/review/rounds/round-a/unblind", headers=boss).status_code == 200
+    revealed = client.get("/api/review/rounds/round-a/unblinded", headers=boss).json()
+    assert {item["analysis_id"] for item in revealed} == {"mol_0001", "mol_9999"}
+
+
+def test_reviewer_items_stay_blinded_after_unblinding(client: TestClient, fixture_data) -> None:
+    boss = login(client, "boss", "pw-boss")
+    client.post("/api/review/rounds/round-a/unblind", headers=boss)
+    gh = login(client, "gh", "pw-gh")
+    for item in client.get("/api/review/rounds/round-a/items", headers=gh).json():
+        for field in IDENTIFYING_FIELDS:
+            assert field not in item
+
+
+def test_closed_round_refuses_new_scores(client: TestClient, fixture_data) -> None:
+    boss = login(client, "boss", "pw-boss")
+    client.post("/api/review/rounds/round-a/unblind", headers=boss)
+    gh = login(client, "gh", "pw-gh")
+    response = client.put(
+        "/api/review/rounds/round-a/scores",
+        headers=gh,
+        json={"blind_label": "B001", "decision": "accept"},
+    )
+    assert response.status_code == 409
+
+
+def test_molecule_filters(client: TestClient, fixture_data) -> None:
+    headers = login(client, "gh", "pw-gh")
+    seed = client.get("/api/molecules?origin=seed", headers=headers).json()
+    assert [m["analysis_id"] for m in seed] == ["mol_0001"]
+    ether = client.get("/api/molecules?family=ether", headers=headers).json()
+    assert len(ether) == 1 and ether[0]["electrolyte_family"] == "ether"
+    assert client.get("/api/molecules?q=S(=O)(=O)", headers=headers).json() != []
+
+
+def test_unknown_molecule_and_missing_dft(client: TestClient, fixture_data) -> None:
+    headers = login(client, "gh", "pw-gh")
+    assert client.get("/api/molecules/mol_0000", headers=headers).status_code == 404
+    assert client.get("/api/molecules/mol_0001/dft", headers=headers).status_code == 404

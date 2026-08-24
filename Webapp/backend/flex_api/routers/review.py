@@ -1,0 +1,268 @@
+"""
+Blinded expert review.
+
+Two invariants are enforced here rather than left to convention:
+
+1. While a round is blinded, no reviewer-facing response carries molecule
+   identity. The routes return `BlindReviewItem`, which has no field to put it in.
+2. A reviewer reads and writes only their own scores. Every score query is
+   filtered by the caller's own id, so there is no route that returns another
+   reviewer's verdict. Cross-reviewer aggregates are admin-only and available
+   only once the round is unblinded.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from ..db import get_session
+from ..models import (
+    DftLabel,
+    Molecule,
+    Reviewer,
+    ReviewItem,
+    ReviewRound,
+    ReviewScore,
+)
+from ..schemas import (
+    BlindReviewItem,
+    DftLabelOut,
+    ReviewRoundOut,
+    ScoreOut,
+    ScoreSubmission,
+    UnblindedReviewItem,
+)
+from ..security import current_admin, current_reviewer
+
+router = APIRouter(prefix="/api/review", tags=["review"])
+
+
+def _load_round(session: Session, name: str) -> ReviewRound:
+    round_ = session.scalar(select(ReviewRound).where(ReviewRound.name == name))
+    if round_ is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="unknown round")
+    return round_
+
+
+def _blind_item(item: ReviewItem, label: DftLabel | None) -> BlindReviewItem:
+    return BlindReviewItem(
+        blind_label=item.blind_label,
+        nominated_by=item.nominated_by,
+        electrolyte_family=item.molecule.electrolyte_family,
+        mw=item.molecule.mw,
+        n_fluorine=item.molecule.n_fluorine,
+        dft=DftLabelOut.model_validate(label) if label is not None else None,
+    )
+
+
+@router.get("/rounds", response_model=list[ReviewRoundOut])
+def list_rounds(
+    session: Session = Depends(get_session),
+    _: Reviewer = Depends(current_reviewer),
+) -> list[ReviewRound]:
+    return list(session.scalars(select(ReviewRound).order_by(ReviewRound.created_at)))
+
+
+@router.get("/rounds/{name}/items", response_model=list[BlindReviewItem])
+def round_items(
+    name: str,
+    session: Session = Depends(get_session),
+    _: Reviewer = Depends(current_reviewer),
+) -> list[BlindReviewItem]:
+    """Reviewer-facing item list. Blinded regardless of round state.
+
+    Even after unblinding this stays blinded for reviewers; the unblinded view is
+    a separate admin route, so a reviewer's own scoring context never changes
+    underneath them.
+    """
+    round_ = _load_round(session, name)
+    rows = session.execute(
+        select(ReviewItem, DftLabel)
+        .join(Molecule, Molecule.id == ReviewItem.molecule_id)
+        .outerjoin(DftLabel, DftLabel.molecule_id == Molecule.id)
+        .where(ReviewItem.round_id == round_.id)
+        .order_by(ReviewItem.blind_label)
+    )
+    return [_blind_item(item, label) for item, label in rows]
+
+
+@router.get("/rounds/{name}/my-scores", response_model=list[ScoreOut])
+def my_scores(
+    name: str,
+    session: Session = Depends(get_session),
+    reviewer: Reviewer = Depends(current_reviewer),
+) -> list[ScoreOut]:
+    round_ = _load_round(session, name)
+    rows = session.execute(
+        select(ReviewItem.blind_label, ReviewScore)
+        .join(ReviewScore, ReviewScore.item_id == ReviewItem.id)
+        .where(
+            ReviewItem.round_id == round_.id,
+            # The filter that makes reviewers mutually blind.
+            ReviewScore.reviewer_id == reviewer.id,
+        )
+        .order_by(ReviewItem.blind_label)
+    )
+    return [
+        ScoreOut(
+            blind_label=label,
+            decision=score.decision,
+            plausibility=score.plausibility,
+            oxidative_stability=score.oxidative_stability,
+            interphase_forming=score.interphase_forming,
+            synthetic_accessibility=score.synthetic_accessibility,
+            safety_concern=score.safety_concern,
+            overall_priority=score.overall_priority,
+            notes=score.notes,
+            submitted_at=score.submitted_at,
+        )
+        for label, score in rows
+    ]
+
+
+@router.put("/rounds/{name}/scores", response_model=ScoreOut)
+def upsert_score(
+    name: str,
+    payload: ScoreSubmission,
+    session: Session = Depends(get_session),
+    reviewer: Reviewer = Depends(current_reviewer),
+) -> ScoreOut:
+    round_ = _load_round(session, name)
+    if not round_.is_open:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="round is closed for scoring"
+        )
+    item = session.scalar(
+        select(ReviewItem).where(
+            ReviewItem.round_id == round_.id, ReviewItem.blind_label == payload.blind_label
+        )
+    )
+    if item is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="unknown blind label in this round"
+        )
+    if payload.decision not in {"accept", "reject", "uncertain"}:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="decision must be accept, reject, or uncertain",
+        )
+
+    score = session.scalar(
+        select(ReviewScore).where(
+            ReviewScore.item_id == item.id, ReviewScore.reviewer_id == reviewer.id
+        )
+    )
+    if score is None:
+        score = ReviewScore(item_id=item.id, reviewer_id=reviewer.id)
+        session.add(score)
+    for field in (
+        "plausibility",
+        "oxidative_stability",
+        "interphase_forming",
+        "synthetic_accessibility",
+        "safety_concern",
+        "overall_priority",
+        "notes",
+    ):
+        setattr(score, field, getattr(payload, field))
+    score.decision = payload.decision
+    score.submitted_at = datetime.now(timezone.utc)
+    session.commit()
+
+    return ScoreOut(
+        blind_label=item.blind_label,
+        decision=score.decision,
+        plausibility=score.plausibility,
+        oxidative_stability=score.oxidative_stability,
+        interphase_forming=score.interphase_forming,
+        synthetic_accessibility=score.synthetic_accessibility,
+        safety_concern=score.safety_concern,
+        overall_priority=score.overall_priority,
+        notes=score.notes,
+        submitted_at=score.submitted_at,
+    )
+
+
+@router.get("/rounds/{name}/progress")
+def round_progress(
+    name: str,
+    session: Session = Depends(get_session),
+    _: Reviewer = Depends(current_admin),
+) -> dict[str, object]:
+    """Coverage only - counts per reviewer, never the verdicts themselves.
+
+    Safe to read while a round is still blinded: it says who has finished, not
+    what anyone decided.
+    """
+    round_ = _load_round(session, name)
+    total = session.scalar(
+        select(func.count(ReviewItem.id)).where(ReviewItem.round_id == round_.id)
+    )
+    rows = session.execute(
+        select(Reviewer.handle, func.count(ReviewScore.id))
+        .join(ReviewScore, ReviewScore.reviewer_id == Reviewer.id)
+        .join(ReviewItem, ReviewItem.id == ReviewScore.item_id)
+        .where(ReviewItem.round_id == round_.id)
+        .group_by(Reviewer.handle)
+        .order_by(Reviewer.handle)
+    )
+    return {
+        "round": round_.name,
+        "blinded": round_.blinded,
+        "items": total,
+        "scored_by_reviewer": {handle: count for handle, count in rows},
+    }
+
+
+@router.post("/rounds/{name}/unblind", response_model=ReviewRoundOut)
+def unblind_round(
+    name: str,
+    session: Session = Depends(get_session),
+    _: Reviewer = Depends(current_admin),
+) -> ReviewRound:
+    """Deliberate, recorded, one-way for this round."""
+    round_ = _load_round(session, name)
+    if not round_.blinded:
+        return round_
+    round_.blinded = False
+    round_.is_open = False
+    round_.unblinded_at = datetime.now(timezone.utc)
+    session.commit()
+    return round_
+
+
+@router.get("/rounds/{name}/unblinded", response_model=list[UnblindedReviewItem])
+def unblinded_items(
+    name: str,
+    session: Session = Depends(get_session),
+    _: Reviewer = Depends(current_admin),
+) -> list[UnblindedReviewItem]:
+    """The blind-review map. Admin only, and only after unblinding."""
+    round_ = _load_round(session, name)
+    if round_.blinded:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="round is still blinded; unblind it first",
+        )
+    rows = session.execute(
+        select(ReviewItem, DftLabel)
+        .join(Molecule, Molecule.id == ReviewItem.molecule_id)
+        .outerjoin(DftLabel, DftLabel.molecule_id == Molecule.id)
+        .where(ReviewItem.round_id == round_.id)
+        .order_by(ReviewItem.blind_label)
+    )
+    out = []
+    for item, label in rows:
+        base = _blind_item(item, label)
+        out.append(
+            UnblindedReviewItem(
+                **base.model_dump(),
+                analysis_id=item.molecule.analysis_id,
+                smiles_canonical=item.molecule.smiles_canonical,
+            )
+        )
+    return out

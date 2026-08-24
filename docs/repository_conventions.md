@@ -20,6 +20,11 @@ Every module follows one layout:
 | `run_*.py` at module root | the module's primary entry point, a thin shim |
 | `outputs/`, `results/`, `data/` | produced artifacts; see the provenance rule |
 
+One exception: `Webapp/` is a deployable application, not a pipeline stage, so it
+splits `backend/` and `frontend/` instead of `src/` and `scripts/`. Its backend
+still follows the import rule below, and `Webapp/README.md` explains its own
+layout.
+
 `examples/` is separated from `tests/` on purpose. Anything under `tests/` must be
 safe to run blind; anything that spends money or downloads full text belongs in
 `examples/` and must say so in its module docstring.

@@ -1,0 +1,144 @@
+"""
+Response and request shapes.
+
+`BlindReviewItem` carries no molecule id, SMILES, name, or formula. That omission
+is the structural guarantee behind blinding: while a round is blinded the reviewer
+endpoints can only return this type, so no route can leak identity by forgetting a
+filter. `UnblindedReviewItem` exists separately and is admin-only.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ORMModel(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class MoleculeSummary(ORMModel):
+    analysis_id: str
+    smiles_canonical: str
+    origin: str
+    electrolyte_family: str | None = None
+    mw: float | None = None
+    n_fluorine: int | None = None
+
+
+class MoleculeDetail(MoleculeSummary):
+    name: str | None = None
+    formula: str | None = None
+    n_atoms: int | None = None
+    n_heavy_atoms: int | None = None
+    n_oxygen: int | None = None
+    n_nitrogen: int | None = None
+    n_sulfur: int | None = None
+    formal_charge: int | None = None
+    verified_by: str | None = None
+    roles: str | None = None
+    doi_count: int | None = None
+
+
+class ProjectionPoint(BaseModel):
+    """Deliberately compact - the scatter endpoint returns tens of thousands."""
+
+    analysis_id: str
+    x: float
+    y: float
+    cluster_label: int
+
+
+class SpaceVersionOut(ORMModel):
+    name: str
+    method: str
+    n_molecules: int | None = None
+    n_clusters: int | None = None
+    source_sha256: str | None = None
+
+
+class DftLabelOut(ORMModel):
+    dft_status: str | None = None
+    homo_ev: float | None = None
+    lumo_ev: float | None = None
+    gap_ev: float | None = None
+    dipole_debye: float | None = None
+    esp_min_kcal_mol: float | None = None
+    esp_max_kcal_mol: float | None = None
+    esp_variance: float | None = None
+    volume_ang3: float | None = None
+    source_export: str | None = None
+
+
+class LoginRequest(BaseModel):
+    handle: str
+    password: str
+
+
+class LoginResponse(BaseModel):
+    token: str
+    expires_at: datetime
+    handle: str
+    role: str
+
+
+class ReviewerOut(ORMModel):
+    handle: str
+    display_name: str | None = None
+    role: str
+
+
+class ReviewRoundOut(ORMModel):
+    name: str
+    target_id: str | None = None
+    blinded: bool
+    is_open: bool
+
+
+class BlindReviewItem(BaseModel):
+    """What a reviewer sees while the round is blinded.
+
+    No molecule id, SMILES, name, or formula. Descriptors are included because the
+    rubric needs them and they do not identify the molecule to a reviewer who
+    cannot query the space by descriptor.
+    """
+
+    blind_label: str
+    nominated_by: str | None = None
+    electrolyte_family: str | None = None
+    mw: float | None = None
+    n_fluorine: int | None = None
+    dft: DftLabelOut | None = None
+
+
+class UnblindedReviewItem(BlindReviewItem):
+    """Admin-only, and only after the round is unblinded."""
+
+    analysis_id: str
+    smiles_canonical: str
+
+
+class ScoreSubmission(BaseModel):
+    blind_label: str
+    plausibility: int | None = Field(default=None, ge=1, le=5)
+    oxidative_stability: int | None = Field(default=None, ge=1, le=5)
+    interphase_forming: int | None = Field(default=None, ge=1, le=5)
+    synthetic_accessibility: int | None = Field(default=None, ge=1, le=5)
+    safety_concern: int | None = Field(default=None, ge=1, le=5)
+    overall_priority: int | None = Field(default=None, ge=1, le=5)
+    decision: str = "uncertain"
+    notes: str | None = None
+
+
+class ScoreOut(BaseModel):
+    blind_label: str
+    decision: str
+    plausibility: int | None = None
+    oxidative_stability: int | None = None
+    interphase_forming: int | None = None
+    synthetic_accessibility: int | None = None
+    safety_concern: int | None = None
+    overall_priority: int | None = None
+    notes: str | None = None
+    submitted_at: datetime

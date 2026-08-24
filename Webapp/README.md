@@ -1,0 +1,136 @@
+# FLEX web application
+
+Skeleton and data layer for browsing the FLEX molecular space and running blinded
+expert review. FastAPI + SQLite on the back, React + TypeScript on the front.
+
+## Read this before deploying
+
+**This service serves unpublished research data.** The second-round screening
+campaign is still in progress (`LLM_Virtual_Screening/IN_PROGRESS.md`), and the
+blind-review map is exactly the thing `LLM_Virtual_Screening/README.md` requires
+be kept out of ordinary Git.
+
+The API therefore binds to `127.0.0.1` by default and the CORS allowlist holds a
+single localhost origin. Exposing it beyond localhost means setting `FLEX_HOST`
+and `FLEX_CORS_ORIGINS` deliberately, and that is a decision for whoever owns the
+data, not a configuration default.
+
+## Layout
+
+```text
+Webapp/
+|-- backend/
+|   |-- flex_api/
+|   |   |-- config.py        # settings, all env-overridable
+|   |   |-- db.py            # engine, session, SQLite pragmas
+|   |   |-- models.py        # 11 tables in three groups
+|   |   |-- schemas.py       # request/response shapes
+|   |   |-- security.py      # scrypt passwords, server-side sessions
+|   |   |-- main.py          # app factory
+|   |   `-- routers/         # auth, molecules, review
+|   |-- scripts/ingest.py    # load pipeline CSVs into the database
+|   |-- tests/               # 15 tests, weighted to the blinding invariants
+|   `-- requirements.txt
+`-- frontend/
+    |-- src/theme.css        # design tokens
+    |-- src/api.ts           # typed client
+    |-- src/App.tsx          # shell
+    `-- package.json
+```
+
+The rest of the repository uses `src/` for library code and `scripts/` for CLI
+tools. This is a deployable application rather than a pipeline stage, so it splits
+`backend/` and `frontend/` instead; `docs/repository_conventions.md` records the
+exception.
+
+## Data model
+
+Three groups, deliberately separated:
+
+| Group | Tables |
+|---|---|
+| Pipeline data | `molecule`, `space_version`, `projection`, `dft_label`, `screening_run`, `screening_selection` |
+| Accounts | `reviewer`, `session_token` |
+| Review | `review_round`, `review_item`, `review_score` |
+
+Pipeline tables are reproducible: drop them and re-run `ingest.py`. Account and
+review tables are not - they hold work that only exists here.
+
+`review_item` is the sensitive one. `molecule_id` paired with `blind_label` **is**
+the blind-review map, which is why it lives in its own table: it can be
+restricted, exported, or dropped without touching anything else.
+
+## Two invariants the tests enforce
+
+1. **A blinded round leaks no identity.** Reviewer routes return
+   `schemas.BlindReviewItem`, which has no field for a molecule id, SMILES, name,
+   or formula. A route cannot leak identity by forgetting a filter, because there
+   is nowhere to put it. Reviewer items stay blinded even after an admin unblinds
+   the round.
+2. **Reviewers are mutually blind.** Every score query filters on the caller's own
+   id. `progress` is admin-only and reports counts per reviewer, never verdicts.
+   The unblinded map is admin-only *and* refused with 409 until the round is
+   explicitly unblinded.
+
+## Running it
+
+Backend, from the repository root:
+
+```bash
+pip install -r Webapp/backend/requirements.txt
+python Webapp/backend/scripts/ingest.py
+python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
+uvicorn Webapp.backend.flex_api.main:app --reload
+```
+
+Ingest takes about 9 seconds for the 24,327-row space and is idempotent, so it is
+safe to re-run. Interactive API docs are at `http://127.0.0.1:8000/docs`.
+
+Frontend:
+
+```bash
+cd Webapp/frontend && npm install && npm run dev
+```
+
+Vite proxies `/api` to `127.0.0.1:8000`, so the browser sees one origin in
+development and the CORS allowlist stays short.
+
+## Tests
+
+```bash
+python -m pytest Webapp/backend/tests -q
+```
+
+Offline, no network, no provider calls. Each run uses a throwaway database, so it
+never touches `Webapp/backend/flex.db`.
+
+## Auth
+
+scrypt for passwords and opaque server-side session tokens, both standard library
+- no `passlib`, no JWT dependency. A session is revoked by deleting one row, which
+is the property that matters when a reviewer has to be cut off mid-round; a JWT
+stays valid until it expires. Tokens are stored hashed, so a copy of the database
+does not hand over live sessions.
+
+The frontend keeps the token in memory only. `localStorage` would leave a
+reviewer's session readable by any script that runs on the page, and these
+sessions can reach unpublished data.
+
+## Design tokens
+
+Dark green and white are primary, taken straight from the logo so the app and the
+mark are one system: `--flex-green-700` (`#0D6E63`) is the logo tile,
+`--flex-green-600` its scatter dots, `--flex-green-300` the atomic number. Other
+hues are allowed but confined to the accent and status roles in
+`frontend/src/theme.css`. Components reference semantic roles (`--brand`,
+`--surface`, `--text`) rather than raw ramps, and every token has a dark-mode
+value.
+
+## Not built yet
+
+The three real surfaces sit on top of this layer: the space explorer (scatter plus
+molecule detail), the screening dashboard (P0-P4 and model consensus), and the
+review UI. `screening_run` and `screening_selection` have no ingest path yet
+because the second-round campaign has not produced final accepted composites.
+`dft_label` has no ingest path either - AutoDFT lives outside this repository, so
+that importer needs an export to point at.
