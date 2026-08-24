@@ -351,3 +351,21 @@ def test_by_reviewer_attributes_each_expert_after_unblinding(
     assert summaries["gh"]["n_scored"] == 2
     assert summaries["gh"]["mean_overall_priority"] == 4.0
     assert summaries["lxj"]["n_scored"] == 1 and summaries["lxj"]["reject"] == 1
+
+
+def test_results_reveal_identity_only_after_unblinding(client: TestClient, fixture_data) -> None:
+    gh = login(client, "gh", "pw-gh")
+    lxj = login(client, "lxj", "pw-lxj")
+    _score(client, gh, "B001", 4, "accept")
+    _score(client, lxj, "B001", 2, "reject")
+
+    blinded = client.get("/api/review/rounds/round-a/results").json()
+    assert all(item["analysis_id"] is None for item in blinded["items"]), (
+        "publishing the blind map is the one thing the label exists to prevent"
+    )
+
+    boss = login(client, "boss", "pw-boss")
+    client.post("/api/review/rounds/round-a/unblind", headers=boss)
+    revealed = client.get("/api/review/rounds/round-a/results").json()
+    b001 = next(item for item in revealed["items"] if item["blind_label"] == "B001")
+    assert b001["analysis_id"] == "mol_0001"

@@ -9,6 +9,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 
 import { ApiError, Session, SpaceVersion, listSpaces, login, logout } from "./api";
+import MoleculePage from "./pages/MoleculePage";
 import PublicLanding from "./pages/PublicLanding";
 import ReviewResultsPage from "./pages/ReviewResults";
 import ReviewScoring from "./pages/ReviewScoring";
@@ -123,6 +124,9 @@ export default function App() {
   const [spaces, setSpaces] = useState<SpaceVersion[]>([]);
   const [tab, setTab] = useState<Tab>("overview");
   const [showLogin, setShowLogin] = useState(false);
+  // Which molecule has its own page open. A single piece of state rather than a
+  // router: three tabs and a detail view do not need one.
+  const [focused, setFocused] = useState<string | null>(null);
 
   useEffect(() => {
     listSpaces().then(setSpaces).catch(() => setSpaces([]));
@@ -203,7 +207,10 @@ export default function App() {
               <button
                 key={entry.id}
                 type="button"
-                onClick={() => setTab(entry.id)}
+                onClick={() => {
+                  setTab(entry.id);
+                  setFocused(null);
+                }}
                 style={{
                   padding: "var(--space-2) var(--space-3)",
                   border: "none",
@@ -220,16 +227,18 @@ export default function App() {
             ))}
           </nav>
 
-          {!spaces.length ? (
+          {focused ? (
+            <MoleculePage analysisId={focused} onBack={() => setFocused(null)} />
+          ) : !spaces.length ? (
             <p style={{ color: "var(--text-muted)" }}>
               No space ingested yet. Run <code>python Webapp/backend/scripts/ingest.py</code>.
             </p>
           ) : tab === "overview" ? (
             <PublicLanding />
           ) : tab === "space" ? (
-            <SpaceExplorer space={spaces[0].name} />
+            <SpaceExplorer space={spaces[0].name} onOpenMolecule={setFocused} />
           ) : tab === "results" ? (
-            <ReviewResultsPage />
+            <ReviewResultsPage onOpenMolecule={setFocused} />
           ) : session ? (
             <ReviewScoring />
           ) : (

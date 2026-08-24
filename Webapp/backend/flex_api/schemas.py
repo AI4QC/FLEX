@@ -177,6 +177,9 @@ class ItemAggregate(BaseModel):
     """Aggregated verdicts for one blinded item. No reviewer attribution."""
 
     blind_label: str
+    # Populated only once the round is unblinded. While blinded, exposing it here
+    # would publish the blind map, which is the one thing the label exists to hide.
+    analysis_id: str | None = None
     n_reviewers: int
     mean_plausibility: float | None = None
     mean_oxidative_stability: float | None = None

@@ -126,7 +126,11 @@ function ByReviewer({ data }: { data: ReviewByReviewer }) {
   );
 }
 
-export default function ReviewResultsPage() {
+export default function ReviewResultsPage({
+  onOpenMolecule,
+}: {
+  onOpenMolecule: (analysisId: string) => void;
+}) {
   const [rounds, setRounds] = useState<ReviewRound[]>([]);
   const [selected, setSelected] = useState<string>("");
   const [results, setResults] = useState<ReviewResults | null>(null);
@@ -245,7 +249,27 @@ export default function ReviewResultsPage() {
             {results.items.map((item) => (
               <tr key={item.blind_label} style={{ opacity: item.withheld ? 0.5 : 1 }}>
                 <td style={{ ...cell, textAlign: "left" }} className="mono">
-                  {item.blind_label}
+                  {/* Linked only once the round is unblinded: while blinded, the
+                      label is all there is, and a link would publish the map. */}
+                  {item.analysis_id ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenMolecule(item.analysis_id as string)}
+                      style={{
+                        border: "none",
+                        background: "transparent",
+                        color: "var(--brand)",
+                        font: "inherit",
+                        padding: 0,
+                        cursor: "pointer",
+                        textDecoration: "underline",
+                      }}
+                    >
+                      {item.blind_label}
+                    </button>
+                  ) : (
+                    item.blind_label
+                  )}
                 </td>
                 <td style={cell}>{item.n_reviewers}</td>
                 {SCORE_COLUMNS.map((column) => {

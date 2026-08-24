@@ -182,8 +182,11 @@ def round_results(name: str, session: Session = Depends(get_session)) -> ReviewR
     ).all()
 
     grouped: dict[str, list[ReviewScore]] = {}
+    identity: dict[str, str] = {}
     for item, score in rows:
         grouped.setdefault(item.blind_label, [])
+        if not round_.blinded:
+            identity[item.blind_label] = item.molecule.analysis_id
         if score is not None:
             grouped[item.blind_label].append(score)
 
@@ -198,7 +201,10 @@ def round_results(name: str, session: Session = Depends(get_session)) -> ReviewR
         scores = grouped[label]
         withheld = round_.blinded and len(scores) < MIN_REVIEWERS_FOR_RELEASE
         entry = ItemAggregate(
-            blind_label=label, n_reviewers=len(scores), withheld=withheld
+            blind_label=label,
+            analysis_id=identity.get(label),
+            n_reviewers=len(scores),
+            withheld=withheld,
         )
         if not withheld:
             for field in SCORE_FIELDS:

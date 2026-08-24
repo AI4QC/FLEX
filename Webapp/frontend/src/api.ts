@@ -91,6 +91,8 @@ export interface BlindReviewItem {
 
 export interface ItemAggregate {
   blind_label: string;
+  /** Present only once the round is unblinded. */
+  analysis_id: string | null;
   n_reviewers: number;
   mean_plausibility: number | null;
   mean_oxidative_stability: number | null;

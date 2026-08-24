@@ -149,7 +149,13 @@ function fmt(value: number | null | undefined, digits = 2): string {
   return value === null || value === undefined ? "—" : value.toFixed(digits);
 }
 
-export default function SpaceExplorer({ space }: { space: string }) {
+export default function SpaceExplorer({
+  space,
+  onOpenMolecule,
+}: {
+  space: string;
+  onOpenMolecule: (analysisId: string) => void;
+}) {
   const [points, setPoints] = useState<ProjectionPoint[]>([]);
   const [clusters, setClusters] = useState<ClusterSummary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -551,6 +557,24 @@ export default function SpaceExplorer({ space }: { space: string }) {
               <p style={{ margin: 0 }} className="mono">
                 {detail.smiles_canonical}
               </p>
+              <button
+                type="button"
+                onClick={() => onOpenMolecule(detail.analysis_id)}
+                style={{
+                  justifySelf: "start",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius)",
+                  background: "var(--surface)",
+                  color: "var(--brand)",
+                  font: "inherit",
+                  fontSize: 13,
+                  padding: "2px var(--space-3)",
+                  cursor: "pointer",
+                  marginBottom: "var(--space-2)",
+                }}
+              >
+                Open full page
+              </button>
               <img
                 src={moleculeStructureUrl(detail.analysis_id)}
                 alt={`Structure of ${detail.analysis_id}`}
