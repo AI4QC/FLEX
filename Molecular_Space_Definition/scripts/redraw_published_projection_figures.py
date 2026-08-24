@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[1]
 SPACE_DIR = ROOT / "outputs" / "space_analysis"
 
 FIGURE_SPECS = [

@@ -1,19 +1,14 @@
-# Analysis Code
+# Analysis Library
 
-This folder contains the maintained molecular-space analysis code.
+Importable molecular-space analysis code. The CLI tools that drive it live in
+`Molecular_Space_Definition/scripts/`.
 
 Main files:
 
 - `space_analysis.py`
   - Core multi-representation space analysis pipeline.
   - Supports `ecfp`, `ChemBERTa`, `SMILES Transformer`, `MHG-GED`, and `GROVER`.
-- `download_model_assets.py`
-  - Downloads and stores model assets under `Molecular_Space_Definition/models/` and `third_party/`.
-- `assess_space_analysis.py`
-  - Post hoc quality assessment that does not treat ECFP as ground truth.
-  - Computes coverage, silhouette, family purity, role alignment, cluster separation, cluster-balance, and granularity metrics.
-  - Produces the final `heuristic_overall_score` table used in the curated outputs.
-- `publish_space_analysis_outputs.py`
-  - Reorganizes raw run outputs into the curated `selected_best_methods / ECFP / Smiles_LLM / GNN / archive` layout.
-- `redraw_published_projection_figures.py`
-  - Regenerates projection figures for an already-published output directory.
+  - Also exposes `main()`, so it can be run with
+    `python Molecular_Space_Definition/run_space_analysis.py`. It stays here
+    rather than in `scripts/` because `Molecular_Space_Generation` imports its
+    feature functions.

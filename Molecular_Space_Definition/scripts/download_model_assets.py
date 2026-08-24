@@ -8,7 +8,7 @@ import gdown
 from huggingface_hub import hf_hub_download, snapshot_download
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_DIR = PROJECT_ROOT / "Molecular_Space_Definition"
 MODEL_DIR = PROJECT_DIR / "models"
 THIRD_PARTY_DIR = PROJECT_DIR / "third_party"

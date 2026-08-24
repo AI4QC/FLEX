@@ -14,5 +14,5 @@ These files are runtime dependencies rather than core scientific outputs, so thi
 Reconstruct the supported local copies with:
 
 ```bash
-python Molecular_Space_Definition/src/analysis/download_model_assets.py --assets all
+python Molecular_Space_Definition/scripts/download_model_assets.py --assets all
 ```

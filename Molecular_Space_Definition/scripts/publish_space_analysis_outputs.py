@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Dict, List
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_DIR = PROJECT_ROOT / "Molecular_Space_Definition"
 OUTPUTS_DIR = PROJECT_DIR / "outputs"
 RAW_RUNS_DIR = OUTPUTS_DIR / "space_analysis_runs"

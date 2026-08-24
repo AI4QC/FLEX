@@ -24,6 +24,28 @@ Every module follows one layout:
 safe to run blind; anything that spends money or downloads full text belongs in
 `examples/` and must say so in its module docstring.
 
+### What makes something a `scripts/` file
+
+Having `argparse` and a `__main__` block is not the test. A file belongs in
+`scripts/` only if it is *also* standalone: nothing imports it, and it needs no
+package-relative imports. `Molecular_Space_Definition/scripts/` holds four such
+tools.
+
+A module that exposes `main()` but is imported elsewhere, or that reaches its
+collaborators through relative imports, stays in `src/` and is invoked with
+`-m`. Ten modules in `Molecular_Space_Generation/src/` are exactly this shape:
+`orchestrate_staged_expansion`, `run_staged_expansion_auto`,
+`watch_and_advance_stage`, `build_expanded_space_input`,
+`build_iteration_seed_space`, `plan_staged_expansion`, `publish_generation_space`,
+and the three `plot_*` modules. They import each other and pull in `.config`,
+`.io_utils`, and `.space_data`, and the test suite imports three of them for their
+functions. `Molecular_Space_Definition/src/analysis/space_analysis.py` is the same
+case: runnable, but imported by `Molecular_Space_Generation`.
+
+Moving those into a non-package `scripts/` directory would mean rewriting every
+relative import and making `scripts/` a package, which contradicts the rule above.
+Runnable library modules are normal; leave them in `src/`.
+
 ## Imports
 
 All cross-module imports are absolute from the repository root:

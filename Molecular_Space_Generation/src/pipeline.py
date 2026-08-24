@@ -61,7 +61,7 @@ def _preflight_runtime_assets(config: GenerationConfig, stage: str) -> None:
         raise RuntimeError(
             "SMILES Transformer remapping assets are missing. Download them before running "
             "`--stage all`, `--stage select`, or `--stage report`:\n"
-            "python Molecular_Space_Definition/src/analysis/download_model_assets.py --assets smiles_transformer\n"
+            "python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer\n"
             f"Missing files:\n{missing_text}"
         )
 
