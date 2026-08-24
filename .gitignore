@@ -311,3 +311,6 @@ Webapp/backend/flex.db-shm
 
 # Knowledge_Graph build artifact: deterministic, regenerate rather than commit
 Knowledge_Graph/outputs/*.json
+
+# CodeGraph index: a local tool's working directory, per-machine and rebuildable.
+.codegraph/
