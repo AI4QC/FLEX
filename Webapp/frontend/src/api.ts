@@ -31,6 +31,74 @@ export interface SpaceVersion {
   source_sha256: string | null;
 }
 
+export interface ProjectionPoint {
+  analysis_id: string;
+  x: number;
+  y: number;
+  cluster_label: number;
+}
+
+export interface MoleculeDetail extends MoleculeSummary {
+  name: string | null;
+  formula: string | null;
+  n_atoms: number | null;
+  n_heavy_atoms: number | null;
+  n_oxygen: number | null;
+  n_nitrogen: number | null;
+  n_sulfur: number | null;
+  formal_charge: number | null;
+  verified_by: string | null;
+  roles: string | null;
+  doi_count: number | null;
+}
+
+export interface DftLabel {
+  dft_status: string | null;
+  homo_ev: number | null;
+  lumo_ev: number | null;
+  gap_ev: number | null;
+  dipole_debye: number | null;
+  esp_min_kcal_mol: number | null;
+  esp_max_kcal_mol: number | null;
+  esp_variance: number | null;
+  volume_ang3: number | null;
+  source_export: string | null;
+}
+
+export interface ReviewRound {
+  name: string;
+  target_id: string | null;
+  blinded: boolean;
+  is_open: boolean;
+}
+
+/** What a reviewer sees. Carries no molecule identity by design. */
+export interface BlindReviewItem {
+  blind_label: string;
+  nominated_by: string | null;
+  electrolyte_family: string | null;
+  mw: number | null;
+  n_fluorine: number | null;
+  dft: DftLabel | null;
+}
+
+export interface ScoreSubmission {
+  blind_label: string;
+  plausibility?: number | null;
+  oxidative_stability?: number | null;
+  interphase_forming?: number | null;
+  synthetic_accessibility?: number | null;
+  safety_concern?: number | null;
+  overall_priority?: number | null;
+  decision: "accept" | "reject" | "uncertain";
+  notes?: string | null;
+}
+
+export interface ScoreOut extends Omit<ScoreSubmission, "decision"> {
+  decision: string;
+  submitted_at: string;
+}
+
 export interface Session {
   handle: string;
   role: string;
@@ -112,4 +180,37 @@ export function listMolecules(params: {
   if (params.q) search.set("q", params.q);
   search.set("limit", String(params.limit ?? 50));
   return request<MoleculeSummary[]>(`/api/molecules?${search.toString()}`);
+}
+
+export function listPoints(space: string, limit = 30000): Promise<ProjectionPoint[]> {
+  return request<ProjectionPoint[]>(
+    `/api/spaces/${encodeURIComponent(space)}/points?limit=${limit}`,
+  );
+}
+
+export function getMolecule(analysisId: string): Promise<MoleculeDetail> {
+  return request<MoleculeDetail>(`/api/molecules/${encodeURIComponent(analysisId)}`);
+}
+
+export function getMoleculeDft(analysisId: string): Promise<DftLabel> {
+  return request<DftLabel>(`/api/molecules/${encodeURIComponent(analysisId)}/dft`);
+}
+
+export function listRounds(): Promise<ReviewRound[]> {
+  return request<ReviewRound[]>("/api/review/rounds");
+}
+
+export function listRoundItems(round: string): Promise<BlindReviewItem[]> {
+  return request<BlindReviewItem[]>(`/api/review/rounds/${encodeURIComponent(round)}/items`);
+}
+
+export function listMyScores(round: string): Promise<ScoreOut[]> {
+  return request<ScoreOut[]>(`/api/review/rounds/${encodeURIComponent(round)}/my-scores`);
+}
+
+export function submitScore(round: string, payload: ScoreSubmission): Promise<ScoreOut> {
+  return request<ScoreOut>(`/api/review/rounds/${encodeURIComponent(round)}/scores`, {
+    method: "PUT",
+    body: JSON.stringify(payload),
+  });
 }

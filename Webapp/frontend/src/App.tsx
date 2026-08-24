@@ -20,6 +20,16 @@ import {
   login,
   logout,
 } from "./api";
+import ReviewScoring from "./pages/ReviewScoring";
+import SpaceExplorer from "./pages/SpaceExplorer";
+
+type Tab = "overview" | "space" | "review";
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: "overview", label: "Overview" },
+  { id: "space", label: "Space explorer" },
+  { id: "review", label: "Review" },
+];
 
 function LoginForm({ onSignedIn }: { onSignedIn: (session: Session) => void }) {
   const [handle, setHandle] = useState("");
@@ -186,6 +196,7 @@ const cellStyle: CSSProperties = { padding: "var(--space-2)", verticalAlign: "to
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [spaces, setSpaces] = useState<SpaceVersion[]>([]);
+  const [tab, setTab] = useState<Tab>("overview");
 
   useEffect(() => {
     if (!session) return;
@@ -196,6 +207,7 @@ export default function App() {
     logout().finally(() => {
       setSession(null);
       setSpaces([]);
+      setTab("overview");
     });
   }, []);
 
@@ -233,13 +245,48 @@ export default function App() {
       </header>
 
       {session ? (
-        spaces.length ? (
-          <SpacePanel space={spaces[0]} />
-        ) : (
-          <p style={{ color: "var(--text-muted)" }}>
-            No space ingested yet. Run <code>python Webapp/backend/scripts/ingest.py</code>.
-          </p>
-        )
+        <>
+          <nav
+            style={{
+              display: "flex",
+              gap: "var(--space-1)",
+              borderBottom: "1px solid var(--border)",
+              marginBottom: "var(--space-5)",
+            }}
+          >
+            {TABS.map((entry) => (
+              <button
+                key={entry.id}
+                type="button"
+                onClick={() => setTab(entry.id)}
+                style={{
+                  padding: "var(--space-2) var(--space-3)",
+                  border: "none",
+                  borderBottom:
+                    tab === entry.id ? "2px solid var(--brand)" : "2px solid transparent",
+                  background: "transparent",
+                  color: tab === entry.id ? "var(--brand)" : "var(--text-muted)",
+                  font: "inherit",
+                  cursor: "pointer",
+                }}
+              >
+                {entry.label}
+              </button>
+            ))}
+          </nav>
+
+          {!spaces.length ? (
+            <p style={{ color: "var(--text-muted)" }}>
+              No space ingested yet. Run <code>python Webapp/backend/scripts/ingest.py</code>.
+            </p>
+          ) : tab === "overview" ? (
+            <SpacePanel space={spaces[0]} />
+          ) : tab === "space" ? (
+            <SpaceExplorer space={spaces[0].name} />
+          ) : (
+            <ReviewScoring />
+          )}
+        </>
       ) : (
         <LoginForm onSignedIn={setSession} />
       )}
