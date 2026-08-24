@@ -37,6 +37,17 @@ const FIELD_LABELS: Record<NumericField, string> = {
   overall_priority: "Overall priority",
 };
 
+/* What the ends of each scale mean. Without this a reviewer cannot tell whether
+ * 5 on "Safety concern" means safe or alarming. */
+const FIELD_HINTS: Record<NumericField, string> = {
+  plausibility: "1 implausible · 5 clearly electrolyte-like",
+  oxidative_stability: "1 likely to oxidize · 5 stable at high voltage",
+  interphase_forming: "1 no SEI contribution · 5 strong SEI former",
+  synthetic_accessibility: "1 hard to obtain · 5 readily available",
+  safety_concern: "1 serious concern · 5 no concern",
+  overall_priority: "1 do not test · 5 test first",
+};
+
 const DECISIONS = ["accept", "reject", "uncertain"] as const;
 type Decision = (typeof DECISIONS)[number];
 
@@ -123,6 +134,17 @@ const buttonStyle: CSSProperties = {
   cursor: "pointer",
 };
 
+const navButtonStyle: CSSProperties = {
+  border: "1px solid var(--border)",
+  borderRadius: "var(--radius)",
+  background: "var(--surface)",
+  color: "var(--brand)",
+  font: "inherit",
+  fontSize: 13,
+  padding: "4px var(--space-3)",
+  cursor: "pointer",
+};
+
 const errorTextStyle: CSSProperties = { color: "var(--flex-danger)", fontSize: 13, margin: 0 };
 
 const cardStyle: CSSProperties = {
@@ -134,6 +156,53 @@ const cardStyle: CSSProperties = {
   borderRadius: "var(--radius-card)",
   background: "var(--surface)",
 };
+
+function ScaleInput({
+  field,
+  value,
+  disabled,
+  onPick,
+}: {
+  field: NumericField;
+  value: string;
+  disabled: boolean;
+  onPick: (next: string) => void;
+}) {
+  return (
+    <div style={{ display: "flex", gap: 4 }}>
+      {[1, 2, 3, 4, 5].map((score) => {
+        const active = value === String(score);
+        return (
+          <button
+            key={score}
+            type="button"
+            disabled={disabled}
+            aria-pressed={active}
+            aria-label={`${FIELD_LABELS[field]} ${score}`}
+            // Clicking the active value clears it: the fields are optional, and
+            // there was otherwise no way to undo a mis-click.
+            onClick={() => onPick(active ? "" : String(score))}
+            style={{
+              width: 34,
+              height: 30,
+              border: "1px solid",
+              borderColor: active ? "var(--brand)" : "var(--border)",
+              borderRadius: "var(--radius)",
+              background: active ? "var(--brand)" : "var(--surface)",
+              color: active ? "var(--text-on-inverse)" : "var(--text)",
+              font: "inherit",
+              fontSize: 13,
+              cursor: disabled ? "default" : "pointer",
+              opacity: disabled ? 0.5 : 1,
+            }}
+          >
+            {score}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 function Descriptor({ item }: { item: BlindReviewItem }) {
   const rows: [string, string][] = [
@@ -271,18 +340,19 @@ function ItemCard({
           }}
         >
           {NUMERIC_FIELDS.map((field) => (
-            <label key={field} style={labelStyle}>
-              {FIELD_LABELS[field]}
-              <input
-                type="text"
-                inputMode="numeric"
+            <div key={field} style={labelStyle}>
+              <span>{FIELD_LABELS[field]}</span>
+              <ScaleInput
+                field={field}
                 value={form[field]}
                 disabled={readOnly || saving}
-                onChange={(event) => updateNumeric(field, event.target.value)}
-                style={inputStyle}
+                onPick={(next) => updateNumeric(field, next)}
               />
+              <span style={{ fontSize: 12, color: "var(--text-muted)" }}>
+                {FIELD_HINTS[field]}
+              </span>
               {errors[field] ? <p style={errorTextStyle}>{errors[field]}</p> : null}
-            </label>
+            </div>
           ))}
         </div>
 
@@ -335,6 +405,7 @@ export default function ReviewScoring() {
   const [selectedRound, setSelectedRound] = useState<string>("");
   const [items, setItems] = useState<BlindReviewItem[]>([]);
   const [scores, setScores] = useState<Record<string, ScoreOut>>({});
+  const [currentLabel, setCurrentLabel] = useState<string | null>(null);
   const [loadingItems, setLoadingItems] = useState(false);
   const [itemsError, setItemsError] = useState<string | null>(null);
 
@@ -353,6 +424,10 @@ export default function ReviewScoring() {
       live = false;
     };
   }, []);
+
+  useEffect(() => {
+    setCurrentLabel(null);
+  }, [selectedRound]);
 
   useEffect(() => {
     if (!selectedRound) return;
@@ -383,6 +458,21 @@ export default function ReviewScoring() {
   const round = rounds.find((entry) => entry.name === selectedRound) ?? null;
   const readOnly = round ? !round.is_open : false;
   const scoredCount = items.filter((item) => scores[item.blind_label]).length;
+  const currentItem = items.find((item) => item.blind_label === currentLabel) ?? items[0] ?? null;
+  const currentIndex = currentItem
+    ? items.findIndex((item) => item.blind_label === currentItem.blind_label)
+    : -1;
+
+  function step(delta: number) {
+    const next = items[currentIndex + delta];
+    if (next) setCurrentLabel(next.blind_label);
+  }
+
+  function jumpToNextUnscored() {
+    const ordered = [...items.slice(currentIndex + 1), ...items.slice(0, currentIndex + 1)];
+    const next = ordered.find((item) => !scores[item.blind_label]);
+    if (next) setCurrentLabel(next.blind_label);
+  }
 
   function handleSaved(score: ScoreOut) {
     setScores((prev) => ({ ...prev, [score.blind_label]: score }));
@@ -436,18 +526,82 @@ export default function ReviewScoring() {
         <p style={{ color: "var(--text-muted)" }}>No items in this round.</p>
       ) : null}
 
-      <div style={{ display: "grid", gap: "var(--space-4)" }}>
-        {items.map((item) => (
-          <ItemCard
-            key={`${selectedRound}-${item.blind_label}`}
-            round={selectedRound}
-            item={item}
-            savedScore={scores[item.blind_label]}
-            readOnly={readOnly}
-            onSaved={handleSaved}
-          />
-        ))}
-      </div>
+      {items.length > 0 ? (
+        <div style={{ display: "grid", gridTemplateColumns: "120px minmax(0, 1fr)", gap: "var(--space-4)" }}>
+          {/* One card at a time. Stacking twenty eight-field forms made the page
+              a very long scroll with no sense of what was left. */}
+          <nav
+            aria-label="Items in this round"
+            style={{ display: "flex", flexWrap: "wrap", gap: 4, alignContent: "start" }}
+          >
+            {items.map((item) => {
+              const isScored = Boolean(scores[item.blind_label]);
+              const isCurrent = item.blind_label === currentLabel;
+              return (
+                <button
+                  key={item.blind_label}
+                  type="button"
+                  onClick={() => setCurrentLabel(item.blind_label)}
+                  aria-current={isCurrent}
+                  style={{
+                    width: 54,
+                    padding: "2px 0",
+                    border: "1px solid",
+                    borderColor: isCurrent ? "var(--brand)" : "var(--border)",
+                    borderRadius: "var(--radius)",
+                    background: isScored ? "var(--flex-green-100)" : "var(--surface)",
+                    color: isScored ? "var(--flex-green-900)" : "var(--text-muted)",
+                    font: "inherit",
+                    fontSize: 12,
+                    cursor: "pointer",
+                  }}
+                >
+                  {item.blind_label}
+                </button>
+              );
+            })}
+          </nav>
+
+          <div style={{ display: "grid", gap: "var(--space-3)" }}>
+            {currentItem ? (
+              <ItemCard
+                key={`${selectedRound}-${currentItem.blind_label}`}
+                round={selectedRound}
+                item={currentItem}
+                savedScore={scores[currentItem.blind_label]}
+                readOnly={readOnly}
+                onSaved={handleSaved}
+              />
+            ) : null}
+            <div style={{ display: "flex", gap: "var(--space-2)" }}>
+              <button
+                type="button"
+                onClick={() => step(-1)}
+                disabled={currentIndex <= 0}
+                style={navButtonStyle}
+              >
+                Previous
+              </button>
+              <button
+                type="button"
+                onClick={() => step(1)}
+                disabled={currentIndex >= items.length - 1}
+                style={navButtonStyle}
+              >
+                Next
+              </button>
+              <button
+                type="button"
+                onClick={jumpToNextUnscored}
+                disabled={scoredCount === items.length}
+                style={{ ...navButtonStyle, marginLeft: "auto" }}
+              >
+                Next unscored
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
