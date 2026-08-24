@@ -100,8 +100,14 @@ function Scatter({
     window.addEventListener("resize", draw);
     // cssVar() is read at draw time here, so a redraw is all the theme needs.
     const unsubscribe = onThemeChange(draw);
+    // Same reason as the explorer canvas: a mount in a hidden tab never paints.
+    const onVisible = () => {
+      if (document.visibilityState === "visible") draw();
+    };
+    document.addEventListener("visibilitychange", onVisible);
     return () => {
       window.removeEventListener("resize", draw);
+      document.removeEventListener("visibilitychange", onVisible);
       unsubscribe();
     };
   }, [points, colorFor]);
