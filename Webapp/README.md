@@ -10,10 +10,10 @@ campaign is still in progress (`LLM_Virtual_Screening/IN_PROGRESS.md`), and the
 blind-review map is exactly the thing `LLM_Virtual_Screening/README.md` requires
 be kept out of ordinary Git.
 
-The API therefore binds to `127.0.0.1` by default and the CORS allowlist holds a
-single localhost origin. Exposing it beyond localhost means setting `FLEX_HOST`
-and `FLEX_CORS_ORIGINS` deliberately, and that is a decision for whoever owns the
-data, not a configuration default.
+`uvicorn` binds to `127.0.0.1` unless told otherwise, and the CORS allowlist holds
+a single localhost origin. Exposing this beyond localhost means passing
+`--host 0.0.0.0` and setting `FLEX_CORS_ORIGINS` deliberately, and that is a
+decision for whoever owns the data, not something to reach by default.
 
 ## Layout
 
@@ -94,6 +94,11 @@ cd Webapp/frontend && npm install && npm run dev
 
 Vite proxies `/api` to `127.0.0.1:8000`, so the browser sees one origin in
 development and the CORS allowlist stays short.
+
+Ports are the servers' own flags rather than settings this app invents:
+`uvicorn --port 8001` and `npm run dev -- --port 5174`. The one exception is
+`FLEX_API_TARGET`, which repoints the Vite proxy when the API is not on 8000 -
+Vite has no CLI flag for a proxy target, so there is nothing to defer to.
 
 ## Tests
 
