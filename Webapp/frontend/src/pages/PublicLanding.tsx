@@ -260,6 +260,10 @@ export default function PublicLanding() {
                   borderRadius: "var(--radius)",
                   background: "transparent",
                   font: "inherit",
+                  // A button does not inherit colour the way it inherits font, so
+                  // without this it falls back to the UA's near-black buttontext
+                  // and disappears against the dark surface.
+                  color: "var(--text)",
                   textAlign: "left",
                   cursor: "pointer",
                   opacity: isOn ? 1 : 0.4,
