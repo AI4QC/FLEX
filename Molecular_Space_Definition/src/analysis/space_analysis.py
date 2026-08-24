@@ -29,7 +29,7 @@ from sklearn.manifold import TSNE
 from sklearn.metrics import normalized_mutual_info_score, silhouette_score
 from sklearn.metrics.pairwise import cosine_similarity
 
-from Molecular_Space_Definition.scripts.common.chemistry_utils import (
+from Molecular_Space_Definition.src.common.chemistry_utils import (
     canonicalize_smiles,
     classify_electrolyte_family,
     count_fragments,

@@ -36,7 +36,7 @@ Molecular_Space_Definition/
 Download model assets if needed:
 
 ```bash
-python Molecular_Space_Definition/scripts/analysis/download_model_assets.py --assets all
+python Molecular_Space_Definition/src/analysis/download_model_assets.py --assets all
 ```
 
 Run the space analysis:
@@ -56,7 +56,7 @@ python Molecular_Space_Definition/run_space_analysis.py \
 Rebuild the curated output layout:
 
 ```bash
-python Molecular_Space_Definition/scripts/analysis/publish_space_analysis_outputs.py --force
+python Molecular_Space_Definition/src/analysis/publish_space_analysis_outputs.py --force
 ```
 
 ## Key Outputs

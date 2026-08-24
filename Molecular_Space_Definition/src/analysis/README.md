@@ -15,3 +15,5 @@ Main files:
   - Produces the final `heuristic_overall_score` table used in the curated outputs.
 - `publish_space_analysis_outputs.py`
   - Reorganizes raw run outputs into the curated `selected_best_methods / ECFP / Smiles_LLM / GNN / archive` layout.
+- `redraw_published_projection_figures.py`
+  - Regenerates projection figures for an already-published output directory.

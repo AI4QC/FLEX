@@ -199,7 +199,7 @@ def _plot_fixed_reference_evolution(
     command = [
         sys.executable,
         "-m",
-        "Molecular_Space_Generation.scripts.plot_fixed_reference_stage_evolution",
+        "Molecular_Space_Generation.src.plot_fixed_reference_stage_evolution",
         "--reference-space",
         str(reference_space_dir),
     ]

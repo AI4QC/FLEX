@@ -19,7 +19,7 @@ from rdkit import Chem
 from rdkit import RDLogger
 from openai import OpenAI
 
-from Molecular_Space_Definition.scripts.common.chemistry_utils import (
+from Molecular_Space_Definition.src.common.chemistry_utils import (
     canonicalize_smiles,
     classify_electrolyte_family,
 )

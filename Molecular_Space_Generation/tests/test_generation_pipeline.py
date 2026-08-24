@@ -12,18 +12,18 @@ from unittest import mock
 import numpy as np
 import pandas as pd
 
-from Molecular_Space_Definition.scripts.analysis import space_analysis
-from Molecular_Space_Generation.scripts.config import make_default_config, ensure_generation_dirs
-from Molecular_Space_Generation.scripts.adaptive_strategy import (
+from Molecular_Space_Definition.src.analysis import space_analysis
+from Molecular_Space_Generation.src.config import make_default_config, ensure_generation_dirs
+from Molecular_Space_Generation.src.adaptive_strategy import (
     build_adaptive_round_metrics,
     build_adaptive_strategy_targets,
     build_dynamic_refill_targets,
     build_llm_yield_metrics,
     build_prompt_feedback,
 )
-from Molecular_Space_Generation.scripts.context_builder import build_generation_context
-from Molecular_Space_Generation.scripts.filters import filter_candidates
-from Molecular_Space_Generation.scripts.generator import (
+from Molecular_Space_Generation.src.context_builder import build_generation_context
+from Molecular_Space_Generation.src.filters import filter_candidates
+from Molecular_Space_Generation.src.generator import (
     _build_seed_pool,
     _balance_seed_usage,
     _make_batch_tasks,
@@ -33,23 +33,23 @@ from Molecular_Space_Generation.scripts.generator import (
     _normalize_source_seed_ids,
     generate_candidates,
 )
-from Molecular_Space_Generation.scripts.build_iteration_seed_space import build_iteration_seed_space
-from Molecular_Space_Generation.scripts.io_utils import resolve_io_path
-from Molecular_Space_Generation.scripts.pipeline import build_arg_parser, run_pipeline
-from Molecular_Space_Generation.scripts.pipeline import _prepare_config
-from Molecular_Space_Generation.scripts.prompt_builder import build_generation_prompt
-from Molecular_Space_Generation.scripts.pubchem_validator import PubChemValidationResult
-from Molecular_Space_Generation.scripts import pubchem_validator
-from Molecular_Space_Generation.scripts.rulebook_builder import build_rulebook
-from Molecular_Space_Generation.scripts.selector import select_candidates
-from Molecular_Space_Generation.scripts.space_data import (
+from Molecular_Space_Generation.src.build_iteration_seed_space import build_iteration_seed_space
+from Molecular_Space_Generation.src.io_utils import resolve_io_path
+from Molecular_Space_Generation.src.pipeline import build_arg_parser, run_pipeline
+from Molecular_Space_Generation.src.pipeline import _prepare_config
+from Molecular_Space_Generation.src.prompt_builder import build_generation_prompt
+from Molecular_Space_Generation.src.pubchem_validator import PubChemValidationResult
+from Molecular_Space_Generation.src import pubchem_validator
+from Molecular_Space_Generation.src.rulebook_builder import build_rulebook
+from Molecular_Space_Generation.src.selector import select_candidates
+from Molecular_Space_Generation.src.space_data import (
     load_seed_dataset_with_smiles_clusters,
     resolve_smiles_space_file,
 )
-from Molecular_Space_Generation.scripts.space_mapper import _ecfp_feature, map_candidates_to_space
-from Molecular_Space_Generation.scripts.strategy_modes import configure_cluster_centric_strategies
-from Molecular_Space_Generation.scripts.plot_generated_space_overlay import write_overlay_reports
-from Molecular_Space_Generation.scripts.plan_staged_expansion import build_staged_plan
+from Molecular_Space_Generation.src.space_mapper import _ecfp_feature, map_candidates_to_space
+from Molecular_Space_Generation.src.strategy_modes import configure_cluster_centric_strategies
+from Molecular_Space_Generation.src.plot_generated_space_overlay import write_overlay_reports
+from Molecular_Space_Generation.src.plan_staged_expansion import build_staged_plan
 
 
 def _normalize_rows(values: np.ndarray) -> np.ndarray:
@@ -225,7 +225,7 @@ class GenerationPipelineTests(unittest.TestCase):
         seed_df = pd.read_csv(self.config.seed_csv)
         smiles = "FC(F)(F)CNC(F)(F)F"
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+            "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
             return_value=PubChemValidationResult(
                 status="found",
                 cids=[123],
@@ -257,7 +257,7 @@ class GenerationPipelineTests(unittest.TestCase):
         seed_df = pd.read_csv(self.config.seed_csv)
         smiles = "FC(F)(F)CNC(F)(F)F"
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+            "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
             return_value=PubChemValidationResult(
                 status="not_found",
                 cids=[],
@@ -288,7 +288,7 @@ class GenerationPipelineTests(unittest.TestCase):
         seed_df = pd.read_csv(self.config.seed_csv)
         smiles = "FC(F)(F)CNC(F)(F)F"
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+            "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
             return_value=PubChemValidationResult(
                 status="pending",
                 cids=[],
@@ -321,7 +321,7 @@ class GenerationPipelineTests(unittest.TestCase):
         self.config.generator_backend = "llm"
         self.config.pubchem_max_retries = 0
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.urlopen",
+            "Molecular_Space_Generation.src.pubchem_validator.urlopen",
             side_effect=http.client.RemoteDisconnected("remote closed connection"),
         ):
             result = pubchem_validator.query_pubchem_cids("CCOC(=O)OC(F)(F)F", self.config)
@@ -332,7 +332,7 @@ class GenerationPipelineTests(unittest.TestCase):
         self.config.generator_backend = "llm"
         seed_df = pd.read_csv(self.config.seed_csv)
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+            "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
             return_value=PubChemValidationResult(
                 status="found",
                 cids=[8054],
@@ -382,7 +382,7 @@ class GenerationPipelineTests(unittest.TestCase):
             },
         ]
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+            "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
             return_value=PubChemValidationResult(
                 status="found",
                 cids=[123],
@@ -435,7 +435,7 @@ class GenerationPipelineTests(unittest.TestCase):
                 )
             )
             with mock.patch(
-                "Molecular_Space_Generation.scripts.space_mapper._compute_candidate_smiles_transformer_features",
+                "Molecular_Space_Generation.src.space_mapper._compute_candidate_smiles_transformer_features",
                 return_value=candidate_embeddings,
             ):
                 mapped = map_candidates_to_space(filtered_df, config)
@@ -470,7 +470,7 @@ class GenerationPipelineTests(unittest.TestCase):
             )
             candidate_embeddings = _normalize_rows(np.asarray([[0.99, 0.01, 0.0]], dtype=np.float32))
             with mock.patch(
-                "Molecular_Space_Generation.scripts.space_mapper._compute_candidate_smiles_transformer_features",
+                "Molecular_Space_Generation.src.space_mapper._compute_candidate_smiles_transformer_features",
                 return_value=candidate_embeddings,
             ):
                 mapped = map_candidates_to_space(filtered_df, config)
@@ -533,7 +533,7 @@ class GenerationPipelineTests(unittest.TestCase):
         seed_df = pd.read_csv(self.config.seed_csv)
         filtered_df = filter_candidates(raw_records, seed_df, self.config)
         with mock.patch(
-            "Molecular_Space_Generation.scripts.space_mapper._compute_candidate_smiles_transformer_features",
+            "Molecular_Space_Generation.src.space_mapper._compute_candidate_smiles_transformer_features",
             side_effect=self._seed_feature_cycle_embedder,
         ):
             mapped_df = map_candidates_to_space(filtered_df, self.config)
@@ -606,7 +606,7 @@ class GenerationPipelineTests(unittest.TestCase):
 
     def test_all_stage_writes_outputs(self) -> None:
         with mock.patch(
-            "Molecular_Space_Generation.scripts.space_mapper._compute_candidate_smiles_transformer_features",
+            "Molecular_Space_Generation.src.space_mapper._compute_candidate_smiles_transformer_features",
             side_effect=self._seed_feature_cycle_embedder,
         ):
             result = run_pipeline(self.config, "all")
@@ -914,7 +914,7 @@ class GenerationPipelineTests(unittest.TestCase):
         ]
 
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+            "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
             return_value=PubChemValidationResult(
                 status="found",
                 cids=[123],
@@ -960,7 +960,7 @@ class GenerationPipelineTests(unittest.TestCase):
         ]
 
         with mock.patch(
-            "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+            "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
             side_effect=[
                 PubChemValidationResult(
                     status="pending",
@@ -1687,9 +1687,9 @@ class GenerationPipelineTests(unittest.TestCase):
         selected = select_candidates(pd.DataFrame(rows), self.config)
         self.assertEqual(len(selected), 3)
 
-    @mock.patch("Molecular_Space_Generation.scripts.generator.time.sleep", return_value=None)
-    @mock.patch("Molecular_Space_Generation.scripts.generator.call_chat_text")
-    @mock.patch("Molecular_Space_Generation.scripts.generator.create_chat_client")
+    @mock.patch("Molecular_Space_Generation.src.generator.time.sleep", return_value=None)
+    @mock.patch("Molecular_Space_Generation.src.generator.call_chat_text")
+    @mock.patch("Molecular_Space_Generation.src.generator.create_chat_client")
     def test_llm_retry_resume_and_failure_logs(
         self,
         mock_create_client: mock.Mock,
@@ -1736,9 +1736,9 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertEqual(len(second_records), len(first_records))
         self.assertEqual(mock_call_llm.call_count, first_call_count)
 
-    @mock.patch("Molecular_Space_Generation.scripts.generator.time.sleep", return_value=None)
-    @mock.patch("Molecular_Space_Generation.scripts.generator.call_chat_text")
-    @mock.patch("Molecular_Space_Generation.scripts.generator.create_chat_client")
+    @mock.patch("Molecular_Space_Generation.src.generator.time.sleep", return_value=None)
+    @mock.patch("Molecular_Space_Generation.src.generator.call_chat_text")
+    @mock.patch("Molecular_Space_Generation.src.generator.create_chat_client")
     def test_llm_parallel_workers_generate_batches(
         self,
         mock_create_client: mock.Mock,
@@ -1771,9 +1771,9 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertEqual(mock_call_llm.call_count, 4)
         self.assertEqual(len({row["llm_batch_id"] for row in records}), 4)
 
-    @mock.patch("Molecular_Space_Generation.scripts.generator.time.sleep", return_value=None)
-    @mock.patch("Molecular_Space_Generation.scripts.generator.call_chat_text")
-    @mock.patch("Molecular_Space_Generation.scripts.generator.create_chat_client")
+    @mock.patch("Molecular_Space_Generation.src.generator.time.sleep", return_value=None)
+    @mock.patch("Molecular_Space_Generation.src.generator.call_chat_text")
+    @mock.patch("Molecular_Space_Generation.src.generator.create_chat_client")
     def test_llm_additional_mode_appends_shortage_batches(
         self,
         mock_create_client: mock.Mock,
@@ -1814,9 +1814,9 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertEqual(len(refill_records), 2)
         self.assertTrue(any(str(row["llm_batch_id"]).startswith("refill001_") for row in refill_records))
 
-    @mock.patch("Molecular_Space_Generation.scripts.generator.time.sleep", return_value=None)
-    @mock.patch("Molecular_Space_Generation.scripts.generator.call_chat_text")
-    @mock.patch("Molecular_Space_Generation.scripts.generator.create_chat_client")
+    @mock.patch("Molecular_Space_Generation.src.generator.time.sleep", return_value=None)
+    @mock.patch("Molecular_Space_Generation.src.generator.call_chat_text")
+    @mock.patch("Molecular_Space_Generation.src.generator.create_chat_client")
     def test_llm_raw_dedup_skips_seed_and_duplicate_outputs(
         self,
         mock_create_client: mock.Mock,
@@ -1852,9 +1852,9 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertEqual(len(records), 1)
         self.assertEqual(records[0]["new_smiles"], "CCCOC(F)(F)F")
 
-    @mock.patch("Molecular_Space_Generation.scripts.generator.time.sleep", return_value=None)
-    @mock.patch("Molecular_Space_Generation.scripts.generator.call_chat_text")
-    @mock.patch("Molecular_Space_Generation.scripts.generator.create_chat_client")
+    @mock.patch("Molecular_Space_Generation.src.generator.time.sleep", return_value=None)
+    @mock.patch("Molecular_Space_Generation.src.generator.call_chat_text")
+    @mock.patch("Molecular_Space_Generation.src.generator.create_chat_client")
     def test_llm_integration_yields_nonzero_soft_coverage(
         self,
         mock_create_client: mock.Mock,
@@ -1894,11 +1894,11 @@ class GenerationPipelineTests(unittest.TestCase):
         ]
 
         with mock.patch(
-            "Molecular_Space_Generation.scripts.space_mapper._compute_candidate_smiles_transformer_features",
+            "Molecular_Space_Generation.src.space_mapper._compute_candidate_smiles_transformer_features",
             side_effect=fake_embedder,
         ):
             with mock.patch(
-                "Molecular_Space_Generation.scripts.pubchem_validator.query_pubchem_cids",
+                "Molecular_Space_Generation.src.pubchem_validator.query_pubchem_cids",
                 side_effect=lambda smiles, _config: PubChemValidationResult(
                     status="found",
                     cids=[1000 + len(smiles)],
