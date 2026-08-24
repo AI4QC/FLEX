@@ -300,3 +300,11 @@ Icon?
 
 # Private proposal and grant materials (never push)
 proposal/
+
+# Webapp
+Webapp/frontend/node_modules/
+Webapp/frontend/dist/
+Webapp/frontend/.vite/
+Webapp/backend/flex.db
+Webapp/backend/flex.db-wal
+Webapp/backend/flex.db-shm
