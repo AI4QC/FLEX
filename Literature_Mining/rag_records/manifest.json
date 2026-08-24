@@ -1,0 +1,59 @@
+{
+  "schema_version": "literature_rag_records_v1",
+  "files": [
+    {
+      "path": "molecules.jsonl",
+      "records": 7113,
+      "bytes": 1147161,
+      "sha256": "286a952bec208204b3878db639a806f95e06849a5215166de7a97341753b08b3"
+    },
+    {
+      "path": "properties.jsonl",
+      "records": 7113,
+      "bytes": 2571079,
+      "sha256": "9fdd78a614c95a3696cf52cb13a04f70c814b7b61699dd5b53e59276b6a226b1"
+    },
+    {
+      "path": "evidence.csv",
+      "records": 4223,
+      "bytes": 4807199,
+      "sha256": "d8bf686b600c080898d436836087539938681848e8a018ab282f6dce8c118044"
+    },
+    {
+      "path": "molecule_library.csv",
+      "records": 822,
+      "bytes": 242282,
+      "sha256": "bb5b24f8a94e9707a290501b2e74ea708c78c2e0f8fafc8fc2d3409cbf81a4ff"
+    },
+    {
+      "path": "molecule_library.jsonl",
+      "records": 822,
+      "bytes": 499108,
+      "sha256": "25b22625b48e1b308fb52fc240df69af1213dd72eb124e410d45efd44c469942"
+    },
+    {
+      "path": "molecule_id_mapping.csv",
+      "records": 822,
+      "bytes": 92891,
+      "sha256": "14fb16eb4c7a9600bdb0e9781c24553867388193e953c4befd13f12e49b6dea5"
+    },
+    {
+      "path": "doi_inventory.csv",
+      "records": 7537,
+      "bytes": 560013,
+      "sha256": "bdc724f15226ac891428625b821d11c7db89f4130de55897f835dc67a124ab79"
+    },
+    {
+      "path": "coverage_summary.json",
+      "records": null,
+      "bytes": 212,
+      "sha256": "42b6f28a6a7099054521aacc761d9c30c6471ee9c67378ffdb0d0b0aee0e2519"
+    },
+    {
+      "path": "fulltext_failures.csv",
+      "records": 114,
+      "bytes": 9239,
+      "sha256": "405e06e4f447b0fab499ea3c9c641d87a986a852366cf2292b42513b31251c47"
+    }
+  ]
+}

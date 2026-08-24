@@ -1,0 +1,13 @@
+{
+  "schema_version": "webapp_dft_labels_v1",
+  "rows": 24327,
+  "unique_analysis_ids": 24327,
+  "status_counts": {
+    "complete": 21916,
+    "pending": 2411
+  },
+  "file": {
+    "path": "dft_labels_24327_webapp.csv",
+    "sha256": "5c85873570cc83d97a05196a57ac385a432293082e509362bc3cb6dd82bf5e66"
+  }
+}
