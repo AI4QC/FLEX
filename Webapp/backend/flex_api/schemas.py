@@ -42,21 +42,6 @@ class MoleculeDetail(MoleculeSummary):
     dois: str | None = None
 
 
-class LiteratureSummary(BaseModel):
-    """The evidence base behind the seed library."""
-
-    n_molecules: int
-    n_unique_dois: int
-    n_single_paper_molecules: int
-    max_doi_count: int
-    roles: list["RoleCount"]
-
-
-class RoleCount(BaseModel):
-    role: str
-    count: int
-
-
 class ProjectionPoint(BaseModel):
     """Deliberately compact - the scatter endpoint returns tens of thousands."""
 

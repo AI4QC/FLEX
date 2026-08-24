@@ -145,48 +145,6 @@ class DftLabel(Base):
     molecule: Mapped[Molecule] = relationship(back_populates="dft_label")
 
 
-class ScreeningRun(Base):
-    """One model x one prompt arm over the frozen candidate batch."""
-
-    __tablename__ = "screening_run"
-    __table_args__ = (
-        UniqueConstraint("run_id", "prompt_arm", "model_tag", name="uq_screening_run"),
-    )
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    run_id: Mapped[str] = mapped_column(String(96), index=True)
-    target_id: Mapped[str] = mapped_column(String(64))
-    prompt_arm: Mapped[str] = mapped_column(String(8), index=True)
-    model_tag: Mapped[str] = mapped_column(String(32), index=True)
-    temperature: Mapped[float | None] = mapped_column(Float)
-    settings_json: Mapped[str | None] = mapped_column(Text)
-    source_sha256: Mapped[str | None] = mapped_column(String(64))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
-
-    selections: Mapped[list["ScreeningSelection"]] = relationship(back_populates="run")
-
-
-class ScreeningSelection(Base):
-    """A candidate a model selected, with its rank inside that run."""
-
-    __tablename__ = "screening_selection"
-    __table_args__ = (
-        UniqueConstraint("run_id_fk", "molecule_id", name="uq_screening_selection"),
-    )
-
-    id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    run_id_fk: Mapped[int] = mapped_column(
-        ForeignKey("screening_run.id", ondelete="CASCADE"), index=True
-    )
-    molecule_id: Mapped[int] = mapped_column(
-        ForeignKey("molecule.id", ondelete="CASCADE"), index=True
-    )
-    rank: Mapped[int | None] = mapped_column(Integer)
-    rationale: Mapped[str | None] = mapped_column(Text)
-
-    run: Mapped[ScreeningRun] = relationship(back_populates="selections")
-
-
 class Reviewer(Base):
     """An account. Reviewers score; admins manage rounds and can unblind."""
 

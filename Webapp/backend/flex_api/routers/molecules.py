@@ -17,11 +17,9 @@ from ..models import DftLabel, Molecule, Projection, SpaceVersion
 from ..schemas import (
     DftLabelOut,
     FamilyCount,
-    LiteratureSummary,
     MoleculeDetail,
     MoleculeSummary,
     ProjectionPoint,
-    RoleCount,
     SpaceSummary,
     SpaceVersionOut,
 )
@@ -232,42 +230,3 @@ def space_families(
         .order_by(func.count(Molecule.id).desc())
     )
     return [FamilyCount(electrolyte_family=f, count=c) for f, c in rows]
-
-
-@router.get("/literature/summary", response_model=LiteratureSummary)
-def literature_summary(session: Session = Depends(get_session)) -> LiteratureSummary:
-    """Aggregates over the literature-derived seed library.
-
-    Roles and DOIs are semicolon-separated text rather than relations, so the
-    counting happens here in Python. At 822 rows that is cheaper than the schema
-    a proper many-to-many would need.
-    """
-    rows = session.execute(
-        select(Molecule.roles, Molecule.dois, Molecule.doi_count).where(
-            Molecule.origin == "seed"
-        )
-    ).all()
-    role_counts: dict[str, int] = {}
-    unique_dois: set[str] = set()
-    doi_counts: list[int] = []
-    for roles, dois, doi_count in rows:
-        for role in (roles or "").split(";"):
-            role = role.strip()
-            if role:
-                role_counts[role] = role_counts.get(role, 0) + 1
-        for doi in (dois or "").split(";"):
-            doi = doi.strip()
-            if doi:
-                unique_dois.add(doi)
-        if doi_count:
-            doi_counts.append(int(doi_count))
-    return LiteratureSummary(
-        n_molecules=len(rows),
-        n_unique_dois=len(unique_dois),
-        n_single_paper_molecules=sum(1 for count in doi_counts if count == 1),
-        max_doi_count=max(doi_counts) if doi_counts else 0,
-        roles=[
-            RoleCount(role=role, count=count)
-            for role, count in sorted(role_counts.items(), key=lambda kv: -kv[1])
-        ],
-    )

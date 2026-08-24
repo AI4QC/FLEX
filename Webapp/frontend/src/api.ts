@@ -227,7 +227,7 @@ export class ApiError extends Error {
 
 let token: string | null = null;
 
-export function clearToken(): void {
+function clearToken(): void {
   token = null;
 }
 
@@ -276,21 +276,6 @@ export function listClusters(space: string): Promise<ClusterSummary[]> {
   return request<ClusterSummary[]>(`/api/spaces/${encodeURIComponent(space)}/clusters`);
 }
 
-export function listMolecules(params: {
-  origin?: "seed" | "generated";
-  family?: string;
-  minFluorine?: number;
-  q?: string;
-  limit?: number;
-}): Promise<MoleculeSummary[]> {
-  const search = new URLSearchParams();
-  if (params.origin) search.set("origin", params.origin);
-  if (params.family) search.set("family", params.family);
-  if (params.minFluorine !== undefined) search.set("min_fluorine", String(params.minFluorine));
-  if (params.q) search.set("q", params.q);
-  search.set("limit", String(params.limit ?? 50));
-  return request<MoleculeSummary[]>(`/api/molecules?${search.toString()}`);
-}
 
 export function listPoints(space: string, limit = 30000): Promise<ProjectionPoint[]> {
   return request<ProjectionPoint[]>(
