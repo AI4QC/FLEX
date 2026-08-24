@@ -85,6 +85,7 @@ def main() -> None:
         frozenset(report.concepts),
         properties,
         min_papers=args.min_papers,
+        folds=report.folds,
     )
 
     payload = {
@@ -122,6 +123,7 @@ def main() -> None:
     print(f"  concepts kept: {len(report.concepts)} (of {report.n_distinct_words} words)")
     print(f"  dropped too common: {len(report.dropped_too_common)}")
     print(f"  dropped too rare: {report.dropped_too_rare}")
+    print(f"  plurals folded onto their singular: {len(report.folds)}")
     print(f"  properties: {len(properties)}")
     print(f"  edges: {len(edges)}")
     directions = Counter(edge.direction for edge in edges)

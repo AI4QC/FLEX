@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 # Grammar, not chemistry. Words that shape a sentence rather than name a thing.
@@ -78,6 +79,7 @@ class VocabularyReport:
     n_distinct_words: int
     dropped_too_common: tuple[tuple[str, int], ...]
     dropped_too_rare: int
+    folds: Mapping[str, str]
     lower_bound: int
     upper_bound: int
 
@@ -90,12 +92,33 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", lowered)).strip()
 
 
-def words_of(text: str) -> list[str]:
-    return [
+def words_of(text: str, folds: Mapping[str, str] | None = None) -> list[str]:
+    words = [
         SYNONYMS.get(word, word)
         for word in normalize(text).split()
         if len(word) >= MIN_WORD_LENGTH and word not in STOPWORDS
     ]
+    return [folds.get(word, word) for word in words] if folds else words
+
+
+def plural_folds(document_frequency: Mapping[str, int]) -> dict[str, str]:
+    """Plurals to fold onto their singular, decided by evidence rather than by rule.
+
+    "chain" and "chains" are one concept split in two, and so are "nanoparticle" and
+    "nanoparticles" - left apart they show up as duplicate nodes with the weight
+    divided between them. But stripping a trailing s by rule is how you get "ga"
+    from "gas" and "analysi" from "analysis", and a mangled stem that clears the
+    frequency band becomes a concept nobody can recognize. So a plural is folded
+    only when its singular already occurs in the corpus on its own.
+    """
+    folds: dict[str, str] = {}
+    for word in document_frequency:
+        if not word.endswith("s"):
+            continue
+        stem = word[:-3] + "y" if word.endswith("ies") and len(word) > 4 else word[:-1]
+        if len(stem) >= MIN_WORD_LENGTH and stem != word and stem in document_frequency:
+            folds[word] = stem
+    return folds
 
 
 def build_vocabulary(
@@ -104,9 +127,16 @@ def build_vocabulary(
     min_fraction: float = 0.005,
     max_fraction: float = 0.04,
 ) -> VocabularyReport:
+    # Two passes: the first only to learn which singulars the corpus actually uses,
+    # the second to count with the plurals folded onto them.
+    raw: Counter[str] = Counter()
+    for statement in statements:
+        raw.update(set(words_of(statement)))
+    folds = plural_folds(raw)
+
     document_frequency: Counter[str] = Counter()
     for statement in statements:
-        document_frequency.update(set(words_of(statement)))
+        document_frequency.update(set(words_of(statement, folds)))
 
     total = len(statements)
     lower = max(2, int(total * min_fraction))
@@ -129,11 +159,14 @@ def build_vocabulary(
         n_distinct_words=len(document_frequency),
         dropped_too_common=too_common,
         dropped_too_rare=too_rare,
+        folds=folds,
         lower_bound=lower,
         upper_bound=upper,
     )
 
 
-def concepts_in(text: str, concepts: frozenset[str]) -> list[str]:
+def concepts_in(
+    text: str, concepts: frozenset[str], folds: Mapping[str, str] | None = None
+) -> list[str]:
     """Concepts a statement mentions. A phrase may carry several; that is the point."""
-    return sorted(set(words_of(text)) & concepts)
+    return sorted(set(words_of(text, folds)) & concepts)

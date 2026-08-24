@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
 from .vocabulary import concepts_in, normalize
@@ -156,11 +157,12 @@ def build_edges(
     properties: frozenset[str],
     *,
     min_papers: int = 3,
+    folds: Mapping[str, str] | None = None,
 ) -> list[Edge]:
     """statements: (doc_id, structural_feature, effect_on_property)."""
     edges: dict[tuple[str, str], Edge] = {}
     for doc_id, feature, effect in statements:
-        found = concepts_in(feature, concepts)
+        found = concepts_in(feature, concepts, folds)
         if not found:
             continue
         # The property may be named in either half; the effect clause usually

@@ -10,8 +10,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from Knowledge_Graph.src.graph import NEGATED_SYNONYMS, Edge, build_edges, direction_of  # noqa: E402
+from collections import Counter  # noqa: E402
+
 from Knowledge_Graph.src.vocabulary import (  # noqa: E402
     build_vocabulary,
+    plural_folds,
+    words_of,
     concepts_in,
     normalize,
 )
@@ -145,3 +149,26 @@ def test_a_verb_does_not_reach_across_a_clause_boundary() -> None:
 def test_a_negated_property_is_not_a_second_node() -> None:
     """non-flammability is flammability with the sign flipped, not its own property."""
     assert NEGATED_SYNONYMS["nonflammability"] == "flammability"
+
+
+def test_plurals_fold_only_when_the_singular_is_attested() -> None:
+    """The bug this guards: "chain" and "chains" were two nodes for one concept.
+
+    Stripping the s by rule would also turn "gas" into "ga" and "analysis" into
+    "analysi", and a mangled stem that clears the frequency band becomes a concept
+    nobody can recognize - so the corpus has to vouch for the singular first.
+    """
+    corpus = [
+        "polymer chain length raises viscosity",
+        "polymer chains raise viscosity",
+        "gas evolution raises pressure",
+        "analysis of the interface",
+    ]
+    folds = plural_folds(Counter(w for line in corpus for w in set(words_of(line))))
+    assert folds.get("chains") == "chain"
+    assert "gas" not in folds
+    assert "analysis" not in folds
+
+    report = build_vocabulary(corpus, min_fraction=0.01, max_fraction=0.9)
+    assert "chains" not in report.concepts
+    assert "chain" in report.concepts
