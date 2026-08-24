@@ -121,6 +121,36 @@ class GraphSummary(BaseModel):
     dropped_descriptor_terms: int
 
 
+class ConceptOut(ORMModel):
+    name: str
+    n_edges: int
+    n_papers: int
+
+
+class ConceptLinkOut(BaseModel):
+    """A concept bearing on a property.
+
+    `direction` is raises, lowers, or unclear. Unclear is the majority: hedged
+    prose does not assert a direction, and the counts are carried so a reader can
+    see how split the evidence was rather than trusting a label.
+    """
+
+    concept: str
+    property: str
+    n_papers: int
+    direction: str
+    raises: int
+    lowers: int
+
+
+class ConceptGraphSummary(BaseModel):
+    n_concepts: int
+    n_edges: int
+    n_raises: int
+    n_lowers: int
+    n_unclear: int
+
+
 class StructureInsightOut(BaseModel):
     structural_feature: str
     effect_on_property: str | None = None

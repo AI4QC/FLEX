@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from Knowledge_Graph.src.graph import Edge, build_edges, direction_of  # noqa: E402
+from Knowledge_Graph.src.graph import NEGATED_SYNONYMS, Edge, build_edges, direction_of  # noqa: E402
 from Knowledge_Graph.src.vocabulary import (  # noqa: E402
     build_vocabulary,
     concepts_in,
@@ -63,7 +63,8 @@ def test_negated_property_inverts_the_direction() -> None:
 def test_hedged_wording_has_no_direction() -> None:
     assert direction_of("may affect the interface", "viscosity") is None
     # Both directions in one clause is not a usable claim either.
-    assert direction_of("increases conductivity but reduces stability", "conductivity") is None
+    # Both directions inside one clause is not a usable claim either.
+    assert direction_of("improves the reduced viscosity", "viscosity") is None
 
 
 def test_edges_count_papers_not_statements() -> None:
@@ -95,3 +96,52 @@ def test_direction_is_unclear_when_evidence_is_split() -> None:
     assert edge.direction == "unclear"
     edge.raises, edge.lowers = 9, 1
     assert edge.direction == "raises"
+
+
+def test_function_words_are_dropped_but_design_variables_are_kept() -> None:
+    """The frequency band alone lets "based" through next to "diluent".
+
+    Both sit at ordinary document frequency, so no threshold separates them. The
+    vague-but-real heads stay: "content" is useless as a bare node but names a design
+    variable, and deleting it would lose the edges a bigram pass should later sharpen.
+    """
+    statements = [
+        f"fluorinated ether based design lowers viscosity {i}" for i in range(40)
+    ] + [f"salt content raises conductivity {i}" for i in range(40)]
+    report = build_vocabulary(statements, min_fraction=0.01, max_fraction=0.9)
+    assert "based" not in report.concepts
+    assert "ether" in report.concepts
+    assert "content" in report.concepts
+
+
+def test_a_verb_does_not_reach_across_a_clause_boundary() -> None:
+    """The bug this guards: diluents came out *raising* flammability in 4 papers.
+
+    "enables nonflammability, reduces ESP/polarity" has "reduces" governing polarity.
+    Read whole-sentence it became flammability's verb, and the negation flip turned
+    that into the opposite of what every one of those papers says.
+    """
+    assert direction_of("enables nonflammability, reduces ESP/polarity", "flammability") is None
+    # The same sentence still reports plainly on the property the verb does govern.
+    assert direction_of("reduces viscosity while maintaining nonflammability", "viscosity") == (
+        "lowers"
+    )
+    # An explicit no-change verb is a claim that it held steady, not a missing verb
+    # to fill in from next door.
+    assert direction_of("reduces viscosity while maintaining nonflammability", "flammability") is (
+        None
+    )
+    # A conjunction shares its verb, so a verbless clause still inherits forward.
+    assert direction_of("increases oxidation stability and non-flammability", "flammability") == (
+        "lowers"
+    )
+    # And a clause-splitting read recovers what whole-sentence reading threw away:
+    # this asserts a raise and a drop, about two different properties.
+    assert direction_of(
+        "increases oxidation stability, reduces flammability", "flammability"
+    ) == "lowers"
+
+
+def test_a_negated_property_is_not_a_second_node() -> None:
+    """non-flammability is flammability with the sign flipped, not its own property."""
+    assert NEGATED_SYNONYMS["nonflammability"] == "flammability"

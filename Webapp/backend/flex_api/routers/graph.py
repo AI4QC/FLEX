@@ -18,8 +18,23 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, aliased
 
 from ..db import get_session
-from ..models import GraphTerm, InsightDocument, StructureInsight, TermLink
-from ..schemas import GraphLinkOut, GraphSummary, GraphTermOut, StructureInsightOut
+from ..models import (
+    Concept,
+    ConceptPropertyEdge,
+    GraphTerm,
+    InsightDocument,
+    StructureInsight,
+    TermLink,
+)
+from ..schemas import (
+    ConceptGraphSummary,
+    ConceptLinkOut,
+    ConceptOut,
+    GraphLinkOut,
+    GraphSummary,
+    GraphTermOut,
+    StructureInsightOut,
+)
 
 router = APIRouter(prefix="/api/graph", tags=["graph"])
 
@@ -119,4 +134,63 @@ def structure_insights(
             electrolyte_type=document.electrolyte_type,
         )
         for insight, document in session.execute(stmt)
+    ]
+
+
+@router.get("/concepts/summary", response_model=ConceptGraphSummary)
+def concept_summary(session: Session = Depends(get_session)) -> ConceptGraphSummary:
+    counts = dict(
+        session.execute(
+            select(ConceptPropertyEdge.direction, func.count(ConceptPropertyEdge.id)).group_by(
+                ConceptPropertyEdge.direction
+            )
+        ).all()
+    )
+    return ConceptGraphSummary(
+        n_concepts=session.scalar(select(func.count(Concept.id))) or 0,
+        n_edges=sum(counts.values()),
+        n_raises=int(counts.get("raises", 0)),
+        n_lowers=int(counts.get("lowers", 0)),
+        n_unclear=int(counts.get("unclear", 0)),
+    )
+
+
+@router.get("/concepts", response_model=list[ConceptOut])
+def list_concepts(
+    session: Session = Depends(get_session),
+    limit: int = Query(default=30, ge=1, le=200),
+) -> list[Concept]:
+    return list(
+        session.scalars(
+            select(Concept).order_by(Concept.n_papers.desc(), Concept.name).limit(limit)
+        )
+    )
+
+
+@router.get("/concepts/links", response_model=list[ConceptLinkOut])
+def concept_links(
+    session: Session = Depends(get_session),
+    concept: str | None = Query(default=None),
+    property_term: str | None = Query(default=None, alias="property"),
+    limit: int = Query(default=40, ge=1, le=300),
+) -> list[ConceptLinkOut]:
+    """Edges for one concept, or for one property in the reverse direction."""
+    stmt = select(Concept.name, ConceptPropertyEdge).join(
+        Concept, Concept.id == ConceptPropertyEdge.concept_id
+    )
+    if concept:
+        stmt = stmt.where(Concept.name == concept)
+    if property_term:
+        stmt = stmt.where(ConceptPropertyEdge.property_term == property_term)
+    stmt = stmt.order_by(ConceptPropertyEdge.n_papers.desc()).limit(limit)
+    return [
+        ConceptLinkOut(
+            concept=name,
+            property=edge.property_term,
+            n_papers=edge.n_papers,
+            direction=edge.direction,
+            raises=edge.raises,
+            lowers=edge.lowers,
+        )
+        for name, edge in session.execute(stmt)
     ]

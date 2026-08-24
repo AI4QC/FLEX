@@ -376,3 +376,44 @@ export function structureInsights(
   search.set("limit", String(params.limit ?? 40));
   return request<StructureInsight[]>(`/api/graph/insights?${search.toString()}`);
 }
+
+export interface Concept {
+  name: string;
+  n_edges: number;
+  n_papers: number;
+}
+
+export interface ConceptLink {
+  concept: string;
+  property: string;
+  n_papers: number;
+  direction: string;
+  raises: number;
+  lowers: number;
+}
+
+export interface ConceptSummary {
+  n_concepts: number;
+  n_edges: number;
+  n_raises: number;
+  n_lowers: number;
+  n_unclear: number;
+}
+
+export function conceptSummary(): Promise<ConceptSummary> {
+  return request<ConceptSummary>("/api/graph/concepts/summary");
+}
+
+export function concepts(limit = 30): Promise<Concept[]> {
+  return request<Concept[]>(`/api/graph/concepts?limit=${limit}`);
+}
+
+export function conceptLinks(
+  params: { concept?: string; property?: string; limit?: number } = {},
+): Promise<ConceptLink[]> {
+  const search = new URLSearchParams();
+  if (params.concept) search.set("concept", params.concept);
+  if (params.property) search.set("property", params.property);
+  search.set("limit", String(params.limit ?? 40));
+  return request<ConceptLink[]>(`/api/graph/concepts/links?${search.toString()}`);
+}

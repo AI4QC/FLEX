@@ -37,6 +37,22 @@ LOWERS = re.compile(
 # in a clause has its direction flipped for that clause.
 NEGATED_PROPERTY = re.compile(r"\bnon[ -]?(\w+)")
 
+# A verb binds to the clause it sits in, not to the whole sentence. "enables
+# nonflammability, reduces ESP/polarity" has "reduces" governing polarity, but read
+# whole-sentence it became the verb for flammability, and the negation flip then
+# turned it into "diluents raise flammability" across four papers - the opposite of
+# what all of them say. Reading whole-sentence also threw away plain statements:
+# "increases oxidation stability, reduces flammability" asserts both a raise and a
+# drop, so the sentence-level test saw a contradiction and returned nothing.
+CLAUSE_SPLIT = re.compile(
+    r"[,;.]|\bwhile\b|\band\b|\bwhereas\b|\bbut\b|\byet\b", re.IGNORECASE
+)
+
+# non-flammability is the negation of flammability by definition, not a separate
+# property. Kept apart, the two nodes carry the same finding under opposite signs
+# and a reader has to reconcile them by hand.
+NEGATED_SYNONYMS = {"nonflammability": "flammability"}
+
 
 @dataclass
 class Edge:
@@ -60,26 +76,78 @@ class Edge:
         return "unclear"
 
 
-def direction_of(effect_text: str, property_term: str | None = None) -> str | None:
-    """Direction the clause asserts, or None when it is not stated plainly.
+# Verbs that assert the property did *not* move. They matter as much as the
+# directional ones: "reduces viscosity while maintaining nonflammability" must not
+# let "reduces" reach flammability, and without this the clause reads as verbless
+# and inherits the wrong verb from next door.
+UNCHANGED = re.compile(
+    r"\b(maintain\w*|preserv\w*|retain\w*|keep\w*|kept|provid\w*|enabl\w*"
+    r"|ensur\w*|offer\w*|impart\w*|confer\w*|achiev\w*|deliver\w*|allow\w*)\b"
+)
 
-    `property_term` matters because the same verb means opposite things depending
-    on whether the property is negated in the text.
-    """
-    text = normalize(effect_text)
-    up, down = bool(RAISES.search(text)), bool(LOWERS.search(text))
-    if up == down:  # neither stated, or both - not a usable direction
+
+def _verb(clause: str) -> str | None:
+    """The clause's own directional verb, before any negation is applied."""
+    up, down = bool(RAISES.search(clause)), bool(LOWERS.search(clause))
+    if up == down:  # neither stated, or both in one clause - not usable
         return None
-    direction = "raises" if up else "lowers"
+    return "raises" if up else "lowers"
 
-    if property_term:
-        negated = {match.group(1) for match in NEGATED_PROPERTY.finditer(text)}
-        # "non-flammability" negates "flammability"; also catch the adjective form
-        # a property noun is built from, e.g. flammable -> flammability.
-        stem = property_term.rstrip("y").rstrip("i")
-        if any(term.startswith(stem[:6]) for term in negated if len(stem) >= 6):
-            direction = "lowers" if direction == "raises" else "raises"
+
+def _flip_if_negated(direction: str, clause: str, property_term: str) -> str:
+    negated = {match.group(1) for match in NEGATED_PROPERTY.finditer(clause)}
+    # "non-flammability" negates "flammability"; the prefix match also catches the
+    # adjective the property noun is built from, e.g. flammable -> flammability.
+    stem = property_term.rstrip("y").rstrip("i")
+    if any(term.startswith(stem[:6]) for term in negated if len(stem) >= 6):
+        return "lowers" if direction == "raises" else "raises"
     return direction
+
+
+def direction_of(effect_text: str, property_term: str | None = None) -> str | None:
+    """Direction asserted about `property_term`, or None when it is not plain.
+
+    Read clause by clause, and only from clauses that name the property. A sentence
+    can raise one property and lower another; attributing its verbs to every
+    property it mentions manufactures claims the paper did not make.
+
+    A verbless clause inherits from the clause before it, because a conjunction
+    shares its verb - "increases thermal stability and non-flammability" raises
+    both. Inheritance runs forward only, and stops at a clause with a verb of its
+    own, directional or unchanged.
+    """
+    if property_term is None:
+        return _verb(normalize(effect_text))
+
+    # Split before normalizing: normalize() strips the punctuation that separates
+    # the clauses, so splitting after it silently yields one clause every time.
+    verdicts: set[str] = set()
+    carried: str | None = None
+    for raw_clause in CLAUSE_SPLIT.split(effect_text):
+        clause = normalize(raw_clause)
+        own = _verb(clause)
+        if _names(clause, property_term):
+            if own is not None:
+                verdicts.add(_flip_if_negated(own, clause, property_term))
+            elif UNCHANGED.search(clause):
+                pass  # the paper says it held steady, which is not a direction
+            elif carried is not None:
+                verdicts.add(_flip_if_negated(carried, clause, property_term))
+        if own is not None:
+            carried = own
+        elif UNCHANGED.search(clause):
+            carried = None
+    return verdicts.pop() if len(verdicts) == 1 else None
+
+
+def _names(clause: str, property_term: str) -> bool:
+    """True when the clause mentions the property, negated form included."""
+    if property_term in clause:
+        return True
+    return any(
+        negated == property_term or NEGATED_SYNONYMS.get(negated) == property_term
+        for negated in (m.group(1) for m in NEGATED_PROPERTY.finditer(clause))
+    )
 
 
 def build_edges(
@@ -97,7 +165,10 @@ def build_edges(
             continue
         # The property may be named in either half; the effect clause usually
         # carries it, but plenty of features embed it too.
-        mentioned = {p for p in properties if p in normalize(f"{feature} {effect}")}
+        text = normalize(f"{feature} {effect}")
+        mentioned = {
+            NEGATED_SYNONYMS.get(p, p) for p in properties if p in text
+        }
         if not mentioned:
             continue
         for concept in found:

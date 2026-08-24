@@ -1,15 +1,23 @@
 /*
- * Literature design knowledge, in two layers that the source data supports very
- * differently.
+ * Literature design knowledge, in three layers of increasing commitment.
  *
- * Targets and descriptors form a real graph: pick a performance target and see
- * which computed descriptors the papers pursuing it actually reported, weighted by
- * document count. Structure-property statements are searchable text, not nodes -
- * 97% of the extracted feature strings appear exactly once, so a node-link view
- * over them would be almost all singletons.
+ * Targets and descriptors co-occur: pick a performance target and see which
+ * computed descriptors the papers pursuing it reported, weighted by document
+ * count. That is an association, not a claim.
+ *
+ * Concepts and properties are directed: the middle layer reads a controlled
+ * vocabulary out of the statement text and takes the verb with it, so an edge says
+ * fluorination *lowers* flammability. The raw feature strings could not be graphed
+ * at all - 97% appear in exactly one paper - which is what the vocabulary step
+ * exists to fix.
+ *
+ * The statements themselves stay searchable underneath, because both graphs are
+ * summaries and the sentence is the evidence.
  */
 
 import { useEffect, useState } from "react";
+
+import ConceptGraph from "../knowledge/ConceptGraph";
 
 import {
   ApiError,
@@ -160,7 +168,14 @@ export default function KnowledgePage() {
   // The graph centre: either a target or a descriptor, so traversal can go both
   // ways rather than only target -> descriptor.
   const [centre, setCentre] = useState<{ name: string; kind: NodeKind } | null>(null);
-  const [links, setLinks] = useState<GraphLink[]>([]);
+  // Centre and links move together: a neighbour name is read as target-or-descriptor
+  // from the centre's kind, so separate state renders one frame of the old links
+  // under the new centre and every neighbour comes out with the same name. Clearing
+  // the links in an effect does not prevent that frame - the effect runs after it.
+  const [view, setView] = useState<{
+    centre: { name: string; kind: NodeKind };
+    links: GraphLink[];
+  } | null>(null);
   const [trail, setTrail] = useState<{ name: string; kind: NodeKind }[]>([]);
   const [query, setQuery] = useState("");
   const [insights, setInsights] = useState<StructureInsight[]>([]);
@@ -181,16 +196,11 @@ export default function KnowledgePage() {
   useEffect(() => {
     if (!centre) return;
     let live = true;
-    // Clear first: the neighbour name is read as target-or-descriptor depending on
-    // the centre's kind, so keeping the previous edges across a re-centre renders
-    // one frame of the old data under the new direction - every neighbour comes
-    // out with the same name.
-    setLinks([]);
     const params =
       centre.kind === "target" ? { target: centre.name } : { descriptor: centre.name };
     graphLinks({ ...params, limit: 12 })
-      .then((next) => live && setLinks(next))
-      .catch(() => live && setLinks([]));
+      .then((next) => live && setView({ centre, links: next }))
+      .catch(() => live && setView({ centre, links: [] }));
     return () => {
       live = false;
     };
@@ -314,16 +324,16 @@ export default function KnowledgePage() {
               Click a node to walk the graph
             </span>
           </div>
-          {!links.length || !centre ? (
+          {!view || !view.links.length ? (
             <p style={{ color: "var(--text-muted)", fontSize: 13 }}>
               Nothing shares enough papers with this concept.
             </p>
           ) : (
             <EgoGraph
-              centre={centre.name}
-              centreKind={centre.kind}
-              neighbours={links.map((link) => ({
-                name: centre.kind === "target" ? link.descriptor : link.target,
+              centre={view.centre.name}
+              centreKind={view.centre.kind}
+              neighbours={view.links.map((link) => ({
+                name: view.centre.kind === "target" ? link.descriptor : link.target,
                 weight: link.n_documents,
               }))}
               onPick={recentre}
@@ -331,6 +341,8 @@ export default function KnowledgePage() {
           )}
         </div>
       </section>
+
+      <ConceptGraph />
 
       <section style={{ display: "grid", gap: "var(--space-3)" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: "var(--space-3)" }}>

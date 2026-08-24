@@ -37,8 +37,15 @@ STOPWORDS = frozenset(
     high low more less increase decrease increased decreased increases decreases
     improve improved improves reduce reduced reduces enhance enhanced enhances
     effect effects due can may also than then such very much most least
+    based between non free type dual number absence cross sites state
+    addition formation
     """.split()
 )
+# The last two lines are the ones the frequency band cannot reach: "based" sits at
+# the same document frequency as "diluent", so no threshold separates them - the
+# distinction is grammatical. Vague heads that still name a design variable
+# ("content", "ratio", "degree", "size") are deliberately absent: their meaning
+# lives in the modifier, so the fix there is bigrams, not deletion.
 
 # Abbreviation expansions that are pure notation, not a chemistry judgement: the
 # two spellings denote the same quantity by definition. Anything requiring an
