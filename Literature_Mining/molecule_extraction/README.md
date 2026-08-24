@@ -30,7 +30,7 @@ Literature_Mining/molecule_extraction/
 |   |-- doi_stats/
 |   |-- journals/
 |   `-- clean_data_result/
-|-- test/
+|-- examples/                    # runnable demos; may incur real API cost
 |-- requirements.txt
 `-- README.md
 ```
@@ -57,42 +57,43 @@ export SILICONFLOW_MODEL="deepseek-ai/DeepSeek-V4-Flash"
 ## Install
 
 ```bash
-cd Literature_Mining/molecule_extraction
-pip install -r requirements.txt
+pip install -r Literature_Mining/molecule_extraction/requirements.txt
 pip install curl_cffi
 ```
 
 ## Typical Workflow
 
+Run every command from the repository root.
+
 Discover candidate DOIs:
 
 ```bash
-python scripts/doi_discovery.py
+python Literature_Mining/molecule_extraction/scripts/doi_discovery.py
 ```
 
 Analyze DOI distribution:
 
 ```bash
-python scripts/analyze_doi_distribution.py
-python results/doi_stats/draw.py
+python Literature_Mining/molecule_extraction/scripts/analyze_doi_distribution.py
+python Literature_Mining/molecule_extraction/results/doi_stats/draw.py
 ```
 
 Run a small extraction test:
 
 ```bash
-python scripts/run_pipeline.py --mode test --cap_size 10
+python Literature_Mining/molecule_extraction/scripts/run_pipeline.py --mode test --cap_size 10
 ```
 
 Run the full extraction:
 
 ```bash
-python scripts/run_pipeline.py --mode full --doi_csv results/doi/doi_list_seed.csv
+python Literature_Mining/molecule_extraction/scripts/run_pipeline.py --mode full --doi_csv Literature_Mining/molecule_extraction/results/doi/doi_list_seed.csv
 ```
 
 Validate and synchronize the final cleaned molecule library:
 
 ```bash
-python results/clean_data_result/scripts/data_clean.py
+python Literature_Mining/molecule_extraction/results/clean_data_result/scripts/data_clean.py
 ```
 
 ## Key Outputs

@@ -35,14 +35,31 @@ from Molecular_Space_Definition.src.common.chemistry_utils import canonicalize_s
 Within a package, relative imports (`from .config import GenerationConfig`) are
 fine and preferred.
 
-Do not use bare `from src.x import y` with a `sys.path` insertion of the module
-directory. That form loads the same file under two different module names
+Do not use bare `from src.x import y` together with a `sys.path` insertion of the
+module directory. That form loads the same *library* file under two module names
 depending on the entry point, giving one module two independent copies of its
 state. `molecule_extraction/src/config.py` holds API-key loading state and was
-previously exposed to exactly this hazard.
+exposed to exactly this hazard: it loaded as both `src.config` and
+`Literature_Mining.molecule_extraction.src.config`.
 
-Every module carries `__init__.py` so packages are explicit rather than relying
-on PEP 420 implicit namespace packages.
+One bare-import form **is** sanctioned. A CLI script inside a `scripts/`
+directory may import a sibling script plainly:
+
+```python
+# LLM_Virtual_Screening/scripts/run_provider_smoke_tests.py
+import build_model_payloads
+import run_prompt_sweep
+```
+
+Python puts a script's own directory on `sys.path[0]` when the script is run as a
+file, so this resolves with no path manipulation and loads each sibling exactly
+once. It works because these are co-located CLI peers, not library code reached
+across a directory boundary. Consequently `scripts/` directories are **not**
+packages and carry no `__init__.py`; run them as files, not with `-m`.
+
+Every *package* directory - `src/`, `tests/`, and each module root - carries
+`__init__.py`, so packages are explicit rather than relying on PEP 420 implicit
+namespace packages.
 
 `sys.path` may be modified in only two places:
 

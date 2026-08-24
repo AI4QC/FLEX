@@ -18,17 +18,24 @@ Arguments:
 
 import argparse
 import logging
-import os
 import sys
+from pathlib import Path
 from typing import List, Dict
 
 
-SCRIPT_DIR = os.path.dirname(__file__)
-ROOT_DIR = os.path.dirname(SCRIPT_DIR)
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
+ROOT = Path(__file__).resolve().parents[3]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
-from src.pipeline_core import TEST_DOIS, load_doi_list, run_pipeline  # type: ignore  # noqa: E402
+# Output paths stay anchored to the molecule-extraction module directory, not the
+# caller's working directory.
+MODULE_DIR = Path(__file__).resolve().parents[1]
+
+from Literature_Mining.molecule_extraction.src.pipeline_core import (  # noqa: E402
+    TEST_DOIS,
+    load_doi_list,
+    run_pipeline,
+)
 
 
 logging.basicConfig(
@@ -78,7 +85,7 @@ def main() -> None:
     # Ensure all output paths live under the molecule-extraction folder, even when
     # this script is invoked from the repository root.
     def _abs(path: str) -> str:
-        return os.path.join(ROOT_DIR, path)
+        return str(MODULE_DIR / path)
 
     if args.mode == "test":
         doi_items: List[Dict[str, str]] = TEST_DOIS.copy()

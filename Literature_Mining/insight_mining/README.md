@@ -82,18 +82,20 @@ Set the API key:
 export SILICONFLOW_API_KEY="your_key"
 ```
 
+Run every command from the repository root.
+
 Run the main scans:
 
 ```bash
-python run_ml_paper_scan.py --config config.local.json
-python run_electrolyte_insight.py --config config.local.json
+python Literature_Mining/insight_mining/run_ml_paper_scan.py --config config.local.json
+python Literature_Mining/insight_mining/run_electrolyte_insight.py --config config.local.json
 ```
 
 Rebuild processed summaries and figures:
 
 ```bash
-python analysis/scripts/01_ml_data_summary.py
-python analysis/scripts/02_ml_visualization.py
-python analysis/scripts/03_ml_metrics_comparison.py
-python analysis/scripts/04_electrolyte_cleanup.py
+python Literature_Mining/insight_mining/analysis/scripts/01_ml_data_summary.py
+python Literature_Mining/insight_mining/analysis/scripts/02_ml_visualization.py
+python Literature_Mining/insight_mining/analysis/scripts/03_ml_metrics_comparison.py
+python Literature_Mining/insight_mining/analysis/scripts/04_electrolyte_cleanup.py
 ```

@@ -6,8 +6,12 @@ import logging
 import sys
 from pathlib import Path
 
-from src.llm_client import LLMConfig
-from src.pipeline import ScanConfig, run_scan
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from Literature_Mining.insight_mining.src.llm_client import LLMConfig  # noqa: E402
+from Literature_Mining.insight_mining.src.pipeline import ScanConfig, run_scan  # noqa: E402
 
 
 def setup_logging(output_dir: Path) -> None:
