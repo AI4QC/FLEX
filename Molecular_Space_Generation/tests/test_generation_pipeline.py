@@ -13,7 +13,11 @@ import numpy as np
 import pandas as pd
 
 from Molecular_Space_Definition.src.analysis import space_analysis
-from Molecular_Space_Generation.src.config import make_default_config, ensure_generation_dirs
+from Molecular_Space_Generation.src.config import (
+    GenerationConfig,
+    ensure_generation_dirs,
+    make_default_config,
+)
 from Molecular_Space_Generation.src.adaptive_strategy import (
     build_adaptive_round_metrics,
     build_adaptive_strategy_targets,
@@ -52,6 +56,25 @@ from Molecular_Space_Generation.src.plot_generated_space_overlay import write_ov
 from Molecular_Space_Generation.src.plan_staged_expansion import build_staged_plan
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _sandbox_writable_dirs(config: GenerationConfig, base: Path) -> GenerationConfig:
+    """Point every repo-tracked write target at `base`.
+
+    GenerationConfig defaults `docs_dir` and `config_dir` at
+    Molecular_Space_Generation/{docs,configs}, which is correct for a real run -
+    those two rule sources are committed pipeline inputs - but means
+    build_rulebook would overwrite tracked files during a test. Redirecting
+    output_dir alone is not enough. A test must never write into the working tree.
+    """
+    config.output_dir = base / "generation_outputs"
+    config.assets_dir = base / "assets"
+    config.docs_dir = base / "docs"
+    config.config_dir = base / "configs"
+    return config
+
+
 def _normalize_rows(values: np.ndarray) -> np.ndarray:
     norms = np.linalg.norm(values, axis=1, keepdims=True)
     norms = np.where(norms > 0, norms, 1.0)
@@ -62,8 +85,9 @@ class GenerationPipelineTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tempdir = tempfile.TemporaryDirectory()
         self.addCleanup(self.tempdir.cleanup)
-        self.config = make_default_config()
-        self.config.output_dir = Path(self.tempdir.name) / "generation_test"
+        self.config = _sandbox_writable_dirs(
+            make_default_config(), Path(self.tempdir.name)
+        )
         self.config.target_unique = 100
         self.config.strategy_targets = {"A": 40, "B": 35, "C": 25}
         self.config.generator_backend = "template"
@@ -76,10 +100,9 @@ class GenerationPipelineTests(unittest.TestCase):
         return _normalize_rows(rows)
 
     def _build_minimal_space_assets(self, base_dir: Path) -> GenerationConfig:
-        config = make_default_config()
+        config = _sandbox_writable_dirs(make_default_config(), base_dir)
         config.space_dir = base_dir
         config.seed_csv = base_dir / "data" / "analysis_dataset.csv"
-        config.output_dir = base_dir / "generation_outputs"
         config.preflight_model_assets = False
         ensure_generation_dirs(config)
 
@@ -1495,9 +1518,22 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertAlmostEqual(metrics["cl01_local"]["accept_rate"], 1 / 6, places=5)
         self.assertAlmostEqual(metrics["cl02_frontier"]["accept_rate"], 3 / 6, places=5)
 
+    def test_test_config_never_writes_inside_the_repository(self) -> None:
+        # Regression guard: GenerationConfig defaults docs_dir and config_dir at
+        # tracked repo directories, so build_rulebook used to overwrite
+        # Molecular_Space_Generation/configs/cluster_generation_plan.json and
+        # docs/electrolyte_smiles_rulebook.md on every test run.
+        for attr in ("output_dir", "assets_dir", "docs_dir", "config_dir"):
+            path = Path(getattr(self.config, attr)).resolve()
+            self.assertFalse(
+                path.is_relative_to(REPO_ROOT),
+                f"config.{attr} points inside the repository at {path}",
+            )
+
     def test_cluster_strategy_mode_builds_depth_strategies(self) -> None:
-        config = make_default_config()
-        config.output_dir = self.config.output_dir
+        config = _sandbox_writable_dirs(
+            make_default_config(), Path(self.tempdir.name)
+        )
         config.target_unique = 90
         configure_cluster_centric_strategies(config)
         self.assertTrue(config.strategy_templates)
