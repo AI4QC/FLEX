@@ -1,17 +1,27 @@
 """
 Literature design-knowledge graph.
 
-Two layers, kept apart because the source data supports them very differently.
+Three layers, kept apart because the source data supports them very differently.
 
-The target-descriptor layer is a real graph: both vocabularies have a usable head
-(the top twenty targets cover 46% of mentions) and edges carry document counts.
-The structure-property layer is not - 97% of its 12,270 extracted feature strings
-appear exactly once - so it is served as searchable evidence rather than nodes.
+The target-descriptor layer counts co-occurrence: both vocabularies have a usable
+head (the top twenty targets cover 46% of mentions) and edges carry document
+counts, but an edge is an association, not a claim.
+
+The concept-property layer is directed. It reads a controlled vocabulary out of
+the structure-property statements and takes the verb with it, so an edge asserts
+that fluorination lowers flammability. The raw feature strings could not be
+graphed at all - 97% of the 12,270 appear exactly once - which is what the
+vocabulary step exists to fix.
+
+The statements themselves stay searchable, because both graphs are summaries and
+the sentence is the evidence.
 
 Public, like the other reads.
 """
 
 from __future__ import annotations
+
+from collections import Counter
 
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
@@ -27,9 +37,9 @@ from ..models import (
     TermLink,
 )
 from ..schemas import (
-    ConceptGraphSummary,
+    ConceptGraphOut,
     ConceptLinkOut,
-    ConceptOut,
+    ConceptNodeOut,
     GraphLinkOut,
     GraphSummary,
     GraphTermOut,
@@ -137,60 +147,55 @@ def structure_insights(
     ]
 
 
-@router.get("/concepts/summary", response_model=ConceptGraphSummary)
-def concept_summary(session: Session = Depends(get_session)) -> ConceptGraphSummary:
-    counts = dict(
+@router.get("/concepts/graph", response_model=ConceptGraphOut)
+def concept_graph(session: Session = Depends(get_session)) -> ConceptGraphOut:
+    """Every concept, every property, every edge - the whole cloud at once."""
+    rows = list(
         session.execute(
-            select(ConceptPropertyEdge.direction, func.count(ConceptPropertyEdge.id)).group_by(
-                ConceptPropertyEdge.direction
+            select(Concept, ConceptPropertyEdge).join(
+                ConceptPropertyEdge, Concept.id == ConceptPropertyEdge.concept_id
             )
-        ).all()
-    )
-    return ConceptGraphSummary(
-        n_concepts=session.scalar(select(func.count(Concept.id))) or 0,
-        n_edges=sum(counts.values()),
-        n_raises=int(counts.get("raises", 0)),
-        n_lowers=int(counts.get("lowers", 0)),
-        n_unclear=int(counts.get("unclear", 0)),
-    )
-
-
-@router.get("/concepts", response_model=list[ConceptOut])
-def list_concepts(
-    session: Session = Depends(get_session),
-    limit: int = Query(default=30, ge=1, le=200),
-) -> list[Concept]:
-    return list(
-        session.scalars(
-            select(Concept).order_by(Concept.n_papers.desc(), Concept.name).limit(limit)
         )
     )
-
-
-@router.get("/concepts/links", response_model=list[ConceptLinkOut])
-def concept_links(
-    session: Session = Depends(get_session),
-    concept: str | None = Query(default=None),
-    property_term: str | None = Query(default=None, alias="property"),
-    limit: int = Query(default=40, ge=1, le=300),
-) -> list[ConceptLinkOut]:
-    """Edges for one concept, or for one property in the reverse direction."""
-    stmt = select(Concept.name, ConceptPropertyEdge).join(
-        Concept, Concept.id == ConceptPropertyEdge.concept_id
-    )
-    if concept:
-        stmt = stmt.where(Concept.name == concept)
-    if property_term:
-        stmt = stmt.where(ConceptPropertyEdge.property_term == property_term)
-    stmt = stmt.order_by(ConceptPropertyEdge.n_papers.desc()).limit(limit)
-    return [
+    edges = [
         ConceptLinkOut(
-            concept=name,
+            concept=concept.name,
             property=edge.property_term,
             n_papers=edge.n_papers,
             direction=edge.direction,
             raises=edge.raises,
             lowers=edge.lowers,
         )
-        for name, edge in session.execute(stmt)
+        for concept, edge in rows
     ]
+
+    # Property nodes are not stored as rows: a property is only ever the far end of
+    # an edge, so its weight and degree are exactly what the edges say.
+    property_papers: Counter[str] = Counter()
+    property_degree: Counter[str] = Counter()
+    for link in edges:
+        property_papers[link.property] += link.n_papers
+        property_degree[link.property] += 1
+
+    seen: dict[str, ConceptNodeOut] = {}
+    for concept, _ in rows:
+        seen.setdefault(
+            concept.name,
+            ConceptNodeOut(
+                name=concept.name,
+                kind="concept",
+                n_papers=concept.n_papers,
+                n_edges=concept.n_edges,
+            ),
+        )
+    nodes = sorted(seen.values(), key=lambda n: -n.n_papers)
+    nodes += [
+        ConceptNodeOut(
+            name=name,
+            kind="property",
+            n_papers=count,
+            n_edges=property_degree[name],
+        )
+        for name, count in property_papers.most_common()
+    ]
+    return ConceptGraphOut(nodes=nodes, edges=edges)

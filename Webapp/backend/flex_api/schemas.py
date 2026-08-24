@@ -121,12 +121,6 @@ class GraphSummary(BaseModel):
     dropped_descriptor_terms: int
 
 
-class ConceptOut(ORMModel):
-    name: str
-    n_edges: int
-    n_papers: int
-
-
 class ConceptLinkOut(BaseModel):
     """A concept bearing on a property.
 
@@ -143,12 +137,23 @@ class ConceptLinkOut(BaseModel):
     lowers: int
 
 
-class ConceptGraphSummary(BaseModel):
-    n_concepts: int
+class ConceptNodeOut(BaseModel):
+    name: str
+    kind: str  # concept | property
+    n_papers: int
     n_edges: int
-    n_raises: int
-    n_lowers: int
-    n_unclear: int
+
+
+class ConceptGraphOut(BaseModel):
+    """The whole graph in one response, so the client can lay it out as a cloud.
+
+    It is 106 nodes and 250 edges - small enough that paging it would cost more in
+    round trips than it saves, and a partial graph lays out differently every time
+    a slice changes.
+    """
+
+    nodes: list[ConceptNodeOut]
+    edges: list[ConceptLinkOut]
 
 
 class StructureInsightOut(BaseModel):
