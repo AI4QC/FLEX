@@ -19,6 +19,7 @@ import {
   getMoleculeDft,
   listClusters,
   listPoints,
+  moleculeStructureUrl,
 } from "../api";
 
 const NOISE_LABEL = -1;
@@ -550,6 +551,18 @@ export default function SpaceExplorer({ space }: { space: string }) {
               <p style={{ margin: 0 }} className="mono">
                 {detail.smiles_canonical}
               </p>
+              <img
+                src={moleculeStructureUrl(detail.analysis_id)}
+                alt={`Structure of ${detail.analysis_id}`}
+                width={320}
+                height={240}
+                style={{
+                  display: "block",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius)",
+                  background: "var(--surface)",
+                }}
+              />
               <DetailGrid
                 rows={[
                   ["origin", detail.origin],

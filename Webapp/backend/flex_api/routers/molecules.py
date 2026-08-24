@@ -7,11 +7,12 @@ for review data - see routers/review.py, where public reads would break the blin
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..db import get_session
+from ..depiction import DepictionError, smiles_to_svg
 from ..models import DftLabel, Molecule, Projection, SpaceVersion
 from ..schemas import (
     DftLabelOut,
@@ -74,6 +75,34 @@ def get_molecule_dft(analysis_id: str, session: Session = Depends(get_session)) 
             status_code=status.HTTP_404_NOT_FOUND, detail="no DFT label for this molecule"
         )
     return label
+
+
+@router.get(
+    "/molecules/{analysis_id}/structure.svg",
+    response_class=Response,
+    responses={200: {"content": {"image/svg+xml": {}}}},
+)
+def molecule_structure(
+    analysis_id: str,
+    session: Session = Depends(get_session),
+    width: int = Query(default=320, ge=80, le=800),
+    height: int = Query(default=240, ge=80, le=800),
+) -> Response:
+    molecule = session.scalar(select(Molecule).where(Molecule.analysis_id == analysis_id))
+    if molecule is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="unknown molecule")
+    try:
+        svg = smiles_to_svg(molecule.smiles_canonical, width, height)
+    except DepictionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+    # Molecules are immutable, so this can be cached hard.
+    return Response(
+        content=svg,
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=604800, immutable"},
+    )
 
 
 @router.get("/spaces/{name}/points", response_model=list[ProjectionPoint])

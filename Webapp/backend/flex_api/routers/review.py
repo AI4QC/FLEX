@@ -15,11 +15,12 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from ..db import get_session
+from ..depiction import DepictionError, smiles_to_svg
 from ..models import (
     DftLabel,
     Molecule,
@@ -69,9 +70,19 @@ def _load_round(session: Session, name: str) -> ReviewRound:
 
 
 def _blind_item(item: ReviewItem, label: DftLabel | None) -> BlindReviewItem:
+    """Build the reviewer-facing payload.
+
+    Carries the SMILES on purpose. The protocol blinds provenance - origin, role
+    labels, analysis ID, sampling reason - not the structure: a chemist cannot
+    judge oxidative stability or synthesizability without seeing the molecule,
+    and the model-facing candidate cards include SMILES for the same reason.
+    `nominated_by` is deliberately NOT passed through; which models nominated a
+    candidate is exactly the sampling reason the protocol withholds, and it would
+    bias a reviewer toward whatever the strongest model picked.
+    """
     return BlindReviewItem(
         blind_label=item.blind_label,
-        nominated_by=item.nominated_by,
+        smiles_canonical=item.molecule.smiles_canonical,
         electrolyte_family=item.molecule.electrolyte_family,
         mw=item.molecule.mw,
         n_fluorine=item.molecule.n_fluorine,
@@ -110,6 +121,47 @@ def round_items(
         .order_by(ReviewItem.blind_label)
     )
     return [_blind_item(item, label) for item, label in rows]
+
+
+@router.get(
+    "/rounds/{name}/items/{blind_label}/structure.svg",
+    response_class=Response,
+    responses={200: {"content": {"image/svg+xml": {}}}},
+)
+def blinded_structure(
+    name: str,
+    blind_label: str,
+    session: Session = Depends(get_session),
+    _: Reviewer = Depends(current_reviewer),
+    width: int = Query(default=320, ge=80, le=800),
+    height: int = Query(default=240, ge=80, le=800),
+) -> Response:
+    """Structure for a blinded item, addressed by blind label.
+
+    Keyed by label rather than analysis_id on purpose: a URL containing the
+    analysis_id would hand a reviewer the identity that the payload withholds.
+    """
+    round_ = _load_round(session, name)
+    item = session.scalar(
+        select(ReviewItem).where(
+            ReviewItem.round_id == round_.id, ReviewItem.blind_label == blind_label
+        )
+    )
+    if item is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="unknown blind label in this round"
+        )
+    try:
+        svg = smiles_to_svg(item.molecule.smiles_canonical, width, height)
+    except DepictionError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
+        ) from exc
+    return Response(
+        content=svg,
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "private, max-age=3600"},
+    )
 
 
 @router.get("/rounds/{name}/results", response_model=ReviewResults)
@@ -414,7 +466,7 @@ def unblinded_items(
             UnblindedReviewItem(
                 **base.model_dump(),
                 analysis_id=item.molecule.analysis_id,
-                smiles_canonical=item.molecule.smiles_canonical,
+                nominated_by=item.nominated_by,
             )
         )
     return out

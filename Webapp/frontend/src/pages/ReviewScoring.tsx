@@ -13,6 +13,7 @@ import {
   ScoreOut,
   ScoreSubmission,
   listMyScores,
+  fetchStructure,
   listRoundItems,
   listRounds,
   submitScore,
@@ -204,6 +205,59 @@ function ScaleInput({
   );
 }
 
+/* Addressed by blind label, never by analysis_id: a URL carrying the id would
+ * hand over the identity the payload withholds. */
+function blindStructureUrl(round: string, label: string): string {
+  return `/api/review/rounds/${encodeURIComponent(round)}/items/${encodeURIComponent(label)}/structure.svg`;
+}
+
+function Structure({ round, item }: { round: string; item: BlindReviewItem }) {
+  const [src, setSrc] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  // Fetched rather than pointed at with <img src> because the endpoint needs the
+  // Authorization header. The object URL is revoked on cleanup.
+  useEffect(() => {
+    let live = true;
+    let created: string | null = null;
+    setSrc(null);
+    setFailed(false);
+    fetchStructure(blindStructureUrl(round, item.blind_label))
+      .then((url) => {
+        created = url;
+        if (live) setSrc(url);
+        else URL.revokeObjectURL(url);
+      })
+      .catch(() => live && setFailed(true));
+    return () => {
+      live = false;
+      if (created) URL.revokeObjectURL(created);
+    };
+  }, [round, item.blind_label]);
+
+  if (failed) {
+    return (
+      <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)" }}>
+        Structure unavailable.
+      </p>
+    );
+  }
+  return (
+    <img
+      src={src ?? undefined}
+      alt={`Structure of candidate ${item.blind_label}`}
+      width={320}
+      height={240}
+      style={{
+        display: "block",
+        border: "1px solid var(--border)",
+        borderRadius: "var(--radius)",
+        background: "var(--surface)",
+      }}
+    />
+  );
+}
+
 function Descriptor({ item }: { item: BlindReviewItem }) {
   const rows: [string, string][] = [
     ["Family", item.electrolyte_family ?? "—"],
@@ -247,11 +301,6 @@ function Descriptor({ item }: { item: BlindReviewItem }) {
           </Fragment>
         ))}
       </dl>
-      {item.nominated_by ? (
-        <p style={{ margin: "var(--space-2) 0 0", fontSize: 13, color: "var(--text-muted)" }}>
-          Nominated by {item.nominated_by}
-        </p>
-      ) : null}
     </div>
   );
 }
@@ -330,7 +379,16 @@ function ItemCard({
 
   return (
     <div style={cardStyle}>
-      <Descriptor item={item} />
+      <div style={{ display: "grid", gap: "var(--space-3)" }}>
+        <Structure round={round} item={item} />
+        <p
+          className="mono"
+          style={{ margin: 0, fontSize: 12, wordBreak: "break-all", color: "var(--text-muted)" }}
+        >
+          {item.smiles_canonical}
+        </p>
+        <Descriptor item={item} />
+      </div>
       <form onSubmit={handleSubmit} style={{ display: "grid", gap: "var(--space-3)" }}>
         <div
           style={{

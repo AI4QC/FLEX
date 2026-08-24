@@ -75,10 +75,14 @@ export interface ReviewRound {
   is_open: boolean;
 }
 
-/** What a reviewer sees. Carries no molecule identity by design. */
+/**
+ * What a reviewer sees: the structure, without the provenance. The protocol
+ * blinds origin, role labels, analysis ID, and sampling reason - not the molecule
+ * itself, which is needed to score it at all.
+ */
 export interface BlindReviewItem {
   blind_label: string;
-  nominated_by: string | null;
+  smiles_canonical: string;
   electrolyte_family: string | null;
   mw: number | null;
   n_fluorine: number | null;
@@ -302,4 +306,25 @@ export function reviewByReviewer(round: string): Promise<ReviewByReviewer> {
   return request<ReviewByReviewer>(
     `/api/review/rounds/${encodeURIComponent(round)}/by-reviewer`,
   );
+}
+
+/** Structure images are plain URLs so the browser can cache them. */
+export function moleculeStructureUrl(analysisId: string, width = 320, height = 240): string {
+  return `/api/molecules/${encodeURIComponent(analysisId)}/structure.svg?width=${width}&height=${height}`;
+}
+
+/**
+ * Fetch an authenticated SVG and hand back an object URL.
+ *
+ * The blinded structure endpoint needs the Authorization header, which an
+ * `<img src>` cannot send, so the bytes are fetched and wrapped. Using an object
+ * URL in an `<img>` rather than injecting the markup keeps the SVG sandboxed -
+ * an `<img>` will not run script inside it. Callers must revoke the URL.
+ */
+export async function fetchStructure(path: string): Promise<string> {
+  const headers = new Headers();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  const response = await fetch(path, { headers });
+  if (!response.ok) throw new ApiError(response.statusText, response.status);
+  return URL.createObjectURL(await response.blob());
 }

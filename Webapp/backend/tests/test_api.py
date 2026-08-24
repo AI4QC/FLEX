@@ -10,7 +10,10 @@ from fastapi.testclient import TestClient
 
 from .conftest import login
 
-IDENTIFYING_FIELDS = ("analysis_id", "smiles_canonical", "name", "formula", "molecule_id")
+# What the protocol withholds from reviewers: origin, role labels, analysis ID, and
+# sampling reason. Not the structure - a chemist cannot score a molecule unseen,
+# and the model-facing candidate cards carry SMILES for the same reason.
+PROVENANCE_FIELDS = ("analysis_id", "molecule_id", "origin", "roles", "nominated_by", "name")
 
 
 def test_health_needs_no_auth(client: TestClient) -> None:
@@ -59,13 +62,46 @@ def test_logout_revokes_the_session(client: TestClient, fixture_data) -> None:
     assert client.get("/api/auth/me", headers=headers).status_code == 401
 
 
-def test_blinded_items_carry_no_identity(client: TestClient, fixture_data) -> None:
+def test_blinded_items_show_structure_but_hide_provenance(
+    client: TestClient, fixture_data
+) -> None:
     headers = login(client, "gh", "pw-gh")
     items = client.get("/api/review/rounds/round-a/items", headers=headers).json()
     assert {item["blind_label"] for item in items} == {"B001", "B002"}
     for item in items:
-        for field in IDENTIFYING_FIELDS:
+        # The structure is required: scoring oxidative stability or
+        # synthesizability without it is guesswork.
+        assert item["smiles_canonical"], "reviewers need the structure"
+        for field in PROVENANCE_FIELDS:
             assert field not in item, f"{field} leaked into a blinded item"
+
+
+def test_blinded_structure_is_addressed_by_label_not_analysis_id(
+    client: TestClient, fixture_data
+) -> None:
+    headers = login(client, "gh", "pw-gh")
+    response = client.get(
+        "/api/review/rounds/round-a/items/B001/structure.svg", headers=headers
+    )
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("image/svg+xml")
+    assert "<svg" in response.text
+    # Anonymous callers get nothing, and an unknown label is a 404.
+    assert client.get("/api/review/rounds/round-a/items/B001/structure.svg").status_code == 401
+    assert (
+        client.get(
+            "/api/review/rounds/round-a/items/B999/structure.svg", headers=headers
+        ).status_code
+        == 404
+    )
+
+
+def test_public_structure_endpoint_renders_svg(client: TestClient, fixture_data) -> None:
+    response = client.get("/api/molecules/mol_0001/structure.svg")
+    assert response.status_code == 200, "structures are public, like the rest of the reads"
+    assert "<svg" in response.text
+    assert "immutable" in response.headers.get("cache-control", "")
+    assert client.get("/api/molecules/mol_0000/structure.svg").status_code == 404
 
 
 def test_reviewer_cannot_read_another_reviewers_scores(client: TestClient, fixture_data) -> None:
@@ -150,7 +186,7 @@ def test_reviewer_items_stay_blinded_after_unblinding(client: TestClient, fixtur
     client.post("/api/review/rounds/round-a/unblind", headers=boss)
     gh = login(client, "gh", "pw-gh")
     for item in client.get("/api/review/rounds/round-a/items", headers=gh).json():
-        for field in IDENTIFYING_FIELDS:
+        for field in PROVENANCE_FIELDS:
             assert field not in item
 
 

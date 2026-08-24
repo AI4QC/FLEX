@@ -136,13 +136,14 @@ class ReviewRoundOut(ORMModel):
 class BlindReviewItem(BaseModel):
     """What a reviewer sees while the round is blinded.
 
-    No molecule id, SMILES, name, or formula. Descriptors are included because the
-    rubric needs them and they do not identify the molecule to a reviewer who
-    cannot query the space by descriptor.
+    Carries the structure, withholds the provenance. The protocol blinds origin,
+    role labels, analysis ID, and sampling reason - not the molecule itself, which
+    a chemist needs in order to score it at all. There is deliberately no field
+    for `analysis_id`, `origin`, `roles`, or `nominated_by`.
     """
 
     blind_label: str
-    nominated_by: str | None = None
+    smiles_canonical: str
     electrolyte_family: str | None = None
     mw: float | None = None
     n_fluorine: int | None = None
@@ -150,10 +151,14 @@ class BlindReviewItem(BaseModel):
 
 
 class UnblindedReviewItem(BlindReviewItem):
-    """Admin-only, and only after the round is unblinded."""
+    """Admin-only, and only after the round is unblinded.
+
+    The base class already carries the structure, so unblinding adds the identity:
+    which molecule in the space this label was, and who nominated it.
+    """
 
     analysis_id: str
-    smiles_canonical: str
+    nominated_by: str | None = None
 
 
 class ScoreSubmission(BaseModel):
