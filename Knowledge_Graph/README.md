@@ -4,9 +4,9 @@ Turns the free-text structure-property statements from `Literature_Mining/insigh
 into a **directed** concept-property graph with paper-counted edges: not that two
 terms co-occur, but that the literature says one *raises* or *lowers* the other.
 
-Current build: **89 concepts** in the vocabulary, **69** of them reaching the graph,
-**10 properties**, **167 edges** over 12,821 statements from 4,228 electrolyte-relevant
-records.
+Current build: **89 concepts**, all of them reaching the graph, **90 properties**,
+**69** of those reaching an edge, and **828 edges** over 12,821 statements from
+4,228 electrolyte-relevant records.
 
 ## Scope
 
@@ -79,7 +79,7 @@ not a string operation, so it is left alone and reported.
 ## Edge direction, and the two traps in it
 
 An edge is one or more papers asserting that a concept bears on a property, with a
-direction read from the wording. 102 of 167 edges are `unclear`, which is the honest
+direction read from the wording. 399 of 828 edges are `unclear`, which is the honest
 answer for hedged prose rather than a gap to fill — inferring a direction the paper
 did not state would manufacture a result. Every edge carries its raise and lower
 tallies so a reader can see how split the evidence was.
@@ -110,11 +110,17 @@ The heaviest edges:
 
 | | | papers | direction |
 |---|---|--:|---|
+| `fluorination` | `oxidation stability` | 140 | raises (+120/-4) |
+| `polymer` | `ionic conductivity` | 79 | raises (+41/-5) |
+| `salt` | `ionic conductivity` | 62 | unclear (+21/-15) |
 | `diluent` | `viscosity` | 60 | lowers (+2/-50) |
+| `fluorination` | `sei formation` | 58 | raises (+26/-6) |
 | `chain` | `viscosity` | 49 | unclear (+18/-17) |
-| `fluorination` | `flammability` | 40 | lowers (+0/-22) |
-| `ether` | `viscosity` | 38 | lowers (+6/-22) |
-| `salt` | `viscosity` | 36 | raises (+23/-4) |
+
+`salt -> ionic conductivity` being `unclear` is worth reading as a result rather
+than a shortfall. Conductivity against salt concentration is non-monotonic, so a
+literature split +21/-15 is what a correct reading of a split literature looks
+like.
 
 ## Running it
 
@@ -139,13 +145,50 @@ usage, not physics**: an edge says researchers writing about this concept wrote
 about that property in that direction, not that one causes the other.
 `docs/workflow_claim_boundaries.md` applies here as it does elsewhere.
 
-**Multi-word properties are not matched, and this is the largest gap.** Property
-terms come from `performance_targets` as single words appearing in at least 20
-papers, which yields 11 terms and 10 that reach an edge — `viscosity`,
-`flammability`, `volatility` and the like. Meanwhile `ionic conductivity` is named
-**2,419 times, the most common performance target in the corpus**, and is invisible
-to the matcher. 95 property terms are single words; **4,110 are not**. So the graph
-currently answers *what changes viscosity and flammability* and cannot answer *what
-changes ionic conductivity*. Closing this needs a phrase matcher over normalized
-n-grams, with the same clause-scoped direction reading applied to multi-word
-properties; that pass also earns back the unqualified concepts held out above.
+Multi-word properties were the largest gap and are now matched. `src/properties.py`
+records what that took; the short version is that the single-word gate was not a
+small simplification. It kept 11 terms, of which 10 reached an edge, while
+`ionic conductivity` — named by 2,419 papers, the corpus's most common performance
+target — was invisible. 87 multi-word terms clear the same 20-paper floor.
+
+| | before | after |
+|---|--:|--:|
+| properties | 11 | 90 |
+| properties reaching an edge | 10 | 69 |
+| concepts reaching an edge | 69 of 89 | 89 of 89 |
+| edges | 167 | 828 |
+| clear direction | 65 (39%) | 429 (52%) |
+
+Three failure modes came with phrases, one test each in
+`tests/test_properties_and_consensus.py`: a shorter term firing inside a longer one,
+so every mention of the `electrochemical stability window` was also evidence about
+plain `electrochemical stability`; negation tested against the property's first six
+characters, which is the *first word* of a phrase, so the stem of
+`ionic conductivity` came out `ionic ` and the corpus's most common target could
+never be read as negated; and a concept that is a word of the property it points
+at, where `ionic -> ionic conductivity` asserts only that a paper writing "ionic
+conductivity" wrote "ionic".
+
+A fourth appeared only once both negation detectors existed. They see the same
+fact, so composing them made `increases non-flammability` flip twice and come back
+as *raising* flammability — the reading negation handling exists to prevent,
+reached from the other side. They are alternatives, and the surface spelling wins.
+
+`src/graph.py` still holds the single-word builder and its direction reader. They
+are no longer on the CLI path; `tests/test_vocabulary_and_graph.py` exercises them
+as the regression guard for the two original traps, kept separate so a later
+failure says which reading broke.
+
+**Six same-property families are reported and not folded.** `reduction stability` /
+`reductive stability` / `cathodic stability`, the three cycling terms, coulombic
+efficiency with and without `initial`, the conductivity terms, the two rate terms,
+and the three interfacial-resistance terms all appear in the build output under
+`families_awaiting_a_domain_call`. Folding `anodic stability` onto
+`oxidation stability` was a domain reviewer's call. The reduction-side family is the
+identical argument — `cathodic` is the reduction side as `anodic` is the oxidation
+side — and still waits for its own call, because deriving the second judgement from
+the first is how a reviewer's decision becomes a string rule.
+
+**Unqualified concepts are still held out.** The phrase pass over *properties* does
+not by itself earn back `content`, `ratio`, `degree` and the rest, which need the
+same treatment on the concept side.

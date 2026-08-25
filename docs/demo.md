@@ -22,7 +22,7 @@ seeded round cannot be mistaken for review evidence.
 | 02 | Space explorer | The whole SMILES Transformer projection, coloured by cluster, zoom and pan |
 | 03 | Molecule detail | Click any point: RDKit structure, origin, family, molecular weight, fluorine count, and the DFT descriptors - HOMO, LUMO, gap, dipole, ESP |
 | 04 | Knowledge | 4,228 papers mined into 620 performance targets, 388 computed descriptors, 2,594 links and 12,821 structure-property statements |
-| 05 | Concept graph | 69 concepts around 10 properties, 167 edges. **Edges carry a direction**: solid with an arrow where the wording commits (30 raise, 35 drop), dashed where it hedges. Each edge carries its paper count and raise/lower tallies |
+| 05 | Concept graph | 89 concepts around 90 properties, 828 edges. **Edges carry a direction**: solid with an arrow where the wording commits (325 raise, 104 drop), dashed where it hedges. Each edge carries its paper count and raise/lower tallies. The heaviest is `fluorination -> oxidation stability`, 140 papers, +120/-4 |
 | 06 | Review results | Public as well - but nobody has scored yet, so the table is empty |
 | 07 | Sign in | Reading needs no account. Writing does |
 | 08 | Signed in | The header becomes `gh · reviewer` and a fifth tab, Score, appears. This frame also shows the blinding rule: while a round is blinded, an average needs at least two reviewers, or it would just restate one reviewer's score |
