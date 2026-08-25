@@ -20,8 +20,8 @@ Typical layout:
 
 Reconstruct the supported assets locally with:
 
-```powershell
-python Molecular_Space_Definition/scripts/analysis/download_model_assets.py --assets all
+```bash
+python Molecular_Space_Definition/scripts/download_model_assets.py --assets all
 ```
 
 The downloader uses `https://hf-mirror.com` by default because direct access to `huggingface.co` may be unreliable in the current environment.

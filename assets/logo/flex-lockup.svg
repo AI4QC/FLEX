@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 64" role="img" aria-label="FLEX">
+  <title>FLEX</title>
+  <g transform="scale(0.25)">
+    <rect x="0" y="0" width="256" height="256" rx="44" fill="#0D6E63"/>
+    <path d="M82,64 H174 V88 H108 V116 H160 V138 H108 V192 H82 Z" fill="#FFFFFF"/>
+  </g>
+  <path d="M84,0 H128 V14 H100 V26 H122 V40 H100 V64 H84 Z" fill="#0D6E63"/>
+  <path d="M140,0 H156 V50 H180 V64 H140 Z" fill="#0D6E63"/>
+  <path d="M192,0 H236 V14 H208 V25 H230 V39 H208 V50 H236 V64 H192 Z" fill="#0D6E63"/>
+  <path d="M248,0 L264,0 L272,18 L280,0 L296,0 L280,32 L296,64 L280,64 L272,46 L264,64 L248,64 L264,32 Z" fill="#0D6E63"/>
+</svg>

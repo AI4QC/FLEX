@@ -230,32 +230,52 @@ Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/llm_logs/
 Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/run_logs/
 
 # Local API credentials
-LLM_RAG_V3/API.txt
+/_archive/
+/AGENTS.md
+/task_plan.md
+/findings.md
+/progress.md
+/old_unused.zip
+/docs/recovery/
+Literature_Mining/molecule_extraction/API.txt
+Literature_Mining/molecule_extraction/results/llm_rag_outdata/
+Literature_Mining/insight_mining/results/electrolyte/raw/
+Literature_Mining/insight_mining/results/ml/raw/
+LLM_Virtual_Screening/API.txt
+LLM_Virtual_Screening/API/
+LLM_Virtual_Screening/.local/
+**/API.txt
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.template
+**/id_rsa*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# Virtual-screening local runtime artifacts
+LLM_Virtual_Screening/artifacts/runs/
+LLM_Virtual_Screening/reports/prompt_runs/
+LLM_Virtual_Screening/reports/validation/
+LLM_Virtual_Screening/reports/formal_campaign/
+LLM_Virtual_Screening/data/dft_labels/**/*.csv
+!LLM_Virtual_Screening/data/dft_labels/processed/dft_labels_24327_webapp.csv
+LLM_Virtual_Screening/data/candidate_pool/rebuilt_*/
+LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/**
+!LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/
+!LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/reconstruction_manifest_*.json
+LLM_Virtual_Screening/data/prompt_payloads/sr2_*/
+LLM_Virtual_Screening/data/external/*
+!LLM_Virtual_Screening/data/external/README.md
+LLM_Virtual_Screening/_archive/**
+!LLM_Virtual_Screening/_archive/README.md
 
 # Local agent/editor settings
 .claude/
 
-# AutoDFT generated outputs and large binary artifacts
-AutoDFT/data_out/**
-!AutoDFT/data_out/
-!AutoDFT/data_out/README.md
-!AutoDFT/data_out/step1_structure_validation/
-!AutoDFT/data_out/step1_structure_validation/step1_valid_molecules.csv
-!AutoDFT/data_out/step3_audit/
-!AutoDFT/data_out/step3_audit/*.csv
-!AutoDFT/data_out/step4_audit/
-!AutoDFT/data_out/step4_audit/*.csv
-!AutoDFT/data_out/step5_wavefunction/
-!AutoDFT/data_out/step5_wavefunction/step5_esp_results.csv
-!AutoDFT/data_out/step6_parsed_results/
-!AutoDFT/data_out/step6_parsed_results/*.csv
-!AutoDFT/data_out/dataset_exports/
-!AutoDFT/data_out/dataset_exports/*.csv
-!AutoDFT/data_out/analysis_outputs/
-!AutoDFT/data_out/analysis_outputs/*.csv
-!AutoDFT/data_out/analysis_outputs/*.md
-AutoDFT/script/__pycache__/
-AutoDFT/Multiwfn_3.8_dev_bin_Linux/
+# External computation artifacts
 *.chk
 *.fchk
 *.rwf
@@ -264,3 +284,28 @@ AutoDFT/Multiwfn_3.8_dev_bin_Linux/
 *.tar.gz
 *.out
 *.err
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.fseventsd
+.com.apple.timemachine.donotpresent
+Icon?
+
+# Private proposal and grant materials (never push)
+proposal/
+
+# Webapp
+Webapp/frontend/node_modules/
+Webapp/frontend/dist/
+Webapp/frontend/.vite/
+Webapp/backend/flex.db
+Webapp/backend/flex.db-wal
+Webapp/backend/flex.db-shm

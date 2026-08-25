@@ -1,0 +1,43 @@
+{
+  "provider": {
+    "name": "micuapi_minimax_anthropic_fallback",
+    "base_url": "https://api-slb.micuapi.ai",
+    "endpoint": "/v1/messages",
+    "api_key_env": "MICUAPI_MINIMAX_API_KEY",
+    "api_shape": "anthropic_messages",
+    "source_notes": [
+      "MiniMax-only fallback registry for smoke testing after the OpenAI-compatible route returned reasoning_content without assistant content.",
+      "MicuAPI pricing metadata confirms MiniMax-M3 supports both anthropic and openai endpoint types.",
+      "Do not use this for the full screening run until a tiny smoke test and one 100-card canary pass validation."
+    ]
+  },
+  "defaults": {
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "timeout_sec": 2400,
+    "workers": 1,
+    "delay_sec": 1.0,
+    "min_candidates": 12,
+    "max_candidates": 20
+  },
+  "models": [
+    {
+      "tag": "minimax",
+      "vendor": "MiniMax",
+      "model_id": "MiniMax-M3",
+      "verified": false,
+      "api_key_env": "MICUAPI_MINIMAX_API_KEY",
+      "api_shape": "anthropic_messages",
+      "stream": true,
+      "anthropic_auth_style": "authorization",
+      "anthropic_version": "2023-06-01",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0",
+      "notes": "Fallback test for MiniMax M3 through MicuAPI's Anthropic-compatible endpoint. The Anthropic-shaped payload does not send the OpenAI-only response_format or thinking fields."
+    }
+  ],
+  "pre_api_stop_gate": [
+    "Use only for tiny smoke testing until it passes.",
+    "Do not use for the 212-batch full run until the user explicitly approves switching the main MiniMax route.",
+    "Do not commit API keys; load MICUAPI_MINIMAX_API_KEY from the shell environment only."
+  ]
+}

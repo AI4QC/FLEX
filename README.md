@@ -1,108 +1,156 @@
-# Electrolyte_ML_Project
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo/flex-lockup-dark.svg">
+    <img src="assets/logo/flex-lockup.svg" alt="FLEX" width="296">
+  </picture>
+</h1>
 
-Full-stack AI4Electrolyte workflow for fluorinated liquid-electrolyte discovery:
-literature mining, molecular-space definition, space-guided molecular generation, DFT, MD, and later active learning.
+**FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
+discovery.
 
-![AI4Electrolyte workflow](Scheme.png)
+The pipeline runs from literature-derived molecules and design insights, through
+molecular-space definition and expansion, to multi-model virtual screening. Every
+stage keeps its evidence separable: outputs carry source paths and SHA256
+manifests, and a claim made at one stage is never silently promoted to another.
+See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
 
-## Repository Layout
+## Workflow
 
 ```text
-Electrolyte_ML_Project/
-|-- LLM_RAG_V3/                  # Literature mining and cleaned seed extraction
-|-- LLM_Insight_MM/              # LLM-assisted method and electrolyte insight mining
-|-- Molecular_Space_Definition/  # Molecular-space definition and representation analysis
-|-- Molecular_Space_Generation/  # Space-guided molecule generation and selection
-|-- AutoDFT/                     # High-throughput quantum calculations
-|-- AutoMD/                      # Liquid-phase MD workflow
-|-- ideas/                       # Research notes and strategy documents
-`-- old_unused/                  # Historical scripts kept only for reference
+Literature molecules + design insights
+                |
+                v
+Molecular-space definition and generation
+                |
+                v
+External DFT property labels
+                |
+                v
+P0-P4 multi-model virtual screening
 ```
 
-## Current Status
+## Repository layout
 
-1. `LLM_RAG_V3/`
-   Literature extraction is complete. The cleaned seed file contains `718` literature molecules.
-2. `LLM_Insight_MM/`
-   LLM-assisted insight mining is organized for ML methods, descriptors, target properties, metrics, and electrolyte design rules.
-3. `Molecular_Space_Definition/`
-   Space analysis is complete. The main analysis set uses `680` neutral, single-component, RDKit-parseable molecules.
-4. `Molecular_Space_Generation/`
-   v1 generation framework is implemented. It uses rulebook injection, space-aware strategies, post-filtering, and a heuristic selector with an `llm4opt` interface stub. Current run outputs are ignored because the 20k research run is still active.
-5. `AutoDFT/`
-   The reusable snapshot contains `631` molecules with complete SP + ESP results from `718` total inputs. Incomplete rows are mainly due to interrupted or failed upstream calculations; `22` molecules without property output are being rerun after an MD interruption.
-6. `AutoMD/`
-   The reusable snapshot contains `623` collected MD result rows. Remaining entries are pending, running, or awaiting analysis rather than final rejected molecules.
+Every module follows one convention: `src/` is importable library code,
+`scripts/` is standalone CLI tools, `tests/` is offline unit tests, `examples/`
+is runnable demonstrations, and a `run_*.py` at the module root is the module's
+primary entry point. `docs/repository_conventions.md` is normative.
 
-## Space-Definition Conclusions
+```text
+FLEX/
+|-- Literature_Mining/
+|   |-- rag_records/             # structured DOI/molecule/property RAG handoff
+|   |-- molecule_extraction/     # literature molecules and cleaned seed library
+|   |   |-- src/                 # DOI discovery, TDM download, parsing, extraction
+|   |   |-- scripts/             # CLI: doi_discovery, run_pipeline, ...
+|   |   |-- examples/            # end-to-end demo (makes real, billed calls)
+|   |   `-- results/
+|   `-- insight_mining/          # electrolyte and ML-method insight extraction
+|       |-- src/
+|       |-- run_ml_paper_scan.py
+|       |-- run_electrolyte_insight.py
+|       `-- results/
+|-- Molecular_Space_Definition/
+|   |-- src/                     # analysis/ (space analysis) and common/ (chemistry utils)
+|   |-- scripts/                 # CLI: model assets, quality assessment, publishing
+|   |-- run_space_analysis.py
+|   `-- outputs/                 # curated spaces, projections, clusters, reports
+|-- Molecular_Space_Generation/
+|   |-- src/                     # pipeline, generator, filters, selector, space mapper
+|   |-- tests/
+|   |-- configs/
+|   |-- run_generation.py
+|   `-- outputs/                 # staged generation runs and manifests
+|-- LLM_Virtual_Screening/
+|   |-- scripts/                 # CLI: card building, payloads, sweep, validation
+|   |-- tests/
+|   |-- prompts/                 # P0-P4 prompt variants
+|   |-- schemas/                 # strict output contracts
+|   |-- configs/                 # provider and model registries
+|   |-- data/dft_labels/processed/ # Webapp-facing DFT label export
+|   `-- results/
+|-- Webapp/                      # FastAPI/SQLite API and React frontend
+|-- assets/logo/                 # mark, icon, lockups, and the generator
+|-- docs/
+`-- README.md
+```
 
-- `SMILES Transformer` is the main fine-grained chemistry space.
-- `GROVER` is the graph-based corroboration space.
-- `ECFP / Morgan` is the conservative structural baseline.
+AutoDFT and AutoMD implementations are maintained separately. This repository
+records their exported property tables only as external, hash-traceable inputs
+when required by the screening workflow.
 
-These conclusions are used explicitly in `Molecular_Space_Generation/`.
+## Running anything
 
-## Quick Start
+Run every command from the repository root. Entry points insert the repository
+root on `sys.path`, and all cross-module imports are absolute, so nothing depends
+on the working directory. Module-specific setup and commands are documented in
+each module README.
 
-Install the shared chemistry dependencies:
+Install the shared chemistry stack, whose requirements chain covers literature
+mining and both molecular-space modules:
 
 ```bash
-pip install -r Molecular_Space_Definition/requirements.txt
 pip install -r Molecular_Space_Generation/requirements.txt
 ```
 
-Run molecular-space definition:
+`rdkit` is easiest to install with conda. `LLM_Virtual_Screening` has no
+requirements file of its own; its scripts use `requests`, `pandas`, `numpy`,
+`matplotlib`, `rdkit`, and `Pillow`. The command above provides all of them except
+`Pillow`, which only the figure-building scripts need:
 
 ```bash
-python Molecular_Space_Definition/run_space_analysis.py \
-  --methods ecfp smiles_lm smiles_transformer gnn \
-  --smiles-model Molecular_Space_Definition/models/chemberta/DeepChem_ChemBERTa-77M-MTR \
-  --offline-models \
-  --smiles-pooling cls \
-  --graph-model grover_base \
-  --use-umap \
-  --use-hdbscan \
-  --log-level INFO
+pip install Pillow
 ```
 
-Run space-guided molecular generation:
+## Maintained outputs
 
-```bash
-python Molecular_Space_Generation/run_generation.py \
-  --stage all \
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods \
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv \
-  --target-unique 20000 \
-  --generator-backend llm \
-  --model Pro/MiniMaxAI/MiniMax-M2.5 \
-  --resume \
-  --max-llm-rounds 20 \
-  --llm-max-retries 3 \
-  --llm-rate-limit-sec 2.0 \
-  --selector-backend heuristic
-```
+- Literature mining: the cleaned 822-molecule fluorinated-electrolyte seed
+  library and insight summaries.
+- Molecular-space definition: curated representations, projections, clusters, and
+  review reports.
+- Molecular-space generation: the 23,505 generated molecules and staged
+  provenance, combined with the 822-molecule seed library into the 24,327-row
+  final space.
+- Virtual screening: paired P0-P4 prompts, strict candidate validation,
+  provider-safe execution, accepted-result aggregation, and comparative review
+  outputs. The formal screening set is the 21,131 generated molecules with
+  complete SP/ESP labels; seed rows are excluded from model cards.
 
-Notes:
+## Current status
 
-- `template` is the local smoke-test backend. It is intended for workflow verification, not for producing the final `20k+` research library.
-- The real research run should use `--generator-backend llm` with valid SiliconFlow credentials.
-- `Molecular_Space_Generation/outputs/` is currently ignored because the active generation output is still evolving.
+The second-round P1-P4 screening campaign is still completing strict-valid
+failed-batch recovery. Source code and frozen successes are maintained, but the
+final five-model composites and comparison reports are not yet publication
+complete. See `LLM_Virtual_Screening/IN_PROGRESS.md`.
 
-## LLM4OPT In This Repo
-
-`LLM4OPT` here means using an LLM in the optimization and decision layer rather than as a molecular representation model.
-
-In v1:
-
-- `selector.py` uses a heuristic backend by default.
-- An `llm4opt` role is reserved for budget allocation, boundary-candidate ranking, seed recycling, and multi-objective retention decisions.
-
-No external LLM4OPT codebase is required in this version.
+Runtime payloads, raw responses, retry logs, API credentials, local model assets,
+and large external computation tables are intentionally excluded from ordinary
+Git. Final accepted JSONL files, summaries, and SHA256 manifests will be added
+under `LLM_Virtual_Screening/results/second_round/`.
 
 ## Validation
 
-The implemented generation smoke tests run with:
+Both suites are offline and call no provider, so they are always safe to run:
 
 ```bash
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 ```
+
+```bash
+python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
+```
+
+Expected on a fresh clone: the screening suite reports `Ran 80 tests ... OK`. The
+generation suite reports `Ran 53 tests` with **3 errors**, all of them
+`FileNotFoundError` on `smiles_transformer_features.npy`. Those three need the
+local SMILES Transformer feature matrices, which are large reproducibility assets
+excluded from Git; fetch the model assets to clear them:
+
+```bash
+python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer
+```
+
+Nothing under `tests/` costs money or touches the network. `examples/` is the
+opposite: `Literature_Mining/molecule_extraction/examples/run_pipeline_example.py`
+performs real publisher downloads and billed LLM calls. Paid screening runs are
+additionally gated by the checklist in `LLM_Virtual_Screening/README.md`.

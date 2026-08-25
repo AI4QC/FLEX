@@ -65,6 +65,6 @@ SMILES Transformer 并没有在 822 版本中明显变差。旧版 680 分子空
 
 ## 输出文件夹
 
-- 主仓库运行版：`H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Definition\outputs\space_analysis\current_822`
-- 主仓库轻量版：`H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Definition\outputs\space_analysis\current_822_light`
-- LLM_Small 报告版：`H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\LLM_Small\outputs\molecular_space_822_three_methods_report`
+- 主仓库运行版：`Molecular_Space_Definition/outputs/space_analysis/current_822`
+- 主仓库轻量版：`Molecular_Space_Definition/outputs/space_analysis/current_822_light`
+- LLM_Small 报告版：外部仓库 `LLM_Small`，路径 `outputs/molecular_space_822_three_methods_report`（不在本仓库内）

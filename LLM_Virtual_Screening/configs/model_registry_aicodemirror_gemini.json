@@ -1,0 +1,46 @@
+{
+  "provider": {
+    "name": "aicodemirror_gemini",
+    "base_url": "https://api.aicodemirror.com/api/gemini",
+    "endpoint": "/v1beta/models/{model}:generateContent",
+    "api_key_env": "GEMINI_API_KEY",
+    "api_shape": "gemini_generate_content",
+    "dashboard_docs_url": "https://www.aicodemirror.com/dashboard/openai-sdk-docs",
+    "source_notes": [
+      "User-provided AICodeMirror Gemini screenshots on 2026-06-15 show GEMINI_API_KEY and base URL https://api.aicodemirror.com/api/gemini.",
+      "The screenshots list generateContent at v1beta/models/{model}:generateContent and streamGenerateContent at v1beta/models/{model}:streamGenerateContent?alt=sse.",
+      "The current virtual-screening runner uses non-stream generateContent because the streaming 100-card route returned truncated JSON after auth and responseMimeType were corrected.",
+      "User-provided curl screenshots use x-goog-api-key header auth without a key query parameter.",
+      "After auth was corrected, AICodeMirror previously returned HTTP 503 on the non-streaming route before the responseMimeType fix. The streaming 100-card route later returned truncated JSON. The next non-stream tiny smoke reached the model but spent the tiny output budget on thoughtSignature and stopped at MAX_TOKENS, so the active route keeps generateContent with application/json and sets thinkingLevel=low.",
+      "Keep verified=false until an account-specific canary validates parseable JSON output under the frozen v006 prompt."
+    ]
+  },
+  "defaults": {
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "timeout_sec": 2400,
+    "workers": 4,
+    "delay_sec": 1.0,
+    "min_candidates": 12,
+    "max_candidates": 20
+  },
+  "models": [
+    {
+      "tag": "gemini",
+      "vendor": "Google",
+      "model_id": "gemini-3.1-pro-preview",
+      "verified": false,
+      "api_key_env": "GEMINI_API_KEY",
+      "api_shape": "gemini_generate_content",
+      "gemini_send_key_query": false,
+      "gemini_response_mime_type": "application/json",
+      "gemini_thinking_level": "low",
+      "notes": "AICodeMirror Gemini-compatible route from the user dashboard screenshots. The runner sends GEMINI_API_KEY only as x-goog-api-key, uses non-stream generateContent, requests application/json, sets thinkingLevel=low, and does not print the key."
+    }
+  ],
+  "pre_api_stop_gate": [
+    "Do not commit API keys; load GEMINI_API_KEY from the shell environment only.",
+    "Set verified=true only after a tiny canary validates parseable JSON output under the frozen v006 prompt.",
+    "Do not enable Gemini thinking/reasoning unless the user approves a separate A/B protocol."
+  ]
+}
