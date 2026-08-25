@@ -32,6 +32,7 @@ def _schema() -> Iterator[None]:
     Base.metadata.create_all(bind=engine)
     yield
     Base.metadata.drop_all(bind=engine)
+    engine.dispose()
     _TMPDIR.cleanup()
 
 

@@ -261,6 +261,7 @@ LLM_Virtual_Screening/reports/prompt_runs/
 LLM_Virtual_Screening/reports/validation/
 LLM_Virtual_Screening/reports/formal_campaign/
 LLM_Virtual_Screening/data/dft_labels/**/*.csv
+!LLM_Virtual_Screening/data/dft_labels/processed/dft_labels_24327_webapp.csv
 LLM_Virtual_Screening/data/candidate_pool/rebuilt_*/
 LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/**
 !LLM_Virtual_Screening/data/prompt_batches/rebuilt_*/
