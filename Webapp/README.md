@@ -26,12 +26,15 @@ Webapp/
 |   |   |-- models.py        # 15 tables in four groups
 |   |   |-- schemas.py       # request/response shapes
 |   |   |-- security.py      # scrypt passwords, server-side sessions
+|   |   |-- depiction.py     # RDKit 2D structure SVGs
+|   |   |-- dft_ingest.py    # external DFT export reader
 |   |   |-- main.py          # app factory
 |   |   `-- routers/         # auth, molecules, review
 |   |-- scripts/ingest.py    # load pipeline CSVs into the database
 |   |-- scripts/ingest_insights.py  # literature terms, links, statements
 |   |-- scripts/ingest_concepts.py  # the directed concept-property graph
-|   |-- tests/               # 28 tests, weighted to the blinding invariants
+|   |-- scripts/ingest_dft.py       # DFT labels from the external export
+|   |-- tests/               # 30 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
     |-- src/theme.css        # design tokens
