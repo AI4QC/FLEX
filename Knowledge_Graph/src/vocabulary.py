@@ -48,6 +48,42 @@ STOPWORDS = frozenset(
 # ("content", "ratio", "degree", "size") are deliberately absent: their meaning
 # lives in the modifier, so the fix there is bigrams, not deletion.
 
+# Real variables that mean nothing unqualified. "content" is fluorine content,
+# "ratio" is salt-to-solvent ratio, "length" is alkyl-chain length - the term names
+# something measurable, but the measurement lives in the modifier, so a bare node
+# says only that the paper mentioned a quantity. Held out of the vocabulary on a
+# domain reviewer's call rather than kept as placeholders for a phrase pass: a node
+# that looks meaningful and is not costs more than a missing one.
+#
+# The phrase pass that earns them back should produce, in the reviewer's terms:
+#   content -> fluorine content            ratio     -> salt-to-solvent ratio
+#   degree  -> degree of fluorination      length    -> alkyl-chain length
+#   size    -> particle size, pore size    thickness -> SEI/CEI thickness
+#   matrix  -> polymer matrix              network   -> polymer network
+#   surface -> electrode surface           bond      -> hydrogen bond
+#   contact -> interfacial contact         boundary  -> grain boundary
+#   pair    -> ion pair
+UNQUALIFIED = frozenset(
+    """
+    content ratio degree size length thickness composition
+    liquid linear solid layer matrix network surface phase
+    carbon charge density bond contact interaction
+    area boundary atom molecular organic functional
+    distribution pair incorporation
+    """.split()
+)
+
+# Terms the frequency band cuts that the chemistry says are central. "salt" appears
+# in 557 of 13,067 statements against a ceiling of 522, and that frequency reflects
+# how central salt is to an electrolyte, not that the word fails to discriminate.
+# Whitelisted by name rather than by raising the ceiling, which would also let back
+# in "structure" at 1,447 and "group" at 855.
+#
+# "solvent", "anion" and "concentration" are equally central and stay out on the same
+# reviewer's call: they belong in a graph as entity classes or qualified phrases, not
+# as ordinary unigram nodes.
+ALWAYS_KEEP = frozenset({"salt"})
+
 # Abbreviation expansions that are pure notation, not a chemistry judgement: the
 # two spellings denote the same quantity by definition. Anything requiring an
 # opinion about whether two terms mean the same thing stays out of this map and
@@ -143,7 +179,9 @@ def build_vocabulary(
     upper = int(total * max_fraction)
 
     concepts = sorted(
-        word for word, count in document_frequency.items() if lower <= count <= upper
+        word
+        for word, count in document_frequency.items()
+        if word not in UNQUALIFIED and (lower <= count <= upper or word in ALWAYS_KEEP)
     )
     too_common = tuple(
         sorted(

@@ -37,14 +37,26 @@ DEFAULT_OUT = ROOT / "Knowledge_Graph" / "outputs" / "concept_property_graph.jso
 MIN_PROPERTY_DOCUMENTS = 20
 
 
-def load(path: Path) -> tuple[list[tuple[str, str, str]], frozenset[str]]:
+def load(path: Path) -> tuple[list[tuple[str, str, str]], frozenset[str], int, int]:
+    """Statements and property terms from the electrolyte-relevant records.
+
+    The relevance flag is the mining stage's own judgement and the Webapp insight
+    ingest already honours it, so reading past it here would have built the graph
+    over a third of the corpus that stage had ruled out of scope.
+    """
     statements: list[tuple[str, str, str]] = []
     property_counts: Counter[str] = Counter()
+    n_records = 0
+    n_relevant = 0
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             if not line.strip():
                 continue
             record = json.loads(line)
+            n_records += 1
+            if record.get("is_electrolyte_relevant") is not True:
+                continue
+            n_relevant += 1
             doc_id = record.get("doc_id")
             if not doc_id:
                 continue
@@ -68,7 +80,7 @@ def load(path: Path) -> tuple[list[tuple[str, str, str]], frozenset[str]]:
     properties = frozenset(
         term for term, count in property_counts.items() if count >= MIN_PROPERTY_DOCUMENTS
     )
-    return statements, properties
+    return statements, properties, n_records, n_relevant
 
 
 def main() -> None:
@@ -78,7 +90,7 @@ def main() -> None:
     parser.add_argument("--min-papers", type=int, default=3)
     args = parser.parse_args()
 
-    statements, properties = load(args.records)
+    statements, properties, n_records, n_relevant = load(args.records)
     report = build_vocabulary([feature for _, feature, _ in statements])
     edges = build_edges(
         statements,
@@ -90,6 +102,8 @@ def main() -> None:
 
     payload = {
         "source": str(args.records.relative_to(ROOT)),
+        "n_records": n_records,
+        "n_electrolyte_relevant": n_relevant,
         "n_statements": report.n_statements,
         "n_distinct_words": report.n_distinct_words,
         "concepts": list(report.concepts),
@@ -119,6 +133,7 @@ def main() -> None:
     args.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(f"wrote {args.out.relative_to(ROOT)}")
+    print(f"  records: {n_relevant} electrolyte-relevant of {n_records}")
     print(f"  statements: {report.n_statements}")
     print(f"  concepts kept: {len(report.concepts)} (of {report.n_distinct_words} words)")
     print(f"  dropped too common: {len(report.dropped_too_common)}")

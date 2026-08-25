@@ -102,12 +102,11 @@ def test_direction_is_unclear_when_evidence_is_split() -> None:
     assert edge.direction == "raises"
 
 
-def test_function_words_are_dropped_but_design_variables_are_kept() -> None:
+def test_function_words_are_dropped_by_hand() -> None:
     """The frequency band alone lets "based" through next to "diluent".
 
-    Both sit at ordinary document frequency, so no threshold separates them. The
-    vague-but-real heads stay: "content" is useless as a bare node but names a design
-    variable, and deleting it would lose the edges a bigram pass should later sharpen.
+    Both sit at ordinary document frequency, so no threshold separates them - the
+    distinction is grammatical, and the list of grammar words has to be written out.
     """
     statements = [
         f"fluorinated ether based design lowers viscosity {i}" for i in range(40)
@@ -115,7 +114,6 @@ def test_function_words_are_dropped_but_design_variables_are_kept() -> None:
     report = build_vocabulary(statements, min_fraction=0.01, max_fraction=0.9)
     assert "based" not in report.concepts
     assert "ether" in report.concepts
-    assert "content" in report.concepts
 
 
 def test_a_verb_does_not_reach_across_a_clause_boundary() -> None:
@@ -172,3 +170,25 @@ def test_plurals_fold_only_when_the_singular_is_attested() -> None:
     report = build_vocabulary(corpus, min_fraction=0.01, max_fraction=0.9)
     assert "chains" not in report.concepts
     assert "chain" in report.concepts
+
+
+def test_unqualified_variables_are_held_out_and_salt_is_kept() -> None:
+    """Two domain calls the frequency band cannot make on its own.
+
+    "content" sits at an ordinary frequency and looks like a concept, but a bare
+    node says only that a quantity was mentioned - the meaning is in "fluorine
+    content". "salt" is the opposite: it crosses the too-common ceiling precisely
+    because it is central to an electrolyte, so it is whitelisted by name rather
+    than by loosening the ceiling for everything.
+    """
+    statements = (
+        ["fluorine content raises stability"] * 30
+        + ["salt lowers viscosity"] * 300
+        + ["diluent lowers viscosity"] * 20
+    )
+    report = build_vocabulary(statements, min_fraction=0.01, max_fraction=0.1)
+    assert "content" not in report.concepts
+    assert "diluent" in report.concepts
+    # Over the ceiling - kept only because it is whitelisted.
+    assert report.upper_bound < 300
+    assert "salt" in report.concepts
