@@ -14,6 +14,32 @@ stage keeps its evidence separable: outputs carry source paths and SHA256
 manifests, and a claim made at one stage is never silently promoted to another.
 See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
 
+## The web service
+
+<p align="center">
+  <img src="assets/demo/flex-walkthrough.gif" alt="FLEX walkthrough" width="820">
+</p>
+
+Forty-nine seconds through the service, or
+[the same tour at full resolution](assets/demo/flex-walkthrough.mp4). One line:
+**reading is public, writing needs an account.**
+
+The space, the DFT labels and the literature knowledge layers are browsable down to
+a single molecule with no account at all - structure, provenance and descriptors.
+The knowledge graph goes further than co-occurrence: its edges carry a direction and
+the papers behind it, so an edge asserts that fluorination *lowers* flammability
+rather than that two words appeared together.
+
+Signing in adds a fifth tab. A reviewer scores blinded candidates - structure and
+DFT, no identity - across six dimensions, and the result appears on the public page
+without anyone needing to log in to read it. While a round is blinded an average is
+withheld until at least two reviewers have submitted, because one reviewer's average
+is just that reviewer's score wearing a different name.
+
+The review round in the recording is **synthetic**, seeded by
+`Webapp/backend/scripts/seed_demo.py --dev`; the space, labels and literature layers
+are the project's own data. `docs/demo.md` walks through it frame by frame.
+
 ## Workflow
 
 ```text
