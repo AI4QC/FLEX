@@ -123,10 +123,38 @@ a rename, or a cleanup:
   that were executed per stage, workstation paths included
 
 These record the paths that were actually used at run time, including paths to
-`AutoDFT/` and `AutoMD/` tables that now live outside this repository, and they
-participate in the SHA256 chain checked by
-`LLM_Virtual_Screening/data/candidate_pool/candidate_pool_manifest.json`.
+`AutoDFT/` and `AutoMD/` tables that now live outside this repository.
 `docs/data_provenance.md` states the same rule from the data side.
+
+### Checksums are checked, or they are not kept
+
+This section used to say those records "participate in the SHA256 chain checked by
+`candidate_pool_manifest.json`". Nothing checked it. A sweep of all 44 manifests
+found 10 entries passing and 79 failing - not from corruption, but because nothing
+had ever re-read them, so drift accumulated for as long as the repository had
+existed. A checksum nobody verifies is not provenance; it costs maintenance and
+pays back false assurance.
+
+`LLM_Virtual_Screening/scripts/verify_manifests.py` now reads them, and
+`LLM_Virtual_Screening/tests/test_manifest_integrity.py` runs it, so drift fails
+loudly instead of silently. Its `VERIFIED` list is written out by hand: adding a
+manifest there is a promise to keep it true, and that promise should be made
+deliberately rather than by a glob.
+
+Two things it deliberately does not fail on:
+
+- Entries naming files the repository does not distribute - external DFT and MD
+  exports, and large intermediate tables. A checksum for a file nobody has cannot
+  be met, and failing on it teaches everyone to ignore the report.
+- `docs/reconstruction_manifest.json`, whose own `snapshot_status` reads
+  `initial_reconstruction_snapshot_superseded_for_user_supplied_inputs`.
+  Thirteen of its entries match no version of their file in Git history because
+  they were hashed before those files were first committed. Re-hashing it would
+  turn a superseded record into one that looks current.
+
+When editing a manifest, follow the chain: `reconstruction_manifest.json` records
+the hashes of other manifests, so correcting one invalidates its entry there. Run
+the verifier with `--all` after any such edit.
 
 Human-written reports under `outputs/` carry no hashes and may be edited for
 correctness - for example to remove workstation-specific absolute paths, which

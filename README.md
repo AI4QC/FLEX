@@ -140,7 +140,15 @@ python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 ```
 
-Expected on a fresh clone: the screening suite reports `Ran 80 tests ... OK`. The
+The screening suite includes the manifest integrity check, which re-hashes every
+file a declared manifest names and fails if a recorded checksum has stopped
+describing it. For the full report across all 44 manifests in the repository:
+
+```bash
+python LLM_Virtual_Screening/scripts/verify_manifests.py --all
+```
+
+Expected on a fresh clone: the screening suite reports `Ran 84 tests ... OK`. The
 generation suite reports `Ran 53 tests` with **3 errors**, all of them
 `FileNotFoundError` on `smiles_transformer_features.npy`. Those three need the
 local SMILES Transformer feature matrices, which are large reproducibility assets
