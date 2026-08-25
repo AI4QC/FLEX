@@ -1,0 +1,61 @@
+{
+  "schema_version": "second_round_analysis_v1",
+  "source": {
+    "candidate_cards_sha256": "878486caa503f113a81aef664823eb1cc71ec8c7cc41b52018ddc7fbe520efcb",
+    "accepted_composite_manifest_sha256": {
+      "claude": "bf8bc505a25968f2ad2545f1d1aec369b5de6c15a8fef043b816751e5681e0fd",
+      "gpt": "4fb6d2dba5aa1f1f99c3c6879e60c63ab88249e62e01ebbf761e1523cae901a9",
+      "gemini": "764cb9dd5a2d9c8bd317b09f9fd5e469d3aea07e0f4c928f536f189590ec2606",
+      "qwen": "166b5dd37445e6585f05a788ff9a53b5bd6bfcd7ccd8b64b9eac41d8ba0964af",
+      "minimax": "ecd569be2c5b284534fa1fd1bcaecd04b58a7998214afa5797ea0d88c6f6e658"
+    },
+    "first_round_consensus_sha256": "855042451dd9ec0ce37593b90959d77d1de47dae855f4f4fb3e65d4b9edb266e"
+  },
+  "artifacts": [
+    {
+      "path": "rankings/model_prompt_top20.csv",
+      "records": 400,
+      "sha256": "c367eecf89d361a14f922e6ab19308c6e321726775a93dfce13398fcd7de90b6"
+    },
+    {
+      "path": "consensus/prompt_top20_union.csv",
+      "records": 307,
+      "sha256": "ddc21b3c13ac6efdaf873b3c843ab6cc854e033b0ece8f2fe1e829a8b3f87fb9"
+    },
+    {
+      "path": "consensus/prompt_consensus_ge3.csv",
+      "records": 21,
+      "sha256": "0c5cbeefc9013069fc6b984770ecf6765825b097476ad261a4381daa22c5814b"
+    },
+    {
+      "path": "comparisons/prompt_consensus_membership.csv",
+      "records": 16,
+      "sha256": "b7c513a1aa1a13e2df2aa5701b4f1371c4a9b5aa8bfc27b3e375e29ac96f9082"
+    },
+    {
+      "path": "comparisons/cross_round_consensus.csv",
+      "records": 21,
+      "sha256": "06b1547671657503c0d7a490383757d30f2b230b119be385204e7a52684bc082"
+    },
+    {
+      "path": "expert_review/p4_review_pool_internal.csv",
+      "records": 75,
+      "sha256": "40b9e8ec8cde1796c8534628e149e741f6777b8f04ae1aa178a772a03e3dc5ec"
+    },
+    {
+      "path": "summary.json",
+      "records": null,
+      "sha256": "b07de057cf05bd5a3e19215d56ef78f661d34a81d58360cb6eab090deb9c6a02"
+    },
+    {
+      "path": "expert_review/manifest.json",
+      "records": null,
+      "sha256": "ad9a2a06700d3f1a979fd3d13351ae127f0accc6e08b04af4e47efa740872b8f"
+    },
+    {
+      "path": "figures/manifest.json",
+      "records": null,
+      "sha256": "8dcd2880649993f625ae563e66e6432d4361f3c9681472dc3acbb9561b2cc43e"
+    }
+  ]
+}
