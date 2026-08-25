@@ -49,7 +49,7 @@ Three groups, deliberately separated:
 
 | Group | Tables |
 |---|---|
-| Pipeline data | `molecule`, `space_version`, `projection`, `dft_label`, `screening_run`, `screening_selection` |
+| Pipeline data | `molecule`, `space_version`, `projection`, `dft_label` |
 | Accounts | `reviewer`, `session_token` |
 | Review | `review_round`, `review_item`, `review_score` |
 
@@ -121,6 +121,19 @@ The frontend keeps the token in memory only. `localStorage` would leave a
 reviewer's session readable by any script that runs on the page, and these
 sessions can reach unpublished data.
 
+## DFT data import
+
+After the molecular-space ingest, load the processed 24,327-row DFT export:
+
+```bash
+python Webapp/backend/scripts/ingest_dft.py
+```
+
+The importer covers the same unique `analysis_id` set, is idempotent, and
+rejects partial or duplicate identity coverage instead of silently dropping
+labels. Rows are marked `complete` or `pending`; descriptor fields for pending
+calculations remain null.
+
 ## Design tokens
 
 Dark green and white are primary, taken straight from the logo so the app and the
@@ -133,9 +146,8 @@ value.
 
 ## Not built yet
 
-The three real surfaces sit on top of this layer: the space explorer (scatter plus
-molecule detail), the screening dashboard (P0-P4 and model consensus), and the
-review UI. `screening_run` and `screening_selection` have no ingest path yet
-because the second-round campaign has not produced final accepted composites.
-`dft_label` has no ingest path either - AutoDFT lives outside this repository, so
-that importer needs an export to point at.
+The space explorer, literature knowledge view, and blinded review UI sit on this
+layer. The P0-P4/model-consensus screening dashboard is not built yet because the
+second-round campaign remains in progress. DFT labels are available through the
+processed external-computation export and `ingest_dft.py`; they remain
+computational descriptors, not measured electrochemical performance.

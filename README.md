@@ -39,6 +39,7 @@ primary entry point. `docs/repository_conventions.md` is normative.
 ```text
 FLEX/
 |-- Literature_Mining/
+|   |-- rag_records/             # structured DOI/molecule/property RAG handoff
 |   |-- molecule_extraction/     # literature molecules and cleaned seed library
 |   |   |-- src/                 # DOI discovery, TDM download, parsing, extraction
 |   |   |-- scripts/             # CLI: doi_discovery, run_pipeline, ...
@@ -66,7 +67,9 @@ FLEX/
 |   |-- prompts/                 # P0-P4 prompt variants
 |   |-- schemas/                 # strict output contracts
 |   |-- configs/                 # provider and model registries
+|   |-- data/dft_labels/processed/ # Webapp-facing DFT label export
 |   `-- results/
+|-- Webapp/                      # FastAPI/SQLite API and React frontend
 |-- assets/logo/                 # mark, icon, lockups, and the generator
 |-- docs/
 `-- README.md
