@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from .io_utils import path_exists, read_csv, resolve_io_path, write_json
+from .io_utils import path_exists, read_csv, recorded_path, resolve_io_path, write_json
 from .orchestrate_staged_expansion import (
     _selected_csvs_for_stage,
     _space_analysis_methods,
@@ -400,10 +400,10 @@ def main() -> None:
         )
         plot_dir = None
 
-        command_path = Path(str(next_stage["next_command_path"]))
+        command_path = recorded_path(next_stage["next_command_path"], repo_root)
         _run_stage_command(command_path, repo_root, dry_run=bool(args.dry_run))
 
-        completed_dir = Path(str(next_stage["next_stage_dir"])).resolve()
+        completed_dir = recorded_path(next_stage["next_stage_dir"], repo_root).resolve()
         if args.dry_run:
             step = {
                 "stage_index": next_stage_index,
@@ -422,7 +422,7 @@ def main() -> None:
                 recovery = _run_pending_recovery(
                     repo_root=repo_root,
                     stage_dir=completed_dir,
-                    reference_space_dir=Path(str(next_stage["published_space_dir"])),
+                    reference_space_dir=recorded_path(next_stage["published_space_dir"], repo_root),
                     target_unique=int(args.next_target_unique),
                     args=args,
                     dry_run=bool(args.dry_run),
@@ -442,9 +442,9 @@ def main() -> None:
             )
         if args.plot_evolution and completed_check.ok:
             reference_space = (
-                Path(str(completed_space["published_space_dir"]))
+                recorded_path(completed_space["published_space_dir"], repo_root)
                 if completed_space is not None
-                else Path(str(next_stage["published_space_dir"]))
+                else recorded_path(next_stage["published_space_dir"], repo_root)
             )
             plot_dir = _plot_fixed_reference_evolution(
                 repo_root,

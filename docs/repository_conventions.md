@@ -132,3 +132,21 @@ Human-written reports under `outputs/` carry no hashes and may be edited for
 correctness - for example to remove workstation-specific absolute paths, which
 `LLM_Virtual_Screening/data/dft_labels/README.md` already forbids as portable
 provenance.
+
+### What a new run should record
+
+The rule above protects records that already exist; it is not a licence to keep
+writing them the same way. The staged-generation records carry entries like
+`H:\Work\RA_Work\...` because the writers serialized resolved paths, and such an
+entry is correct on exactly one workstation and useless to every later reader.
+
+Paths written *into* an artifact are recorded relative to the repository root with
+forward slashes, so a record written on Windows reads the same on any machine. Use
+`Molecular_Space_Generation.src.io_utils.record_path` to write one and
+`recorded_path` to resolve one back; the latter passes absolute values through
+unchanged, so records already on disk keep working. A target outside the repository
+keeps its absolute path - there is nothing relative to say about it, and dropping
+the location would lose more than an unportable one costs.
+
+This is the recording direction only. Resolving a path to open a file stays
+absolute, which is what `resolve_io_path` is for.
