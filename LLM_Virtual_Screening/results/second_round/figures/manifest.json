@@ -9,24 +9,8 @@
       "sha256": "4bdd6d44536be1aab8727ab3c444faadf3b0baab10ecb4e05421a3bc767c3497"
     },
     {
-      "path": "prompt_space_and_consensus.svg",
-      "sha256": "70af0b15eba7ff9be653b20c30f17bb7661337e4a3cd41289ac25270fc8962ca"
-    },
-    {
-      "path": "prompt_space_and_consensus.pdf",
-      "sha256": "71a3546f54165abb4e08ea5cc7dcbac39c91bb9de74d04a8efc686644447a7ea"
-    },
-    {
       "path": "cross_round_consensus_structures.png",
       "sha256": "7243e07360949a415c1ab1c0f8efa6576c55eaeb6b0a193a68134d83ba7cd2a8"
-    },
-    {
-      "path": "cross_round_consensus_structures.svg",
-      "sha256": "68c9304c8fa124e2378ddd3e067bb87b8dc5f4dae6a74fd95e06a41e380024eb"
-    },
-    {
-      "path": "cross_round_consensus_structures.pdf",
-      "sha256": "680cc9b5e05e9e10c51d9f0fd6d9c54342d94c19846771850f693b28d4b386c9"
     },
     {
       "path": "source_data/formal_candidate_space.csv",

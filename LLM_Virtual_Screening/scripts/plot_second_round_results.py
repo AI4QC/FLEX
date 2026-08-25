@@ -25,8 +25,6 @@ mpl.rcParams.update(
     {
         "font.family": "sans-serif",
         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
-        "svg.fonttype": "none",
-        "pdf.fonttype": 42,
         "font.size": 7,
         "axes.linewidth": 0.7,
         "axes.spines.right": False,
@@ -61,13 +59,10 @@ def sha256(path: Path) -> str:
 def save_figure(fig: plt.Figure, base: Path, master_dir: Path | None = None) -> None:
     base.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(base.with_suffix(".png"), dpi=300, bbox_inches="tight", facecolor="white")
-    svg_path = base.with_suffix(".svg")
-    fig.savefig(svg_path, bbox_inches="tight", facecolor="white")
-    svg = svg_path.read_text(encoding="utf-8")
-    svg_path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n", encoding="utf-8", newline="\n")
-    fig.savefig(base.with_suffix(".pdf"), bbox_inches="tight", facecolor="white")
     if master_dir is not None:
         master_dir.mkdir(parents=True, exist_ok=True)
+        fig.savefig(master_dir / f"{base.name}.pdf", bbox_inches="tight", facecolor="white")
+        fig.savefig(master_dir / f"{base.name}.svg", bbox_inches="tight", facecolor="white")
         fig.savefig(master_dir / f"{base.name}.tiff", dpi=600, bbox_inches="tight", facecolor="white")
 
 
@@ -205,8 +200,8 @@ def main() -> None:
     plot_prompt_space(background, unions, membership, figure_dir, master_dir)
     plot_cross_round_structures(cross_round, figure_dir, master_dir)
     names = [
-        "prompt_space_and_consensus.png", "prompt_space_and_consensus.svg", "prompt_space_and_consensus.pdf",
-        "cross_round_consensus_structures.png", "cross_round_consensus_structures.svg", "cross_round_consensus_structures.pdf",
+        "prompt_space_and_consensus.png",
+        "cross_round_consensus_structures.png",
         "source_data/formal_candidate_space.csv",
     ]
     manifest = {
@@ -218,7 +213,15 @@ def main() -> None:
     }
     (figure_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     if master_dir is not None:
-        local = {"schema_version": "second_round_figure_masters_v1", "artifacts": [{"path": f"{name}.tiff", "sha256": sha256(master_dir / f"{name}.tiff")} for name in ("prompt_space_and_consensus", "cross_round_consensus_structures")]}
+        local_names = [
+            f"{name}.{suffix}"
+            for name in ("prompt_space_and_consensus", "cross_round_consensus_structures")
+            for suffix in ("pdf", "svg", "tiff")
+        ]
+        local = {
+            "schema_version": "second_round_figure_masters_v1",
+            "artifacts": [{"path": name, "sha256": sha256(master_dir / name)} for name in local_names],
+        }
         (master_dir / "manifest.json").write_text(json.dumps(local, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"formal_background": len(background), "prompt_union_rows": len(unions), "cross_round_structures": len(cross_round)}))
 
