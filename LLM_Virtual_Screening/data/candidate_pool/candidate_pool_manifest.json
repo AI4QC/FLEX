@@ -14,16 +14,18 @@
       "sha256": "9caf719e2fa5991212d399aa76727d5659d7bb0843ac13cc1a6ab5b14e06161c"
     },
     "autodft_csv": {
-      "path": "AutoDFT/data_out/dataset_exports/autodft_database_clean.csv",
-      "sha256": "dbaef62f37e9626d16433b82f5fb628f5bd2af64d7fd587eb0941f790c97c9b3"
+      "role": "external DFT property export",
+      "location": "outside this repository",
+      "note": "path and checksum withheld: this input is maintained outside this repository and is not distributed with it, so a checksum here could never be verified from a clone while the directory layout it named was disclosed to everyone"
     },
     "stage_dft_csv": {
       "path": "LLM_Virtual_Screening/data/dft_labels/stage01_10_dft_ml_ready_20260613.csv",
       "sha256": "5a4e0abb0228c1591ba2327713f42cdef55f00498685c083c659635085cbfce9"
     },
     "automd_csv": {
-      "path": "AutoMD/output/Master_Results.csv",
-      "sha256": "83e04e4f3f710f3d64d1bdb62f205783f0488d901758bc1bbe05e9848cd73f30"
+      "role": "external MD results export",
+      "location": "outside this repository",
+      "note": "path and checksum withheld: this input is maintained outside this repository and is not distributed with it, so a checksum here could never be verified from a clone while the directory layout it named was disclosed to everyone"
     }
   },
   "outputs": {

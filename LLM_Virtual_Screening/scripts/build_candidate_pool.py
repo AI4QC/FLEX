@@ -19,6 +19,23 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _record(path: Path) -> str:
+    """Render an input path for the manifest.
+
+    Repo-relative for anything inside the repository, so the record reads the same
+    on any machine. Anything outside is named by role only: this repository is
+    published, and an external input's directory layout is the other project's to
+    disclose, not ours. A checksum for a file we do not ship could not be verified
+    from a clone anyway, so recording where it sat buys nothing and gives away the
+    shape of a private tree.
+    """
+    resolved = Path(path).resolve(strict=False)
+    try:
+        return resolved.relative_to(ROOT).as_posix()
+    except ValueError:
+        return "<external input, not distributed with this repository>"
+
+
 DEFAULT_ANALYSIS = ROOT / "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/analysis_dataset.csv"
 DEFAULT_PROJECTION = ROOT / "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/st/smiles_transformer_projection.csv"
 DEFAULT_AUTODFT = ROOT / "LLM_Virtual_Screening/data/external/autodft_database_clean.csv"
@@ -289,13 +306,13 @@ def main() -> None:
         "version": args.version,
         "target_id": TARGET_ID,
         "n_candidates": int(len(pool)),
-        "analysis_csv": str(args.analysis_csv),
-        "projection_csv": str(args.projection_csv),
-        "autodft_csv": str(args.autodft_csv),
-        "stage_dft_csv": str(args.stage_dft_csv),
-        "automd_csv": str(args.automd_csv),
-        "csv_output": str(csv_path),
-        "jsonl_output": str(jsonl_path),
+        "analysis_csv": _record(args.analysis_csv),
+        "projection_csv": _record(args.projection_csv),
+        "autodft_csv": _record(args.autodft_csv),
+        "stage_dft_csv": _record(args.stage_dft_csv),
+        "automd_csv": _record(args.automd_csv),
+        "csv_output": _record(csv_path),
+        "jsonl_output": _record(jsonl_path),
     }
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"Wrote {len(pool)} candidate cards to {csv_path}")
