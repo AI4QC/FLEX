@@ -46,12 +46,16 @@ class ManifestIntegrityTests(unittest.TestCase):
         self.assertNotEqual(_digest(body), _digest(_as_crlf(body)))
         self.assertEqual(_as_crlf(_as_crlf(body)), _as_crlf(body))
 
-    def test_absent_inputs_are_skipped_rather_than_failed(self) -> None:
-        """Some inputs are not distributed with the repository - external DFT and
-        MD exports, and the large intermediate tables. A checksum for a file nobody
-        has cannot be met, and failing on it would train everyone to ignore this."""
+    def test_no_declared_checksum_names_a_file_the_repository_lacks(self) -> None:
+        """Every recorded digest must be checkable by anyone who clones.
+
+        Six entries used to name external exports and large intermediate tables
+        that are not distributed here. They were skipped rather than failed, which
+        put six permanent lines in a report whose whole value is that a line in it
+        means something. The digests were dropped instead - the entries keep their
+        path and say why - so anything left that cannot be found is a mistake."""
         statuses = {result.status for result in verify_all()}
-        self.assertIn(ABSENT, statuses)
+        self.assertNotIn(ABSENT, statuses)
         self.assertNotIn(MISMATCH, statuses)
         self.assertNotIn(LINE_ENDINGS, statuses)
 

@@ -141,11 +141,16 @@ loudly instead of silently. Its `VERIFIED` list is written out by hand: adding a
 manifest there is a promise to keep it true, and that promise should be made
 deliberately rather than by a glob.
 
-Two things it deliberately does not fail on:
+A digest is only recorded for a file the repository actually ships. Six entries
+used to name external DFT and MD exports and large intermediate tables; those were
+skipped rather than failed, which left six permanent lines in a report whose whole
+value is that a line in it means something. The digests are gone and the entries
+keep their path with a note saying why, so nothing checkable was lost and the
+report is empty when all is well. An entry naming a file that is not here is now a
+failure: it means someone recorded a digest nobody can verify.
 
-- Entries naming files the repository does not distribute - external DFT and MD
-  exports, and large intermediate tables. A checksum for a file nobody has cannot
-  be met, and failing on it teaches everyone to ignore the report.
+One thing it deliberately does not fail on:
+
 - `docs/reconstruction_manifest.json`, whose own `snapshot_status` reads
   `initial_reconstruction_snapshot_superseded_for_user_supplied_inputs`.
   Thirteen of its entries match no version of their file in Git history because

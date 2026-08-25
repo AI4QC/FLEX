@@ -20,7 +20,7 @@
     },
     "stage_dft_csv": {
       "path": "LLM_Virtual_Screening/data/dft_labels/stage01_10_dft_ml_ready_20260613.csv",
-      "sha256": "5a4e0abb0228c1591ba2327713f42cdef55f00498685c083c659635085cbfce9"
+      "note": "checksum withheld: this file is not distributed with the repository, so the digest could not be verified from a clone and would only ever be noise in the integrity report"
     },
     "automd_csv": {
       "role": "external MD results export",
@@ -31,11 +31,11 @@
   "outputs": {
     "csv": {
       "path": "LLM_Virtual_Screening/data/candidate_pool/candidate_cards_v004.csv",
-      "sha256": "f176b5a5e2fc15eb41d1b812aa9c69b3ea25136070166c4f24ecbf332a8552b1"
+      "note": "checksum withheld: this file is not distributed with the repository, so the digest could not be verified from a clone and would only ever be noise in the integrity report"
     },
     "jsonl": {
       "path": "LLM_Virtual_Screening/data/candidate_pool/candidate_cards_v004.jsonl",
-      "sha256": "878486caa503f113a81aef664823eb1cc71ec8c7cc41b52018ddc7fbe520efcb"
+      "note": "checksum withheld: this file is not distributed with the repository, so the digest could not be verified from a clone and would only ever be noise in the integrity report"
     }
   }
 }

@@ -64,9 +64,17 @@ class Result:
 
     @property
     def failed(self) -> bool:
-        """`absent` is not a failure: some inputs are not distributed with the
-        repository at all, and a checksum for a file nobody has cannot be met."""
-        return self.status in (MISMATCH, LINE_ENDINGS)
+        """`absent` counts as a failure, which took a second pass to get right.
+
+        It was skipped at first, on the reasoning that a checksum for a file the
+        repository does not ship simply cannot be met. But that reasoning argues
+        against recording the checksum at all: an entry that can never be checked
+        is not provenance, and printing it beside real failures every run is how a
+        report teaches people to stop reading it. Those digests are gone now - the
+        entries keep their path and say why - so a declared manifest naming a file
+        that is not here means someone added an unverifiable digest, and that is
+        worth stopping."""
+        return self.status in (MISMATCH, LINE_ENDINGS, ABSENT)
 
 
 def _digest(data: bytes) -> str:
@@ -202,11 +210,21 @@ def main() -> int:
     )
     failures = [r for r in results if r.failed]
     if failures:
-        print(
-            "\nA recorded checksum no longer describes its file. Either the file "
-            "changed and the manifest needs recomputing, or the change was not "
-            "intended - decide which before rewriting the record."
-        )
+        if any(r.status == ABSENT for r in failures):
+            print(
+                "\nA declared manifest records a digest for a file that is not here. "
+                "If the repository is not meant to ship it, drop the digest and keep "
+                "the entry - an unverifiable checksum is noise in this report, not "
+                "provenance."
+            )
+        if any(r.status in (MISMATCH, LINE_ENDINGS) for r in failures):
+            print(
+                "\nA recorded checksum no longer describes its file. Either the file "
+                "changed and the manifest needs recomputing, or the change was not "
+                "intended - decide which before rewriting the record. Note that "
+                "reconstruction_manifest.json records other manifests' digests, so "
+                "correcting one invalidates its entry there; re-run with --all."
+            )
     return 1 if failures else 0
 
 
