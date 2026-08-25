@@ -42,7 +42,7 @@ The module writes two rule sources:
 
 Recommended setup:
 
-```powershell
+```bash
 conda create -n electrolyte-gen python=3.11 -y
 conda activate electrolyte-gen
 conda install -c conda-forge rdkit pandas numpy scikit-learn -y
@@ -52,33 +52,33 @@ pip install -r Molecular_Space_Generation/requirements.txt
 Configure SiliconFlow credentials:
 
 ```text
-LLM_RAG_V3/API.txt
+Literature_Mining/molecule_extraction/API.txt
 siliconflow:YOUR_SILICONFLOW_API_KEY
 ```
 
 Or use an environment variable:
 
-```powershell
-$env:SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
+```bash
+export SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
 ```
 
 ## Recommended Run Order
 
 Run unit tests first:
 
-```powershell
+```bash
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 ```
 
 Run a local smoke test:
 
-```powershell
-python Molecular_Space_Generation/run_generation.py `
-  --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
-  --target-unique 100 `
-  --generator-backend template `
+```bash
+python Molecular_Space_Generation/run_generation.py \
+  --stage all \
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
+  --target-unique 100 \
+  --generator-backend template \
   --selector-backend heuristic
 ```
 
@@ -86,20 +86,20 @@ The `template` backend keeps PubChem validation disabled by default so smoke tes
 
 Run a small MiniMax-M2.5 LLM pilot:
 
-```powershell
-python Molecular_Space_Generation/run_generation.py `
-  --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
-  --target-unique 200 `
-  --generator-backend llm `
-  --selector-backend heuristic `
-  --model Pro/MiniMaxAI/MiniMax-M2.5 `
-  --no-resume `
-  --oversample-factor 2.5 `
-  --adaptive-generation `
-  --llm-workers 4 `
-  --llm-max-retries 3 `
+```bash
+python Molecular_Space_Generation/run_generation.py \
+  --stage all \
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
+  --target-unique 200 \
+  --generator-backend llm \
+  --selector-backend heuristic \
+  --model Pro/MiniMaxAI/MiniMax-M2.5 \
+  --no-resume \
+  --oversample-factor 2.5 \
+  --adaptive-generation \
+  --llm-workers 4 \
+  --llm-max-retries 3 \
   --llm-rate-limit-sec 1.0
 ```
 
@@ -130,21 +130,21 @@ Final total: 23,505 generated PubChem-validated molecules plus the 822-molecule 
 
 Run a new research job only when starting a new experiment:
 
-```powershell
-python Molecular_Space_Generation/run_generation.py `
-  --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
-  --target-unique 20000 `
-  --generator-backend llm `
-  --selector-backend heuristic `
-  --model Pro/MiniMaxAI/MiniMax-M2.5 `
-  --resume `
-  --oversample-factor 2.5 `
-  --adaptive-generation `
-  --llm-workers 4 `
-  --max-llm-rounds 20 `
-  --llm-max-retries 3 `
+```bash
+python Molecular_Space_Generation/run_generation.py \
+  --stage all \
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
+  --target-unique 20000 \
+  --generator-backend llm \
+  --selector-backend heuristic \
+  --model Pro/MiniMaxAI/MiniMax-M2.5 \
+  --resume \
+  --oversample-factor 2.5 \
+  --adaptive-generation \
+  --llm-workers 4 \
+  --max-llm-rounds 20 \
+  --llm-max-retries 3 \
   --llm-rate-limit-sec 1.0
 ```
 
@@ -157,10 +157,10 @@ The speed controls are:
 
 Useful PubChem controls:
 
-```powershell
-  --pubchem-validation auto `
-  --pubchem-timeout-sec 15 `
-  --pubchem-max-retries 2 `
+```bash
+  --pubchem-validation auto \
+  --pubchem-timeout-sec 15 \
+  --pubchem-max-retries 2 \
   --pubchem-rate-limit-sec 0.25
 ```
 
@@ -168,15 +168,15 @@ Use `--pubchem-validation off` only for diagnostic compatibility runs.
 
 Resume a stopped LLM run:
 
-```powershell
-python Molecular_Space_Generation/run_generation.py `
-  --stage all `
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 `
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv `
-  --target-unique 20000 `
-  --generator-backend llm `
-  --selector-backend heuristic `
-  --model Pro/MiniMaxAI/MiniMax-M2.5 `
+```bash
+python Molecular_Space_Generation/run_generation.py \
+  --stage all \
+  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
+  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
+  --target-unique 20000 \
+  --generator-backend llm \
+  --selector-backend heuristic \
+  --model Pro/MiniMaxAI/MiniMax-M2.5 \
   --resume
 ```
 
@@ -247,7 +247,7 @@ It is not treated as a molecular representation model.
 
 ## Testing
 
-```powershell
+```bash
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 ```
 

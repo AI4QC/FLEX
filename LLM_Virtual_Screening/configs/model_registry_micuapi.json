@@ -1,0 +1,166 @@
+{
+  "provider": {
+    "name": "micuapi",
+    "base_url": "https://api-slb.micuapi.ai/v1",
+    "fallback_base_urls": [
+      "https://www.micuapi.ai/v1"
+    ],
+    "endpoint": "/chat/completions",
+    "api_key_env": "MICUAPI_API_KEY",
+    "api_shape": "openai_chat_completions",
+    "source_notes": [
+      "MicuAPI public status lists https://www.micuapi.ai as the main route and https://api-slb.micuapi.ai as the preferred route.",
+      "The active split-provider run no longer uses this all-Micu registry. Keep it as a pricing/reference registry only unless the user explicitly switches back to an all-Micu route.",
+      "Model IDs and pricing were read from https://www.micuapi.ai/api/pricing on 2026-06-15.",
+      "Keep verified=false until each model passes a small JSON-output canary through the user's account."
+    ]
+  },
+  "defaults": {
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "timeout_sec": 2400,
+    "workers": 5,
+    "delay_sec": 1.0,
+    "min_candidates": 12,
+    "max_candidates": 20
+  },
+  "pricing_assumptions": {
+    "retrieved_date": "2026-06-15",
+    "pricing_source": "https://www.micuapi.ai/api/pricing",
+    "status_source": "https://www.micuapi.ai/api/status",
+    "standard_formula": "input_price_per_1m = model_ratio * 2 * group_ratio; output_price_per_1m = input_price_per_1m * completion_ratio",
+    "group_ratio_used_for_estimate": 1.0,
+    "cache_discount_used_for_estimate": false,
+    "currency_note": "The public site currently exposes CNY display settings with usd_exchange_rate=1. Treat these as MicuAPI display-price units and confirm account billing before API spend."
+  },
+  "models": [
+    {
+      "tag": "claude",
+      "vendor": "Anthropic",
+      "model_id": "claude-opus-4-8",
+      "verified": false,
+      "base_url": "https://api-slb.micuapi.ai",
+      "endpoint": "/v1/messages",
+      "api_shape": "anthropic_messages",
+      "stream": true,
+      "anthropic_auth_style": "authorization",
+      "anthropic_version": "2023-06-01",
+      "user_agent": "claude-cli/2.0.76 (external, cli)",
+      "model_id_confirmed_from_pricing": true,
+      "supported_endpoint_types": [
+        "anthropic",
+        "openai"
+      ],
+      "pricing": {
+        "quota_type": 0,
+        "model_ratio": 2.5,
+        "completion_ratio": 5.0,
+        "cache_ratio": 0.1,
+        "create_cache_ratio": 1.25,
+        "input_price_per_1m": 5.0,
+        "output_price_per_1m": 25.0
+      },
+      "notes": "Exact model ID is present in MicuAPI pricing. Canary validation is still required before real screening. The split-provider canary now tests Claude through MicuAPI Anthropic-compatible Messages on the preferred route with Bearer-only auth."
+    },
+    {
+      "tag": "gpt",
+      "vendor": "OpenAI",
+      "model_id": "gpt-5.5",
+      "verified": false,
+      "model_id_confirmed_from_pricing": true,
+      "supported_endpoint_types": [
+        "openai",
+        "anthropic"
+      ],
+      "pricing": {
+        "quota_type": 0,
+        "model_ratio": 2.5,
+        "completion_ratio": 6.0,
+        "cache_ratio": 0.1,
+        "input_price_per_1m": 5.0,
+        "output_price_per_1m": 30.0
+      },
+      "notes": "MicuAPI also lists gpt-5.5-openai-compact; use gpt-5.5 for the main comparison unless the user intentionally selects the compact alias."
+    },
+    {
+      "tag": "gemini",
+      "vendor": "Google",
+      "model_id": "gemini-3.1-pro-preview",
+      "verified": false,
+      "model_id_confirmed_from_pricing": true,
+      "supported_endpoint_types": [
+        "gemini",
+        "openai"
+      ],
+      "pricing": {
+        "quota_type": 0,
+        "model_ratio": 1.0,
+        "completion_ratio": 6.0,
+        "cache_ratio": 0.1,
+        "input_price_per_1m": 2.0,
+        "output_price_per_1m": 12.0
+      },
+      "notes": "MicuAPI lists low/medium/high/customtools aliases. Use the plain preview alias first unless the user approves a specific reasoning-strength alias."
+    },
+    {
+      "tag": "qwen",
+      "vendor": "Alibaba",
+      "model_id": "qwen3.7-max",
+      "verified": false,
+      "model_id_confirmed_from_pricing": true,
+      "supported_endpoint_types": [
+        "anthropic",
+        "openai"
+      ],
+      "pricing": {
+        "quota_type": 0,
+        "model_ratio": 6.0,
+        "completion_ratio": 3.0,
+        "cache_ratio": 0.1,
+        "create_cache_ratio": 1.25,
+        "input_price_per_1m": 12.0,
+        "output_price_per_1m": 36.0
+      },
+      "notes": "Use max rather than plus for the first comparison because the user explicitly selected qwen3.7-max."
+    },
+    {
+      "tag": "minimax",
+      "vendor": "MiniMax",
+      "model_id": "MiniMax-M3",
+      "verified": false,
+      "stream": true,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:149.0) Gecko/20100101 Firefox/149.0",
+      "omit_request_fields": [
+        "response_format"
+      ],
+      "extra_request_fields": {
+        "reasoning_split": false
+      },
+      "copy_max_tokens_to_max_completion_tokens": true,
+      "model_id_confirmed_from_pricing": true,
+      "supported_endpoint_types": [
+        "anthropic",
+        "openai"
+      ],
+      "pricing": {
+        "quota_type": 0,
+        "billing_mode": "tiered_expr",
+        "billing_expr": "len <= 512000 ? tier(\"base\", p * 2.1 + c * 8.4 + cr * 0.42) : tier(\"tier2\", p * 4.2 + c * 16.8 + cr * 0.84)",
+        "base_tier_input_price_per_1m": 2.1,
+        "base_tier_output_price_per_1m": 8.4,
+        "base_tier_cache_read_price_per_1m": 0.42,
+        "tier2_input_price_per_1m": 4.2,
+        "tier2_output_price_per_1m": 16.8,
+        "tier2_cache_read_price_per_1m": 0.84,
+        "tier2_threshold_input_tokens": 512000
+      },
+      "notes": "The current 100-card full-screen batches are far below the 512k-token threshold, so the base tier is expected for the planned run. The split-provider canary now tests MiniMax with streaming on the preferred route and browser-style UA. Keep v006 thinking={\"type\":\"disabled\"} in the request because MiniMax M3 defaults to reasoning when the thinking field is omitted; omit only response_format for compatibility. Also send MiniMax OpenAI-compatible reasoning_split=false and max_completion_tokens to avoid split reasoning-only output shapes."
+    }
+  ],
+  "pre_api_stop_gate": [
+    "Do not call the MicuAPI endpoint until the user approves API spend.",
+    "Set verified=true only after a tiny canary batch confirms JSON-compatible behavior, context length, output length, rate limits, and account-specific access for every model.",
+    "Do not commit API keys; load MICUAPI_API_KEY from the shell environment only.",
+    "Confirm account group routing and group_ratio before a full run because actual spend can differ from the public group_ratio=1 estimate."
+  ]
+}

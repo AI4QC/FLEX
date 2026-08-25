@@ -1,0 +1,62 @@
+{
+  "evidence_status": "preliminary_candidate_specific_feedback",
+  "limitations": "The available summaries do not yet lock complete formulations, protocols, replicate counts, uncertainty, raw-to-processed traceability, or QC. Treat directions as calibration examples, not universal electrochemical ground truth.",
+  "observations": {
+    "B031": {
+      "candidate_id": "VS_C12810",
+      "smiles": "O=C1C=C(C(F)(F)F)C(=O)O1",
+      "outcome": "positive_but_concentration_dependent",
+      "observation": "Preliminary summaries report 96.92% Li/Cu Coulombic efficiency at 5 wt%, reduced Li/Li polarization, and 80-cycle full-cell operation with 81.2% capacity retention at 1 wt% and 9.2 mg cm^-2 cathode loading.",
+      "interpretation_boundary": "Use as evidence that a candidate can be promising under specific concentration and endpoint conditions; do not assume monotonic concentration benefit or a confirmed mechanism."
+    },
+    "B016": {
+      "candidate_id": "VS_C17346",
+      "smiles": "Cc1ccc(S(=O)(=O)OCC(F)(F)C(F)(F)F)cc1",
+      "outcome": "negative",
+      "observation": "Preliminary summaries report lower initial Li/Cu Coulombic efficiency than the baseline electrolyte across tested concentrations, stronger fluctuation at high current, a reduced voltage window, and unsatisfactory full-cell behavior.",
+      "interpretation_boundary": "Use as a warning that plausible fluorinated interphase chemistry and high model support do not guarantee controlled reaction or full-cell benefit."
+    },
+    "B034": {
+      "candidate_id": "VS_C00882",
+      "smiles": "CCOC(=O)C(F)(F)C(F)(F)C(=O)OCC",
+      "outcome": "mixed",
+      "observation": "At 5 wt%, the preliminary Li/Li polarization summary is 6.6 mV versus 8.6 mV for the baseline electrolyte, while full-cell capacity retention and Coulombic efficiency were not improved.",
+      "interpretation_boundary": "Use as evidence that a local Li-metal polarization improvement does not by itself establish whole-cell benefit."
+    }
+  },
+  "variants": {
+    "p0": {
+      "prompt_version": "li_metal_additive_v007_p0",
+      "observation_ids": [],
+      "include_human_insights": false
+    },
+    "p1": {
+      "prompt_version": "li_metal_additive_v007_p1",
+      "observation_ids": ["B031"],
+      "include_human_insights": false
+    },
+    "p2": {
+      "prompt_version": "li_metal_additive_v007_p2",
+      "observation_ids": ["B031", "B016", "B034"],
+      "include_human_insights": false
+    },
+    "p3": {
+      "prompt_version": "li_metal_additive_v007_p3",
+      "observation_ids": ["B031", "B016", "B034"],
+      "include_human_insights": true
+    },
+    "p4": {
+      "prompt_version": "li_metal_additive_v007_p4",
+      "observation_ids": ["B031", "B016", "B034"],
+      "include_human_insights": true,
+      "include_innovation_hypotheses": true
+    }
+  },
+  "human_insights": [
+    "Local Li-metal improvements do not necessarily translate into improved full-cell capacity retention or Coulombic efficiency.",
+    "An apparently strong film-forming pathway can still cause irreversible loss, unstable interfaces, a narrowed voltage window, or high-current fluctuation if decomposition is not controlled.",
+    "Additive effects are concentration- and endpoint-dependent; compare Li/Cu, Li/Li, and full-cell evidence rather than optimizing one endpoint alone.",
+    "Retain positive, negative, and mixed cases because failure and tradeoff examples constrain overgeneralization.",
+    "Structural similarity supports risk and priority reasoning only; it does not transfer measured electrochemical performance to an untested analogue."
+  ]
+}

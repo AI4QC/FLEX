@@ -1,0 +1,37 @@
+{
+  "created_at": "20260613_050714",
+  "package_name": "dft_ml_library_stage01_10_final_20260613",
+  "stage01_input_root": "/sh3/ysuanbase/home/yeesuan14134/YHX/upload",
+  "future_input_root": "/sh3/ysuanbase/home/yeesuan14134/YHX/future_dft_stage_inputs_02_10_20260530",
+  "dft_root": "/sh3/ysuanbase/home/yeesuan14134/YHX/AutoDFT_stage_expansion",
+  "identity_rule": {
+    "generated_pool_index": "stage_offset + stage_pool_index; stage01 starts at 1, stage10 ends at 23505",
+    "ml_id": "gen_{generated_pool_index:05d}",
+    "pool_id": "pool_{822 + generated_pool_index:05d}",
+    "global_compute_key": "stage_batch_local_molecule_id",
+    "note": "batch-local mol_XXXX IDs repeat; do not use local_molecule_id alone as a global key"
+  },
+  "checks": {
+    "rows": 23505,
+    "generated_pool_index_min": 1,
+    "generated_pool_index_max": 23505,
+    "generated_pool_index_unique": true,
+    "generated_pool_index_monotonic": true,
+    "generated_pool_index_continuous": true,
+    "ml_id_unique": true,
+    "global_compute_key_unique": true,
+    "status_counts": {
+      "complete_sp_esp": 21131,
+      "no_valid_opt": 872,
+      "complete_opt_only": 366,
+      "complete_sp_no_esp": 1136
+    },
+    "success_rows": 0,
+    "placeholder_or_incomplete_rows": 23505
+  },
+  "part_csvs": [
+    "/sh3/ysuanbase/home/yeesuan14134/YHX/ML_VS_data/dft_ml_library_stage01_10_final_20260613/_parts/dft_ml_library_stage01_10_final_20260613_stage01.csv",
+    "/sh3/ysuanbase/home/yeesuan14134/YHX/ML_VS_data/dft_ml_library_stage01_10_final_20260613/_parts/dft_ml_library_stage01_10_final_20260613_stage02_10.csv"
+  ],
+  "validation_errors": []
+}

@@ -1,0 +1,84 @@
+# DFT-Informed Multi-Model Virtual Screening
+
+This reconstructed module supports candidate-card preparation, paired P0-P4
+Prompt/context variants, provider payloads, strict candidate-ID/SMILES
+validation, resumable model execution, usage reporting, and accepted-result
+aggregation for lithium-metal electrolyte additive screening.
+
+## Evidence and run status
+
+- Source code, schemas, configs, and tests were rebuilt from exact Codex session
+  file content and chronological patches.
+- GitHub `main` and the only remote feature branch did not contain this module.
+- Historical raw requests/responses and complete accepted composites were not
+  recovered. A new P1-P4 five-model campaign is running under the restored
+  fixed protocol; see `IN_PROGRESS.md`.
+- The v004 candidate cards were rebuilt byte-for-byte: both CSV and JSONL
+  SHA256 values match the historical manifest. The generated-only 21,131-card
+  batch and deterministic 212-part split were also restored.
+- User-supplied P0-P3 delivery copies match the reconstructed scientific text.
+  The maintained copies add only four common output-reliability checks. P4 is
+  reconstructed from the exact historical builder, feedback config, schema,
+  and tests.
+
+## P0-P4
+
+| Variant | Added context |
+|---|---|
+| P0 | No experimental feedback; paired second-round baseline |
+| P1 | Positive B031 feedback only |
+| P2 | B031 positive, B016 negative, and B034 mixed feedback |
+| P3 | P2 plus human-reviewed transferable insights |
+| P4 | P3 plus 0-3 grounded innovation hypotheses |
+
+All variants retain the same target, card fields, scoring contract,
+`temperature=0.5`, and strict output checks. Provider model IDs are injected by
+the model registry, not hardcoded in the Prompt.
+
+## First-round reference
+
+The v006 baseline used five models over 212 fixed parts. Five model Top20 lists
+were deduplicated into a 75-candidate blind-review union; the project-specific
+Top20 intersection is support from at least 3/5 lists. The five equal reviewers
+are `gh`, `lxj`, `why`, `yhx`, and `zlw`; missing scores normalize to `1` and
+missing decisions to `uncertain`. See `docs/first_round_reference.md`.
+
+## Maintained entry points
+
+| Task | Script |
+|---|---|
+| Candidate-card construction | `scripts/build_candidate_pool.py` |
+| Generated-only model cards | `scripts/build_candidate_batch.py` |
+| Deterministic 212-part split | `scripts/split_prompt_batch.py` |
+| P0-P4 Prompt construction | `scripts/build_experimental_feedback_prompt.py` |
+| Provider payloads | `scripts/build_model_payloads.py` |
+| Resumable execution | `scripts/run_prompt_sweep.py` |
+| Strict validation | `scripts/validate_llm_selection.py` |
+| Copy-only repair | `scripts/repair_smiles_copy_selection.py` |
+| Usage/cost coverage | `scripts/summarize_llm_usage.py` |
+| Nomination/review analysis | `aggregate_full_run_nominees.py`, review helpers |
+| Focused regression suite | `tests/test_multimodel_payloads.py` |
+
+## Current verification
+
+```bash
+python -m unittest LLM_Virtual_Screening.tests.test_multimodel_payloads
+```
+
+The focused offline suite currently contains 79 tests and makes no paid
+provider calls.
+
+## Run and publication gate
+
+Do not call a provider until all of the following are restored and approved:
+
+1. ignored local credentials with separate provider labels;
+2. approved provider/model registry and smoke test;
+3. explicit approval for paid calls.
+
+Keep raw responses, provider caches, secrets, and private blind-review maps out
+of ordinary Git. Preserve exact requests, selections, validations, repair
+receipts, and accepted manifests for every newly approved campaign.
+
+Only consolidated strict-valid selections, summaries, and provenance manifests
+belong under `results/second_round/`. Runtime artifacts remain ignored.

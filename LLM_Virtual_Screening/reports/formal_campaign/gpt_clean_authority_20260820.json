@@ -1,0 +1,41 @@
+{
+  "status": "active",
+  "model_tag": "gpt",
+  "model_id": "gpt-5.5",
+  "protocol": {
+    "prompt_versions": [
+      "li_metal_additive_v007_p1",
+      "li_metal_additive_v007_p2",
+      "li_metal_additive_v007_p3",
+      "li_metal_additive_v007_p4"
+    ],
+    "temperature": 0.5,
+    "top_p": 1.0,
+    "max_tokens": 12000,
+    "reasoning_effort": "none",
+    "stream": true,
+    "workers": 2,
+    "candidate_parts": 212,
+    "shuffle_seed": 20260615
+  },
+  "payload_authorities": [
+    "LLM_Virtual_Screening/data/prompt_payloads/f212r15_p1_gpt",
+    "LLM_Virtual_Screening/data/prompt_payloads/f212r15_p2_gpt",
+    "LLM_Virtual_Screening/data/prompt_payloads/f212r15_p3_gpt",
+    "LLM_Virtual_Screening/data/prompt_payloads/f212r15_p4_gpt"
+  ],
+  "report_authorities": [
+    "LLM_Virtual_Screening/reports/prompt_runs/f212r15_p1_gpt_clean_r1",
+    "LLM_Virtual_Screening/reports/prompt_runs/f212r15_p2_gpt_clean_r1",
+    "LLM_Virtual_Screening/reports/prompt_runs/f212r15_p3_gpt_clean_r1",
+    "LLM_Virtual_Screening/reports/prompt_runs/f212r15_p4_gpt_clean_r1"
+  ],
+  "superseded_artifact_cleanup": {
+    "status": "quarantined_outside_workspace",
+    "path": "H:/temp/Electrolyte_GPT_cleanup_20260820",
+    "file_count": 1877,
+    "approx_bytes": 199262445,
+    "recoverable": true
+  },
+  "notes": "Only the clean r15 report authorities may enter formal GPT aggregation. Earlier second-round GPT attempts were removed from the workspace and quarantined outside it."
+}
