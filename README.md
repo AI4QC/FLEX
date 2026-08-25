@@ -19,6 +19,7 @@ See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
 ```text
 Literature molecules + design insights
                 |
+                +---------------------> Concept-property knowledge graph
                 v
 Molecular-space definition and generation
                 |
@@ -27,7 +28,14 @@ External DFT property labels
                 |
                 v
 P0-P4 multi-model virtual screening
+                |
+                v
+        Blinded expert review
 ```
+
+The knowledge graph and the review interface are surfaces over the same evidence,
+not extra screening stages: `Webapp/` serves the space, the graph, the molecule
+records and the review rounds from one database.
 
 ## Repository layout
 
@@ -69,7 +77,14 @@ FLEX/
 |   |-- configs/                 # provider and model registries
 |   |-- data/dft_labels/processed/ # Webapp-facing DFT label export
 |   `-- results/
+|-- Knowledge_Graph/
+|   |-- src/                     # concept vocabulary, directed concept-property edges
+|   |-- scripts/build_graph.py   # CLI: writes the graph artifact
+|   |-- tests/
+|   `-- outputs/                 # derived, built where used, not committed
 |-- Webapp/                      # FastAPI/SQLite API and React frontend
+|   |-- backend/                 # 15 tables, ingests for space, insights, graph, DFT
+|   `-- frontend/                # space explorer, knowledge graph, expert review
 |-- assets/logo/                 # mark, icon, lockups, and the generator
 |-- docs/
 `-- README.md
@@ -111,6 +126,10 @@ pip install Pillow
 - Molecular-space generation: the 23,505 generated molecules and staged
   provenance, combined with the 822-molecule seed library into the 24,327-row
   final space.
+- Knowledge graph: a directed concept-property graph over the mined
+  structure-property statements - 89 concepts, 10 properties, 167 edges carrying
+  paper counts and a raises/lowers/unclear direction. Derived, so it is built where
+  it is used rather than committed.
 - Virtual screening: paired P0-P4 prompts, strict candidate validation,
   provider-safe execution, accepted-result aggregation, and comparative review
   outputs. The formal screening set is the 21,131 generated molecules with
@@ -130,7 +149,9 @@ under `LLM_Virtual_Screening/results/second_round/`.
 
 ## Validation
 
-Both suites are offline and call no provider, so they are always safe to run:
+Every suite is offline and calls no provider, so they are always safe to run.
+
+The pipeline modules use `unittest`:
 
 ```bash
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
@@ -139,6 +160,17 @@ python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 ```bash
 python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 ```
+
+The web service and the knowledge graph use `pytest`, and run together:
+
+```bash
+python -m pytest Webapp/backend/tests Knowledge_Graph/tests -q
+```
+
+Expected: `43 passed` (30 backend, 13 knowledge graph). `pytest.ini` sets importlib
+import mode because both modules name their suite directory `tests`; under the
+default mode only the first one imports and collection fails, while either suite
+passes when run alone.
 
 Expected on a fresh clone: the screening suite reports `Ran 80 tests ... OK`. The
 generation suite reports `Ran 53 tests` with **3 errors**, all of them
