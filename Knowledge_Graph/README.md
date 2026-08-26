@@ -4,8 +4,8 @@ Turns the free-text structure-property statements from `Literature_Mining/insigh
 into a **directed** concept-property graph with paper-counted edges: not that two
 terms co-occur, but that the literature says one *raises* or *lowers* the other.
 
-Current build: **89 concepts**, all of them reaching the graph, **90 properties**,
-**69** of those reaching an edge, and **828 edges** over 12,821 statements from
+Current build: **89 concepts**, all of them reaching the graph, **86 properties**,
+**65** of those reaching an edge, and **854 edges** over 12,821 statements from
 4,228 electrolyte-relevant records.
 
 ## Scope
@@ -79,7 +79,7 @@ not a string operation, so it is left alone and reported.
 ## Edge direction, and the two traps in it
 
 An edge is one or more papers asserting that a concept bears on a property, with a
-direction read from the wording. 399 of 828 edges are `unclear`, which is the honest
+direction read from the wording. 408 of 854 edges are `unclear`, which is the honest
 answer for hedged prose rather than a gap to fill — inferring a direction the paper
 did not state would manufacture a result. Every edge carries its raise and lower
 tallies so a reader can see how split the evidence was.
@@ -110,7 +110,7 @@ The heaviest edges:
 
 | | | papers | direction |
 |---|---|--:|---|
-| `fluorination` | `oxidation stability` | 140 | raises (+120/-4) |
+| `fluorination` | `oxidative stability` | 140 | raises (+120/-4) |
 | `polymer` | `ionic conductivity` | 79 | raises (+41/-5) |
 | `salt` | `ionic conductivity` | 62 | unclear (+21/-15) |
 | `diluent` | `viscosity` | 60 | lowers (+2/-50) |
@@ -153,11 +153,11 @@ target — was invisible. 87 multi-word terms clear the same 20-paper floor.
 
 | | before | after |
 |---|--:|--:|
-| properties | 11 | 90 |
-| properties reaching an edge | 10 | 69 |
+| properties | 11 | 86 |
+| properties reaching an edge | 10 | 65 |
 | concepts reaching an edge | 69 of 89 | 89 of 89 |
-| edges | 167 | 828 |
-| clear direction | 65 (39%) | 429 (52%) |
+| edges | 167 | 854 |
+| clear direction | 65 (39%) | 446 (52%) |
 
 Three failure modes came with phrases, one test each in
 `tests/test_properties_and_consensus.py`: a shorter term firing inside a longer one,
@@ -179,15 +179,14 @@ are no longer on the CLI path; `tests/test_vocabulary_and_graph.py` exercises th
 as the regression guard for the two original traps, kept separate so a later
 failure says which reading broke.
 
-**Six same-property families are reported and not folded.** `reduction stability` /
-`reductive stability` / `cathodic stability`, the three cycling terms, coulombic
-efficiency with and without `initial`, the conductivity terms, the two rate terms,
-and the three interfacial-resistance terms all appear in the build output under
-`families_awaiting_a_domain_call`. Folding `anodic stability` onto
-`oxidation stability` was a domain reviewer's call. The reduction-side family is the
-identical argument — `cathodic` is the reduction side as `anodic` is the oxidation
-side — and still waits for its own call, because deriving the second judgement from
-the first is how a reviewer's decision becomes a string rule.
+**The six reported families now have domain decisions.** Reduction-side spellings
+fold to `reductive stability`; `cycle stability` folds to `cycling stability` while
+the broader `cycling performance` remains separate; and `rate performance` folds to
+`rate capability`. Lithium spelling variants fold within `li ion conductivity`.
+Initial versus general Coulombic efficiency, bulk versus interphase conductivity,
+and interfacial impedance versus resistance versus charge-transfer resistance remain
+distinct properties. The oxidation family uses the canonical term
+`oxidative stability` consistently.
 
 **Unqualified concepts are still held out.** The phrase pass over *properties* does
 not by itself earn back `content`, `ratio`, `degree` and the rest, which need the

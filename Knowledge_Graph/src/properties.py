@@ -21,16 +21,17 @@ so one statement becomes two edges and the shorter term inherits the longer one'
 evidence. Matches are therefore taken longest-first over a masked string: once a
 span is claimed, nothing shorter may claim it again.
 
-## Which spellings are folded, and which are only reported
+## Which spellings are folded
 
-Folding follows the rule the vocabulary already used - pure notation folds,
-chemistry judgements do not and are reported instead. Two merges here came from a
-domain reviewer, and the third is spelling:
+Folding follows the rule the vocabulary already used - pure notation folds, and
+chemistry judgements fold only after a domain decision. The reviewed families are:
 
 - the window family, because a window and a stability window are one quantity;
-- the oxidation family, because `anodic` is the oxidation side and `oxidative` is
-  the same word;
-- lithium spelled four ways in the transference number, which is notation.
+- the oxidative and reductive stability families;
+- `cycle stability` with `cycling stability`, while the broader
+  `cycling performance` remains separate;
+- `rate performance` with `rate capability` in the performance-target context;
+- lithium spelling variants in conductivity and transference number.
 
 `sodium` is not folded into that last one. Same quantity, different ion, and that
 is chemistry.
@@ -61,7 +62,7 @@ PROPERTY_FAMILIES: Mapping[str, tuple[str, ...]] = {
         "electrochemical window stability",
         "esw",
     ),
-    "oxidation stability": (
+    "oxidative stability": (
         "oxidation stability",
         "oxidative stability",
         "anodic stability",
@@ -69,6 +70,27 @@ PROPERTY_FAMILIES: Mapping[str, tuple[str, ...]] = {
         "electrochemical oxidative stability",
         "electrolyte oxidation stability",
         "solvent oxidation stability",
+    ),
+    "reductive stability": (
+        "reduction stability",
+        "reductive stability",
+        "cathodic stability",
+    ),
+    "cycling stability": (
+        "cycling stability",
+        "cycle stability",
+    ),
+    "rate capability": (
+        "rate capability",
+        "rate performance",
+    ),
+    "li ion conductivity": (
+        "li ion conductivity",
+        "li ionic conductivity",
+        "li conductivity",
+        "lithium ion conductivity",
+        "lithium ionic conductivity",
+        "lithium conductivity",
     ),
     "li transference number": (
         "li transference number",
@@ -78,33 +100,11 @@ PROPERTY_FAMILIES: Mapping[str, tuple[str, ...]] = {
     ),
 }
 
-# Same-family candidates that need a chemistry call before they can be folded, and
-# what folding each would gain. Reported by the build, never applied, so the
-# decision stays with a reviewer instead of being smuggled in as a string rule.
-#
-# The first is the mirror of the approved oxidation merge - cathodic is the
-# reduction side exactly as anodic is the oxidation side - and is held out only
-# because the reviewer ruled on oxidation and not on this.
-UNRESOLVED_FAMILIES: Mapping[str, tuple[str, ...]] = {
-    "reduction side": (
-        "reduction stability",
-        "reductive stability",
-        "cathodic stability",
-    ),
-    "cycling": ("cycling stability", "cycle stability", "cycling performance"),
-    "coulombic efficiency": ("coulombic efficiency", "initial coulombic efficiency"),
-    "conductivity locus": (
-        "ionic conductivity",
-        "li ion conductivity",
-        "sei ionic conductivity",
-    ),
-    "rate": ("rate capability", "rate performance"),
-    "interfacial resistance": (
-        "interfacial resistance",
-        "interfacial impedance",
-        "charge transfer resistance",
-    ),
-}
+# All six families reported by the first phrase build now have domain decisions.
+# Distinct quantities are deliberately absent from PROPERTY_FAMILIES: Coulombic
+# efficiency vs initial Coulombic efficiency; bulk, Li-ion, and SEI conductivity;
+# and interfacial impedance, interfacial resistance, and charge-transfer resistance.
+UNRESOLVED_FAMILIES: Mapping[str, tuple[str, ...]] = {}
 
 # "non flammability" after normalize(); the hyphen is gone by then.
 NEGATION_PREFIX = re.compile(r"^non\s+")

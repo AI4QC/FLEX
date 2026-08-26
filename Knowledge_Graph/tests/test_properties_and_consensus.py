@@ -64,11 +64,11 @@ class TestLongestMatchWins:
 
 
 class TestFamilyFolding:
-    def test_anodic_and_oxidative_fold_onto_oxidation(self):
+    def test_anodic_and_oxidation_fold_onto_oxidative(self):
         v = vocab(oxidation_stability=5, anodic_stability=3, oxidative_stability=2)
-        assert v.canonical == ("oxidation stability",)
+        assert v.canonical == ("oxidative stability",)
         assert find_properties("improves anodic stability", v) == {
-            "oxidation stability"
+            "oxidative stability"
         }
 
     def test_family_pools_papers_before_the_floor(self):
@@ -79,9 +79,59 @@ class TestFamilyFolding:
             "oxidative stability": {"d"},
         }
         assert select_properties(documents, min_documents=4).canonical == (
-            "oxidation stability",
+            "oxidative stability",
         )
         assert select_properties(documents, min_documents=5).canonical == ()
+
+    def test_reduction_side_folds_onto_reductive_stability(self):
+        v = vocab(reduction_stability=5, reductive_stability=3, cathodic_stability=2)
+        assert v.canonical == ("reductive stability",)
+        assert find_properties("improves cathodic stability", v) == {
+            "reductive stability"
+        }
+
+    def test_cycle_stability_folds_but_cycling_performance_stays_broad(self):
+        v = vocab(cycling_stability=5, cycle_stability=3, cycling_performance=2)
+        assert set(v.canonical) == {"cycling stability", "cycling performance"}
+
+    def test_initial_and_general_coulombic_efficiency_stay_distinct(self):
+        v = vocab(coulombic_efficiency=5, initial_coulombic_efficiency=3)
+        assert set(v.canonical) == {
+            "coulombic efficiency",
+            "initial coulombic efficiency",
+        }
+
+    def test_conductivity_loci_stay_distinct_while_li_spelling_folds(self):
+        v = vocab(
+            ionic_conductivity=5,
+            li_ion_conductivity=3,
+            lithium_ionic_conductivity=2,
+            sei_ionic_conductivity=4,
+        )
+        assert set(v.canonical) == {
+            "ionic conductivity",
+            "li ion conductivity",
+            "sei ionic conductivity",
+        }
+        assert find_properties("raises lithium ionic conductivity", v) == {
+            "li ion conductivity"
+        }
+
+    def test_rate_performance_folds_onto_rate_capability(self):
+        v = vocab(rate_capability=5, rate_performance=3)
+        assert v.canonical == ("rate capability",)
+
+    def test_impedance_resistance_and_rct_stay_distinct(self):
+        v = vocab(
+            interfacial_impedance=5,
+            interfacial_resistance=4,
+            charge_transfer_resistance=3,
+        )
+        assert set(v.canonical) == {
+            "interfacial impedance",
+            "interfacial resistance",
+            "charge transfer resistance",
+        }
 
     def test_sodium_transference_is_not_folded_into_lithium(self):
         """Same quantity, different ion. That is chemistry, not spelling."""
@@ -134,7 +184,7 @@ class TestClauseScopingSurvives:
     def test_a_verbless_clause_inherits_forward(self):
         v = vocab(thermal_stability=5, oxidation_stability=5)
         effect = "increases thermal stability and oxidation stability"
-        assert direction_of(effect, "oxidation stability", v) == "raises"
+        assert direction_of(effect, "oxidative stability", v) == "raises"
 
     def test_steady_state_verbs_yield_no_direction(self):
         v = vocab(ionic_conductivity=5, viscosity=5)

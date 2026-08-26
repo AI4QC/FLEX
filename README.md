@@ -153,7 +153,7 @@ pip install Pillow
   provenance, combined with the 822-molecule seed library into the 24,327-row
   final space.
 - Knowledge graph: a directed concept-property graph over the mined
-  structure-property statements - 89 concepts, 90 properties, 828 edges carrying
+  structure-property statements - 89 concepts, 86 properties, 854 edges carrying
   paper counts and a raises/lowers/unclear direction. Properties are matched as
   phrases, so `ionic conductivity` is a node rather than an unreachable target.
   Derived, so it is built where it is used rather than committed.
