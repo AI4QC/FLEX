@@ -309,3 +309,14 @@ Webapp/frontend/.vite/
 Webapp/backend/flex.db
 Webapp/backend/flex.db-wal
 Webapp/backend/flex.db-shm
+
+# Corpus pulled from Hugging Face. The code is in git and the documents are not:
+# AI4QC/FLEX-Literature is 24.5 GB of publisher-licensed full text that cannot be
+# committed or redistributed. `slice` is 13 MB and still derived, so it is fetched
+# rather than tracked.
+Literature_Mining/molecule_extraction/data/corpus/
+
+# Machine-local CodeGraph index. Derived data belonging to a checkout; the
+# directory ships a self-ignoring .gitignore that keeps the database out but
+# still leaves that stub tracked.
+.codegraph/
