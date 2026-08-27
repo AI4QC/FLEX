@@ -161,6 +161,23 @@ When editing a manifest, follow the chain: `reconstruction_manifest.json` record
 the hashes of other manifests, so correcting one invalidates its entry there. Run
 the verifier with `--all` after any such edit.
 
+### A new manifest is not covered until someone adds it
+
+`VERIFIED` is deliberately hand-written, and the cost of that shows up the first
+time a manifest lands outside it. The second-round results manifests arrived with
+ten entries whose digests match their files' **CRLF** form while the committed
+files are LF - the same defect the verifier was written to catch - and the suite
+stayed green, because nothing had declared them.
+
+The mechanism is worth knowing before writing another one. `csv.writer` terminates
+rows with `\r\n` unless told otherwise, so a CSV written through
+`open(path, "w", newline="")` is CRLF on disk, is hashed as CRLF, and is then
+normalised to LF on the way into Git. Pass `lineterminator="\n"` so the bytes that
+are hashed are the bytes that are committed.
+
+Run `verify_manifests.py --all` when publishing a new results directory, and add
+its manifest to `VERIFIED` if it is meant to keep being true.
+
 Human-written reports under `outputs/` carry no hashes and may be edited for
 correctness - for example to remove workstation-specific absolute paths, which
 `LLM_Virtual_Screening/data/dft_labels/README.md` already forbids as portable

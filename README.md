@@ -160,19 +160,24 @@ pip install Pillow
 - Virtual screening: paired P0-P4 prompts, strict candidate validation,
   provider-safe execution, accepted-result aggregation, and comparative review
   outputs. The formal screening set is the 21,131 generated molecules with
-  complete SP/ESP labels; seed rows are excluded from model cards.
+  complete SP/ESP labels; seed rows are excluded from model cards. The frozen
+  second round publishes per-model Top20 rankings, five-model consensus sets, a
+  bounded first-round comparison, and blank blinded review materials under
+  `LLM_Virtual_Screening/results/second_round/`.
 
 ## Current status
 
-The second-round P1-P4 screening campaign is still completing strict-valid
-failed-batch recovery. Source code and frozen successes are maintained, but the
-final five-model composites and comparison reports are not yet publication
-complete. See `LLM_Virtual_Screening/IN_PROGRESS.md`.
+The second-round P1-P4 screening campaign is **frozen**. Recovery has closed and
+the five-model rankings, consensus sets, cross-round comparisons and figures are
+published under `LLM_Virtual_Screening/results/second_round/` with SHA256
+manifests. **Expert scoring is what remains open**: the review materials there are
+blank blinded forms, and scores, agreement statistics and final candidate
+priorities are added only after review closes. See
+`LLM_Virtual_Screening/IN_PROGRESS.md`.
 
 Runtime payloads, raw responses, retry logs, API credentials, local model assets,
 and large external computation tables are intentionally excluded from ordinary
-Git. Final accepted JSONL files, summaries, and SHA256 manifests will be added
-under `LLM_Virtual_Screening/results/second_round/`.
+Git.
 
 ## Validation
 
@@ -201,10 +206,12 @@ python LLM_Virtual_Screening/scripts/verify_manifests.py --all
 The web service and the knowledge graph use `pytest`, and run together:
 
 ```bash
-python -m pytest Webapp/backend/tests Knowledge_Graph/tests -q
+python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
+  Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `66 passed` (30 backend, 36 knowledge graph). `pytest.ini` sets importlib
+Expected: `84 passed` (30 backend, 36 knowledge graph, 18 corpus slice). `pytest.ini`
+sets importlib
 import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite
 passes when run alone.
