@@ -213,6 +213,11 @@ Git.
 
 ## Validation
 
+Every push and pull request runs all of it: `.github/workflows/tests.yml` covers the
+four suites, the manifest checksums, and a check that the knowledge graph rebuilds
+byte-identical. Before that workflow existed the tests were here and nothing ran
+them, so the only thing between a regression and `main` was whoever remembered.
+
 Every suite is offline and calls no provider, so they are always safe to run.
 
 The pipeline modules use `unittest`:
@@ -235,6 +240,19 @@ report across all 44 manifests in the repository:
 python LLM_Virtual_Screening/scripts/verify_manifests.py --all
 ```
 
+The frontend uses `vitest`, over the pure logic where a bug is silent - the
+scatter's arithmetic, the cloud's force layout, and where the API is:
+
+```bash
+cd Webapp/frontend && npm test
+```
+
+Expected: `23 passed`. Not a coverage target. These are the functions that have
+actually produced defects - a hit radius that swallowed neighbours, a hub dragged
+into the middle of its own crowd, a node flung clear because two of them shared a
+name - and where the next one would look like a rendering problem rather than a
+wrong number.
+
 The web service and the knowledge graph use `pytest`, and run together:
 
 ```bash
@@ -242,17 +260,16 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `110 passed` (63 backend, 29 knowledge graph, 18 corpus slice). `pytest.ini`
-sets importlib
-import mode because both modules name their suite directory `tests`; under the
+Expected: `110 passed` (63 backend, 29 knowledge graph, 18 corpus slice).
+`pytest.ini` sets importlib import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite
 passes when run alone.
 
-Expected on a fresh clone: the screening suite reports `Ran 90 tests ... OK`. The
-generation suite reports `Ran 57 tests` with **3 errors**, all of them
-`FileNotFoundError` on `smiles_transformer_features.npy`. Those three need the
-local SMILES Transformer feature matrices, which are large reproducibility assets
-excluded from Git; fetch the model assets to clear them:
+Expected on a fresh clone: the screening suite reports `Ran 90 tests ... OK`, and
+the generation suite `Ran 57 tests ... OK (skipped=3)`. Those three embed candidates
+by cycling through the real seed feature matrix - a large reproducibility asset kept
+out of Git - so they skip themselves with the download in the reason. A missing asset
+is not a broken suite and should not read as one. Fetch it to run them:
 
 ```bash
 python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer

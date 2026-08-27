@@ -81,6 +81,21 @@ def _normalize_rows(values: np.ndarray) -> np.ndarray:
     return values / norms
 
 
+# Three tests below embed candidates by cycling through the real seed feature
+# matrix. It is a large reproducibility asset kept out of Git - see
+# `Molecular_Space_Definition/scripts/download_model_assets.py` - so on a fresh
+# clone they used to fail with FileNotFoundError, which reads as a broken suite
+# rather than a missing download. Skipped with the reason attached instead.
+SEED_FEATURES = (
+    make_default_config().space_dir / "data" / "st" / "smiles_transformer_features.npy"
+)
+needs_seed_features = unittest.skipUnless(
+    SEED_FEATURES.is_file(),
+    f"needs {SEED_FEATURES.name}; fetch it with "
+    "Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer",
+)
+
+
 class GenerationPipelineTests(unittest.TestCase):
     def setUp(self) -> None:
         self.tempdir = tempfile.TemporaryDirectory()
@@ -549,6 +564,8 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertEqual(space_analysis.cluster_count_preference_score(12), 1.0)
         self.assertEqual(space_analysis.cluster_count_preference_score(298), 0.0)
 
+    @needs_seed_features
+
     def test_template_flow_selects_quota(self) -> None:
         context = build_generation_context(self.config)
         rulebook = build_rulebook(context, self.config)
@@ -626,6 +643,8 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertEqual(len(selected), 3)
         self.assertGreaterEqual(int((selected["target_cluster"] == 2).sum()), 1)
         self.assertGreaterEqual(int((selected["target_cluster"] == 7).sum()), 1)
+
+    @needs_seed_features
 
     def test_all_stage_writes_outputs(self) -> None:
         with mock.patch(
@@ -1891,6 +1910,7 @@ class GenerationPipelineTests(unittest.TestCase):
     @mock.patch("Molecular_Space_Generation.src.generator.time.sleep", return_value=None)
     @mock.patch("Molecular_Space_Generation.src.generator.call_chat_text")
     @mock.patch("Molecular_Space_Generation.src.generator.create_chat_client")
+    @needs_seed_features
     def test_llm_integration_yields_nonzero_soft_coverage(
         self,
         mock_create_client: mock.Mock,
