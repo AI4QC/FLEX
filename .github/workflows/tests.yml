@@ -34,6 +34,8 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
+          # Generation chains to Molecular_Space_Definition, which carries numpy,
+          # pandas and the chemistry stack the pipeline suites import.
           pip install -r Molecular_Space_Generation/requirements.txt
           pip install -r Webapp/backend/requirements.txt
           pip install pytest
@@ -57,18 +59,8 @@ jobs:
         run: python LLM_Virtual_Screening/scripts/verify_manifests.py
 
       - name: Knowledge graph rebuilds byte-identical
-        # The build is meant to be reproducible. If it is not, an edge count in a
-        # README or a PR description stops meaning anything.
-        run: |
-          python Knowledge_Graph/scripts/build_graph.py
-          before=$(shasum -a 256 Knowledge_Graph/outputs/concept_property_graph.json | cut -d' ' -f1)
-          python Knowledge_Graph/scripts/build_graph.py
-          after=$(shasum -a 256 Knowledge_Graph/outputs/concept_property_graph.json | cut -d' ' -f1)
-          if [ "$before" != "$after" ]; then
-            echo "::error::the graph build is not deterministic: $before != $after"
-            exit 1
-          fi
-          echo "deterministic: $before"
+        # Every number quoted from the graph rests on the build being reproducible.
+        run: python Knowledge_Graph/scripts/check_deterministic.py
 
   frontend:
     name: Frontend
