@@ -313,5 +313,13 @@ Webapp/backend/flex.db-shm
 # Knowledge_Graph build artifact: deterministic, regenerate rather than commit
 Knowledge_Graph/outputs/*.json
 
-# CodeGraph index: a local tool's working directory, per-machine and rebuildable.
+# Corpus pulled from Hugging Face. The code is in git and the documents are not:
+# AI4QC/FLEX-Literature is 24.5 GB of publisher-licensed full text that cannot be
+# committed or redistributed. `slice` is 13 MB and still derived, so it is fetched
+# rather than tracked.
+Literature_Mining/molecule_extraction/data/corpus/
+
+# Machine-local CodeGraph index. Derived data belonging to a checkout; the
+# directory ships a self-ignoring .gitignore that keeps the database out but
+# still leaves that stub tracked.
 .codegraph/

@@ -1,0 +1,38 @@
+{
+  "campaign_id": "sr2_v007_20260822_r1",
+  "models": [
+    "claude",
+    "gpt",
+    "gemini",
+    "qwen",
+    "minimax"
+  ],
+  "prompts": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+  ],
+  "top_n_per_model_prompt": 20,
+  "ranking_rule": [
+    "llm_score_0to100 desc",
+    "normalized_local_rank desc",
+    "confidence desc",
+    "candidate_id asc"
+  ],
+  "prompt_union_counts": {
+    "P1": 81,
+    "P2": 75,
+    "P3": 76,
+    "P4": 75
+  },
+  "prompt_consensus_ge3_counts": {
+    "P1": 3,
+    "P2": 7,
+    "P3": 4,
+    "P4": 7
+  },
+  "p4_review_pool_count": 75,
+  "first_round_reference_count": 7,
+  "prompt_consensus_membership_count": 16
+}
