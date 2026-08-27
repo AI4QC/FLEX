@@ -346,3 +346,49 @@ class StructureInsight(Base):
     evidence: Mapped[str | None] = mapped_column(Text)
 
     document: Mapped[InsightDocument] = relationship()
+
+
+class Concept(Base):
+    """A term from the controlled vocabulary built by Knowledge_Graph.
+
+    Distinct from GraphTerm: those are the raw target and descriptor strings the
+    mining step emitted, counted by co-occurrence. These are concepts recognized
+    *inside* free-text structure-property phrases, which is what makes those
+    phrases graphable at all.
+    """
+
+    __tablename__ = "concept"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    n_edges: Mapped[int] = mapped_column(Integer, default=0)
+    # Summed over its edges, so papers touching two of a concept's properties count
+    # twice. It ranks how much the literature has to say about a concept, which is a
+    # better default ordering than edge count - that puts vague broad heads first.
+    n_papers: Mapped[int] = mapped_column(Integer, default=0, index=True)
+
+
+class ConceptPropertyEdge(Base):
+    """One concept bearing on one property, weighted by distinct papers.
+
+    `direction` is raises, lowers, or unclear. Unclear is the majority and is not a
+    gap to fill: hedged prose does not assert a direction, and inferring one would
+    manufacture a claim the paper never made.
+    """
+
+    __tablename__ = "concept_property_edge"
+    __table_args__ = (
+        UniqueConstraint("concept_id", "property_term", name="uq_concept_property"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    concept_id: Mapped[int] = mapped_column(
+        ForeignKey("concept.id", ondelete="CASCADE"), index=True
+    )
+    property_term: Mapped[str] = mapped_column(String(64), index=True)
+    n_papers: Mapped[int] = mapped_column(Integer, index=True)
+    direction: Mapped[str] = mapped_column(String(12))
+    raises: Mapped[int] = mapped_column(Integer, default=0)
+    lowers: Mapped[int] = mapped_column(Integer, default=0)
+
+    concept: Mapped[Concept] = relationship()

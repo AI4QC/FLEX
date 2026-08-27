@@ -310,6 +310,9 @@ Webapp/backend/flex.db
 Webapp/backend/flex.db-wal
 Webapp/backend/flex.db-shm
 
+# Knowledge_Graph build artifact: deterministic, regenerate rather than commit
+Knowledge_Graph/outputs/*.json
+
 # Corpus pulled from Hugging Face. The code is in git and the documents are not:
 # AI4QC/FLEX-Literature is 24.5 GB of publisher-licensed full text that cannot be
 # committed or redistributed. `slice` is 13 MB and still derived, so it is fetched

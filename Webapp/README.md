@@ -23,17 +23,24 @@ Webapp/
 |   |-- flex_api/
 |   |   |-- config.py        # settings, all env-overridable
 |   |   |-- db.py            # engine, session, SQLite pragmas
-|   |   |-- models.py        # 11 tables in three groups
+|   |   |-- models.py        # 15 tables in four groups
 |   |   |-- schemas.py       # request/response shapes
 |   |   |-- security.py      # scrypt passwords, server-side sessions
+|   |   |-- depiction.py     # RDKit 2D structure SVGs
+|   |   |-- dft_ingest.py    # external DFT export reader
 |   |   |-- main.py          # app factory
 |   |   `-- routers/         # auth, molecules, review
 |   |-- scripts/ingest.py    # load pipeline CSVs into the database
-|   |-- tests/               # 15 tests, weighted to the blinding invariants
+|   |-- scripts/ingest_insights.py  # literature terms, links, statements
+|   |-- scripts/ingest_concepts.py  # the directed concept-property graph
+|   |-- scripts/ingest_dft.py       # DFT labels from the external export
+|   |-- tests/               # 30 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
     |-- src/theme.css        # design tokens
     |-- src/api.ts           # typed client
+    |-- src/knowledge/       # the concept cloud and its force layout
+    |-- src/space/           # the UMAP scatter and its geometry
     |-- src/App.tsx          # shell
     `-- package.json
 ```
@@ -80,11 +87,20 @@ Backend, from the repository root:
 pip install -r Webapp/backend/requirements.txt
 python Webapp/backend/scripts/ingest.py
 python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
+python Webapp/backend/scripts/ingest_insights.py
+python Knowledge_Graph/scripts/build_graph.py
+python Webapp/backend/scripts/ingest_concepts.py
 uvicorn Webapp.backend.flex_api.main:app --reload
 ```
 
 Ingest takes about 9 seconds for the 24,327-row space and is idempotent, so it is
-safe to re-run. Interactive API docs are at `http://127.0.0.1:8000/docs`.
+safe to re-run.
+
+The concept graph needs `build_graph.py` first: its output is derived from the
+mined statements and is deliberately not committed, so it has to be built where it
+is used. `ingest_concepts.py` rebuilds those two tables rather than merging into
+them - the vocabulary and the edge weights are derived, so a partial update would
+leave stale edges behind. Interactive API docs are at `http://127.0.0.1:8000/docs`.
 
 Frontend:
 
