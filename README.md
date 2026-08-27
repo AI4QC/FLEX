@@ -153,9 +153,10 @@ pip install Pillow
   provenance, combined with the 822-molecule seed library into the 24,327-row
   final space.
 - Knowledge graph: a directed concept-property graph over the mined
-  structure-property statements - 89 concepts, 10 properties, 167 edges carrying
-  paper counts and a raises/lowers/unclear direction. Derived, so it is built where
-  it is used rather than committed.
+  structure-property statements - 89 concepts, 86 properties, 854 edges carrying
+  paper counts and a raises/lowers/unclear direction. Properties are matched as
+  phrases, so `ionic conductivity` is a node rather than an unreachable target.
+  Derived, so it is built where it is used rather than committed.
 - Virtual screening: paired P0-P4 prompts, strict candidate validation,
   provider-safe execution, accepted-result aggregation, and comparative review
   outputs. The formal screening set is the 21,131 generated molecules with
@@ -193,7 +194,7 @@ The web service and the knowledge graph use `pytest`, and run together:
 python -m pytest Webapp/backend/tests Knowledge_Graph/tests -q
 ```
 
-Expected: `43 passed` (30 backend, 13 knowledge graph). `pytest.ini` sets importlib
+Expected: `60 passed` (30 backend, 30 knowledge graph). `pytest.ini` sets importlib
 import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite
 passes when run alone.

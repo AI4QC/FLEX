@@ -39,13 +39,16 @@ export interface CloudEdge {
 
 /* Fruchterman-Reingold, with two departures the shape of this graph forces.
  *
- * It is very nearly bipartite: 96 concepts hang off 10 properties, so those ten are
- * hubs of degree up to thirty. Plain FR drags a hub toward the centroid of
- * everything it touches, and with ten hubs pulling on overlapping crowds they all
- * arrive at the middle - the first pass rendered one unreadable blob with the
- * labels stacked on each other. So attraction is divided by the endpoints' degree,
- * and repulsion multiplied by it: a hub claims room in proportion to its crowd
- * instead of being dragged into everyone else's.
+ * It is bipartite and very unevenly weighted: 89 concepts hang off 69 properties,
+ * and the distribution is long-tailed - `ionic conductivity` and `viscosity` carry
+ * crowds of dozens while most properties hold two or three. Plain FR drags a hub
+ * toward the centroid of everything it touches, and with several hubs pulling on
+ * overlapping crowds they all arrive at the middle - the first pass rendered one
+ * unreadable blob with the labels stacked on each other. So attraction is divided
+ * by the endpoints' degree, and repulsion multiplied by it: a hub claims room in
+ * proportion to its crowd instead of being dragged into everyone else's. Nothing
+ * here is tuned to a particular property count; the seed ring divides by
+ * properties.length.
  *
  * Displacement is capped per step by a cooling temperature rather than integrated
  * with velocity and damping. It converges in a few hundred frames and cannot

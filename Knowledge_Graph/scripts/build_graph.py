@@ -21,7 +21,11 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from Knowledge_Graph.src.graph import build_edges  # noqa: E402
+from Knowledge_Graph.src.consensus import build_edges  # noqa: E402
+from Knowledge_Graph.src.properties import (  # noqa: E402
+    MIN_PROPERTY_DOCUMENTS,
+    select_properties,
+)
 from Knowledge_Graph.src.vocabulary import build_vocabulary, normalize  # noqa: E402
 
 DEFAULT_RECORDS = (
@@ -34,18 +38,20 @@ DEFAULT_RECORDS = (
     / "electrolyte_insight_records_cleaned.jsonl"
 )
 DEFAULT_OUT = ROOT / "Knowledge_Graph" / "outputs" / "concept_property_graph.json"
-MIN_PROPERTY_DOCUMENTS = 20
 
 
-def load(path: Path) -> tuple[list[tuple[str, str, str]], frozenset[str], int, int]:
-    """Statements and property terms from the electrolyte-relevant records.
+def load(path: Path) -> tuple[list[tuple[str, str, str]], dict[str, set[str]], int, int]:
+    """Statements and performance-target phrases from the electrolyte-relevant records.
 
     The relevance flag is the mining stage's own judgement and the Webapp insight
     ingest already honours it, so reading past it here would have built the graph
     over a third of the corpus that stage had ruled out of scope.
     """
     statements: list[tuple[str, str, str]] = []
-    property_counts: Counter[str] = Counter()
+    # Papers per target phrase, not mentions: a property spelled three ways has to
+    # pool its papers before it meets the floor, or each spelling is cut for being
+    # rare on its own.
+    target_documents: dict[str, set[str]] = {}
     n_records = 0
     n_relevant = 0
     with path.open(encoding="utf-8") as handle:
@@ -73,14 +79,9 @@ def load(path: Path) -> tuple[list[tuple[str, str, str]], frozenset[str], int, i
                 raw = entry.get("property") if isinstance(entry, dict) else entry
                 if isinstance(raw, str):
                     term = normalize(raw)
-                    # Single words only: a multi-word target cannot be matched
-                    # reliably inside free text without a phrase matcher.
-                    if term and " " not in term:
-                        property_counts[term] += 1
-    properties = frozenset(
-        term for term, count in property_counts.items() if count >= MIN_PROPERTY_DOCUMENTS
-    )
-    return statements, properties, n_records, n_relevant
+                    if term:
+                        target_documents.setdefault(term, set()).add(doc_id)
+    return statements, target_documents, n_records, n_relevant
 
 
 def main() -> None:
@@ -90,7 +91,8 @@ def main() -> None:
     parser.add_argument("--min-papers", type=int, default=3)
     args = parser.parse_args()
 
-    statements, properties, n_records, n_relevant = load(args.records)
+    statements, target_documents, n_records, n_relevant = load(args.records)
+    properties = select_properties(target_documents)
     report = build_vocabulary([feature for _, feature, _ in statements])
     edges = build_edges(
         statements,
@@ -106,8 +108,9 @@ def main() -> None:
         "n_electrolyte_relevant": n_relevant,
         "n_statements": report.n_statements,
         "n_distinct_words": report.n_distinct_words,
+        "n_distinct_target_phrases": len(target_documents),
         "concepts": list(report.concepts),
-        "properties": sorted(properties),
+        "properties": list(properties.canonical),
         "thresholds": {
             "concept_document_range": [report.lower_bound, report.upper_bound],
             "min_property_documents": MIN_PROPERTY_DOCUMENTS,
@@ -116,6 +119,13 @@ def main() -> None:
         "dropped": {
             "too_common": [{"word": w, "documents": c} for w, c in report.dropped_too_common],
             "too_rare_count": report.dropped_too_rare,
+        },
+        # Same-property candidates that need a chemistry call, reported rather than
+        # folded. Inferring one domain judgement from another is how a reviewer's
+        # decision turns into a string rule.
+        "families_awaiting_a_domain_call": {
+            label: [{"surface": s, "papers": n} for s, n in members]
+            for label, members in properties.unresolved.items()
         },
         "edges": [
             {
@@ -139,10 +149,14 @@ def main() -> None:
     print(f"  dropped too common: {len(report.dropped_too_common)}")
     print(f"  dropped too rare: {report.dropped_too_rare}")
     print(f"  plurals folded onto their singular: {len(report.folds)}")
-    print(f"  properties: {len(properties)}")
+    print(f"  target phrases seen: {len(target_documents)}")
+    print(f"  properties: {len(properties.canonical)}")
     print(f"  edges: {len(edges)}")
     directions = Counter(edge.direction for edge in edges)
     print(f"  directions: {dict(directions)}")
+    for label, members in properties.unresolved.items():
+        spelled = ", ".join(f"{s} ({n})" for s, n in members)
+        print(f"  awaiting a domain call - {label}: {spelled}")
 
 
 if __name__ == "__main__":
