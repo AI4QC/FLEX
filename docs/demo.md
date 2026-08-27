@@ -5,6 +5,15 @@
 
 One line: **reading is public, writing needs an account.**
 
+## What the recording predates
+
+The walkthrough was recorded on 2026-08-25, before multi-word property matching
+landed. Its Knowledge tab shows **10 properties and 167 edges**; the graph now has
+**86 and 854**, because properties are matched as phrases and `ionic conductivity`
+became reachable. Everything else in the recording still holds - the tabs, the
+sign-in boundary and the scoring flow are unchanged. The frame table below
+describes the graph as it stands, so frame 05 reads richer than the pixels do.
+
 ## What is real and what is not
 
 The molecular space, the DFT labels and the literature knowledge layers are the

@@ -34,6 +34,7 @@ Webapp/
 |   |-- scripts/ingest_insights.py  # literature terms, links, statements
 |   |-- scripts/ingest_concepts.py  # the directed concept-property graph
 |   |-- scripts/ingest_dft.py       # DFT labels from the external export
+|   |-- scripts/seed_demo.py        # synthetic review round, for the walkthrough
 |   |-- tests/               # 30 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
