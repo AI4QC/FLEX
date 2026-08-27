@@ -13,12 +13,16 @@ needs recomputing, or it changed by accident and the manifest is the alarm.
 from __future__ import annotations
 
 import unittest
+from pathlib import Path
+from subprocess import CompletedProcess
+from unittest.mock import Mock, patch
 
 from LLM_Virtual_Screening.scripts.verify_manifests import (
     ABSENT,
     LINE_ENDINGS,
     MISMATCH,
     VERIFIED,
+    _verification_bytes,
     verify_all,
 )
 
@@ -63,6 +67,16 @@ class ManifestIntegrityTests(unittest.TestCase):
         """Guards the failure mode where this passes because it checks nothing."""
         self.assertTrue(VERIFIED)
         verify_all()  # raises FileNotFoundError if a declared manifest went missing
+
+    def test_real_worktree_edit_is_not_hidden_by_git_canonical_bytes(self) -> None:
+        path = Mock()
+        path.relative_to.return_value = Path("tracked.csv")
+        path.read_bytes.return_value = b"changed worktree bytes"
+        with patch(
+            "LLM_Virtual_Screening.scripts.verify_manifests.subprocess.run",
+            return_value=CompletedProcess([], 1),
+        ):
+            self.assertEqual(_verification_bytes(path), b"changed worktree bytes")
 
 
 if __name__ == "__main__":

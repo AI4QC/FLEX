@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -100,6 +101,31 @@ def _line_endings_only(data: bytes, expected: str) -> bool:
     return _digest(_as_crlf(data)) == expected or _digest(_as_lf(data)) == expected
 
 
+def _verification_bytes(path: Path) -> bytes:
+    """Use Git's canonical bytes when checkout conversion is the only change.
+
+    `core.autocrlf` may materialize CRLF on Windows while the committed blob and
+    its recorded digest correctly use LF. A real unstaged edit still verifies
+    from the worktree and therefore still fails.
+    """
+    relative = path.relative_to(ROOT).as_posix()
+    clean = subprocess.run(
+        ["git", "diff", "--quiet", "--", relative],
+        cwd=ROOT,
+        check=False,
+    ).returncode == 0
+    if clean:
+        indexed = subprocess.run(
+            ["git", "show", f":{relative}"],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+        )
+        if indexed.returncode == 0:
+            return indexed.stdout
+    return path.read_bytes()
+
+
 def _pairs(node: object, found: list[tuple[str, str]]) -> None:
     """Every (path, sha256) an object carries, whatever the manifest's shape."""
     if isinstance(node, dict):
@@ -150,7 +176,7 @@ def verify(manifest: Path) -> list[Result]:
         if target is None:
             results.append(Result(name, entry, ABSENT))
             continue
-        data = target.read_bytes()
+        data = _verification_bytes(target)
         actual = _digest(data)
         if actual == expected:
             results.append(Result(name, entry, OK, expected, actual))

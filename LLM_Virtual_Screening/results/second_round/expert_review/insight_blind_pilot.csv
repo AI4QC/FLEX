@@ -1,0 +1,170 @@
+block_id,card_code,smiles,formula,electrolyte_family,dft_HOMO_eV,dft_LUMO_eV,dft_gap_eV,dft_dipole_moment_debye,insight,evidence_grounding,candidate_specificity,mechanistic_coherence,risk_uncertainty_calibration,experimental_actionability,novelty_hypothesis_value,comments
+IB01,A,N#CCc1cccc(S(=O)(=O)C(F)(F)F)c1,C9H6F3NO2S,sulfone,-7.670617668881556,-1.842210848853388,5.828406820028169,7.2361,"Mechanism: Reductive decomposition driven by LUMO -1.84 eV; nitrile coordination and sulfone reduction to sulfite/sulfide-like species; CF3 defluorination to LiF; sulfur-based inorganic components (Li2SO3, Li2S) combined with organic nitrile-derived layer.
+Expected benefit: Sulfone and nitrile together provide strong coordination and controlled reduction pathway; SO2CF3 is established sulfur-based interphase motif; nitrile adds organic SEI potential; aromatic ring supports structural stability.
+Risks and uncertainty: Sulfone reduction products (SO2, sulfite) may cause gas evolution or irreversible side reactions; nitrile reactivity must be controlled; aromatic ring may reduce functional reactivity.
+Missing evidence: missing experimental SEI or cycling evidence
+Additional hypothesis: Sulfone-nitrile VS_C14128 may form a sulfur-enriched SEI with Li2SO3 or Li2S inorganic components and nitrile-derived organic layer, offering complementary ionic and electronic conductivity pathways that could reduce Li/Li polarization.
+Hypothesis basis: structural_family=sulfone, dft.LUMO_eV=-1.842210848853388, basic_descriptors.n_sulfur=1, basic_descriptors.n_nitrogen=1 from nitrile, dft.esp_max_kcal_mol=47.65965 and dft.esp_min_kcal_mol=-42.45172 supporting dual polar sites.
+Validation and risk: Validate via Li/Li symmetric cell polarization, XPS sulfur speciation (S2-, SO3^2-), and conductivity measurements at 1-3 wt%; key risk is sulfone decomposition gas evolution or nitrile reactivity causing parasitic side reactions or capacity fade.",,,,,,,
+IB01,B,N#CCc1cccc(S(=O)(=O)C(F)(F)F)c1,C9H6F3NO2S,sulfone,-7.670617668881556,-1.842210848853388,5.828406820028169,7.2361,"Mechanism: Nitrile coordination and reductive sulfone cleavage forming LiF and sulfur-containing inorganic SEI, possible nitrile-polymeric organic phase, aromatic ring may stabilize against excessive decomposition.
+Expected benefit: Combines nitrile coordination and sulfone SEI-forming chemistry with moderate fluorination, aromatic core may support bifunctional anode/cathode behavior.
+Risks and uncertainty: Aromatic stability may limit anode SEI efficiency, sulfone and nitrile reduction pathway needs validation, potential CEI-oriented behavior may reduce primary anode benefit.
+Missing evidence: sulfone reduction products;nitrile fate;anode vs cathode selectivity",,,,,,,
+IB01,C,N#CCc1cccc(S(=O)(=O)C(F)(F)F)c1,C9H6F3NO2S,sulfone,-7.670617668881556,-1.842210848853388,5.828406820028169,7.2361,"Mechanism: Sulfonyl/nitrile groups reduce on Li to give S-inorganic plus organic nitrile-derived SEI
+Expected benefit: Two complementary reducible motifs plus strong dipole support coordination and controlled interphase formation
+Risks and uncertainty: Aromatic core with low LUMO risks over-reduction; benzylic nitrile reactivity uncertain
+Missing evidence: experimental reduction pathway and cycling data",,,,,,,
+IB01,D,N#CCc1cccc(S(=O)(=O)C(F)(F)F)c1,C9H6F3NO2S,sulfone,-7.670617668881556,-1.842210848853388,5.828406820028169,7.2361,"Mechanism: Sulfonyl and CF3 reduction can contribute sulfur-oxide/LiF inorganic fragments while nitrile coordinates Li+ and may form organic SEI.
+Expected benefit: Two complementary SEI-active motifs (nitrile + fluorosulfone) in one low-MW additive give nonredundant interphase chemistry.
+Risks and uncertainty: Aromatic core with fairly low LUMO carries some over-reduction/decomposition uncertainty.
+Missing evidence: experimental SEI composition and plating uniformity data",,,,,,,
+IB02,A,N#Cc1ccc(OC(F)(F)C(F)(F)F)cc1,C9H4F5NO,nitrile,-7.538914559450975,-1.824795561655955,5.71411899779502,2.8093,"Mechanism: Reductive nitrile polymerization coupled with aromatic ring reduction and pentafluoroethoxy ether cleavage to generate nitrogen-rich organic polymeric SEI interwoven with LiF particles from fluoroalkyl decomposition
+Expected benefit: Nitrile provides controlled organic film-forming pathway; aromatic scaffold offers structural stability during decomposition; pentafluoroethyl ether cleavage gives robust LiF contribution; balanced MW 237 maintains formulation compatibility
+Risks and uncertainty: Aromatic reduction can generate radical intermediates; 5 fluorines approach upper limit for solubility and warrant PFAS formulation caution; nitrile excessive polymerization may create thick resistive SEI; aromatic ether linkage cleavage products may not be fully passivating
+Missing evidence: aromatic decomposition pathway validation;SEI ionic conductivity;solubility in carbonate electrolytes",,,,,,,
+IB02,B,N#Cc1ccc(OC(F)(F)C(F)(F)F)cc1,C9H4F5NO,nitrile,-7.538914559450975,-1.824795561655955,5.71411899779502,2.8093,"Mechanism: nitrile coordination plus reductive cleavage of the fluoroether tail seed a LiF-rich organic/inorganic SEI
+Expected benefit: bifunctional nitrile/fluoroether could support Li+ transport and LiF-enriched interphase
+Risks and uncertainty: 5 F atoms warrant PFAS/formulation caution and controlled reduction
+Missing evidence: SEI composition and cycling evidence",,,,,,,
+IB02,C,N#Cc1ccc(OC(F)(F)C(F)(F)F)cc1,C9H4F5NO,nitrile,-7.538914559450975,-1.824795561655955,5.71411899779502,2.8093,"Mechanism: nitrile coordinates Li+ and fluoroalkoxy contributes LiF while aromatic reduction forms organic SEI
+Expected benefit: nitrile coordination plus fluoroether LiF chemistry is an underexplored additive combination
+Risks and uncertainty: 5 F raises formulation concern; nitrile reactivity toward Li needs check
+Missing evidence: experimental Li reactivity and cycling data",,,,,,,
+IB02,D,N#Cc1ccc(OC(F)(F)C(F)(F)F)cc1,C9H4F5NO,nitrile,-7.538914559450975,-1.824795561655955,5.71411899779502,2.8093,"Mechanism: nitrile Li+ coordination plus fluoroether reduction gives organic-nitrogen/LiF interphase
+Expected benefit: nitrile coordination and fluoroalkyl decomposition give a nonredundant mechanism vs carbonyl additives
+Risks and uncertainty: 5 F atoms warrant PFAS/formulation caution and nitrile reactivity needs control
+Missing evidence: experimental SEI nitrogen content and cycling data",,,,,,,
+IB03,A,CCOC(=O)c1ccc(C#N)c(F)c1F,C10H7F2NO2,nitrile,-7.59633058443001,-2.509434039605013,5.086896544824997,6.1767,"Mechanism: Nitrile coordination together with ester and activated aryl-fluorine reduction could yield mixed organic/inorganic SEI chemistry.
+Expected benefit: The nitrile and ester provide complementary polar sites and a strongly reducing LUMO for sacrificial interphase formation.
+Risks and uncertainty: Very low LUMO and a narrow-to-moderate gap may cause excessive reduction or rapid additive depletion.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB03,B,CCOC(=O)c1ccc(C#N)c(F)c1F,C10H7F2NO2,nitrile,-7.59633058443001,-2.509434039605013,5.086896544824997,6.1767,"Mechanism: Nitrile coordination and ester reduction could form nitrogen- and oxygen-containing organic SEI fragments.
+Expected benefit: It is a compact bifunctional exploratory candidate with strong polarity and a clear reductive decomposition hypothesis.
+Risks and uncertainty: Very low LUMO suggests over-reduction and the aromatic scaffold may promote uncontrolled interfacial chemistry.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB03,C,CCOC(=O)c1ccc(C#N)c(F)c1F,C10H7F2NO2,nitrile,-7.59633058443001,-2.509434039605013,5.086896544824997,6.1767,"Mechanism: Nitrile coordination combined with ester reduction could yield mixed organic and inorganic SEI products.
+Expected benefit: Dipole_moment_debye=6.1767 and moderate MW=211.167 suggest useful polarity and formulation practicality.
+Risks and uncertainty: Aromatic nitrile and very low LUMO may promote irreversible or uncontrolled reduction.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB03,D,CCOC(=O)c1ccc(C#N)c(F)c1F,C10H7F2NO2,nitrile,-7.59633058443001,-2.509434039605013,5.086896544824997,6.1767,"Mechanism: Nitrile coordination combined with ester reduction may generate polar organic SEI fragments and localized passivation.
+Expected benefit: Two complementary polar groups may encourage Li+ interaction and chemically diverse interphase formation.
+Risks and uncertainty: The very low LUMO and moderate gap suggest potentially aggressive sacrificial consumption, especially at high concentration.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB04,A,O=S1(=O)CC(F)(F)C1(F)F,C3H2F4O2S,sulfone,-8.66301692527274,-0.8582471221984614,7.804769803074277,4.4005,"Mechanism: Ring opening and sulfone-derived interphase formation with possible LiF contribution.
+Expected benefit: The small cyclic sulfone motif can support predictable ring-opening SEI formation at low dose.
+Risks and uncertainty: The relatively high LUMO versus the strained ring makes the outcome less certain and could reduce sacrificial efficiency.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB04,B,O=S1(=O)CC(F)(F)C1(F)F,C3H2F4O2S,sulfone,-8.66301692527274,-0.8582471221984614,7.804769803074277,4.4005,"Mechanism: Cyclic-sulfone decomposition could produce sulfur- and oxygen-containing SEI species together with fluorinated inorganic components.
+Expected benefit: The strained cyclic sulfone architecture and polar sulfur-oxygen group offer a plausible controlled SEI-forming route with electronic stability support.
+Risks and uncertainty: Four fluorines increase formulation and fluorinated-residue uncertainty, while actual ring-opening selectivity is unmeasured.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB04,C,O=S1(=O)CC(F)(F)C1(F)F,C3H2F4O2S,sulfone,-8.66301692527274,-0.8582471221984614,7.804769803074277,4.4005,"Mechanism: Reductive ring opening can generate sulfur-oxygen-rich and fluorinated Li-metal interphase products.
+Expected benefit: The cyclic sulfone structure supports controlled decomposition and potentially robust inorganic-organic SEI formation.
+Risks and uncertainty: Strong ESP localization and ring strain may cause overly rapid consumption if formulation concentration is not controlled.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB04,D,O=S1(=O)CC(F)(F)C1(F)F,C3H2F4O2S,sulfone,-8.66301692527274,-0.8582471221984614,7.804769803074277,4.4005,"Mechanism: Controlled sulfone ring-opening reduction may generate sulfur-oxygen-rich and fluorinated SEI products.
+Expected benefit: The strained ring and polar sulfone provide a credible low-dose sacrificial interphase pathway with fluorine-enabled LiF contribution.
+Risks and uncertainty: Ring-opening reactivity and fluorinated decomposition require concentration and compatibility validation.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB05,A,CCS(=O)(=O)OC(F)(F)C(F)(F)C(F)(F)F,C5H5F7O3S,sulfone,-9.368608170631209,-0.7877696318213526,8.580838538809855,6.7725,"Mechanism: Reduction of the sulfonate group to form stable Li-sulfite/sulfate and LiF interphases.
+Expected benefit: Sulfonates are known to form robust, low-impedance SEI layers on Li metal.
+Risks and uncertainty: High fluorine count (7F) raises mass and potential PFAS-like formulation concerns.
+Missing evidence: Compatibility with high-voltage cathodes.",,,,,,,
+IB05,B,CCS(=O)(=O)OC(F)(F)C(F)(F)C(F)(F)F,C5H5F7O3S,sulfone,-9.368608170631209,-0.7877696318213526,8.580838538809855,6.7725,"Mechanism: Sacrificial reduction of the sulfonate group and defluorination to yield a LiF and sulfur-rich SEI.
+Expected benefit: Provides a dense source of fluorine and sulfur for a robust, inorganic-dominated SEI on Li metal.
+Risks and uncertainty: High fluorine content may lead to excessive LiF formation, increasing interfacial impedance if not used at low doses.
+Missing evidence: Impedance spectroscopy to check for resistive SEI formation",,,,,,,
+IB05,C,CCS(=O)(=O)OC(F)(F)C(F)(F)C(F)(F)F,C5H5F7O3S,sulfone,-9.368608170631209,-0.7877696318213526,8.580838538809855,6.7725,"Mechanism: S-O bond cleavage during reduction deposits stable sulfur-containing inorganic species and LiF.
+Expected benefit: Sulfonates are known to form highly conductive and stable SEI layers on Li metal.
+Risks and uncertainty: High fluorine content (7 F atoms) raises potential formulation and solubility concerns.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB05,D,CCS(=O)(=O)OC(F)(F)C(F)(F)C(F)(F)F,C5H5F7O3S,sulfone,-9.368608170631209,-0.7877696318213526,8.580838538809855,6.7725,"Mechanism: Reduction of the perfluoroalkyl sulfonate to form a robust LiF and sulfite-rich interphase.
+Expected benefit: The perfluoroalkyl chain enhances hydrophobicity and LiF contribution to the SEI, improving Li-metal stability.
+Risks and uncertainty: High fluorine content raises formulation compatibility and potential PFAS-related environmental/handling concerns.
+Missing evidence: missing experimental solubility and viscosity impact data",,,,,,,
+IB06,A,O=C(CC(F)(F)F)OCC(F)(F)F,C5H4F6O2,ester,-8.539205117853493,-0.7806946713973957,7.758510446456098,5.3291,"Mechanism: Reductive decomposition of the fluorinated ester to form LiF and organic alkoxide/carboxylate SEI components
+Expected benefit: Acyclic fluorinated esters can act as effective low-viscosity SEI formers that improve Li+ transport
+Risks and uncertainty: May act more as a co-solvent than a trace additive depending on formulation
+Missing evidence: Optimal concentration range for additive vs. solvent role",,,,,,,
+IB06,B,O=C(CC(F)(F)F)OCC(F)(F)F,C5H4F6O2,ester,-8.539205117853493,-0.7806946713973957,7.758510446456098,5.3291,"Mechanism: Controlled reduction of the fluorinated ester groups to form organic-inorganic composite SEI fragments including LiF.
+Expected benefit: Provides a high density of activated C-F bonds for LiF formation while maintaining a low molecular weight and good expected solubility.
+Risks and uncertainty: Linear esters can sometimes undergo transesterification or continuous parasitic reduction if not fully passivated.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB06,C,O=C(CC(F)(F)F)OCC(F)(F)F,C5H4F6O2,ester,-8.539205117853493,-0.7806946713973957,7.758510446456098,5.3291,"Mechanism: Reduction of the ester group and defluorination to form LiF and organic carboxylates.
+Expected benefit: The dual CF3 groups provide strong electron withdrawal, tuning the reduction potential appropriately.
+Risks and uncertainty: May be too volatile or have poor solvation properties.
+Missing evidence: Volatility and long-term cycling stability.",,,,,,,
+IB06,D,O=C(CC(F)(F)F)OCC(F)(F)F,C5H4F6O2,ester,-8.539205117853493,-0.7806946713973957,7.758510446456098,5.3291,"Mechanism: Reductive cleavage of the ester linkage contributing to an organic/inorganic mixed SEI.
+Expected benefit: Can act as a low-viscosity SEI-forming additive that improves Li+ transport.
+Risks and uncertainty: Acyclic esters can sometimes lead to continuous parasitic reactions if not fully passivating.
+Missing evidence: In situ analysis of decomposition products.",,,,,,,
+IB07,A,COc1ccc(C(=O)OCC(F)(F)F)cc1,C10H9F3O3,ester,-6.5361749762863175,-1.5061502287154358,5.030024747570881,5.1051,"Mechanism: Ester reduction and fluoroalkoxy decomposition yielding LiF and lithium carboxylates in SEI.
+Expected benefit: Similar electronic profile to rank 1 candidate but with methoxy substitution, providing structural diversity to test substituent effects on SEI quality.
+Risks and uncertainty: Methoxy group may introduce slight oxidative instability at high voltage cathodes.
+Missing evidence: Full-cell compatibility testing",,,,,,,
+IB07,B,COc1ccc(C(=O)OCC(F)(F)F)cc1,C10H9F3O3,ester,-6.5361749762863175,-1.5061502287154358,5.030024747570881,5.1051,"Mechanism: Sacrificial reduction of ester-fluoroether motif to generate LiF and organic passivation layer.
+Expected benefit: Provides alternative electronic environment for SEI formation to optimize mechanical properties.
+Risks and uncertainty: Similar aromatic stability tradeoff as VS_C03432; potential competitive solvent reduction.
+Missing evidence: experimental validation;LiF quantification",,,,,,,
+IB07,C,COc1ccc(C(=O)OCC(F)(F)F)cc1,C10H9F3O3,ester,-6.5361749762863175,-1.5061502287154358,5.030024747570881,5.1051,"Mechanism: Ester reduction forms Li2CO3/LiF; methoxybenzene moiety contributes stable organic SEI matrix.
+Expected benefit: Analogous to known fluoroalkyl carbonate additives; balanced reduction potential avoids premature depletion.
+Risks and uncertainty: Aromatic ether may be less reactive than aliphatic counterparts; solubility limits possible.
+Missing evidence: solubility in standard electrolytes;CEI interaction",,,,,,,
+IB07,D,COc1ccc(C(=O)OCC(F)(F)F)cc1,C10H9F3O3,ester,-6.5361749762863175,-1.5061502287154358,5.030024747570881,5.1051,"Mechanism: Preferential reduction of ester carbonyl and C-F bond scission to generate passivating LiF and organic carbonate-like species.
+Expected benefit: Balances reactivity and stability; methoxy group may enhance solubility and Li+ coordination while fluoroester drives SEI formation.
+Risks and uncertainty: Anisole-like ether linkage could be oxidatively unstable at high voltage cathodes.
+Missing evidence: high-voltage stability window;anode-specific performance",,,,,,,
+IB08,A,O=S(=O)(F)Cc1ccc(F)cc1F,C7H5F3O2S,sulfone,-7.312515825884356,-1.2612477525015438,6.051268073382812,5.9362,"Mechanism: Benzylic C-S bond weakening facilitates S-F scission at moderate potentials, releasing F- and forming benzyl-sulfinyl SEI species.
+Expected benefit: Activated benzylic position may offer more controlled S-F activation than aliphatic analogs, reducing violent decomposition.
+Risks and uncertainty: Fluorosulfonyl group remains moisture-sensitive; benzylic radicals may cause unwanted polymerization.
+Missing evidence: benzylic radical fate;moisture sensitivity quantification",,,,,,,
+IB08,B,O=S(=O)(F)Cc1ccc(F)cc1F,C7H5F3O2S,sulfone,-7.312515825884356,-1.2612477525015438,6.051268073382812,5.9362,"Mechanism: Electrochemical reduction of S-F bond releases fluoride for LiF formation while sulfonyl fragment contributes to inorganic SEI matrix.
+Expected benefit: Direct S-F bond scission is a reliable route to interfacial LiF without needing deep over-reduction of carbon backbone.
+Risks and uncertainty: S-F bond may be thermally or chemically labile; potential HF generation if moisture present.
+Missing evidence: thermal stability assessment",,,,,,,
+IB08,C,O=S(=O)(F)Cc1ccc(F)cc1F,C7H5F3O2S,sulfone,-7.312515825884356,-1.2612477525015438,6.051268073382812,5.9362,"Mechanism: Electrochemical cleavage of S-F and C-S bonds releases fluoride and sulfinates to build LiF/Li2SO3-rich SEI.
+Expected benefit: Direct S-F bond provides more reliable LiF source than C-F alone; benzyl position activates reduction.
+Risks and uncertainty: S-F bond may be hydrolytically unstable leading to HF generation during storage.
+Missing evidence: hydrolytic stability in wet electrolyte
+Additional hypothesis: The benzylic C-S bond adjacent to the sulfonyl fluoride may undergo preferential homolytic cleavage over S-F scission, generating a benzyl radical that grafts onto the Li surface before F- release.
+Hypothesis basis: dft.LUMO_eV=-1.2612477525015438 and structural_family=sulfone with basic_descriptors.n_sulfur=1
+Validation and risk: Test via XPS depth profiling for C-S vs Li-F signal ratios; risk is exclusive S-F cleavage yielding soluble sulfinate without surface anchoring.",,,,,,,
+IB08,D,O=S(=O)(F)Cc1ccc(F)cc1F,C7H5F3O2S,sulfone,-7.312515825884356,-1.2612477525015438,6.051268073382812,5.9362,"Mechanism: S-F bond cleavage releases fluoride; sulfonyl group reduces to sulfonate/sulfite species in SEI
+Expected benefit: Sulfonyl fluorides are emerging as dual-purpose additives for SEI and cathode protection
+Risks and uncertainty: S-F bond may be too labile causing premature decomposition; hydrolytic sensitivity
+Missing evidence: S-F stability in electrolyte;decomposition kinetics",,,,,,,
+IB09,A,COC(=O)C(F)=CF,C4H4F2O2,ester,-7.674971490680916,-1.6462888678822738,6.028682622798642,3.1206,"Mechanism: Reductive cleavage of vinyl C-F and ester on Li metal forming LiF, alkoxide, and carbonate-like SEI
+Expected benefit: Fluorinated acrylate analogues are known Li-metal SEI formers (FEC-like behavior); vinyl F enables LiF; low MW high efficiency.
+Risks and uncertainty: Ester may be transesterified or saponified by trace moisture/salt; LUMO at the boundary of over-reduction risk.
+Missing evidence: Li cycling data;moisture/salt compatibility;SEI composition",,,,,,,
+IB09,B,COC(=O)C(F)=CF,C4H4F2O2,ester,-7.674971490680916,-1.6462888678822738,6.028682622798642,3.1206,"Mechanism: The electron-deficient fluorinated alkene/ester could undergo controlled reduction and help form a compact fluorinated organic SEI.
+Expected benefit: Low molecular weight and fluorinated unsaturation could provide efficient low-dose SEI chemistry with a carbonate/ester analogy.
+Risks and uncertainty: The activated alkene and fluorinated ester may cause uncontrolled polymerization or decomposition; the analogy to carbonate additives is only structural, not performance evidence.
+Missing evidence: No supplied stability, polymerization, SEI, or cycling evidence",,,,,,,
+IB09,C,COC(=O)C(F)=CF,C4H4F2O2,ester,-7.674971490680916,-1.6462888678822738,6.028682622798642,3.1206,"Mechanism: Carbonyl and vinyl-F reductive decomposition at Li-metal forming LiF and lithium alkyl carbonate/alkoxide species; potential crosslinking through vinyl group.
+Expected benefit: Low-MW fluorinated ester with mid-range LUMO may serve as efficient low-dose SEI-forming additive; small size avoids viscosity/mass penalties.
+Risks and uncertainty: Highly unsaturated motif (C=C with two F) could polymerize uncontrollably or over-reduce; reactivity with Li metal needs experimental check.
+Missing evidence: no experimental CE or SEI data supplied for this analogue",,,,,,,
+IB09,D,COC(=O)C(F)=CF,C4H4F2O2,ester,-7.674971490680916,-1.6462888678822738,6.028682622798642,3.1206,"Mechanism: Reductive cleavage of C=C-F bond and ester carbonyl giving LiF and Li-alkoxide/Li2O SEI fragments
+Expected benefit: Very low MW ester with both vinyl-F and ester carbonyl is mechanistically attractive for sacrificial SEI former
+Risks and uncertainty: Reactive vinyl fluoride motif may yield uncontrolled decomposition; small molecule could evaporate
+Missing evidence: No experimental cycling; volatility and SEI stability untested",,,,,,,
+IB10,A,O=C1COCC1(F)F,C4H4F2O2,ether,-7.394966326209698,-1.9652063146852528,5.429760011524445,4.05,"Mechanism: Reductive ring-opening of strained 2,2-difluoro cyclic ether/ketone forms LiF-rich and oxygen-rich organic/inorganic SEI on Li.
+Expected benefit: Strained 2F-ring is structurally analogous to known good low-MW SEI-formers; predictable LiF + Li2O/Li2CO3-like fragments.
+Risks and uncertainty: Moderately low LUMO is near over-reduction territory; risk acceptable given ring-strain control.
+Missing evidence: direct Li-metal cycling data with this exact ring",,,,,,,
+IB10,B,O=C1COCC1(F)F,C4H4F2O2,ether,-7.394966326209698,-1.9652063146852528,5.429760011524445,4.05,"Mechanism: Ring-opening reductive decomposition at Li metal to form LiF plus oxygenated organic SEI fragments.
+Expected benefit: Small, strained fluorinated lactone-like motif fits FEC/DFEC-like sacrificial SEI-former analogy.
+Risks and uncertainty: LUMO near -1.97 eV borders over-reduction; minor risk needs dose optimization.
+Missing evidence: missing experimental SEI or cycling evidence",,,,,,,
+IB10,C,O=C1COCC1(F)F,C4H4F2O2,ether,-7.394966326209698,-1.9652063146852528,5.429760011524445,4.05,"Mechanism: Ring-opening reductive defluorination and carbonyl reduction form LiF-rich and oxygen-containing (Li2O/ROLi) SEI
+Expected benefit: Strained 5-ring with gem-difluoro provides controlled ring-opening at Li surface, analogous to FEC/cyclic-carbonate chemistry
+Risks and uncertainty: LUMO slightly below -1.8 eV and moderate HOMO warrant dose control to avoid over-reduction
+Missing evidence: SEI composition; full-cell cycling at low dose",,,,,,,
+IB10,D,O=C1COCC1(F)F,C4H4F2O2,ether,-7.394966326209698,-1.9652063146852528,5.429760011524445,4.05,"Mechanism: Reductive ring-opening of the strained fluorinated gamma-lactone at Li-metal surface generating LiF plus carbonate-like SEI fragments.
+Expected benefit: Small fluorinated strained-ring lactone analogue to FEC/VC-type additives; ring strain plus two ring C-F atoms favor LiF formation and a polymeric organic SEI component.
+Risks and uncertainty: Ring-opening kinetics on Li metal at low dose are uncertain; only two F atoms limit LiF content; high ESP variance suggests localized reactivity that must stay controlled.
+Missing evidence: no experimental Li-metal SEI or cycling data for this exact molecule;Li/Cu CE and full-cell retention not provided
+Additional hypothesis: A strained alpha,alpha-difluoro gamma-lactone may combine FEC-like ring-opening with two ring C-F atoms to give a LiF plus carbonate-rich hybrid SEI more efficiently than FEC at low dose.
+Hypothesis basis: dft.LUMO_eV=-1.9652063146852528; structural_family=ether; smiles=O=C1COCC1(F)F
+Validation and risk: Validate via Li/Cu CE at 1-5 wt% in carbonate electrolyte with XPS of SEI; key failure risk: ring-opening kinetics on Li metal may be too slow, leaving film incomplete.",,,,,,,

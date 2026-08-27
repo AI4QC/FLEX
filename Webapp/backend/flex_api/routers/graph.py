@@ -1,25 +1,50 @@
 """
 Literature design-knowledge graph.
 
-Two layers, kept apart because the source data supports them very differently.
+Three layers, kept apart because the source data supports them very differently.
 
-The target-descriptor layer is a real graph: both vocabularies have a usable head
-(the top twenty targets cover 46% of mentions) and edges carry document counts.
-The structure-property layer is not - 97% of its 12,270 extracted feature strings
-appear exactly once - so it is served as searchable evidence rather than nodes.
+The target-descriptor layer counts co-occurrence: both vocabularies have a usable
+head (the top twenty targets cover 46% of mentions) and edges carry document
+counts, but an edge is an association, not a claim.
+
+The concept-property layer is directed. It reads a controlled vocabulary out of
+the structure-property statements and takes the verb with it, so an edge asserts
+that fluorination lowers flammability. The raw feature strings could not be
+graphed at all - 97% of the 12,270 appear exactly once - which is what the
+vocabulary step exists to fix.
+
+The statements themselves stay searchable, because both graphs are summaries and
+the sentence is the evidence.
 
 Public, like the other reads.
 """
 
 from __future__ import annotations
 
+from collections import Counter
+
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, aliased
 
 from ..db import get_session
-from ..models import GraphTerm, InsightDocument, StructureInsight, TermLink
-from ..schemas import GraphLinkOut, GraphSummary, GraphTermOut, StructureInsightOut
+from ..models import (
+    Concept,
+    ConceptPropertyEdge,
+    GraphTerm,
+    InsightDocument,
+    StructureInsight,
+    TermLink,
+)
+from ..schemas import (
+    ConceptGraphOut,
+    ConceptLinkOut,
+    ConceptNodeOut,
+    GraphLinkOut,
+    GraphSummary,
+    GraphTermOut,
+    StructureInsightOut,
+)
 
 router = APIRouter(prefix="/api/graph", tags=["graph"])
 
@@ -120,3 +145,57 @@ def structure_insights(
         )
         for insight, document in session.execute(stmt)
     ]
+
+
+@router.get("/concepts/graph", response_model=ConceptGraphOut)
+def concept_graph(session: Session = Depends(get_session)) -> ConceptGraphOut:
+    """Every concept, every property, every edge - the whole cloud at once."""
+    rows = list(
+        session.execute(
+            select(Concept, ConceptPropertyEdge).join(
+                ConceptPropertyEdge, Concept.id == ConceptPropertyEdge.concept_id
+            )
+        )
+    )
+    edges = [
+        ConceptLinkOut(
+            concept=concept.name,
+            property=edge.property_term,
+            n_papers=edge.n_papers,
+            direction=edge.direction,
+            raises=edge.raises,
+            lowers=edge.lowers,
+        )
+        for concept, edge in rows
+    ]
+
+    # Property nodes are not stored as rows: a property is only ever the far end of
+    # an edge, so its weight and degree are exactly what the edges say.
+    property_papers: Counter[str] = Counter()
+    property_degree: Counter[str] = Counter()
+    for link in edges:
+        property_papers[link.property] += link.n_papers
+        property_degree[link.property] += 1
+
+    seen: dict[str, ConceptNodeOut] = {}
+    for concept, _ in rows:
+        seen.setdefault(
+            concept.name,
+            ConceptNodeOut(
+                name=concept.name,
+                kind="concept",
+                n_papers=concept.n_papers,
+                n_edges=concept.n_edges,
+            ),
+        )
+    nodes = sorted(seen.values(), key=lambda n: -n.n_papers)
+    nodes += [
+        ConceptNodeOut(
+            name=name,
+            kind="property",
+            n_papers=count,
+            n_edges=property_degree[name],
+        )
+        for name, count in property_papers.most_common()
+    ]
+    return ConceptGraphOut(nodes=nodes, edges=edges)

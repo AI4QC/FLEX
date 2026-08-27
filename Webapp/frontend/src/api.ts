@@ -376,3 +376,28 @@ export function structureInsights(
   search.set("limit", String(params.limit ?? 40));
   return request<StructureInsight[]>(`/api/graph/insights?${search.toString()}`);
 }
+
+export interface ConceptLink {
+  concept: string;
+  property: string;
+  n_papers: number;
+  direction: string;
+  raises: number;
+  lowers: number;
+}
+
+export interface ConceptNode {
+  name: string;
+  kind: string;
+  n_papers: number;
+  n_edges: number;
+}
+
+export interface ConceptGraphData {
+  nodes: ConceptNode[];
+  edges: ConceptLink[];
+}
+
+export function conceptGraph(): Promise<ConceptGraphData> {
+  return request<ConceptGraphData>("/api/graph/concepts/graph");
+}
