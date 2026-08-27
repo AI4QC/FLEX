@@ -123,12 +123,63 @@ a rename, or a cleanup:
   that were executed per stage, workstation paths included
 
 These record the paths that were actually used at run time, including paths to
-`AutoDFT/` and `AutoMD/` tables that now live outside this repository, and they
-participate in the SHA256 chain checked by
-`LLM_Virtual_Screening/data/candidate_pool/candidate_pool_manifest.json`.
+`AutoDFT/` and `AutoMD/` tables that now live outside this repository.
 `docs/data_provenance.md` states the same rule from the data side.
+
+### Checksums are checked, or they are not kept
+
+This section used to say those records "participate in the SHA256 chain checked by
+`candidate_pool_manifest.json`". Nothing checked it. A sweep of all 44 manifests
+found 10 entries passing and 79 failing - not from corruption, but because nothing
+had ever re-read them, so drift accumulated for as long as the repository had
+existed. A checksum nobody verifies is not provenance; it costs maintenance and
+pays back false assurance.
+
+`LLM_Virtual_Screening/scripts/verify_manifests.py` now reads them, and
+`LLM_Virtual_Screening/tests/test_manifest_integrity.py` runs it, so drift fails
+loudly instead of silently. Its `VERIFIED` list is written out by hand: adding a
+manifest there is a promise to keep it true, and that promise should be made
+deliberately rather than by a glob.
+
+A digest is only recorded for a file the repository actually ships. Six entries
+used to name external DFT and MD exports and large intermediate tables; those were
+skipped rather than failed, which left six permanent lines in a report whose whole
+value is that a line in it means something. The digests are gone and the entries
+keep their path with a note saying why, so nothing checkable was lost and the
+report is empty when all is well. An entry naming a file that is not here is now a
+failure: it means someone recorded a digest nobody can verify.
+
+One thing it deliberately does not fail on:
+
+- `docs/reconstruction_manifest.json`, whose own `snapshot_status` reads
+  `initial_reconstruction_snapshot_superseded_for_user_supplied_inputs`.
+  Thirteen of its entries match no version of their file in Git history because
+  they were hashed before those files were first committed. Re-hashing it would
+  turn a superseded record into one that looks current.
+
+When editing a manifest, follow the chain: `reconstruction_manifest.json` records
+the hashes of other manifests, so correcting one invalidates its entry there. Run
+the verifier with `--all` after any such edit.
 
 Human-written reports under `outputs/` carry no hashes and may be edited for
 correctness - for example to remove workstation-specific absolute paths, which
 `LLM_Virtual_Screening/data/dft_labels/README.md` already forbids as portable
 provenance.
+
+### What a new run should record
+
+The rule above protects records that already exist; it is not a licence to keep
+writing them the same way. The staged-generation records carry entries like
+`H:\Work\RA_Work\...` because the writers serialized resolved paths, and such an
+entry is correct on exactly one workstation and useless to every later reader.
+
+Paths written *into* an artifact are recorded relative to the repository root with
+forward slashes, so a record written on Windows reads the same on any machine. Use
+`Molecular_Space_Generation.src.io_utils.record_path` to write one and
+`recorded_path` to resolve one back; the latter passes absolute values through
+unchanged, so records already on disk keep working. A target outside the repository
+keeps its absolute path - there is nothing relative to say about it, and dropping
+the location would lose more than an unportable one costs.
+
+This is the recording direction only. Resolving a path to open a file stays
+absolute, which is what `resolve_io_path` is for.

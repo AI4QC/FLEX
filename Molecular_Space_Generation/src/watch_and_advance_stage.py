@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from .io_utils import path_exists, write_json
+from .io_utils import path_exists, recorded_path, write_json
 from .orchestrate_staged_expansion import _space_analysis_methods, build_next_stage, check_stage
 
 
@@ -278,7 +278,7 @@ def main() -> None:
     result["next_stage"] = next_stage
 
     if args.auto_start_next and not args.dry_run:
-        result["auto_start"] = _start_next_stage(Path(str(next_stage["next_command_path"])), repo_root)
+        result["auto_start"] = _start_next_stage(recorded_path(next_stage["next_command_path"], repo_root), repo_root)
     else:
         result["auto_start"] = {"started": False}
 

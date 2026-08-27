@@ -8,6 +8,41 @@ from typing import Any, Dict, Iterable, List
 import pandas as pd
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def record_path(path: Path, root: Path = REPO_ROOT) -> str:
+    """Render a path for *recording* in an artifact, as `resolve_io_path` renders one
+    for *opening* a file.
+
+    A provenance record is read on machines other than the one that wrote it, so an
+    absolute path records the author's disk rather than the input's identity. These
+    files carried entries like `H:\\Work\\RA_Work\\...`, which tells a later reader
+    nothing they can act on and is wrong everywhere except one workstation.
+    `docs/repository_conventions.md` already asks for the opposite.
+
+    Repo-relative with forward slashes, so a record written on Windows reads the
+    same on any platform. A target outside the repository keeps its absolute path:
+    there is nothing relative to say about it, and dropping the location would lose
+    more than an unportable one costs.
+    """
+    resolved = Path(path).resolve(strict=False)
+    try:
+        return resolved.relative_to(root).as_posix()
+    except ValueError:
+        return str(resolved)
+
+
+def recorded_path(value: object, root: Path = REPO_ROOT) -> Path:
+    """Turn a value written by `record_path` back into a location to open.
+
+    Absolute values pass through unchanged, so stage manifests already on disk -
+    written before paths were recorded relative - keep resolving to the same place.
+    """
+    candidate = Path(str(value))
+    return candidate if candidate.is_absolute() else root / candidate
+
+
 def resolve_io_path(path: Path) -> str:
     text = str(path)
     if os.name != "nt":

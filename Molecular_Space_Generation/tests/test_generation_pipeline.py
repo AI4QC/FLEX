@@ -1953,3 +1953,42 @@ class GenerationPipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RecordedPathTests(unittest.TestCase):
+    """Provenance records must not carry the writer's disk layout.
+
+    The staged-generation records shipped with entries like
+    `H:\\Work\\RA_Work\\...`, which is wrong on every machine but one and tells a
+    later reader nothing they can act on. `docs/repository_conventions.md` asks for
+    repo-relative paths; this pins that the recording helpers honour it.
+    """
+
+    def test_paths_inside_the_repository_are_recorded_relative(self) -> None:
+        from Molecular_Space_Generation.src.io_utils import REPO_ROOT, record_path
+
+        target = REPO_ROOT / "Molecular_Space_Definition" / "outputs" / "x.csv"
+        self.assertEqual(
+            record_path(target), "Molecular_Space_Definition/outputs/x.csv"
+        )
+        # Forward slashes even when written on Windows, so one record reads the
+        # same everywhere.
+        self.assertNotIn("\\", record_path(target))
+
+    def test_paths_outside_the_repository_keep_their_location(self) -> None:
+        from Molecular_Space_Generation.src.io_utils import record_path
+
+        outside = Path(tempfile.gettempdir()).resolve() / "external_export.csv"
+        self.assertEqual(record_path(outside), str(outside))
+
+    def test_recorded_paths_resolve_back_including_older_absolute_records(self) -> None:
+        from Molecular_Space_Generation.src.io_utils import (
+            REPO_ROOT,
+            record_path,
+            recorded_path,
+        )
+
+        target = REPO_ROOT / "Molecular_Space_Generation" / "outputs" / "stage.json"
+        self.assertEqual(recorded_path(record_path(target)), target)
+        # Manifests already on disk carry absolute paths; they must keep working.
+        self.assertEqual(recorded_path(str(target)), target)
