@@ -145,6 +145,13 @@ class DftLabel(Base):
     molecule: Mapped[Molecule] = relationship(back_populates="dft_label")
 
 
+PENDING = "pending"
+ACTIVE = "active"
+REJECTED = "rejected"
+DISABLED = "disabled"
+ACCOUNT_STATUSES = (PENDING, ACTIVE, REJECTED, DISABLED)
+
+
 class Reviewer(Base):
     """An account. Reviewers score; admins manage rounds and can unblind."""
 
@@ -155,14 +162,27 @@ class Reviewer(Base):
     display_name: Mapped[str | None] = mapped_column(String(96))
     password_hash: Mapped[str] = mapped_column(Text)
     role: Mapped[str] = mapped_column(String(16), default="reviewer")
-    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    # pending -> a request nobody has ruled on. active -> may sign in. rejected ->
+    # ruled on and refused. disabled -> was active and had it taken away.
+    #
+    # A single boolean could not tell these apart, and the three that deny access
+    # are not interchangeable: rejecting a request and suspending a colleague are
+    # different acts, and a handle that was refused should not silently look like
+    # one that was merely paused.
+    status: Mapped[str] = mapped_column(String(16), default="active", index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    decided_by: Mapped[str | None] = mapped_column(String(32))
 
     scores: Mapped[list["ReviewScore"]] = relationship(back_populates="reviewer")
 
     @property
     def is_admin(self) -> bool:
         return self.role == "admin"
+
+    @property
+    def may_sign_in(self) -> bool:
+        return self.status == ACTIVE
 
 
 class SessionToken(Base):

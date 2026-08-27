@@ -401,3 +401,38 @@ export interface ConceptGraphData {
 export function conceptGraph(): Promise<ConceptGraphData> {
   return request<ConceptGraphData>("/api/graph/concepts/graph");
 }
+
+export interface Account {
+  handle: string;
+  display_name: string | null;
+  role: string;
+  status: string;
+  created_at: string;
+  decided_at: string | null;
+  decided_by: string | null;
+}
+
+export function register(body: {
+  handle: string;
+  display_name?: string;
+  password: string;
+  invite_code: string;
+}): Promise<Account> {
+  return request<Account>("/api/auth/register", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export function listAccounts(): Promise<Account[]> {
+  return request<Account[]>("/api/accounts");
+}
+
+export function ruleOnAccount(
+  handle: string,
+  decision: "approve" | "reject" | "disable",
+): Promise<Account> {
+  return request<Account>(`/api/accounts/${encodeURIComponent(handle)}/${decision}`, {
+    method: "POST",
+  });
+}

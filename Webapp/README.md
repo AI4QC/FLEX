@@ -35,7 +35,7 @@ Webapp/
 |   |-- scripts/ingest_concepts.py  # the directed concept-property graph
 |   |-- scripts/ingest_dft.py       # DFT labels from the external export
 |   |-- scripts/seed_demo.py        # synthetic review round, for the walkthrough
-|   |-- tests/               # 37 tests, weighted to the blinding invariants
+|   |-- tests/               # 50 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
     |-- src/theme.css        # design tokens
@@ -95,14 +95,45 @@ python Webapp/backend/scripts/ingest_concepts.py
 uvicorn Webapp.backend.flex_api.main:app --reload
 ```
 
-There is no self-service registration, and that is deliberate: the service holds
-unpublished research data, so an account is something a maintainer grants rather
-than something a visitor takes. `--create-admin` and `--create-reviewer` are that
-grant. Both prompt for the password rather than taking it as an argument, where it
-would sit in the shell history and the process list, and both leave an existing
-handle alone - re-running the ingest is normal, and quietly resetting someone's
-password because of it would be the worst reading of the flag. `--display-name`
-sets the name shown in the interface and defaults to the handle.
+Accounts are granted, never taken. There are two ways to grant one.
+
+**From the command line**, for the first admin and for anyone you already know:
+
+```bash
+python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
+python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
+```
+
+Both prompt for the password rather than taking it as an argument, where it would
+sit in the shell history and the process list, and both leave an existing handle
+alone - re-running the ingest is normal, and quietly resetting someone's password
+because of it would be the worst reading of the flag. `--display-name` sets the name
+shown in the interface and defaults to the handle.
+
+**Through the interface**, for people you cannot reach a terminal for. Set an invite
+code and a *Request an account* link appears beside the sign-in form:
+
+```bash
+FLEX_INVITE_CODE=some-shared-secret uvicorn Webapp.backend.flex_api.main:app
+```
+
+Registering records a **request**, not an account: it arrives `pending` and cannot
+sign in until an admin approves it under the Accounts tab. Without
+`FLEX_INVITE_CODE` the endpoint returns 403 and the link never appears, so a
+deployment that never read these settings does not end up with an open sign-up form
+in front of unpublished data.
+
+The invite code is one shared string handed out off-line. It cannot be revoked for
+one person without rotating it for everyone - the trade for not carrying a table of
+codes nobody has asked for yet. There is no email on this service, so an approved
+applicant is not notified; they find out by signing in.
+
+An account is in one of four states. `pending` is a request nobody has ruled on.
+`active` may sign in. `rejected` was ruled on and refused, and stays refused -
+re-registering the same handle does not clear it. `disabled` was active and had
+access taken away, which is deliberately distinct from `rejected`: one was never
+admitted, the other has scores attached. An admin cannot rule on their own account,
+because the last one could otherwise lock everybody out.
 
 Ingest takes about 9 seconds for the 24,327-row space and is idempotent, so it is
 safe to re-run.

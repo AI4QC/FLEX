@@ -210,7 +210,7 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `84 passed` (37 backend, 29 knowledge graph, 18 corpus slice). `pytest.ini`
+Expected: `97 passed` (50 backend, 29 knowledge graph, 18 corpus slice). `pytest.ini`
 sets importlib
 import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite

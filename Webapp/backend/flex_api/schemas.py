@@ -165,6 +165,27 @@ class StructureInsightOut(BaseModel):
     electrolyte_type: str | None = None
 
 
+class RegisterRequest(BaseModel):
+    """A request for an account, not an account."""
+
+    handle: str = Field(min_length=3, max_length=32, pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    display_name: str | None = Field(default=None, max_length=96)
+    # Long rather than ornate: length is what resists guessing, and a rule demanding
+    # punctuation mostly produces one predictable substitution per word.
+    password: str = Field(min_length=12, max_length=256)
+    invite_code: str = Field(min_length=1, max_length=128)
+
+
+class AccountOut(ORMModel):
+    handle: str
+    display_name: str | None
+    role: str
+    status: str
+    created_at: datetime
+    decided_at: datetime | None
+    decided_by: str | None
+
+
 class LoginRequest(BaseModel):
     handle: str
     password: str

@@ -16,6 +16,8 @@ import {
   onThemeChange,
   readThemeChoice,
 } from "./theme";
+import AccountsPage from "./accounts/AccountsPage";
+import RegisterForm from "./accounts/RegisterForm";
 import KnowledgePage from "./pages/KnowledgePage";
 import MoleculePage from "./pages/MoleculePage";
 import PublicLanding from "./pages/PublicLanding";
@@ -88,17 +90,18 @@ function ThemeToggle({
   );
 }
 
-type Tab = "overview" | "space" | "knowledge" | "results" | "review";
+type Tab = "overview" | "space" | "knowledge" | "results" | "review" | "accounts";
 
-// `signedInOnly` marks a tab that needs a session. Review is the only one:
-// reads are public everywhere else, but public review reads would let a reviewer
-// sign out and read everyone else's verdicts.
-const TABS: { id: Tab; label: string; signedInOnly?: boolean }[] = [
+// `signedInOnly` marks a tab that needs a session: reads are public everywhere
+// else, but public review reads would let a reviewer sign out and read everyone
+// else's verdicts. `adminOnly` is narrower still - ruling on who gets in.
+const TABS: { id: Tab; label: string; signedInOnly?: boolean; adminOnly?: boolean }[] = [
   { id: "overview", label: "Overview" },
   { id: "space", label: "Space explorer" },
   { id: "knowledge", label: "Knowledge" },
   { id: "results", label: "Review results" },
   { id: "review", label: "Score", signedInOnly: true },
+  { id: "accounts", label: "Accounts", signedInOnly: true, adminOnly: true },
 ];
 
 function LoginForm({
@@ -193,6 +196,7 @@ export default function App() {
   const [spaces, setSpaces] = useState<SpaceVersion[]>([]);
   const [tab, setTab] = useState<Tab>("overview");
   const [showLogin, setShowLogin] = useState(false);
+  const [showRegister, setShowRegister] = useState(false);
   // Which molecule has its own page open. A single piece of state rather than a
   // router: three tabs and a detail view do not need one.
   const [focused, setFocused] = useState<string | null>(null);
@@ -265,13 +269,35 @@ export default function App() {
 
       {showLogin && !session ? (
         <div style={{ marginBottom: "var(--space-6)" }}>
-          <LoginForm
-            dark={dark}
-            onSignedIn={(next) => {
-              setSession(next);
-              setShowLogin(false);
-            }}
-          />
+          {showRegister ? (
+            <RegisterForm onDone={() => setShowRegister(false)} />
+          ) : (
+            <>
+              <LoginForm
+                dark={dark}
+                onSignedIn={(next) => {
+                  setSession(next);
+                  setShowLogin(false);
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => setShowRegister(true)}
+                style={{
+                  justifySelf: "start",
+                  marginTop: "var(--space-2)",
+                  padding: "4px 0",
+                  fontSize: 13,
+                  cursor: "pointer",
+                  color: "var(--text-muted)",
+                  background: "none",
+                  border: "none",
+                }}
+              >
+                No account? Request one
+              </button>
+            </>
+          )}
         </div>
       ) : null}
 
@@ -285,7 +311,11 @@ export default function App() {
               marginBottom: "var(--space-5)",
             }}
           >
-            {TABS.filter((entry) => !entry.signedInOnly || session).map((entry) => (
+            {TABS.filter(
+              (entry) =>
+                (!entry.signedInOnly || session) &&
+                (!entry.adminOnly || session?.role === "admin"),
+            ).map((entry) => (
               <button
                 key={entry.id}
                 type="button"
@@ -323,6 +353,12 @@ export default function App() {
             <KnowledgePage />
           ) : tab === "results" ? (
             <ReviewResultsPage onOpenMolecule={setFocused} />
+          ) : tab === "accounts" ? (
+            session?.role === "admin" ? (
+              <AccountsPage me={session.handle} />
+            ) : (
+              <p style={{ color: "var(--text-muted)" }}>Admin role required.</p>
+            )
           ) : session ? (
             <ReviewScoring />
           ) : (
