@@ -1,0 +1,20 @@
+{
+  "schema_version": "second_round_figures_v1",
+  "formal_background": 21131,
+  "prompt_union_rows": 307,
+  "cross_round_structures": 21,
+  "artifacts": [
+    {
+      "path": "prompt_space_and_consensus.png",
+      "sha256": "4bdd6d44536be1aab8727ab3c444faadf3b0baab10ecb4e05421a3bc767c3497"
+    },
+    {
+      "path": "cross_round_consensus_structures.png",
+      "sha256": "7243e07360949a415c1ab1c0f8efa6576c55eaeb6b0a193a68134d83ba7cd2a8"
+    },
+    {
+      "path": "source_data/formal_candidate_space.csv",
+      "sha256": "f12e4f5947e020bdddc035571d315db8964d831b0923f1f8ac5833fac95e8d8c"
+    }
+  ]
+}

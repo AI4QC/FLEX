@@ -12,7 +12,7 @@ from typing import Dict, List
 import pandas as pd
 
 from .build_expanded_space_input import build_expanded_space_input
-from .io_utils import mkdir_path, path_exists, read_csv, resolve_io_path, write_json
+from .io_utils import mkdir_path, path_exists, read_csv, record_path, resolve_io_path, write_json
 from .publish_generation_space import publish_generation_space
 
 
@@ -394,13 +394,13 @@ def build_next_stage(
             handle.write(next_command + "\n")
 
     return {
-        "selected_csvs": [str(path) for path in selected_csvs],
-        "expanded_jsonl": str(output_jsonl),
-        "expanded_csv": str(output_csv),
-        "raw_space_dir": str(raw_space_dir),
-        "published_space_dir": str(published_space_dir),
-        "next_stage_dir": str(next_stage_dir),
-        "next_command_path": str(command_path),
+        "selected_csvs": [record_path(path) for path in selected_csvs],
+        "expanded_jsonl": record_path(output_jsonl),
+        "expanded_csv": record_path(output_csv),
+        "raw_space_dir": record_path(raw_space_dir),
+        "published_space_dir": record_path(published_space_dir),
+        "next_stage_dir": record_path(next_stage_dir),
+        "next_command_path": record_path(command_path),
         "next_command": next_command,
     }
 

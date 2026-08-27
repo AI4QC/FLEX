@@ -7,7 +7,7 @@ from typing import Any, Dict, List
 import pandas as pd
 
 from .config import GenerationConfig
-from .io_utils import path_exists, read_csv, read_json, write_json
+from .io_utils import path_exists, read_csv, read_json, record_path, write_json
 
 
 def _normalize_roles(value: Any) -> List[str]:
@@ -127,7 +127,7 @@ def build_generation_context(config: GenerationConfig) -> Dict[str, Any]:
         representative_index[method_name] = dict(by_cluster)
 
     context = {
-        "seed_csv": str(config.seed_csv),
+        "seed_csv": record_path(config.seed_csv),
         "n_seed_molecules": int(len(df)),
         "family_counts": {str(k): int(v) for k, v in family_counts.items()},
         "dataset_summary": method_assets["dataset_summary"],

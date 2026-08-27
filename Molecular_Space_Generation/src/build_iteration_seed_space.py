@@ -9,7 +9,7 @@ import pandas as pd
 
 from Molecular_Space_Definition.src.common.chemistry_utils import canonicalize_smiles
 
-from .io_utils import mkdir_path, read_csv, resolve_io_path, write_json
+from .io_utils import mkdir_path, read_csv, record_path, resolve_io_path, write_json
 from .space_data import load_seed_dataset_with_smiles_clusters
 from .config import make_default_config
 
@@ -123,10 +123,10 @@ def build_iteration_seed_space(
         {
             "iteration": int(iteration),
             "run_label": run_label,
-            "original_seed_csv": str(original_seed_csv),
-            "space_dir": str(space_dir),
-            "selected_csvs": [str(path) for path in selected_csvs],
-            "output_csv": str(output_csv),
+            "original_seed_csv": record_path(original_seed_csv),
+            "space_dir": record_path(space_dir),
+            "selected_csvs": [record_path(path) for path in selected_csvs],
+            "output_csv": record_path(output_csv),
             "total_seed_count": int(len(merged)),
             "original_seed_count": int((merged["seed_origin"].astype(str) == "original").sum()),
             "generated_seed_count": generated_count,

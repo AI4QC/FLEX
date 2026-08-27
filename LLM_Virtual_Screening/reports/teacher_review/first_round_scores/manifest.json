@@ -7,7 +7,7 @@
       "rows": 75,
       "file": {
         "path": "scores/gh.csv",
-        "sha256": "1971953653777d2cb96bc6eff659bfce27a3e626f5908e42cc862a289f9d7d30"
+        "sha256": "83b7e477a7c8ff5fc51250106fe3046d179cf932d4c747ecb3690454ac69e0ec"
       }
     },
     {
@@ -31,7 +31,7 @@
       "rows": 75,
       "file": {
         "path": "scores/yhx.csv",
-        "sha256": "37441e79b3af32e4d9d32c2b238b36c4a84f7ec997f2b70b5fd1a0d56a3bb306"
+        "sha256": "6346dd629aaca8a5a4964db431d475354faa0aa6ce71efa6d091545b18aec11c"
       }
     },
     {
@@ -39,13 +39,13 @@
       "rows": 75,
       "file": {
         "path": "scores/zlw.csv",
-        "sha256": "91782786a4148930970c3fb8e5e0f229446ba79cffdfeec05a650d1114f17211"
+        "sha256": "f7e24e6278a09a2ef64c77aa7e720fbdd23052a75b9e6d161f3dc0e95f7534e4"
       }
     }
   ],
   "webapp": {
     "path": "webapp/first_round_scores.csv",
     "rows": 375,
-    "sha256": "777633322ed05378893c20b322944189c47b24a4e8b3c19a02cdb2a520e2a7b9"
+    "sha256": "bb9b40e19db90c9b966bfde8ef2fcb510a0c7b73bcd636cbc3505a1ee9a5ca63"
   }
 }

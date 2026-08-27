@@ -7,7 +7,7 @@ from typing import List
 
 import pandas as pd
 
-from .io_utils import resolve_io_path
+from .io_utils import record_path, resolve_io_path
 
 
 def _stage_targets(total_new: int, stage_size: int) -> List[int]:
@@ -45,10 +45,10 @@ def build_staged_plan(
             {
                 "stage": index,
                 "target_unique_new_this_stage": cumulative_target,
-                "seed_csv": str(previous_seed),
-                "output_dir": str(stage_dir),
-                "selected_csv": str(selected_csv),
-                "next_seed_csv": str(next_seed_csv),
+                "seed_csv": record_path(previous_seed),
+                "output_dir": record_path(stage_dir),
+                "selected_csv": record_path(selected_csv),
+                "next_seed_csv": record_path(next_seed_csv),
                 "previous_selected_csvs_for_next_seed": ";".join(previous_selected_paths + [str(selected_csv)]),
                 "run_command": _run_command(
                     seed_csv=previous_seed,
