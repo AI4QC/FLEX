@@ -121,6 +121,41 @@ class GraphSummary(BaseModel):
     dropped_descriptor_terms: int
 
 
+class ConceptLinkOut(BaseModel):
+    """A concept bearing on a property.
+
+    `direction` is raises, lowers, or unclear. Unclear is the majority: hedged
+    prose does not assert a direction, and the counts are carried so a reader can
+    see how split the evidence was rather than trusting a label.
+    """
+
+    concept: str
+    property: str
+    n_papers: int
+    direction: str
+    raises: int
+    lowers: int
+
+
+class ConceptNodeOut(BaseModel):
+    name: str
+    kind: str  # concept | property
+    n_papers: int
+    n_edges: int
+
+
+class ConceptGraphOut(BaseModel):
+    """The whole graph in one response, so the client can lay it out as a cloud.
+
+    It is 106 nodes and 250 edges - small enough that paging it would cost more in
+    round trips than it saves, and a partial graph lays out differently every time
+    a slice changes.
+    """
+
+    nodes: list[ConceptNodeOut]
+    edges: list[ConceptLinkOut]
+
+
 class StructureInsightOut(BaseModel):
     structural_feature: str
     effect_on_property: str | None = None

@@ -9,7 +9,7 @@ import pandas as pd
 
 from Molecular_Space_Definition.src.common.chemistry_utils import canonicalize_smiles
 
-from .io_utils import mkdir_path, path_exists, read_csv, resolve_io_path, write_json
+from .io_utils import mkdir_path, path_exists, read_csv, record_path, resolve_io_path, write_json
 
 
 def _canonical_or_empty(smiles: object) -> str:
@@ -122,7 +122,7 @@ def _generated_records(selected_csvs: Iterable[Path], stage_label: str) -> List[
                     "verified_by": "PubChem",
                     "seed_source": stage_label,
                     "candidate_review_status": "generated_pubchem_found",
-                    "source_tables": str(selected_csv),
+                    "source_tables": record_path(selected_csv),
                     "raw_names": "",
                     "standardizer_sources": "Molecular_Space_Generation",
                     "evidence_count": 1,
@@ -176,10 +176,10 @@ def build_expanded_space_input(
     write_json(
         {
             "stage_label": stage_label,
-            "original_jsonl": str(resolved_original_jsonl),
-            "selected_csvs": [str(path) for path in selected_csvs],
-            "output_jsonl": str(output_jsonl),
-            "output_csv": str(output_csv),
+            "original_jsonl": record_path(resolved_original_jsonl),
+            "selected_csvs": [record_path(path) for path in selected_csvs],
+            "output_jsonl": record_path(output_jsonl),
+            "output_csv": record_path(output_csv),
             "unique_records": len(unique_rows),
         },
         output_jsonl.with_suffix(".manifest.json"),
@@ -206,7 +206,7 @@ def main() -> None:
         output_csv=Path(args.output_csv).resolve(),
         stage_label=str(args.stage_label),
     )
-    print(json.dumps({"rows": len(rows), "output_jsonl": str(Path(args.output_jsonl).resolve())}, ensure_ascii=False))
+    print(json.dumps({"rows": len(rows), "output_jsonl": record_path(Path(args.output_jsonl))}, ensure_ascii=False))
 
 
 if __name__ == "__main__":

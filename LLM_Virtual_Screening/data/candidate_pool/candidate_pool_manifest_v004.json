@@ -7,33 +7,35 @@
   "sources": {
     "analysis_csv": {
       "path": "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/analysis_dataset.csv",
-      "sha256": "d98495b9caa9caaf95f24b92c8d120ee3482dd6a7a36a2ce32334c61e92360f6"
+      "sha256": "06d6e1b6d3def632c6731e5b6b2d44648990a7ac0fc3c39d2f4e46e3d744fbbb"
     },
     "projection_csv": {
       "path": "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327/data/st/smiles_transformer_projection.csv",
-      "sha256": "2ebaf4994d3e43d26d662427bc929e257ae9b7ee3d0ab0ca5f54701429bf3eef"
+      "sha256": "9caf719e2fa5991212d399aa76727d5659d7bb0843ac13cc1a6ab5b14e06161c"
     },
     "autodft_csv": {
-      "path": "AutoDFT/data_out/dataset_exports/autodft_database_clean.csv",
-      "sha256": "dbaef62f37e9626d16433b82f5fb628f5bd2af64d7fd587eb0941f790c97c9b3"
+      "role": "external DFT property export",
+      "location": "outside this repository",
+      "note": "path and checksum withheld: this input is maintained outside this repository and is not distributed with it, so a checksum here could never be verified from a clone while the directory layout it named was disclosed to everyone"
     },
     "stage_dft_csv": {
       "path": "LLM_Virtual_Screening/data/dft_labels/stage01_10_dft_ml_ready_20260613.csv",
-      "sha256": "5a4e0abb0228c1591ba2327713f42cdef55f00498685c083c659635085cbfce9"
+      "note": "checksum withheld: this file is not distributed with the repository, so the digest could not be verified from a clone and would only ever be noise in the integrity report"
     },
     "automd_csv": {
-      "path": "AutoMD/output/Master_Results.csv",
-      "sha256": "83e04e4f3f710f3d64d1bdb62f205783f0488d901758bc1bbe05e9848cd73f30"
+      "role": "external MD results export",
+      "location": "outside this repository",
+      "note": "path and checksum withheld: this input is maintained outside this repository and is not distributed with it, so a checksum here could never be verified from a clone while the directory layout it named was disclosed to everyone"
     }
   },
   "outputs": {
     "csv": {
       "path": "LLM_Virtual_Screening/data/candidate_pool/candidate_cards_v004.csv",
-      "sha256": "f176b5a5e2fc15eb41d1b812aa9c69b3ea25136070166c4f24ecbf332a8552b1"
+      "note": "checksum withheld: this file is not distributed with the repository, so the digest could not be verified from a clone and would only ever be noise in the integrity report"
     },
     "jsonl": {
       "path": "LLM_Virtual_Screening/data/candidate_pool/candidate_cards_v004.jsonl",
-      "sha256": "878486caa503f113a81aef664823eb1cc71ec8c7cc41b52018ddc7fbe520efcb"
+      "note": "checksum withheld: this file is not distributed with the repository, so the digest could not be verified from a clone and would only ever be noise in the integrity report"
     }
   }
 }

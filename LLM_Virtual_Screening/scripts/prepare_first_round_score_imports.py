@@ -89,7 +89,9 @@ def main() -> None:
 
     webapp_path = webapp_output / "first_round_scores.csv"
     with webapp_path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(webapp_rows[0]))
+        writer = csv.DictWriter(
+            handle, fieldnames=list(webapp_rows[0]), lineterminator="\n"
+        )
         writer.writeheader()
         writer.writerows(webapp_rows)
 
