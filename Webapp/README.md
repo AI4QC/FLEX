@@ -34,8 +34,9 @@ Webapp/
 |   |-- scripts/ingest_insights.py  # literature terms, links, statements
 |   |-- scripts/ingest_concepts.py  # the directed concept-property graph
 |   |-- scripts/ingest_dft.py       # DFT labels from the external export
+|   |-- scripts/ingest_review_round.py  # a real blinded round from a published pool
 |   |-- scripts/seed_demo.py        # synthetic review round, for the walkthrough
-|   |-- tests/               # 50 tests, weighted to the blinding invariants
+|   |-- tests/               # 59 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
     |-- src/theme.css        # design tokens
@@ -127,6 +128,31 @@ The invite code is one shared string handed out off-line. It cannot be revoked f
 one person without rotating it for everyone - the trade for not carrying a table of
 codes nobody has asked for yet. There is no email on this service, so an approved
 applicant is not notified; they find out by signing in.
+
+### Loading a real review round
+
+`seed_demo.py` invents candidates. To put a published pool in front of reviewers:
+
+```bash
+python Webapp/backend/scripts/ingest_review_round.py
+```
+
+That builds `second-round-p4` from the 75 candidates in
+`LLM_Virtual_Screening/results/second_round/expert_review/`, keeping the blind
+labels `R2_001`-`R2_075` exactly as they appear on the XLSX and HTML forms already
+in reviewers' hands - regenerating them would leave the interface and the paperwork
+disagreeing.
+
+A blind label finds its molecule two ways. The second round's reviewer file carries
+SMILES, so it joins against the internal pool that carries `analysis_id`; the
+protocol blinds origin, model, Prompt and LLM scores, not the structure, which a
+chemist needs in order to score anything. The first round's score files carry only
+labels and scores, so when its blind map is published, pass it with `--map` - any
+CSV with `blind_id` and `analysis_id`. Nothing reconstructs a map that was not
+supplied.
+
+Re-running is safe and does nothing: rebuilding the items would orphan every score
+already entered, so a round that exists is left alone.
 
 An account is in one of four states. `pending` is a request nobody has ruled on.
 `active` may sign in. `rejected` was ruled on and refused, and stays refused -

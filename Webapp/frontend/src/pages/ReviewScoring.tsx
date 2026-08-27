@@ -29,23 +29,39 @@ const NUMERIC_FIELDS = [
 ] as const;
 type NumericField = (typeof NUMERIC_FIELDS)[number];
 
+/* The column names and the questions do not match, and the questions win.
+ *
+ * These six database columns were named after one reading of the historical
+ * criteria; `prepare_first_round_score_imports.py` records the mapping that was
+ * settled then. But `oxidative_stability` holds answers to *additive
+ * suitability*, which is a different question - a reviewer shown "1 likely to
+ * oxidize · 5 stable at high voltage" is being asked something nobody asked them
+ * on the form they filled in.
+ *
+ * Renaming the columns would touch the schema, the first-round rows already
+ * loaded, and the by-reviewer endpoint, to fix a label. Renaming the labels costs
+ * nothing and makes the stored data mean what it says. Labels follow the review
+ * form; columns stay put. Do not "correct" these back. */
 const FIELD_LABELS: Record<NumericField, string> = {
-  plausibility: "Plausibility",
-  oxidative_stability: "Oxidative stability",
-  interphase_forming: "Interphase forming",
-  synthetic_accessibility: "Synthetic accessibility",
-  safety_concern: "Safety concern",
+  plausibility: "Structure reasonableness",
+  oxidative_stability: "Additive suitability",
+  interphase_forming: "Interface potential",
+  synthetic_accessibility: "Purchase / synthesis feasibility",
+  safety_concern: "Safety",
   overall_priority: "Overall priority",
 };
 
 /* What the ends of each scale mean. Without this a reviewer cannot tell whether
- * 5 on "Safety concern" means safe or alarming. */
+ * 5 on "Safety" means safe or alarming - and on this form it means safe, which is
+ * the opposite of what the word alone suggests.
+ *
+ * The form states one scale for all six: 1 = poor, 3 = adequate, 5 = excellent. */
 const FIELD_HINTS: Record<NumericField, string> = {
-  plausibility: "1 implausible · 5 clearly electrolyte-like",
-  oxidative_stability: "1 likely to oxidize · 5 stable at high voltage",
-  interphase_forming: "1 no SEI contribution · 5 strong SEI former",
-  synthetic_accessibility: "1 hard to obtain · 5 readily available",
-  safety_concern: "1 serious concern · 5 no concern",
+  plausibility: "1 poor · 5 excellent — is the structure chemically sound",
+  oxidative_stability: "1 poor · 5 excellent — fitness as an electrolyte additive",
+  interphase_forming: "1 poor · 5 excellent — likelihood of contributing to the interphase",
+  synthetic_accessibility: "1 poor · 5 excellent — can it be bought or made",
+  safety_concern: "1 poor · 5 excellent — higher means safer, less side reaction",
   overall_priority: "1 do not test · 5 test first",
 };
 

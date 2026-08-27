@@ -40,6 +40,27 @@ The review round in the recording is **synthetic**, seeded by
 `Webapp/backend/scripts/seed_demo.py --dev`; the space, labels and literature layers
 are the project's own data. `docs/demo.md` walks through it frame by frame.
 
+### Getting an account
+
+Reading needs no account. Writing does - scoring candidates, and for an admin,
+ruling on who else gets in. Accounts are granted, never taken; there is no open
+sign-up, because this service holds unpublished research data.
+
+Two routes, both documented in `Webapp/README.md`:
+
+- **From a terminal**, for the first admin and anyone you can reach directly:
+  `ingest.py --create-admin <handle>` or `--create-reviewer <handle>`. The password
+  is prompted for, never passed as an argument where it would land in shell history.
+- **Through the interface**, for everyone else. Set `FLEX_INVITE_CODE` and a
+  *Request an account* link appears beside the sign-in form. Registering records a
+  **request**: it arrives pending and cannot sign in until an admin approves it
+  under the Accounts tab. Without that variable the endpoint is closed and the link
+  never appears.
+
+An account is `pending`, `active`, `rejected` or `disabled`. Rejection sticks -
+re-registering the same handle does not clear it - and `disabled` is kept distinct
+for an account that was approved and has scores attached.
+
 ## Workflow
 
 ```text
@@ -210,7 +231,7 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `97 passed` (50 backend, 29 knowledge graph, 18 corpus slice). `pytest.ini`
+Expected: `106 passed` (59 backend, 29 knowledge graph, 18 corpus slice). `pytest.ini`
 sets importlib
 import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite

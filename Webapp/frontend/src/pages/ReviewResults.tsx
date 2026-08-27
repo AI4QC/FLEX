@@ -21,10 +21,12 @@ import {
 } from "../api";
 
 const SCORE_COLUMNS: { key: keyof ItemAggregate; label: string }[] = [
-  { key: "mean_plausibility", label: "Plaus." },
-  { key: "mean_oxidative_stability", label: "Ox. stab." },
-  { key: "mean_interphase_forming", label: "Interphase" },
-  { key: "mean_synthetic_accessibility", label: "Synth." },
+  // Labels follow the review form, not the column names - see FIELD_LABELS in
+  // ReviewScoring.tsx for why the two differ and why the columns stay put.
+  { key: "mean_plausibility", label: "Structure" },
+  { key: "mean_oxidative_stability", label: "Additive" },
+  { key: "mean_interphase_forming", label: "Interface" },
+  { key: "mean_synthetic_accessibility", label: "Synthesis" },
   { key: "mean_safety_concern", label: "Safety" },
   { key: "mean_overall_priority", label: "Priority" },
 ];
