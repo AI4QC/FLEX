@@ -225,6 +225,22 @@ export class ApiError extends Error {
   }
 }
 
+/* Where the API lives.
+ *
+ * Empty in development, so every path stays relative and Vite's proxy serves the
+ * browser one origin. Set VITE_API_BASE at build time when the frontend is hosted
+ * apart from the API - GitHub Pages, for instance, has no proxy, and a relative
+ * /api/... would resolve against the Pages domain and 404.
+ *
+ * The base is baked in at build time rather than read at runtime because a static
+ * host has nothing to read it from. Changing where the API lives means rebuilding.
+ */
+const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
+
+export function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
 let token: string | null = null;
 
 function clearToken(): void {
@@ -236,7 +252,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   headers.set("Content-Type", "application/json");
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(path, { ...init, headers });
+  const response = await fetch(apiUrl(path), { ...init, headers });
   if (response.status === 204) return undefined as T;
   const body = await response.text();
   if (!response.ok) {
@@ -330,7 +346,9 @@ export function reviewByReviewer(round: string): Promise<ReviewByReviewer> {
 
 /** Structure images are plain URLs so the browser can cache them. */
 export function moleculeStructureUrl(analysisId: string, width = 320, height = 240): string {
-  return `/api/molecules/${encodeURIComponent(analysisId)}/structure.svg?width=${width}&height=${height}`;
+  return apiUrl(
+    `/api/molecules/${encodeURIComponent(analysisId)}/structure.svg?width=${width}&height=${height}`,
+  );
 }
 
 /**
@@ -344,7 +362,7 @@ export function moleculeStructureUrl(analysisId: string, width = 320, height = 2
 export async function fetchStructure(path: string): Promise<string> {
   const headers = new Headers();
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  const response = await fetch(path, { headers });
+  const response = await fetch(apiUrl(path), { headers });
   if (!response.ok) throw new ApiError(response.statusText, response.status);
   return URL.createObjectURL(await response.blob());
 }
@@ -430,7 +448,7 @@ export function listAccounts(): Promise<Account[]> {
 
 export function ruleOnAccount(
   handle: string,
-  decision: "approve" | "reject" | "disable",
+  decision: "approve" | "reject" | "disable" | "promote" | "demote",
 ): Promise<Account> {
   return request<Account>(`/api/accounts/${encodeURIComponent(handle)}/${decision}`, {
     method: "POST",

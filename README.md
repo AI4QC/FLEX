@@ -61,6 +61,17 @@ An account is `pending`, `active`, `rejected` or `disabled`. Rejection sticks -
 re-registering the same handle does not clear it - and `disabled` is kept distinct
 for an account that was approved and has scores attached.
 
+An admin can promote an active reviewer to admin from the same tab, so a second or
+third maintainer does not need a shell on the server. Nobody may act on their own
+account, which is also what keeps the service from losing its last admin.
+
+### Deploying it
+
+The interface is static files and the API is a process, so they go to different
+places: Pages serves the first, and the second needs a host that can run it.
+`docs/deployment.md` covers the two settings that connect them - `VITE_API_BASE`
+baked into the build, and `FLEX_CORS_ORIGINS` naming the Pages origin exactly.
+
 ## Workflow
 
 ```text
@@ -231,7 +242,7 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `106 passed` (59 backend, 29 knowledge graph, 18 corpus slice). `pytest.ini`
+Expected: `110 passed` (63 backend, 29 knowledge graph, 18 corpus slice). `pytest.ini`
 sets importlib
 import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite

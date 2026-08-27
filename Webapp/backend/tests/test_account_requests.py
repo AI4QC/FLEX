@@ -26,7 +26,7 @@ from Webapp.backend.flex_api.security import hash_password
 
 CODE = "let-me-in-please"
 GOOD = {"handle": "newcomer", "password": "a-long-enough-password", "invite_code": CODE}
-HANDLES = ("newcomer", "boss", "peer", "waiting", "member", "older", "newer")
+HANDLES = ("newcomer", "boss", "peer", "waiting", "member", "older", "newer", "other")
 
 
 def _with_invite_code(monkeypatch, code: str) -> None:
@@ -196,4 +196,53 @@ class TestRuling:
         assert (
             client.post("/api/accounts/ghost/approve", headers=_token(client, "boss")).status_code
             == 404
+        )
+
+
+class TestRoles:
+    """A project wants two or three admins, and creating the second one should not
+    require a shell on the server."""
+
+    def test_an_admin_can_promote_an_active_reviewer(
+        self, client: TestClient, session: Session
+    ) -> None:
+        _account(session, "boss", "admin")
+        _account(session, "peer", "reviewer")
+        headers = _token(client, "boss")
+
+        promoted = client.post("/api/accounts/peer/promote", headers=headers)
+        assert promoted.status_code == 200
+        assert promoted.json()["role"] == "admin"
+        assert promoted.json()["decided_by"] == "boss"
+        # And the new admin can now do admin things.
+        assert client.get("/api/accounts", headers=_token(client, "peer")).status_code == 200
+
+    def test_nobody_changes_their_own_role(self, client: TestClient, session: Session) -> None:
+        """This is also what stops the service losing its last admin: dropping active
+        admins to zero means acting on the last one, who by then is the only admin
+        who can authenticate - so the act would have to be on themselves."""
+        _account(session, "boss", "admin")
+        _account(session, "peer", "admin")
+        assert client.post("/api/accounts/boss/demote", headers=_token(client, "boss")).status_code == 409
+        assert client.post("/api/accounts/boss/disable", headers=_token(client, "boss")).status_code == 409
+
+    def test_a_pending_request_cannot_be_given_a_role(
+        self, client: TestClient, session: Session
+    ) -> None:
+        """Approving and granting a role are two decisions, in that order."""
+        _account(session, "boss", "admin")
+        _account(session, "waiting", "reviewer", PENDING)
+        refused = client.post("/api/accounts/waiting/promote", headers=_token(client, "boss"))
+        assert refused.status_code == 409
+        assert "approve it before" in refused.json()["detail"]
+
+    def test_a_reviewer_cannot_promote_anyone(
+        self, client: TestClient, session: Session
+    ) -> None:
+        _account(session, "boss", "admin")
+        _account(session, "peer", "reviewer")
+        _account(session, "member", "reviewer")
+        assert (
+            client.post("/api/accounts/member/promote", headers=_token(client, "peer")).status_code
+            == 403
         )

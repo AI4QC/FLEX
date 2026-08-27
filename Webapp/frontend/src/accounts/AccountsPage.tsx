@@ -36,7 +36,10 @@ export default function AccountsPage({ me }: { me: string }) {
 
   useEffect(load, [load]);
 
-  async function rule(handle: string, decision: "approve" | "reject" | "disable") {
+  async function rule(
+    handle: string,
+    decision: "approve" | "reject" | "disable" | "promote" | "demote",
+  ) {
     setBusy(handle);
     setError(null);
     try {
@@ -65,6 +68,9 @@ export default function AccountsPage({ me }: { me: string }) {
           Rejecting is a decision and sticks — the same handle cannot clear it by
           applying again. Disabling is for an account that was approved and has
           scores attached, so the record says suspended rather than never admitted.
+          Promoting an active reviewer makes them an admin, so a second or third one
+          does not need a shell on the server. Nobody may act on their own account,
+          which is also what keeps the last admin from being removed.
         </p>
       </div>
 
@@ -113,6 +119,16 @@ export default function AccountsPage({ me }: { me: string }) {
                       {a.status === "pending" && (
                         <button type="button" disabled={busy === a.handle} onClick={() => rule(a.handle, "reject")} style={action}>
                           Reject
+                        </button>
+                      )}
+                      {a.status === "active" && a.role === "reviewer" && (
+                        <button type="button" disabled={busy === a.handle} onClick={() => rule(a.handle, "promote")} style={action}>
+                          Make admin
+                        </button>
+                      )}
+                      {a.status === "active" && a.role === "admin" && (
+                        <button type="button" disabled={busy === a.handle} onClick={() => rule(a.handle, "demote")} style={action}>
+                          Make reviewer
                         </button>
                       )}
                       {a.status === "active" && (

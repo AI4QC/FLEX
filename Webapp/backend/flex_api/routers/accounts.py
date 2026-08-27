@@ -1,4 +1,4 @@
-"""Ruling on account requests. Admin only.
+"""Ruling on account requests, and on who else may rule. Admin only.
 
 Registration records a request; nothing here is automatic. An account that nobody
 has ruled on cannot sign in, so the quiet failure this guards against is an
@@ -94,3 +94,59 @@ def disable(
     record should say it was suspended rather than never admitted.
     """
     return _rule_on(session, handle, admin, allowed_from=(ACTIVE,), to=DISABLED)
+
+
+def _set_role(session: Session, handle: str, admin: Reviewer, role: str) -> Reviewer:
+    account = session.scalar(select(Reviewer).where(Reviewer.handle == handle))
+    if account is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="unknown account")
+    if account.id == admin.id:
+        # This is also what keeps the service from losing its last admin. Dropping
+        # active admins to zero means acting on the last one, and by then they are
+        # the only admin who can authenticate - so the act would have to be on
+        # themselves. A separate "last admin" check would never fire.
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail="cannot change your own role"
+        )
+    if account.status != ACTIVE:
+        # A pending request has not been admitted yet, and a rejected or disabled one
+        # has been shut out. Granting either of them a role would be a decision made
+        # in the wrong order.
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"account is {account.status}; approve it before changing its role",
+        )
+    if account.role == role:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT, detail=f"already {role}"
+        )
+    account.role = role
+    account.decided_at = utcnow()
+    account.decided_by = admin.handle
+    session.commit()
+    session.refresh(account)
+    return account
+
+
+@router.post("/{handle}/promote", response_model=AccountOut)
+def promote(
+    handle: str,
+    session: Session = Depends(get_session),
+    admin: Reviewer = Depends(current_admin),
+) -> Reviewer:
+    """Make an active reviewer an admin.
+
+    Kept in the interface because a project wants two or three admins and creating
+    the second one should not require a shell on the server.
+    """
+    return _set_role(session, handle, admin, "admin")
+
+
+@router.post("/{handle}/demote", response_model=AccountOut)
+def demote(
+    handle: str,
+    session: Session = Depends(get_session),
+    admin: Reviewer = Depends(current_admin),
+) -> Reviewer:
+    """Return an admin to reviewer. Refused if they are the last active admin."""
+    return _set_role(session, handle, admin, "reviewer")

@@ -1,0 +1,92 @@
+# Publish the frontend to GitHub Pages.
+#
+# Pages serves static files and nothing else, so this deploys the interface alone.
+# The API is a FastAPI process with a database behind it and has to live somewhere
+# that can run it. Two settings connect the halves:
+#
+#   FLEX_PAGES_API_BASE   repository variable - where the API is reachable, e.g.
+#                         https://flex-api.example.org. Baked into the bundle at
+#                         build time, because a static host has nothing to read a
+#                         runtime setting from.
+#   FLEX_CORS_ORIGINS     set on the API - must name this Pages origin exactly.
+#                         The allowlist takes no wildcard.
+#
+# Without FLEX_PAGES_API_BASE the build still succeeds and the site still loads,
+# but every request resolves against the Pages origin and 404s. The job says so
+# rather than shipping a site that looks fine and does nothing.
+name: Deploy frontend to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Webapp/frontend/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; never cancel one midway, since that can leave the site
+# half-published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Webapp/frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: Webapp/frontend/package-lock.json
+
+      - name: Check the API base is configured
+        env:
+          API_BASE: ${{ vars.FLEX_PAGES_API_BASE }}
+        run: |
+          if [ -z "$API_BASE" ]; then
+            echo "::error::FLEX_PAGES_API_BASE is not set. The site would build and"
+            echo "::error::then fail every request against the Pages origin."
+            echo "::error::Set it under Settings > Secrets and variables > Actions > Variables."
+            exit 1
+          fi
+          echo "API base: $API_BASE"
+
+      - run: npm ci
+      - run: npx tsc --noEmit
+
+      - name: Build
+        env:
+          VITE_API_BASE: ${{ vars.FLEX_PAGES_API_BASE }}
+          # A project site lives under /<repo>/; a custom domain lives at the root.
+          VITE_BASE_PATH: ${{ vars.FLEX_PAGES_BASE_PATH || format('/{0}/', github.event.repository.name) }}
+        run: npx vite build
+
+      - name: Serve index.html for unknown paths
+        # Pages has no rewrite rules, and this app routes in the browser. Without a
+        # 404.html copy, a reload on any deep link returns Pages' own 404.
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: Webapp/frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

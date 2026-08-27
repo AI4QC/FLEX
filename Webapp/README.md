@@ -36,7 +36,7 @@ Webapp/
 |   |-- scripts/ingest_dft.py       # DFT labels from the external export
 |   |-- scripts/ingest_review_round.py  # a real blinded round from a published pool
 |   |-- scripts/seed_demo.py        # synthetic review round, for the walkthrough
-|   |-- tests/               # 59 tests, weighted to the blinding invariants
+|   |-- tests/               # 63 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
     |-- src/theme.css        # design tokens
@@ -153,6 +153,21 @@ supplied.
 
 Re-running is safe and does nothing: rebuilding the items would orphan every score
 already entered, so a round that exists is left alone.
+
+### Having more than one admin
+
+A project wants two or three, and creating the second should not need a shell on the
+server. An admin can promote any **active** reviewer under the Accounts tab, or from
+the command line with `--create-admin` for someone who has no account yet.
+
+Nobody may act on their own account - not to disable it, not to change its role.
+That single rule is also what keeps the service from losing its last admin: dropping
+active admins to zero means acting on the last one, who by then is the only admin
+who can authenticate, so the act would have to be on themselves. A separate
+"last admin" check was written and then removed, because it could never fire.
+
+Promoting is refused for an account that is not active. Approving a request and
+granting it a role are two decisions, in that order.
 
 An account is in one of four states. `pending` is a request nobody has ruled on.
 `active` may sign in. `rejected` was ruled on and refused, and stays refused -

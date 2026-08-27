@@ -12,8 +12,9 @@ import {
   ReviewRound,
   ScoreOut,
   ScoreSubmission,
-  listMyScores,
+  apiUrl,
   fetchStructure,
+  listMyScores,
   listRoundItems,
   listRounds,
   submitScore,
@@ -224,7 +225,9 @@ function ScaleInput({
 /* Addressed by blind label, never by analysis_id: a URL carrying the id would
  * hand over the identity the payload withholds. */
 function blindStructureUrl(round: string, label: string): string {
-  return `/api/review/rounds/${encodeURIComponent(round)}/items/${encodeURIComponent(label)}/structure.svg`;
+  return apiUrl(
+    `/api/review/rounds/${encodeURIComponent(round)}/items/${encodeURIComponent(label)}/structure.svg`,
+  );
 }
 
 function Structure({ round, item }: { round: string; item: BlindReviewItem }) {
