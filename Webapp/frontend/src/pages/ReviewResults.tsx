@@ -225,9 +225,8 @@ export default function ReviewResultsPage({
 
       {results && withheldCount ? (
         <p style={{ margin: 0, fontSize: 13, color: "var(--flex-warn)" }}>
-          {withheldCount} of {results.n_items} items are withheld: while a round is blinded, an
-          average needs at least {results.min_reviewers_for_release} reviewers, or it would just
-          restate one reviewer's score.
+          {withheldCount} of {results.n_items} items are withheld while the round is open, so
+          reviewers cannot be influenced by the panel before submitting independently.
         </p>
       ) : null}
 

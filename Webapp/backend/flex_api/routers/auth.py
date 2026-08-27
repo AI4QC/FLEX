@@ -31,6 +31,12 @@ DENIALS = {
 }
 
 
+@router.get("/registration")
+def registration_status() -> dict[str, bool]:
+    """Tell the static frontend whether requesting an account is enabled."""
+    return {"enabled": bool(settings.invite_code)}
+
+
 @router.post("/register", response_model=AccountOut, status_code=status.HTTP_201_CREATED)
 def register(payload: RegisterRequest, session: Session = Depends(get_session)) -> Reviewer:
     """Record a request for an account. It cannot sign in until an admin approves.

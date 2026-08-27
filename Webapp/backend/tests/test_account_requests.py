@@ -75,6 +75,28 @@ def _token(client: TestClient, handle: str) -> dict[str, str]:
 
 
 class TestRegistration:
+    def test_registration_capability_matches_invite_configuration(
+        self, client: TestClient, monkeypatch
+    ) -> None:
+        _with_invite_code(monkeypatch, "")
+        assert client.get("/api/auth/registration").json() == {"enabled": False}
+        _with_invite_code(monkeypatch, CODE)
+        assert client.get("/api/auth/registration").json() == {"enabled": True}
+
+    def test_handle_is_casefolded_for_registration_and_login(
+        self, client: TestClient, session: Session, invited
+    ) -> None:
+        created = client.post("/api/auth/register", json={**GOOD, "handle": "NewComer"})
+        assert created.status_code == 201
+        assert created.json()["handle"] == "newcomer"
+        account = session.scalar(select(Reviewer).where(Reviewer.handle == "newcomer"))
+        account.status = ACTIVE
+        session.commit()
+        assert client.post(
+            "/api/auth/login",
+            json={"handle": "NEWCOMER", "password": GOOD["password"]},
+        ).status_code == 200
+
     def test_registration_is_closed_when_no_invite_code_is_configured(
         self, client: TestClient, monkeypatch
     ) -> None:

@@ -8,7 +8,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 
-import { ApiError, Session, SpaceVersion, listSpaces, login, logout } from "./api";
+import { ApiError, Session, SpaceVersion, listSpaces, login, logout, registrationStatus } from "./api";
 import {
   ThemeChoice,
   applyThemeChoice,
@@ -197,6 +197,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("overview");
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
+  const [registrationEnabled, setRegistrationEnabled] = useState(false);
   // Which molecule has its own page open. A single piece of state rather than a
   // router: three tabs and a detail view do not need one.
   const [focused, setFocused] = useState<string | null>(null);
@@ -212,6 +213,7 @@ export default function App() {
 
   useEffect(() => {
     listSpaces().then(setSpaces).catch(() => setSpaces([]));
+    registrationStatus().then(({ enabled }) => setRegistrationEnabled(enabled)).catch(() => setRegistrationEnabled(false));
   }, []);
 
   const signOut = useCallback(() => {
@@ -280,7 +282,7 @@ export default function App() {
                   setShowLogin(false);
                 }}
               />
-              <button
+              {registrationEnabled ? <button
                 type="button"
                 onClick={() => setShowRegister(true)}
                 style={{
@@ -295,7 +297,7 @@ export default function App() {
                 }}
               >
                 No account? Request one
-              </button>
+              </button> : null}
             </>
           )}
         </div>

@@ -46,14 +46,8 @@ VERIFIED = (
     "LLM_Virtual_Screening/reports/teacher_review/first_round_scores/manifest.json",
     "LLM_Virtual_Screening/results/second_round/manifest.json",
     "LLM_Virtual_Screening/results/second_round/figures/manifest.json",
+    "LLM_Virtual_Screening/results/second_round/expert_review/manifest.json",
 )
-
-# results/second_round/expert_review/manifest.json is held out for one entry.
-# insight_blind_pilot.csv matches no byte form of the file, and the file has a
-# single version in Git history which is not the one that was hashed - so the
-# digest describes a copy that was never committed, the same shape as the
-# superseded reconstruction snapshot. Declaring it would paint the suite red over
-# a question nobody has answered yet. Its other four entries pass.
 
 HEX = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)
 PATH_KEYS = ("file", "filename", "name", "source", "csv", "jsonl")

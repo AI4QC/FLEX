@@ -153,12 +153,15 @@ def main() -> None:
     parser.add_argument("--target-id", default=None)
     args = parser.parse_args()
 
-    items = _read(args.items)
+    items_path = args.items.resolve()
+    pool_path = args.pool.resolve()
+    map_path = args.map.resolve() if args.map else None
+    items = _read(items_path)
     if not items:
-        raise SystemExit(f"{args.items} has no rows")
+        raise SystemExit(f"{items_path} has no rows")
 
-    pool = _read(args.pool) if args.map is None and args.pool.is_file() else None
-    mapping = _read(args.map) if args.map else None
+    pool = _read(pool_path) if map_path is None and pool_path.is_file() else None
+    mapping = _read(map_path) if map_path else None
     analysis_ids = resolve_molecules(items, pool=pool, mapping=mapping)
     nominators = (
         {
@@ -173,7 +176,7 @@ def main() -> None:
     )
 
     target_id = args.target_id
-    if target_id is None and DEFAULT_SUMMARY.is_file() and args.items == DEFAULT_ITEMS:
+    if target_id is None and DEFAULT_SUMMARY.is_file() and items_path == DEFAULT_ITEMS.resolve():
         target_id = json.loads(DEFAULT_SUMMARY.read_text(encoding="utf-8-sig")).get("campaign_id")
 
     Base.metadata.create_all(bind=engine)
@@ -187,7 +190,7 @@ def main() -> None:
             analysis_ids=analysis_ids,
             nominators=nominators,
         )
-        print(f"ingested {args.items.relative_to(ROOT)}")
+        print(f"ingested {items_path.relative_to(ROOT)}")
         for key, value in stats.items():
             print(f"  {key}: {value}")
     finally:

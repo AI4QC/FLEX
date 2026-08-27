@@ -7,7 +7,7 @@
 
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { apiUrl } from "../api";
+import { apiUrl, register } from "../api";
 
 describe("apiUrl", () => {
   it("leaves paths relative when no base is configured", () => {
@@ -20,6 +20,37 @@ describe("apiUrl", () => {
     expect(apiUrl("/api/molecules/mol_1/structure.svg?width=320")).toBe(
       "/api/molecules/mol_1/structure.svg?width=320",
     );
+  });
+});
+
+describe("API validation errors", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("renders FastAPI field errors as readable text", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            detail: [
+              {
+                type: "string_pattern_mismatch",
+                loc: ["body", "handle"],
+                msg: "String should match pattern",
+              },
+            ],
+          }),
+          { status: 422, statusText: "Unprocessable Entity" },
+        ),
+      ),
+    );
+    await expect(
+      register({
+        handle: "bad;",
+        password: "a-long-enough-password",
+        invite_code: "code",
+      }),
+    ).rejects.toThrow("Handle must start with a letter or number");
   });
 });
 

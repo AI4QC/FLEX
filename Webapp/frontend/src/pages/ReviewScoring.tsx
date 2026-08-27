@@ -1,7 +1,7 @@
 /*
  * Blinded expert-review scoring. Reviewers only ever see a blind_label and
- * descriptor fields (family, MW, fluorine count, DFT) - never a molecule
- * identity - so there is nothing here to look up by id.
+ * descriptor fields and public registry identifiers, but never the internal
+ * analysis id or screening provenance.
  */
 import { Fragment, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
@@ -166,8 +166,6 @@ const navButtonStyle: CSSProperties = {
 const errorTextStyle: CSSProperties = { color: "var(--flex-danger)", fontSize: 13, margin: 0 };
 
 const cardStyle: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "minmax(200px, 1fr) minmax(260px, 1.4fr)",
   gap: "var(--space-4)",
   padding: "var(--space-4)",
   border: "1px solid var(--border)",
@@ -279,9 +277,18 @@ function Structure({ round, item }: { round: string; item: BlindReviewItem }) {
 
 function Descriptor({ item }: { item: BlindReviewItem }) {
   const rows: [string, string][] = [
+    ["CAS RN", item.cas ?? "Not available in PubChem"],
+    ["PubChem CID", item.pubchem_cid != null ? String(item.pubchem_cid) : "—"],
+    [
+      "PubChem match",
+      item.pubchem_match_scope?.replaceAll("_", " ") ?? "—",
+    ],
     ["Family", item.electrolyte_family ?? "—"],
+    ["Formula", item.formula ?? "—"],
     ["MW", item.mw != null ? item.mw.toFixed(2) : "—"],
+    ["Heavy atoms", item.n_heavy_atoms != null ? String(item.n_heavy_atoms) : "—"],
     ["Fluorine count", item.n_fluorine != null ? String(item.n_fluorine) : "—"],
+    ["O / N / S", [item.n_oxygen, item.n_nitrogen, item.n_sulfur].map((v) => v ?? "—").join(" / ")],
   ];
   if (item.dft) {
     const dft = item.dft;
@@ -323,6 +330,48 @@ function Descriptor({ item }: { item: BlindReviewItem }) {
     </div>
   );
 }
+
+const REFERENCE_SOLVENTS = [
+  ["EC", "−8.474", "0.051", "8.525", "7.642", "−50.485 / 51.923", "98.151"],
+  ["DMC", "−8.218", "0.184", "8.403", "0.370", "−37.601 / 20.917", "113.055"],
+  ["EMC", "−8.162", "0.232", "8.394", "0.494", "−37.564 / 20.183", "136.366"],
+] as const;
+
+function ReferenceSolvents() {
+  return (
+    <details
+      style={{
+        gridColumn: "1 / -1",
+        minWidth: 0,
+        fontSize: 12,
+        color: "var(--text-muted)",
+      }}
+    >
+      <summary
+        style={{
+          cursor: "pointer",
+          color: "var(--brand)",
+          paddingBlock: "var(--space-1)",
+        }}
+      >
+        EC / DMC / EMC descriptor reference
+      </summary>
+      <div style={{ maxWidth: "100%", overflowX: "auto", marginTop: "var(--space-2)" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 560 }}>
+          <thead><tr>{["Solvent", "HOMO (eV)", "LUMO (eV)", "Gap (eV)", "Dipole (D)", "ESP min/max (kcal/mol)", "Volume (Å³)"].map((v) => <th key={v} scope="col" style={referenceCell}>{v}</th>)}</tr></thead>
+          <tbody>{REFERENCE_SOLVENTS.map((row) => <tr key={row[0]}>{row.map((value) => <td key={value} style={referenceCell}>{value}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+const referenceCell: CSSProperties = {
+  border: "1px solid var(--border)",
+  padding: "4px 6px",
+  textAlign: "center",
+  whiteSpace: "nowrap",
+};
 
 function ItemCard({
   round,
@@ -397,7 +446,7 @@ function ItemCard({
   }
 
   return (
-    <div style={cardStyle}>
+    <div className="review-card" style={cardStyle}>
       <div style={{ display: "grid", gap: "var(--space-3)" }}>
         <Structure round={round} item={item} />
         <p
@@ -472,6 +521,7 @@ function ItemCard({
         </div>
         {saveError ? <p style={errorTextStyle}>{saveError}</p> : null}
       </form>
+      <ReferenceSolvents />
     </div>
   );
 }
@@ -604,10 +654,11 @@ export default function ReviewScoring() {
       ) : null}
 
       {items.length > 0 ? (
-        <div style={{ display: "grid", gridTemplateColumns: "120px minmax(0, 1fr)", gap: "var(--space-4)" }}>
+        <div className="review-workspace">
           {/* One card at a time. Stacking twenty eight-field forms made the page
               a very long scroll with no sense of what was left. */}
           <nav
+            className="review-item-nav"
             aria-label="Items in this round"
             style={{ display: "flex", flexWrap: "wrap", gap: 4, alignContent: "start" }}
           >

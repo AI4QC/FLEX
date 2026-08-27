@@ -78,14 +78,23 @@ export interface ReviewRound {
 /**
  * What a reviewer sees: the structure, without the provenance. The protocol
  * blinds origin, role labels, analysis ID, and sampling reason - not the molecule
- * itself, which is needed to score it at all.
+ * itself, which is needed to score it at all. CAS/CID describe that visible
+ * structure without revealing how it entered the review pool.
  */
 export interface BlindReviewItem {
   blind_label: string;
   smiles_canonical: string;
+  cas: string | null;
+  pubchem_cid: string | null;
+  pubchem_match_scope: string | null;
   electrolyte_family: string | null;
   mw: number | null;
+  formula: string | null;
+  n_heavy_atoms: number | null;
   n_fluorine: number | null;
+  n_oxygen: number | null;
+  n_nitrogen: number | null;
+  n_sulfur: number | null;
   dft: DftLabel | null;
 }
 
@@ -258,7 +267,25 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (!response.ok) {
     let detail = response.statusText;
     try {
-      detail = (JSON.parse(body) as { detail?: string }).detail ?? detail;
+      const parsed = JSON.parse(body) as { detail?: unknown };
+      if (typeof parsed.detail === "string") {
+        detail = parsed.detail;
+      } else if (Array.isArray(parsed.detail)) {
+        detail = parsed.detail
+          .map((entry) => {
+            if (!entry || typeof entry !== "object") return String(entry);
+            const item = entry as { loc?: unknown[]; msg?: unknown; type?: unknown };
+            const field = item.loc?.at(-1);
+            if (field === "handle" && item.type === "string_pattern_mismatch") {
+              return "Handle must start with a letter or number and use only letters, numbers, - and _.";
+            }
+            if (field === "password" && item.type === "string_too_short") {
+              return "Password must be at least 12 characters.";
+            }
+            return `${field ? `${String(field)}: ` : ""}${String(item.msg ?? "invalid value")}`;
+          })
+          .join("; ");
+      }
     } catch {
       // Non-JSON error body; keep the status text.
     }
@@ -270,10 +297,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 export async function login(handle: string, password: string): Promise<Session> {
   const result = await request<Session & { token: string }>("/api/auth/login", {
     method: "POST",
-    body: JSON.stringify({ handle, password }),
+    body: JSON.stringify({ handle: handle.trim().toLowerCase(), password }),
   });
   token = result.token;
   return { handle: result.handle, role: result.role, expires_at: result.expires_at };
+}
+
+export function registrationStatus(): Promise<{ enabled: boolean }> {
+  return request<{ enabled: boolean }>("/api/auth/registration");
 }
 
 export async function logout(): Promise<void> {

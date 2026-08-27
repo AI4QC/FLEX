@@ -23,11 +23,16 @@ export default function RegisterForm({ onDone }: { onDone: () => void }) {
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    const normalizedHandle = handle.trim().toLowerCase();
+    if (!/^[a-z0-9][a-z0-9_-]*$/.test(normalizedHandle)) {
+      setError("Handle must start with a letter or number and use only letters, numbers, - and _.");
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
       await register({
-        handle: handle.trim(),
+        handle: normalizedHandle,
         display_name: displayName.trim() || undefined,
         password,
         invite_code: inviteCode.trim(),
@@ -61,17 +66,21 @@ export default function RegisterForm({ onDone }: { onDone: () => void }) {
         Handle
         <input
           value={handle}
-          onChange={(e) => setHandle(e.target.value)}
+          onChange={(e) => {
+            setHandle(e.target.value);
+            setError(null);
+          }}
           required
           minLength={3}
           maxLength={32}
-          pattern="[a-z0-9][a-z0-9_-]*"
-          title="lowercase letters, digits, dash and underscore"
+          pattern="[A-Za-z0-9][A-Za-z0-9_-]*"
+          title="letters, digits, dash and underscore; saved in lowercase"
           style={input}
         />
       </label>
+      <span style={hint}>Uppercase is accepted; handles are saved in lowercase.</span>
       <label style={label}>
-        Display name <span style={{ color: "var(--text-muted)" }}>(optional)</span>
+        <span>Display name <span style={{ color: "var(--text-muted)" }}>(optional)</span></span>
         <input value={displayName} onChange={(e) => setDisplayName(e.target.value)} maxLength={96} style={input} />
       </label>
       <label style={label}>
