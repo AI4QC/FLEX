@@ -35,7 +35,7 @@ Webapp/
 |   |-- scripts/ingest_concepts.py  # the directed concept-property graph
 |   |-- scripts/ingest_dft.py       # DFT labels from the external export
 |   |-- scripts/seed_demo.py        # synthetic review round, for the walkthrough
-|   |-- tests/               # 30 tests, weighted to the blinding invariants
+|   |-- tests/               # 37 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
     |-- src/theme.css        # design tokens
@@ -88,11 +88,21 @@ Backend, from the repository root:
 pip install -r Webapp/backend/requirements.txt
 python Webapp/backend/scripts/ingest.py
 python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
+python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
 python Webapp/backend/scripts/ingest_insights.py
 python Knowledge_Graph/scripts/build_graph.py
 python Webapp/backend/scripts/ingest_concepts.py
 uvicorn Webapp.backend.flex_api.main:app --reload
 ```
+
+There is no self-service registration, and that is deliberate: the service holds
+unpublished research data, so an account is something a maintainer grants rather
+than something a visitor takes. `--create-admin` and `--create-reviewer` are that
+grant. Both prompt for the password rather than taking it as an argument, where it
+would sit in the shell history and the process list, and both leave an existing
+handle alone - re-running the ingest is normal, and quietly resetting someone's
+password because of it would be the worst reading of the flag. `--display-name`
+sets the name shown in the interface and defaults to the handle.
 
 Ingest takes about 9 seconds for the 24,327-row space and is idempotent, so it is
 safe to re-run.

@@ -13,6 +13,11 @@ Usage (from repository root):
 
     python Webapp/backend/scripts/ingest.py
     python Webapp/backend/scripts/ingest.py --create-admin admin
+    python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
+
+There is no self-service registration, and adding one is not an oversight: this
+service holds unpublished research data, so an account is something a maintainer
+grants rather than something a visitor takes. These flags are that grant.
 """
 
 from __future__ import annotations
@@ -195,19 +200,40 @@ def ingest_literature(session: Session, path: Path) -> dict[str, int]:
     return {"literature_rows": len(rows), "seed_molecules_matched": matched}
 
 
-def create_admin(session: Session, handle: str) -> None:
+ROLES = ("admin", "reviewer")
+
+
+def create_account(session: Session, handle: str, role: str, display_name: str | None = None) -> None:
+    """Grant one account, with the password read from a prompt.
+
+    Never from an argument: a password on the command line is in the shell history
+    and in the process list for anyone on the machine to read.
+
+    An existing handle is left alone rather than overwritten. Re-running the ingest
+    with the same flag is a normal thing to do, and silently resetting someone's
+    password because of it would be the worst possible reading of the request.
+    """
+    if role not in ROLES:
+        raise SystemExit(f"unknown role {role!r}; expected one of {', '.join(ROLES)}")
     if session.scalar(select(Reviewer).where(Reviewer.handle == handle)) is not None:
         print(f"  account {handle!r} already exists; leaving it alone")
         return
-    password = getpass.getpass(f"password for {handle}: ")
+    password = getpass.getpass(f"password for {handle} ({role}): ")
     confirm = getpass.getpass("confirm: ")
     if password != confirm:
         raise SystemExit("passwords did not match")
+    if not password:
+        raise SystemExit("refusing to create an account with an empty password")
     session.add(
-        Reviewer(handle=handle, display_name=handle, password_hash=hash_password(password), role="admin")
+        Reviewer(
+            handle=handle,
+            display_name=display_name or handle,
+            password_hash=hash_password(password),
+            role=role,
+        )
     )
     session.commit()
-    print(f"  created admin {handle!r}")
+    print(f"  created {role} {handle!r}")
 
 
 def main() -> None:
@@ -217,6 +243,17 @@ def main() -> None:
     parser.add_argument("--space-name", default="stage_10_expanded_24327")
     parser.add_argument("--method", default="smiles_transformer")
     parser.add_argument("--create-admin", metavar="HANDLE", default=None)
+    parser.add_argument(
+        "--create-reviewer",
+        metavar="HANDLE",
+        default=None,
+        help="grant a reviewer account; the password is prompted for, never passed here",
+    )
+    parser.add_argument(
+        "--display-name",
+        default=None,
+        help="name shown in the interface; defaults to the handle",
+    )
     parser.add_argument("--skip-projection", action="store_true")
     args = parser.parse_args()
 
@@ -233,7 +270,9 @@ def main() -> None:
             for key, value in stats.items():
                 print(f"  {key}: {value}")
         if args.create_admin:
-            create_admin(session, args.create_admin)
+            create_account(session, args.create_admin, "admin", args.display_name)
+        if args.create_reviewer:
+            create_account(session, args.create_reviewer, "reviewer", args.display_name)
     finally:
         session.close()
 
