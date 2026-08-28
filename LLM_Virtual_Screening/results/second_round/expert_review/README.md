@@ -15,6 +15,15 @@ Prompt identity, support count, and LLM scores are excluded from the review file
 P4 评分池为五个模型 Top20 的并集，共 75 个分子。专家沿用历史六维标准评分；
 评分文件不显示模型、Prompt、支持票数或 LLM 分数。
 
+Cards use the frozen PubChem identity audit: all 75 candidates retain their
+upstream CID, while CAS RN is shown only when PubChem records it. Two explicitly
+stereochemical structures are marked as connectivity-only matches because the
+upstream PubChem records do not distinguish their enantiomers.
+
+分子卡使用冻结的 PubChem 身份核查结果：75 个候选均保留上游 CID；仅当
+PubChem 明确记录 CAS RN 时才显示。两个带立体化学标记的结构因上游记录未区分
+对映体，明确标记为仅连接关系匹配。
+
 ## Insight-quality pilot / 解释质量试评
 
 The pilot contains ten candidate-model blocks sampled without using scores or
@@ -46,3 +55,5 @@ P4 的创新陈述已融入解释文本，不单独标记；盲审映射不公�
   sample. / 双语审核工作簿与版式样例。
 - `p4_molecule_review.csv` and `insight_blind_pilot.csv`: machine-readable
   blinded source tables. / 机器可读的盲审源表。
+- `p4_pubchem_identity.csv`: frozen CID, structure-match scope, and PubChem RN
+  cross-reference used by the molecule cards. / 分子卡使用的冻结 PubChem 身份映射。

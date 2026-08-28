@@ -3,18 +3,13 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import random
-import sys
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 from LLM_Virtual_Screening.scripts.build_second_round_analysis import (
     MODELS,
     PROMPTS,
@@ -184,6 +179,10 @@ def main() -> None:
     html_path = public_dir / "second_round_expert_review.html"
     if html_path.is_file():
         artifacts.append({"path": html_path.name, "sha256": sha256(html_path)})
+    identity_path = public_dir / "p4_pubchem_identity.csv"
+    if not identity_path.is_file():
+        raise FileNotFoundError(f"missing required identity audit: {identity_path}")
+    artifacts.append({"path": identity_path.name, "sha256": sha256(identity_path)})
     public_manifest = {
         "schema_version": "second_round_expert_review_v1",
         "seed": args.seed,

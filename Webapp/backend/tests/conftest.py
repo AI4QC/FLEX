@@ -61,7 +61,7 @@ def fixture_data(session: Session) -> dict[str, object]:
     molecules = [
         Molecule(
             analysis_id="mol_0001",
-            smiles_canonical="FCCOC(F)F",
+            smiles_canonical="O=C1C=C(C(F)(F)F)C(=O)O1",
             origin="seed",
             electrolyte_family="ether",
             mw=150.0,
@@ -69,11 +69,11 @@ def fixture_data(session: Session) -> dict[str, object]:
         ),
         Molecule(
             analysis_id="mol_9999",
-            smiles_canonical="FC(F)(F)S(=O)(=O)C",
+            smiles_canonical="O=S1(=O)OCC(F)(F)O1",
             origin="generated",
             electrolyte_family="sulfone",
-            mw=162.0,
-            n_fluorine=3,
+            mw=142.1,
+            n_fluorine=2,
         ),
     ]
     reviewers = [

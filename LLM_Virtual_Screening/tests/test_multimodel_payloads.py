@@ -34,8 +34,6 @@ def load_runner_module():
 
 def load_smoke_module():
     scripts_dir = str(SMOKE.parent)
-    if scripts_dir not in sys.path:
-        sys.path.insert(0, scripts_dir)
     spec = importlib.util.spec_from_file_location("run_provider_smoke_tests_for_test", SMOKE)
     if spec is None or spec.loader is None:
         raise RuntimeError("could not load run_provider_smoke_tests.py")
@@ -100,8 +98,6 @@ def load_feedback_prompt_builder_module():
 
 def load_smiles_repair_module():
     scripts_dir = str(SMILES_REPAIR.parent)
-    if scripts_dir not in sys.path:
-        sys.path.insert(0, scripts_dir)
     spec = importlib.util.spec_from_file_location("repair_smiles_copy_selection_for_test", SMILES_REPAIR)
     if spec is None or spec.loader is None:
         raise RuntimeError("could not load repair_smiles_copy_selection.py")
@@ -448,8 +444,6 @@ class MultiModelPayloadTests(TestCase):
 
     def test_model_payload_can_attach_provider_strict_json_schema(self) -> None:
         scripts_dir = str(SCRIPT.parent)
-        if scripts_dir not in sys.path:
-            sys.path.insert(0, scripts_dir)
         spec = importlib.util.spec_from_file_location("build_model_payloads_schema_test", SCRIPT)
         module = importlib.util.module_from_spec(spec)
         assert spec and spec.loader
@@ -473,8 +467,6 @@ class MultiModelPayloadTests(TestCase):
 
     def test_strict_schema_can_bind_candidate_identity_to_current_batch(self) -> None:
         scripts_dir = str(SCRIPT.parent)
-        if scripts_dir not in sys.path:
-            sys.path.insert(0, scripts_dir)
         spec = importlib.util.spec_from_file_location("build_model_payloads_bound_schema_test", SCRIPT)
         module = importlib.util.module_from_spec(spec)
         assert spec and spec.loader
@@ -510,8 +502,6 @@ class MultiModelPayloadTests(TestCase):
 
     def test_model_payload_can_append_provider_final_output_guardrail(self) -> None:
         scripts_dir = str(SCRIPT.parent)
-        if scripts_dir not in sys.path:
-            sys.path.insert(0, scripts_dir)
         spec = importlib.util.spec_from_file_location("build_model_payloads_final_guardrail_test", SCRIPT)
         module = importlib.util.module_from_spec(spec)
         assert spec and spec.loader
@@ -528,8 +518,6 @@ class MultiModelPayloadTests(TestCase):
 
     def test_model_payload_can_append_current_batch_candidate_id_whitelist(self) -> None:
         scripts_dir = str(SCRIPT.parent)
-        if scripts_dir not in sys.path:
-            sys.path.insert(0, scripts_dir)
         spec = importlib.util.spec_from_file_location("build_model_payloads_whitelist_test", SCRIPT)
         module = importlib.util.module_from_spec(spec)
         assert spec and spec.loader

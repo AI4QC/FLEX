@@ -28,14 +28,9 @@ from __future__ import annotations
 import argparse
 import json
 import shutil
-import sys
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
-
-from Literature_Mining.molecule_extraction.src.corpus_slice import (  # noqa: E402
+from Literature_Mining.molecule_extraction.src.corpus_slice import (
     DEFAULT_LIMIT,
     DEFAULT_MAX_BYTES,
     choose,
@@ -44,6 +39,8 @@ from Literature_Mining.molecule_extraction.src.corpus_slice import (  # noqa: E4
     summarize,
 )
 
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 REPO_ID = "AI4QC/FLEX-Literature"
 REPO_TYPE = "dataset"
 

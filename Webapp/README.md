@@ -34,8 +34,9 @@ Webapp/
 |   |-- scripts/ingest_insights.py  # literature terms, links, statements
 |   |-- scripts/ingest_concepts.py  # the directed concept-property graph
 |   |-- scripts/ingest_dft.py       # DFT labels from the external export
+|   |-- scripts/ingest_review_round.py  # a real blinded round from a published pool
 |   |-- scripts/seed_demo.py        # synthetic review round, for the walkthrough
-|   |-- tests/               # 30 tests, weighted to the blinding invariants
+|   |-- tests/               # 63 tests, weighted to the blinding invariants
 |   `-- requirements.txt
 `-- frontend/
     |-- src/theme.css        # design tokens
@@ -86,13 +87,95 @@ Backend, from the repository root:
 
 ```bash
 pip install -r Webapp/backend/requirements.txt
+pip install -e .   # registers the module names; imports fail without it
 python Webapp/backend/scripts/ingest.py
 python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
+python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
 python Webapp/backend/scripts/ingest_insights.py
 python Knowledge_Graph/scripts/build_graph.py
 python Webapp/backend/scripts/ingest_concepts.py
 uvicorn Webapp.backend.flex_api.main:app --reload
 ```
+
+Accounts are granted, never taken. There are two ways to grant one.
+
+**From the command line**, for the first admin and for anyone you already know:
+
+```bash
+python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
+python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
+```
+
+Both prompt for the password rather than taking it as an argument, where it would
+sit in the shell history and the process list, and both leave an existing handle
+alone - re-running the ingest is normal, and quietly resetting someone's password
+because of it would be the worst reading of the flag. `--display-name` sets the name
+shown in the interface and defaults to the handle.
+
+**Through the interface**, for people you cannot reach a terminal for. Set an invite
+code and a *Request an account* link appears beside the sign-in form:
+
+```bash
+FLEX_INVITE_CODE=some-shared-secret uvicorn Webapp.backend.flex_api.main:app
+```
+
+Registering records a **request**, not an account: it arrives `pending` and cannot
+sign in until an admin approves it under the Accounts tab. Without
+`FLEX_INVITE_CODE` the endpoint returns 403 and the link never appears, so a
+deployment that never read these settings does not end up with an open sign-up form
+in front of unpublished data.
+
+The invite code is one shared string handed out off-line. It cannot be revoked for
+one person without rotating it for everyone - the trade for not carrying a table of
+codes nobody has asked for yet. There is no email on this service, so an approved
+applicant is not notified; they find out by signing in.
+
+### Loading a real review round
+
+`seed_demo.py` invents candidates. To put a published pool in front of reviewers:
+
+```bash
+python Webapp/backend/scripts/ingest_review_round.py
+```
+
+That builds `second-round-p4` from the 75 candidates in
+`LLM_Virtual_Screening/results/second_round/expert_review/`, keeping the blind
+labels `R2_001`-`R2_075` exactly as they appear on the XLSX and HTML forms already
+in reviewers' hands - regenerating them would leave the interface and the paperwork
+disagreeing.
+
+A blind label finds its molecule two ways. The second round's reviewer file carries
+SMILES, so it joins against the internal pool that carries `analysis_id`; the
+protocol blinds origin, model, Prompt and LLM scores, not the structure, which a
+chemist needs in order to score anything. The first round's score files carry only
+labels and scores, so when its blind map is published, pass it with `--map` - any
+CSV with `blind_id` and `analysis_id`. Nothing reconstructs a map that was not
+supplied.
+
+Re-running is safe and does nothing: rebuilding the items would orphan every score
+already entered, so a round that exists is left alone.
+
+### Having more than one admin
+
+A project wants two or three, and creating the second should not need a shell on the
+server. An admin can promote any **active** reviewer under the Accounts tab, or from
+the command line with `--create-admin` for someone who has no account yet.
+
+Nobody may act on their own account - not to disable it, not to change its role.
+That single rule is also what keeps the service from losing its last admin: dropping
+active admins to zero means acting on the last one, who by then is the only admin
+who can authenticate, so the act would have to be on themselves. A separate
+"last admin" check was written and then removed, because it could never fire.
+
+Promoting is refused for an account that is not active. Approving a request and
+granting it a role are two decisions, in that order.
+
+An account is in one of four states. `pending` is a request nobody has ruled on.
+`active` may sign in. `rejected` was ruled on and refused, and stays refused -
+re-registering the same handle does not clear it. `disabled` was active and had
+access taken away, which is deliberately distinct from `rejected`: one was never
+admitted, the other has scores attached. An admin cannot rule on their own account,
+because the last one could otherwise lock everybody out.
 
 Ingest takes about 9 seconds for the 24,327-row space and is idempotent, so it is
 safe to re-run.

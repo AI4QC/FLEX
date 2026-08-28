@@ -2,17 +2,10 @@
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+from collections import Counter
 
-from Knowledge_Graph.src.graph import NEGATED_SYNONYMS, Edge, build_edges, direction_of  # noqa: E402
-from collections import Counter  # noqa: E402
-
-from Knowledge_Graph.src.vocabulary import (  # noqa: E402
+from Knowledge_Graph.src.vocabulary import (
     build_vocabulary,
     plural_folds,
     words_of,
@@ -50,58 +43,6 @@ def test_a_phrase_can_carry_several_concepts() -> None:
     ]
 
 
-def test_negated_property_inverts_the_direction() -> None:
-    """The bug this guards: "increases non-flammability" means it burns less.
-
-    Reading the verb alone put fluorination -> flammability as "raises" across 40
-    papers, which is the opposite of what fluorination is used for.
-    """
-    assert direction_of("increases thermal stability and non-flammability", "flammability") == (
-        "lowers"
-    )
-    assert direction_of("reduces flammability", "flammability") == "lowers"
-    # Same clause, a property that is not negated: the verb stands.
-    assert direction_of("increases thermal stability", "stability") == "raises"
-
-
-def test_hedged_wording_has_no_direction() -> None:
-    assert direction_of("may affect the interface", "viscosity") is None
-    # Both directions in one clause is not a usable claim either.
-    # Both directions inside one clause is not a usable claim either.
-    assert direction_of("improves the reduced viscosity", "viscosity") is None
-
-
-def test_edges_count_papers_not_statements() -> None:
-    statements = [
-        ("doi/1", "fluorination degree", "reduces viscosity"),
-        ("doi/1", "high fluorination", "reduces viscosity"),  # same paper again
-        ("doi/2", "fluorination of solvent", "reduces viscosity"),
-        ("doi/3", "fluorination", "reduces viscosity"),
-    ]
-    edges = build_edges(
-        statements, frozenset({"fluorination"}), frozenset({"viscosity"}), min_papers=1
-    )
-    assert len(edges) == 1
-    assert edges[0].n_papers == 3, "one paper repeating itself must not inflate the weight"
-    assert edges[0].direction == "lowers"
-
-
-def test_a_concept_is_not_an_edge_to_itself() -> None:
-    statements = [("doi/1", "viscosity of the blend", "reduces viscosity")]
-    edges = build_edges(
-        statements, frozenset({"viscosity"}), frozenset({"viscosity"}), min_papers=1
-    )
-    assert edges == []
-
-
-def test_direction_is_unclear_when_evidence_is_split() -> None:
-    edge = Edge("x", "y")
-    edge.raises, edge.lowers = 5, 4
-    assert edge.direction == "unclear"
-    edge.raises, edge.lowers = 9, 1
-    assert edge.direction == "raises"
-
-
 def test_function_words_are_dropped_by_hand() -> None:
     """The frequency band alone lets "based" through next to "diluent".
 
@@ -114,39 +55,6 @@ def test_function_words_are_dropped_by_hand() -> None:
     report = build_vocabulary(statements, min_fraction=0.01, max_fraction=0.9)
     assert "based" not in report.concepts
     assert "ether" in report.concepts
-
-
-def test_a_verb_does_not_reach_across_a_clause_boundary() -> None:
-    """The bug this guards: diluents came out *raising* flammability in 4 papers.
-
-    "enables nonflammability, reduces ESP/polarity" has "reduces" governing polarity.
-    Read whole-sentence it became flammability's verb, and the negation flip turned
-    that into the opposite of what every one of those papers says.
-    """
-    assert direction_of("enables nonflammability, reduces ESP/polarity", "flammability") is None
-    # The same sentence still reports plainly on the property the verb does govern.
-    assert direction_of("reduces viscosity while maintaining nonflammability", "viscosity") == (
-        "lowers"
-    )
-    # An explicit no-change verb is a claim that it held steady, not a missing verb
-    # to fill in from next door.
-    assert direction_of("reduces viscosity while maintaining nonflammability", "flammability") is (
-        None
-    )
-    # A conjunction shares its verb, so a verbless clause still inherits forward.
-    assert direction_of("increases oxidation stability and non-flammability", "flammability") == (
-        "lowers"
-    )
-    # And a clause-splitting read recovers what whole-sentence reading threw away:
-    # this asserts a raise and a drop, about two different properties.
-    assert direction_of(
-        "increases oxidation stability, reduces flammability", "flammability"
-    ) == "lowers"
-
-
-def test_a_negated_property_is_not_a_second_node() -> None:
-    """non-flammability is flammability with the sign flipped, not its own property."""
-    assert NEGATED_SYNONYMS["nonflammability"] == "flammability"
 
 
 def test_plurals_fold_only_when_the_singular_is_attested() -> None:

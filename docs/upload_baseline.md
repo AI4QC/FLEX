@@ -29,6 +29,7 @@ tables, and SHA256 manifests are added under
 `LLM_Virtual_Screening/results/second_round/`.
 
 FLEX naming and repository conventions are now fixed at the project-identity and
-directory-layout level; see `docs/repository_conventions.md`. A Python package
-namespace (`flex.*`) and packaging metadata are deliberately still deferred, so
-modules remain importable only from the repository root.
+directory-layout level; see `docs/repository_conventions.md`. A `flex.*` package
+namespace is still deliberately absent, but the repository now carries packaging
+metadata: `pip install -e .` registers the module names, so entry points resolve
+their imports without a `sys.path` bootstrap.

@@ -6,7 +6,6 @@ import argparse
 import csv
 import hashlib
 import json
-from collections import Counter
 from pathlib import Path
 
 import matplotlib as mpl

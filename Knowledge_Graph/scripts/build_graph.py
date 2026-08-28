@@ -13,21 +13,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from Knowledge_Graph.src.consensus import build_edges  # noqa: E402
-from Knowledge_Graph.src.properties import (  # noqa: E402
+from Knowledge_Graph.src.consensus import build_edges
+from Knowledge_Graph.src.properties import (
     MIN_PROPERTY_DOCUMENTS,
     select_properties,
 )
-from Knowledge_Graph.src.vocabulary import build_vocabulary, normalize  # noqa: E402
+from Knowledge_Graph.src.vocabulary import build_vocabulary, normalize
 
+
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_RECORDS = (
     ROOT
     / "Literature_Mining"
