@@ -10,7 +10,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from compare_feedback_pilot import ANCHORS, is_eligible, model_score, read_csv, write_csv
+from LLM_Virtual_Screening.scripts.compare_feedback_pilot import ANCHORS, is_eligible, model_score, read_csv, write_csv
 
 
 DEFAULT_CANDIDATE_CARDS = Path(__file__).resolve().parents[1] / "data/candidate_pool/candidate_cards_v004.csv"

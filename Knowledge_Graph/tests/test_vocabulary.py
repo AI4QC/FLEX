@@ -2,16 +2,10 @@
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+from collections import Counter
 
-from collections import Counter  # noqa: E402
-
-from Knowledge_Graph.src.vocabulary import (  # noqa: E402
+from Knowledge_Graph.src.vocabulary import (
     build_vocabulary,
     plural_folds,
     words_of,

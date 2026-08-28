@@ -29,25 +29,22 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 from sqlalchemy import delete
-from sqlalchemy.orm import Session  # noqa: E402
+from sqlalchemy.orm import Session
 
-from Webapp.backend.flex_api.db import Base, SessionLocal, engine  # noqa: E402
-from Webapp.backend.flex_api.models import (  # noqa: E402
+from Webapp.backend.flex_api.db import Base, SessionLocal, engine
+from Webapp.backend.flex_api.models import (
     GraphTerm,
     InsightDocument,
     StructureInsight,
     TermLink,
 )
 
+
+ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_RECORDS = (
     ROOT
     / "Literature_Mining"

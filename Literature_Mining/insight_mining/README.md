@@ -74,6 +74,7 @@ Install dependencies:
 
 ```bash
 pip install requests pandas matplotlib seaborn PyMuPDF
+pip install -e .   # registers the module names; imports fail without it
 ```
 
 Set the API key:

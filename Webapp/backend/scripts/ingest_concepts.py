@@ -15,20 +15,17 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from collections import Counter
 from pathlib import Path
 
+from sqlalchemy import delete
+from sqlalchemy.orm import Session
+
+from Webapp.backend.flex_api.db import Base, SessionLocal, engine
+from Webapp.backend.flex_api.models import Concept, ConceptPropertyEdge
+
+
 ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from sqlalchemy import delete  # noqa: E402
-from sqlalchemy.orm import Session  # noqa: E402
-
-from Webapp.backend.flex_api.db import Base, SessionLocal, engine  # noqa: E402
-from Webapp.backend.flex_api.models import Concept, ConceptPropertyEdge  # noqa: E402
-
 DEFAULT_GRAPH = ROOT / "Knowledge_Graph" / "outputs" / "concept_property_graph.json"
 
 

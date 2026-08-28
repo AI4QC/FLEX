@@ -39,6 +39,10 @@ jobs:
           pip install -r Molecular_Space_Generation/requirements.txt
           pip install -r Webapp/backend/requirements.txt
           pip install pytest
+          # Install the repository itself. Scripts import by full path
+          # (Knowledge_Graph.src.consensus), which only resolves once the
+          # package is registered with the interpreter - see pyproject.toml.
+          pip install -e .
 
       # Named one by one rather than discovered, so a suite that stops being
       # collected fails loudly instead of quietly passing as zero tests.

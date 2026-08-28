@@ -10,27 +10,22 @@ from __future__ import annotations
 import argparse
 import json
 import logging
-import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Dict
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from Literature_Mining.insight_mining.src.io_utils import (  # noqa: E402
+from Literature_Mining.insight_mining.src.io_utils import (
     contains_prefilter_keyword,
     discover_files,
     read_text_from_file,
 )
-from Literature_Mining.insight_mining.src.llm_client import (  # noqa: E402
+from Literature_Mining.insight_mining.src.llm_client import (
     LLMConfig,
     chat_completion,
     parse_json_from_text,
 )
-from Literature_Mining.insight_mining.src.prompting import (  # noqa: E402
+from Literature_Mining.insight_mining.src.prompting import (
     SYSTEM_PROMPT_ELECTROLYTE,
     build_user_prompt_electrolyte,
     empty_result_electrolyte,

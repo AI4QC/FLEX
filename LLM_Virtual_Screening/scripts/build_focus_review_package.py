@@ -16,8 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 from rdkit import Chem
 from rdkit.Chem import Draw
 
-from build_teacher_review_package import read_score_exports, rounded_export, summarize_scores
-from review_figure_utils import MODEL_DISPLAY, find_font, repo_root_from_script
+from LLM_Virtual_Screening.scripts.build_teacher_review_package import read_score_exports, rounded_export, summarize_scores
+from LLM_Virtual_Screening.scripts.review_figure_utils import MODEL_DISPLAY, find_font, repo_root_from_script
 
 
 def setup_output(output_dir: Path) -> tuple[Path, Path]:

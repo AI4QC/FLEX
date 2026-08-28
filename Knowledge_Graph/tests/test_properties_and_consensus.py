@@ -9,15 +9,9 @@ concept pointing at a property it is a word of.
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from Knowledge_Graph.src.consensus import build_edges, direction_of  # noqa: E402
-from Knowledge_Graph.src.properties import (  # noqa: E402  # noqa: E402
+from Knowledge_Graph.src.consensus import build_edges, direction_of
+from Knowledge_Graph.src.properties import (
     concept_is_inside,
     find_properties,
     select_properties,

@@ -26,25 +26,22 @@ import argparse
 import csv
 import getpass
 import hashlib
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-from sqlalchemy import select  # noqa: E402
-from sqlalchemy.orm import Session  # noqa: E402
-
-from Webapp.backend.flex_api.db import Base, SessionLocal, engine  # noqa: E402
-from Webapp.backend.flex_api.models import (  # noqa: E402
+from Webapp.backend.flex_api.db import Base, SessionLocal, engine
+from Webapp.backend.flex_api.models import (
     Molecule,
     Projection,
     Reviewer,
     SpaceVersion,
 )
-from Webapp.backend.flex_api.security import hash_password  # noqa: E402
+from Webapp.backend.flex_api.security import hash_password
 
+
+ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_LITERATURE = (
     ROOT
     / "Literature_Mining"

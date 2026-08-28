@@ -16,8 +16,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-import build_model_payloads
-import run_prompt_sweep
+from LLM_Virtual_Screening.scripts import build_model_payloads, run_prompt_sweep
 
 
 ROOT = Path(__file__).resolve().parents[2]

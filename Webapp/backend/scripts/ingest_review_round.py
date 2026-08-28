@@ -31,23 +31,20 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
-from sqlalchemy import func, select  # noqa: E402
-from sqlalchemy.orm import Session  # noqa: E402
-
-from Webapp.backend.flex_api.db import Base, SessionLocal, engine  # noqa: E402
-from Webapp.backend.flex_api.models import (  # noqa: E402
+from Webapp.backend.flex_api.db import Base, SessionLocal, engine
+from Webapp.backend.flex_api.models import (
     Molecule,
     ReviewItem,
     ReviewRound,
 )
 
+
+ROOT = Path(__file__).resolve().parents[3]
 SECOND_ROUND = ROOT / "LLM_Virtual_Screening" / "results" / "second_round"
 DEFAULT_ITEMS = SECOND_ROUND / "expert_review" / "p4_molecule_review.csv"
 DEFAULT_POOL = SECOND_ROUND / "expert_review" / "p4_review_pool_internal.csv"

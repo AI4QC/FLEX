@@ -10,8 +10,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from run_prompt_sweep import portable_path, write_success_manifest
-from validate_llm_selection import TARGET_ID, load_candidate_cards, validate_selection
+from LLM_Virtual_Screening.scripts.run_prompt_sweep import portable_path, write_success_manifest
+from LLM_Virtual_Screening.scripts.validate_llm_selection import TARGET_ID, load_candidate_cards, validate_selection
 
 
 def sha256(path: Path) -> str:

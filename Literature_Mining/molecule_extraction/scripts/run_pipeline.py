@@ -18,26 +18,21 @@ Arguments:
 
 import argparse
 import logging
-import sys
 from pathlib import Path
 from typing import List, Dict
 
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 # Output paths stay anchored to the molecule-extraction module directory, not the
 # caller's working directory.
-MODULE_DIR = Path(__file__).resolve().parents[1]
 
-from Literature_Mining.molecule_extraction.src.pipeline_core import (  # noqa: E402
+from Literature_Mining.molecule_extraction.src.pipeline_core import (
     TEST_DOIS,
     load_doi_list,
     run_pipeline,
 )
 
 
+MODULE_DIR = Path(__file__).resolve().parents[1]
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",
