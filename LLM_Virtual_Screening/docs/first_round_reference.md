@@ -19,7 +19,9 @@ scores are `1`; missing decisions are `uncertain`.
 Historical ordered Top10: B034, B016, B031, B013, B021, B073, B060, B061,
 B052, and B040.
 
-## Pending restoration
+## Archived review data
 
-Insert the supplied five score tables and their provenance here after file-level
-validation. Missing first-round raw model output must remain labelled missing.
+The five validated score tables and combined Webapp import are stored under
+`reports/teacher_review/first_round_scores/`. The frozen 75-card PubChem CID/CAS
+audit is stored in `data/first_round_reference/first_round_pubchem_identity.csv`.
+Missing first-round raw model output remains labelled missing.

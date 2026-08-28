@@ -123,3 +123,31 @@ code,
   font-family: var(--font-mono);
   font-size: 0.9em;
 }
+
+.review-workspace {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.review-card {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.4fr);
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .review-workspace,
+  .review-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-item-nav {
+    max-height: 136px;
+    overflow-y: auto;
+  }
+
+  .review-card > details {
+    grid-column: 1;
+  }
+}

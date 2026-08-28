@@ -40,6 +40,38 @@ The review round in the recording is **synthetic**, seeded by
 `Webapp/backend/scripts/seed_demo.py --dev`; the space, labels and literature layers
 are the project's own data. `docs/demo.md` walks through it frame by frame.
 
+### Getting an account
+
+Reading needs no account. Writing does - scoring candidates, and for an admin,
+ruling on who else gets in. Accounts are granted, never taken; there is no open
+sign-up, because this service holds unpublished research data.
+
+Two routes, both documented in `Webapp/README.md`:
+
+- **From a terminal**, for the first admin and anyone you can reach directly:
+  `ingest.py --create-admin <handle>` or `--create-reviewer <handle>`. The password
+  is prompted for, never passed as an argument where it would land in shell history.
+- **Through the interface**, for everyone else. Set `FLEX_INVITE_CODE` and a
+  *Request an account* link appears beside the sign-in form. Registering records a
+  **request**: it arrives pending and cannot sign in until an admin approves it
+  under the Accounts tab. Without that variable the endpoint is closed and the link
+  never appears.
+
+An account is `pending`, `active`, `rejected` or `disabled`. Rejection sticks -
+re-registering the same handle does not clear it - and `disabled` is kept distinct
+for an account that was approved and has scores attached.
+
+An admin can promote an active reviewer to admin from the same tab, so a second or
+third maintainer does not need a shell on the server. Nobody may act on their own
+account, which is also what keeps the service from losing its last admin.
+
+### Deploying it
+
+The interface is static files and the API is a process, so they go to different
+places: Pages serves the first, and the second needs a host that can run it.
+`docs/deployment.md` covers the two settings that connect them - `VITE_API_BASE`
+baked into the build, and `FLEX_CORS_ORIGINS` naming the Pages origin exactly.
+
 ## Workflow
 
 ```text
@@ -181,6 +213,11 @@ Git.
 
 ## Validation
 
+Every push and pull request runs all of it: `.github/workflows/tests.yml` covers the
+four suites, the manifest checksums, and a check that the knowledge graph rebuilds
+byte-identical. Before that workflow existed the tests were here and nothing ran
+them, so the only thing between a regression and `main` was whoever remembered.
+
 Every suite is offline and calls no provider, so they are always safe to run.
 
 The pipeline modules use `unittest`:
@@ -203,6 +240,19 @@ report across all 44 manifests in the repository:
 python LLM_Virtual_Screening/scripts/verify_manifests.py --all
 ```
 
+The frontend uses `vitest`, over the pure logic where a bug is silent - the
+scatter's arithmetic, the cloud's force layout, and where the API is:
+
+```bash
+cd Webapp/frontend && npm test
+```
+
+Expected: `23 passed`. Not a coverage target. These are the functions that have
+actually produced defects - a hit radius that swallowed neighbours, a hub dragged
+into the middle of its own crowd, a node flung clear because two of them shared a
+name - and where the next one would look like a rendering problem rather than a
+wrong number.
+
 The web service and the knowledge graph use `pytest`, and run together:
 
 ```bash
@@ -210,17 +260,16 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `84 passed` (30 backend, 36 knowledge graph, 18 corpus slice). `pytest.ini`
-sets importlib
-import mode because both modules name their suite directory `tests`; under the
+Expected: `110 passed` (63 backend, 29 knowledge graph, 18 corpus slice).
+`pytest.ini` sets importlib import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite
 passes when run alone.
 
-Expected on a fresh clone: the screening suite reports `Ran 90 tests ... OK`. The
-generation suite reports `Ran 57 tests` with **3 errors**, all of them
-`FileNotFoundError` on `smiles_transformer_features.npy`. Those three need the
-local SMILES Transformer feature matrices, which are large reproducibility assets
-excluded from Git; fetch the model assets to clear them:
+Expected on a fresh clone: the screening suite reports `Ran 90 tests ... OK`, and
+the generation suite `Ran 57 tests ... OK (skipped=3)`. Those three embed candidates
+by cycling through the real seed feature matrix - a large reproducibility asset kept
+out of Git - so they skip themselves with the download in the reason. A missing asset
+is not a broken suite and should not read as one. Fetch it to run them:
 
 ```bash
 python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer

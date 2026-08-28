@@ -91,6 +91,21 @@ function room(node: CloudNode): number {
   return Math.sqrt(1 + node.degree);
 }
 
+/** Nodes by id, which is the only key that is unique.
+ *
+ * Keyed by name instead, "porosity" - both a design concept and a measured
+ * property - had the property overwrite the concept. Every edge touching the
+ * concept then resolved to the property, so the concept received repulsion and no
+ * attraction at all and was pushed a thousand units clear of the graph.
+ *
+ * The decision lives here rather than in each caller, because a caller that builds
+ * its own map is a caller that can make that mistake again.
+ */
+export function buildIndex(nodes: CloudNode[]): Map<string, CloudNode> {
+  return new Map(nodes.map((node) => [node.id, node]));
+}
+
+
 /** One integration step. Returns the cooled alpha. */
 export function step(
   nodes: CloudNode[],

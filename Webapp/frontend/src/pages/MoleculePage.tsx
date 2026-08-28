@@ -71,10 +71,19 @@ export default function MoleculePage({
       .catch((cause) =>
         live && setError(cause instanceof ApiError ? cause.message : "Could not load molecule."),
       );
-    // A 404 here is the normal case: no DFT data exists in this repository yet.
+    // A 404 is expected for the molecules whose calculation is still pending, so
+    // it just clears the panel. Anything else is a real failure and must be seen:
+    // this used to swallow every error on the grounds that no DFT data existed
+    // yet, which stopped being true once the labels were ingested.
     getMoleculeDft(analysisId)
       .then((next) => live && setDft(next))
-      .catch(() => undefined);
+      .catch((cause) => {
+        if (!live) return;
+        setDft(null);
+        if (!(cause instanceof ApiError) || cause.status !== 404) {
+          setError(cause instanceof ApiError ? cause.message : "Could not load DFT labels.");
+        }
+      });
     return () => {
       live = false;
     };

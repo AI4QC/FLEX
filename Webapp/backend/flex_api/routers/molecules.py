@@ -37,7 +37,6 @@ def list_molecules(
     session: Session = Depends(get_session),
     origin: str | None = Query(default=None, pattern="^(seed|generated)$"),
     family: str | None = None,
-    min_fluorine: int | None = Query(default=None, ge=0),
     q: str | None = Query(default=None, description="substring match on canonical SMILES"),
     limit: int = Query(default=100, ge=1, le=1000),
     offset: int = Query(default=0, ge=0),
@@ -47,8 +46,6 @@ def list_molecules(
         stmt = stmt.where(Molecule.origin == origin)
     if family:
         stmt = stmt.where(Molecule.electrolyte_family == family)
-    if min_fluorine is not None:
-        stmt = stmt.where(Molecule.n_fluorine >= min_fluorine)
     if q:
         stmt = stmt.where(Molecule.smiles_canonical.contains(q))
     stmt = stmt.order_by(Molecule.analysis_id).limit(limit).offset(offset)

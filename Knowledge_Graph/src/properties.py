@@ -132,9 +132,6 @@ class PropertyVocabulary:
     documents: Mapping[str, int]
     unresolved: Mapping[str, tuple[tuple[str, int], ...]]
 
-    def surfaces_of(self, canonical: str) -> tuple[Surface, ...]:
-        return tuple(s for s in self.surfaces if s.canonical == canonical)
-
     def head_noun(self, canonical: str) -> str:
         """Last word of the canonical term - what a negation actually negates.
 

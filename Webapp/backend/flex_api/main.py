@@ -14,13 +14,18 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from .config import settings
 from .db import Base, engine
-from .routers import auth, graph, molecules, review
+from .migrate import add_account_status
+from .routers import accounts, auth, graph, molecules, review
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
     yield
 
+
+# Applied before the app serves anything: an old database would otherwise raise
+# on the first query against a column that is not there yet.
+add_account_status(engine)
 
 app = FastAPI(
     lifespan=lifespan,
@@ -43,6 +48,7 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
 )
 
+app.include_router(accounts.router)
 app.include_router(auth.router)
 app.include_router(graph.router)
 app.include_router(molecules.router)
