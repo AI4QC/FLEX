@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 from rdkit import Chem
 from rdkit.Chem import Draw
 
-from review_figure_utils import find_font, repo_root_from_script
+from LLM_Virtual_Screening.scripts.review_figure_utils import find_font, repo_root_from_script
 
 
 MODEL_SHORT = {

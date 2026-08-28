@@ -59,6 +59,7 @@ export SILICONFLOW_MODEL="deepseek-ai/DeepSeek-V4-Flash"
 ```bash
 pip install -r Literature_Mining/molecule_extraction/requirements.txt
 pip install curl_cffi
+pip install -e .   # registers the module names; imports fail without it
 ```
 
 ## Typical Workflow

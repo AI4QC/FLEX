@@ -12,8 +12,8 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-from compare_feedback_pilot import ANCHORS, write_csv
-from compare_feedback_variants import html_table, load_p0, load_run, top
+from LLM_Virtual_Screening.scripts.compare_feedback_pilot import ANCHORS, write_csv
+from LLM_Virtual_Screening.scripts.compare_feedback_variants import html_table, load_p0, load_run, top
 
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -47,6 +47,7 @@ conda create -n electrolyte-gen python=3.11 -y
 conda activate electrolyte-gen
 conda install -c conda-forge rdkit pandas numpy scikit-learn -y
 pip install -r Molecular_Space_Generation/requirements.txt
+pip install -e .   # registers the module names; imports fail without it
 ```
 
 Configure SiliconFlow credentials:

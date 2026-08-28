@@ -18,25 +18,19 @@ from __future__ import annotations
 
 import argparse
 import secrets
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
 
-from sqlalchemy import func, select  # noqa: E402
-from sqlalchemy.orm import Session  # noqa: E402
-
-from Webapp.backend.flex_api.db import Base, SessionLocal, engine  # noqa: E402
-from Webapp.backend.flex_api.models import (  # noqa: E402
+from Webapp.backend.flex_api.db import Base, SessionLocal, engine
+from Webapp.backend.flex_api.models import (
     Molecule,
     Reviewer,
     ReviewItem,
     ReviewRound,
     ReviewScore,
 )
-from Webapp.backend.flex_api.security import hash_password  # noqa: E402
+from Webapp.backend.flex_api.security import hash_password
 
 # The five equal reviewers named in LLM_Virtual_Screening/docs/first_round_reference.md.
 REVIEWER_HANDLES = ("gh", "lxj", "why", "yhx", "zlw")

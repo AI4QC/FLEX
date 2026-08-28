@@ -154,10 +154,19 @@ when required by the screening workflow.
 
 ## Running anything
 
-Run every command from the repository root. Entry points insert the repository
-root on `sys.path`, and all cross-module imports are absolute, so nothing depends
-on the working directory. Module-specific setup and commands are documented in
-each module README.
+Install the repository once, in editable mode:
+
+```bash
+pip install -e .
+```
+
+That registers the module names (`Knowledge_Graph`, `Webapp`, ...) with the
+interpreter, so cross-module imports resolve no matter where a command is run
+from. Without it, every entry point fails with `ModuleNotFoundError`.
+
+Commands below are written from the repository root because the data paths in
+them are relative to it. Module-specific setup is documented in each module
+README.
 
 Install the shared chemistry stack, whose requirements chain covers literature
 mining and both molecular-space modules:

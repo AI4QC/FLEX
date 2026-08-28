@@ -3,18 +3,14 @@
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 
+from Webapp.backend.flex_api.db import Base, SessionLocal, engine
+from Webapp.backend.flex_api.dft_ingest import ingest_dft
+
+
 ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
-from Webapp.backend.flex_api.db import Base, SessionLocal, engine  # noqa: E402
-from Webapp.backend.flex_api.dft_ingest import ingest_dft  # noqa: E402
-
-
 DEFAULT_DFT = (
     ROOT
     / "LLM_Virtual_Screening"

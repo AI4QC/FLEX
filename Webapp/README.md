@@ -87,6 +87,7 @@ Backend, from the repository root:
 
 ```bash
 pip install -r Webapp/backend/requirements.txt
+pip install -e .   # registers the module names; imports fail without it
 python Webapp/backend/scripts/ingest.py
 python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
 python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
