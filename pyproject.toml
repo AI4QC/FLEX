@@ -1,0 +1,39 @@
+# FLEX is installed into the environment rather than found by accident.
+#
+# Twenty files used to open with a `sys.path.insert` so that a script run by path
+# could import from the repository root. Python only puts the *script's own*
+# directory on the path, so without that line `python Webapp/backend/scripts/
+# ingest.py` could not see `Webapp`. The workaround had to be repeated in every
+# entry point, and anything that forgot it failed at import.
+#
+# An editable install fixes the cause: `pip install -e .` registers the repository
+# with the interpreter, so every module resolves no matter where the process was
+# started or how the script was invoked. See `docs/repository_conventions.md`.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flex"
+version = "0.1.0"
+description = "An LLM-assisted pipeline for traceable fluorinated liquid-electrolyte discovery"
+requires-python = ">=3.11"
+# Dependencies stay in the per-module requirements files. Naming them here too
+# would give two answers to the same question, and they would drift.
+dependencies = []
+
+[tool.setuptools.packages.find]
+# Explicit packages only - a directory joins the distribution by carrying
+# __init__.py, not by existing. Namespace discovery would list `reports/` and the
+# other data directories as packages and ship them in a build. (Inside an
+# installed package, subdirectories stay importable as implicit namespace
+# packages; that is Python's own behaviour and is not what this controls.)
+include = [
+    "Knowledge_Graph*",
+    "LLM_Virtual_Screening*",
+    "Literature_Mining*",
+    "Molecular_Space_Definition*",
+    "Molecular_Space_Generation*",
+    "Webapp*",
+]

@@ -74,6 +74,48 @@ def test_blinded_items_show_structure_but_hide_provenance(
         assert item["smiles_canonical"], "reviewers need the structure"
         for field in PROVENANCE_FIELDS:
             assert field not in item, f"{field} leaked into a blinded item"
+    b001 = next(item for item in items if item["blind_label"] == "B001")
+    assert b001["pubchem_cid"] is None, "the P4 identity map is round-scoped"
+
+
+def test_second_round_items_include_frozen_pubchem_identity(
+    client: TestClient, fixture_data, session
+) -> None:
+    from Webapp.backend.flex_api.models import ReviewRound
+
+    round_ = session.query(ReviewRound).filter_by(name="round-a").one()
+    round_.name = "second-round-p4"
+    session.commit()
+
+    headers = login(client, "gh", "pw-gh")
+    items = client.get("/api/review/rounds/second-round-p4/items", headers=headers).json()
+    b001 = next(item for item in items if item["blind_label"] == "B001")
+    assert b001["pubchem_cid"] == "2777531"
+    assert b001["cas"] == "700-27-6"
+    assert b001["pubchem_match_scope"] == "exact_structure"
+
+
+def test_first_round_items_include_frozen_pubchem_identity(
+    client: TestClient, fixture_data, session
+) -> None:
+    from Webapp.backend.flex_api.models import Molecule, ReviewRound
+
+    round_ = session.query(ReviewRound).filter_by(name="round-a").one()
+    round_.name = "first-round-p0"
+    session.query(Molecule).filter_by(analysis_id="mol_0001").one().smiles_canonical = (
+        "COC(=O)c1ccc(C#N)c(C(F)(F)F)c1"
+    )
+    session.query(Molecule).filter_by(analysis_id="mol_9999").one().smiles_canonical = (
+        "O=C1CCC(F)O1"
+    )
+    session.commit()
+
+    headers = login(client, "gh", "pw-gh")
+    items = client.get("/api/review/rounds/first-round-p0/items", headers=headers).json()
+    b001 = next(item for item in items if item["blind_label"] == "B001")
+    assert b001["pubchem_cid"] == "67421548"
+    assert b001["cas"] == "1233243-95-2"
+    assert b001["pubchem_match_scope"] == "exact_structure"
 
 
 def test_blinded_structure_is_addressed_by_label_not_analysis_id(
@@ -208,7 +250,7 @@ def test_molecule_filters(client: TestClient, fixture_data) -> None:
     assert [m["analysis_id"] for m in seed] == ["mol_0001"]
     ether = client.get("/api/molecules?family=ether", headers=headers).json()
     assert len(ether) == 1 and ether[0]["electrolyte_family"] == "ether"
-    assert client.get("/api/molecules?q=S(=O)(=O)", headers=headers).json() != []
+    assert client.get("/api/molecules?q=S1(=O)", headers=headers).json() != []
 
 
 def test_unknown_molecule_and_missing_dft(client: TestClient, fixture_data) -> None:
@@ -254,7 +296,9 @@ def select_molecules():
     return select(Molecule).order_by(Molecule.id)
 
 
-def test_results_are_public_but_carry_no_attribution(client: TestClient, fixture_data) -> None:
+def test_open_round_results_are_withheld_even_after_two_reviews(
+    client: TestClient, fixture_data
+) -> None:
     gh = login(client, "gh", "pw-gh")
     lxj = login(client, "lxj", "pw-lxj")
     for headers, priority, decision in ((gh, 5, "accept"), (lxj, 1, "reject")):
@@ -268,9 +312,9 @@ def test_results_are_public_but_carry_no_attribution(client: TestClient, fixture
     assert results.status_code == 200, "results must not require a login"
     body = results.json()
     b001 = next(item for item in body["items"] if item["blind_label"] == "B001")
-    assert b001["n_reviewers"] == 2 and b001["withheld"] is False
-    assert b001["mean_overall_priority"] == 3.0
-    assert (b001["accept"], b001["reject"]) == (1, 1)
+    assert b001["n_reviewers"] == 2 and b001["withheld"] is True
+    assert b001["mean_overall_priority"] is None
+    assert (b001["accept"], b001["reject"]) == (0, 0)
     # No handle anywhere: attribution is what would break the blind.
     for handle in ("gh", "lxj", "boss"):
         assert handle not in str(body)

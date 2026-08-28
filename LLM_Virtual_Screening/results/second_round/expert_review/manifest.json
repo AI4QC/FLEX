@@ -11,11 +11,11 @@
     },
     {
       "path": "insight_blind_pilot.csv",
-      "sha256": "ba1252b37a76c1305abc7e2a68d56a561438285ff349cee6199e968260261c0d"
+      "sha256": "75afda8fcf6e9bdc33798ca5a2626aa6a443ce1ac66b3709af499d23b1ecab7d"
     },
     {
       "path": "README.md",
-      "sha256": "c747d47a89be6dcc5223a25eb11ff33fe5f3f8aa8f75c2ae9a82c270aa09498d"
+      "sha256": "e460b180a226de81205597dccf1895a013154c74418a7ba49ab81ab74ce26d0f"
     },
     {
       "path": "second_round_review_sample.xlsx",
@@ -24,6 +24,10 @@
     {
       "path": "second_round_expert_review.html",
       "sha256": "3ea8cf81bcd9f75d6a32680d5154432163be82b23d2a8e361f07d1f0a859a1fb"
+    },
+    {
+      "path": "p4_pubchem_identity.csv",
+      "sha256": "0dfc1d019d159c26e12ecee6503e9641ccd26243cb35a50a1e926a97ba01bf79"
     }
   ]
 }

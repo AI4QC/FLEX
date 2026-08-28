@@ -3,9 +3,12 @@
 **FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
 discovery.
 
-`FLEX` is the project name. It is used in documentation and prose only. There is
-deliberately no `flex.*` Python package namespace and no packaging metadata yet:
-modules are imported by their directory names from the repository root.
+`FLEX` is the project name. There is deliberately no `flex.*` Python package
+namespace: modules are imported by their directory names
+(`Knowledge_Graph.src.consensus`), and the repository root is the package root.
+`pyproject.toml` exists to register those names with the interpreter, not to
+introduce a namespace - it declares no dependencies, since those stay in the
+per-module requirements files.
 
 ## Directory layout
 
@@ -69,41 +72,52 @@ state. `molecule_extraction/src/config.py` holds API-key loading state and was
 exposed to exactly this hazard: it loaded as both `src.config` and
 `Literature_Mining.molecule_extraction.src.config`.
 
-One bare-import form **is** sanctioned. A CLI script inside a `scripts/`
-directory may import a sibling script plainly:
+This applies to sibling scripts too. A CLI script importing a peer in the same
+`scripts/` directory names it in full:
 
 ```python
 # LLM_Virtual_Screening/scripts/run_provider_smoke_tests.py
-import build_model_payloads
-import run_prompt_sweep
+from LLM_Virtual_Screening.scripts import build_model_payloads, run_prompt_sweep
 ```
 
-Python puts a script's own directory on `sys.path[0]` when the script is run as a
-file, so this resolves with no path manipulation and loads each sibling exactly
-once. It works because these are co-located CLI peers, not library code reached
-across a directory boundary. Consequently `scripts/` directories are **not**
-packages and carry no `__init__.py`; run them as files, not with `-m`.
+The bare form (`import build_model_payloads`) used to work because Python puts a
+script's own directory on `sys.path[0]`. It resolved only when the file was the
+entry point, so importing the same script from a test needed a matching
+`sys.path` insertion, and the module then loaded under two different names.
 
-Every *package* directory - `src/`, `tests/`, and each module root - carries
-`__init__.py`, so packages are explicit rather than relying on PEP 420 implicit
-namespace packages.
+A directory is a package when it carries `__init__.py`, and only then. Package
+discovery in `pyproject.toml` lists those directories explicitly: with namespace
+discovery, `reports/` and the other data directories would be picked up as
+packages and shipped in a build.
 
-`sys.path` may be modified in only two places:
-
-1. a `run_*.py` shim inserting the repository root, so `python Module/run_x.py`
-   works without `PYTHONPATH`;
-2. runtime loading of vendored third-party source, as in
-   `Molecular_Space_Definition/src/analysis/space_analysis.py` for GROVER /
-   `huggingmolecules` and the SMILES Transformer helpers.
+`sys.path` is modified in exactly one place: runtime loading of vendored
+third-party source, in
+`Molecular_Space_Definition/src/analysis/space_analysis.py`, for GROVER /
+`huggingmolecules` and the SMILES Transformer helpers. That code is not part of
+this repository and cannot be reached through the package tree. Nowhere else -
+an entry point that cannot find its own module is a sign the repository is not
+installed, not a reason to add a bootstrap.
 
 ## Running things
 
-Run everything from the repository root:
+Install the repository once per environment, in editable mode so edits take
+effect without reinstalling:
+
+```bash
+pip install -e .
+```
+
+After that, imports resolve wherever the process starts and however the entry
+point is invoked - as a file, or with `-m`:
 
 ```bash
 python Molecular_Space_Generation/run_generation.py --help
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 ```
+
+Commands in this documentation are still written from the repository root,
+because *data* paths in the examples are relative to it. Import resolution no
+longer is.
 
 Documentation uses `bash` fenced blocks. Use a `powershell` block only where the
 command is genuinely PowerShell-only, such as the `.ps1` runners under

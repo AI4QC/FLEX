@@ -20,10 +20,10 @@ Outputs (written under data/):
 from __future__ import annotations
 
 import csv
-from collections import Counter, defaultdict
+from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 
 ROOT = Path(__file__).resolve().parents[1]

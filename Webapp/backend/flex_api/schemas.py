@@ -1,17 +1,17 @@
 """
 Response and request shapes.
 
-`BlindReviewItem` carries no molecule id, SMILES, name, or formula. That omission
-is the structural guarantee behind blinding: while a round is blinded the reviewer
-endpoints can only return this type, so no route can leak identity by forgetting a
-filter. `UnblindedReviewItem` exists separately and is admin-only.
+`BlindReviewItem` carries the visible chemical structure and descriptors needed
+for expert scoring, but no internal molecule id, screening origin, model support,
+or nomination reason. `UnblindedReviewItem` adds that internal mapping separately
+and is admin-only.
 """
 
 from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class ORMModel(BaseModel):
@@ -165,9 +165,40 @@ class StructureInsightOut(BaseModel):
     electrolyte_type: str | None = None
 
 
+class RegisterRequest(BaseModel):
+    """A request for an account, not an account."""
+
+    handle: str = Field(min_length=3, max_length=32, pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    display_name: str | None = Field(default=None, max_length=96)
+    # Long rather than ornate: length is what resists guessing, and a rule demanding
+    # punctuation mostly produces one predictable substitution per word.
+    password: str = Field(min_length=12, max_length=256)
+    invite_code: str = Field(min_length=1, max_length=128)
+
+    @field_validator("handle", mode="before")
+    @classmethod
+    def normalize_handle(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+
+class AccountOut(ORMModel):
+    handle: str
+    display_name: str | None
+    role: str
+    status: str
+    created_at: datetime
+    decided_at: datetime | None
+    decided_by: str | None
+
+
 class LoginRequest(BaseModel):
     handle: str
     password: str
+
+    @field_validator("handle", mode="before")
+    @classmethod
+    def normalize_handle(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
 
 
 class LoginResponse(BaseModel):
@@ -195,15 +226,24 @@ class BlindReviewItem(BaseModel):
 
     Carries the structure, withholds the provenance. The protocol blinds origin,
     role labels, analysis ID, and sampling reason - not the molecule itself, which
-    a chemist needs in order to score it at all. There is deliberately no field
-    for `analysis_id`, `origin`, `roles`, or `nominated_by`.
+    a chemist needs in order to score it at all. Public registry identifiers may
+    accompany that visible structure; there is deliberately no field for
+    `analysis_id`, `origin`, `roles`, or `nominated_by`.
     """
 
     blind_label: str
     smiles_canonical: str
+    cas: str | None = None
+    pubchem_cid: str | None = None
+    pubchem_match_scope: str | None = None
     electrolyte_family: str | None = None
     mw: float | None = None
+    formula: str | None = None
+    n_heavy_atoms: int | None = None
     n_fluorine: int | None = None
+    n_oxygen: int | None = None
+    n_nitrogen: int | None = None
+    n_sulfur: int | None = None
     dft: DftLabelOut | None = None
 
 

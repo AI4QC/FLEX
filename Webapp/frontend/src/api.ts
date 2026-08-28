@@ -78,14 +78,23 @@ export interface ReviewRound {
 /**
  * What a reviewer sees: the structure, without the provenance. The protocol
  * blinds origin, role labels, analysis ID, and sampling reason - not the molecule
- * itself, which is needed to score it at all.
+ * itself, which is needed to score it at all. CAS/CID describe that visible
+ * structure without revealing how it entered the review pool.
  */
 export interface BlindReviewItem {
   blind_label: string;
   smiles_canonical: string;
+  cas: string | null;
+  pubchem_cid: string | null;
+  pubchem_match_scope: string | null;
   electrolyte_family: string | null;
   mw: number | null;
+  formula: string | null;
+  n_heavy_atoms: number | null;
   n_fluorine: number | null;
+  n_oxygen: number | null;
+  n_nitrogen: number | null;
+  n_sulfur: number | null;
   dft: DftLabel | null;
 }
 
@@ -225,6 +234,22 @@ export class ApiError extends Error {
   }
 }
 
+/* Where the API lives.
+ *
+ * Empty in development, so every path stays relative and Vite's proxy serves the
+ * browser one origin. Set VITE_API_BASE at build time when the frontend is hosted
+ * apart from the API - GitHub Pages, for instance, has no proxy, and a relative
+ * /api/... would resolve against the Pages domain and 404.
+ *
+ * The base is baked in at build time rather than read at runtime because a static
+ * host has nothing to read it from. Changing where the API lives means rebuilding.
+ */
+const API_BASE = (import.meta.env.VITE_API_BASE ?? "").replace(/\/$/, "");
+
+export function apiUrl(path: string): string {
+  return `${API_BASE}${path}`;
+}
+
 let token: string | null = null;
 
 function clearToken(): void {
@@ -236,13 +261,31 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   headers.set("Content-Type", "application/json");
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(path, { ...init, headers });
+  const response = await fetch(apiUrl(path), { ...init, headers });
   if (response.status === 204) return undefined as T;
   const body = await response.text();
   if (!response.ok) {
     let detail = response.statusText;
     try {
-      detail = (JSON.parse(body) as { detail?: string }).detail ?? detail;
+      const parsed = JSON.parse(body) as { detail?: unknown };
+      if (typeof parsed.detail === "string") {
+        detail = parsed.detail;
+      } else if (Array.isArray(parsed.detail)) {
+        detail = parsed.detail
+          .map((entry) => {
+            if (!entry || typeof entry !== "object") return String(entry);
+            const item = entry as { loc?: unknown[]; msg?: unknown; type?: unknown };
+            const field = item.loc?.at(-1);
+            if (field === "handle" && item.type === "string_pattern_mismatch") {
+              return "Handle must start with a letter or number and use only letters, numbers, - and _.";
+            }
+            if (field === "password" && item.type === "string_too_short") {
+              return "Password must be at least 12 characters.";
+            }
+            return `${field ? `${String(field)}: ` : ""}${String(item.msg ?? "invalid value")}`;
+          })
+          .join("; ");
+      }
     } catch {
       // Non-JSON error body; keep the status text.
     }
@@ -254,10 +297,14 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 export async function login(handle: string, password: string): Promise<Session> {
   const result = await request<Session & { token: string }>("/api/auth/login", {
     method: "POST",
-    body: JSON.stringify({ handle, password }),
+    body: JSON.stringify({ handle: handle.trim().toLowerCase(), password }),
   });
   token = result.token;
   return { handle: result.handle, role: result.role, expires_at: result.expires_at };
+}
+
+export function registrationStatus(): Promise<{ enabled: boolean }> {
+  return request<{ enabled: boolean }>("/api/auth/registration");
 }
 
 export async function logout(): Promise<void> {
@@ -330,7 +377,9 @@ export function reviewByReviewer(round: string): Promise<ReviewByReviewer> {
 
 /** Structure images are plain URLs so the browser can cache them. */
 export function moleculeStructureUrl(analysisId: string, width = 320, height = 240): string {
-  return `/api/molecules/${encodeURIComponent(analysisId)}/structure.svg?width=${width}&height=${height}`;
+  return apiUrl(
+    `/api/molecules/${encodeURIComponent(analysisId)}/structure.svg?width=${width}&height=${height}`,
+  );
 }
 
 /**
@@ -344,7 +393,7 @@ export function moleculeStructureUrl(analysisId: string, width = 320, height = 2
 export async function fetchStructure(path: string): Promise<string> {
   const headers = new Headers();
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  const response = await fetch(path, { headers });
+  const response = await fetch(apiUrl(path), { headers });
   if (!response.ok) throw new ApiError(response.statusText, response.status);
   return URL.createObjectURL(await response.blob());
 }
@@ -400,4 +449,39 @@ export interface ConceptGraphData {
 
 export function conceptGraph(): Promise<ConceptGraphData> {
   return request<ConceptGraphData>("/api/graph/concepts/graph");
+}
+
+export interface Account {
+  handle: string;
+  display_name: string | null;
+  role: string;
+  status: string;
+  created_at: string;
+  decided_at: string | null;
+  decided_by: string | null;
+}
+
+export function register(body: {
+  handle: string;
+  display_name?: string;
+  password: string;
+  invite_code: string;
+}): Promise<Account> {
+  return request<Account>("/api/auth/register", {
+    method: "POST",
+    body: JSON.stringify(body),
+  });
+}
+
+export function listAccounts(): Promise<Account[]> {
+  return request<Account[]>("/api/accounts");
+}
+
+export function ruleOnAccount(
+  handle: string,
+  decision: "approve" | "reject" | "disable" | "promote" | "demote",
+): Promise<Account> {
+  return request<Account>(`/api/accounts/${encodeURIComponent(handle)}/${decision}`, {
+    method: "POST",
+  });
 }

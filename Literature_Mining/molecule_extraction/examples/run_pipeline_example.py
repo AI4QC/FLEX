@@ -13,22 +13,17 @@ Usage (from repository root):
 """
 
 import logging
-import sys
 from pathlib import Path
 from typing import Dict, List
 
 
-ROOT = Path(__file__).resolve().parents[3]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
-
 # Example outputs stay anchored to the molecule-extraction module directory.
+
+from Literature_Mining.molecule_extraction.src.doi_discovery import TDM_TEST_DOIS
+from Literature_Mining.molecule_extraction.src.pipeline_core import run_pipeline
+
+
 MODULE_DIR = Path(__file__).resolve().parents[1]
-
-from Literature_Mining.molecule_extraction.src.doi_discovery import TDM_TEST_DOIS  # noqa: E402
-from Literature_Mining.molecule_extraction.src.pipeline_core import run_pipeline  # noqa: E402
-
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s - %(message)s",

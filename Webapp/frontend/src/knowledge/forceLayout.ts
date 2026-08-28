@@ -39,9 +39,10 @@ export interface CloudEdge {
 
 /* Fruchterman-Reingold, with two departures the shape of this graph forces.
  *
- * It is bipartite and very unevenly weighted: 89 concepts hang off 69 properties,
- * and the distribution is long-tailed - `ionic conductivity` and `viscosity` carry
- * crowds of dozens while most properties hold two or three. Plain FR drags a hub
+ * It is bipartite and very unevenly weighted: 89 concepts hang off the 65
+ * properties that carry an edge, and the distribution is long-tailed - `ionic
+ * conductivity` and `viscosity` carry crowds of dozens while most properties hold
+ * two or three. Plain FR drags a hub
  * toward the centroid of everything it touches, and with several hubs pulling on
  * overlapping crowds they all arrive at the middle - the first pass rendered one
  * unreadable blob with the labels stacked on each other. So attraction is divided
@@ -90,6 +91,21 @@ export function seed(nodes: CloudNode[]): void {
 function room(node: CloudNode): number {
   return Math.sqrt(1 + node.degree);
 }
+
+/** Nodes by id, which is the only key that is unique.
+ *
+ * Keyed by name instead, "porosity" - both a design concept and a measured
+ * property - had the property overwrite the concept. Every edge touching the
+ * concept then resolved to the property, so the concept received repulsion and no
+ * attraction at all and was pushed a thousand units clear of the graph.
+ *
+ * The decision lives here rather than in each caller, because a caller that builds
+ * its own map is a caller that can make that mistake again.
+ */
+export function buildIndex(nodes: CloudNode[]): Map<string, CloudNode> {
+  return new Map(nodes.map((node) => [node.id, node]));
+}
+
 
 /** One integration step. Returns the cooled alpha. */
 export function step(

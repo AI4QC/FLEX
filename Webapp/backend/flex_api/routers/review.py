@@ -13,7 +13,10 @@ Two invariants are enforced here rather than left to convention:
 
 from __future__ import annotations
 
+import csv
 from datetime import datetime, timezone
+from functools import lru_cache
+from pathlib import Path
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import func, select
@@ -47,9 +50,30 @@ from ..security import current_admin, current_reviewer
 
 router = APIRouter(prefix="/api/review", tags=["review"])
 
-# With one submission an "average" is that reviewer's raw score, so aggregates for
-# a still-blinded round are held back until a second reviewer has submitted. A
-# closed round releases everything: there is nothing left to protect.
+ROOT = Path(__file__).resolve().parents[4]
+PUBCHEM_IDENTITY_FILES = {
+    "first-round-p0": (
+        ROOT
+        / "LLM_Virtual_Screening"
+        / "data"
+        / "first_round_reference"
+        / "first_round_pubchem_identity.csv"
+    ),
+    "second-round-p4": (
+        ROOT
+        / "LLM_Virtual_Screening"
+        / "results"
+        / "second_round"
+        / "expert_review"
+        / "p4_pubchem_identity.csv"
+    ),
+}
+P4_REVIEW_ITEMS = PUBCHEM_IDENTITY_FILES["second-round-p4"].with_name(
+    "p4_molecule_review.csv"
+)
+
+# Independent reviewers must not see panel results while they can still change
+# their own scores. Closing/unblinding the round releases the aggregate.
 MIN_REVIEWERS_FOR_RELEASE = 2
 
 SCORE_FIELDS = (
@@ -62,6 +86,46 @@ SCORE_FIELDS = (
 )
 
 
+@lru_cache(maxsize=None)
+def _pubchem_identities(round_name: str) -> dict[str, dict[str, str]]:
+    """Frozen reviewer identity metadata, keyed by the exact review SMILES."""
+    path = PUBCHEM_IDENTITY_FILES.get(round_name)
+    if path is None:
+        return {}
+    if not path.is_file():
+        raise RuntimeError(f"missing required PubChem identity map: {path}")
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        required = {
+            "smiles",
+            "pubchem_cid",
+            "pubchem_match_scope",
+            "cas",
+            "cas_match_status",
+        }
+        if not required.issubset(reader.fieldnames or []):
+            raise RuntimeError("PubChem identity map has an unexpected schema")
+        rows = list(reader)
+    if len(rows) != 75 or len({row["smiles"] for row in rows}) != len(rows):
+        raise RuntimeError("PubChem identity map must contain 75 unique structures")
+    if any(
+        not row["pubchem_cid"]
+        or any(not cid.isdigit() for cid in row["pubchem_cid"].split(";"))
+        for row in rows
+    ):
+        raise RuntimeError("PubChem identity map contains a non-numeric CID")
+    if round_name == "first-round-p0":
+        labels = {row.get("blind_id") for row in rows}
+        if labels != {f"B{index:03d}" for index in range(1, 76)}:
+            raise RuntimeError("first-round PubChem map must cover B001-B075")
+    else:
+        with P4_REVIEW_ITEMS.open(encoding="utf-8-sig", newline="") as handle:
+            review_smiles = {row["smiles"] for row in csv.DictReader(handle)}
+        if {row["smiles"] for row in rows} != review_smiles:
+            raise RuntimeError("PubChem identity map does not match the P4 review pool")
+    return {row["smiles"]: row for row in rows}
+
+
 def _load_round(session: Session, name: str) -> ReviewRound:
     round_ = session.scalar(select(ReviewRound).where(ReviewRound.name == name))
     if round_ is None:
@@ -69,23 +133,44 @@ def _load_round(session: Session, name: str) -> ReviewRound:
     return round_
 
 
-def _blind_item(item: ReviewItem, label: DftLabel | None) -> BlindReviewItem:
+def _blind_item(
+    item: ReviewItem, label: DftLabel | None, round_name: str
+) -> BlindReviewItem:
     """Build the reviewer-facing payload.
 
     Carries the SMILES on purpose. The protocol blinds provenance - origin, role
     labels, analysis ID, sampling reason - not the structure: a chemist cannot
     judge oxidative stability or synthesizability without seeing the molecule,
     and the model-facing candidate cards include SMILES for the same reason.
+    CAS/CID identify that already-visible structure but do not reveal provenance.
     `nominated_by` is deliberately NOT passed through; which models nominated a
     candidate is exactly the sampling reason the protocol withholds, and it would
     bias a reviewer toward whatever the strongest model picked.
     """
+    identity: dict[str, str] = {}
+    if round_name in PUBCHEM_IDENTITY_FILES:
+        try:
+            identity = _pubchem_identities(round_name)[item.molecule.smiles_canonical]
+        except KeyError as exc:
+            raise RuntimeError(
+                f"PubChem identity map does not cover {item.blind_label}"
+            ) from exc
+        if identity.get("blind_id") not in {None, item.blind_label}:
+            raise RuntimeError(f"PubChem identity label mismatch for {item.blind_label}")
     return BlindReviewItem(
         blind_label=item.blind_label,
         smiles_canonical=item.molecule.smiles_canonical,
+        cas=identity.get("cas") or None,
+        pubchem_cid=identity.get("pubchem_cid") or None,
+        pubchem_match_scope=identity.get("pubchem_match_scope") or None,
         electrolyte_family=item.molecule.electrolyte_family,
         mw=item.molecule.mw,
+        formula=item.molecule.formula,
+        n_heavy_atoms=item.molecule.n_heavy_atoms,
         n_fluorine=item.molecule.n_fluorine,
+        n_oxygen=item.molecule.n_oxygen,
+        n_nitrogen=item.molecule.n_nitrogen,
+        n_sulfur=item.molecule.n_sulfur,
         dft=DftLabelOut.model_validate(label) if label is not None else None,
     )
 
@@ -120,7 +205,7 @@ def round_items(
         .where(ReviewItem.round_id == round_.id)
         .order_by(ReviewItem.blind_label)
     )
-    return [_blind_item(item, label) for item, label in rows]
+    return [_blind_item(item, label, round_.name) for item, label in rows]
 
 
 @router.get(
@@ -169,9 +254,9 @@ def round_results(name: str, session: Session = Depends(get_session)) -> ReviewR
     """Aggregated results. Public - no login.
 
     Means and decision tallies only, never who said what: attribution is what
-    would break mutual blindness, and it stays on the admin routes. While the
-    round is blinded, items with fewer than MIN_REVIEWERS_FOR_RELEASE submissions
-    are withheld, because an average over one reviewer is that reviewer's score.
+    would break mutual blindness, and it stays on the admin routes. Every
+    aggregate stays withheld while the round is open so later reviewers cannot
+    read the panel before submitting independently.
     """
     round_ = _load_round(session, name)
     rows = session.execute(
@@ -199,7 +284,9 @@ def round_results(name: str, session: Session = Depends(get_session)) -> ReviewR
     aggregates: list[ItemAggregate] = []
     for label in sorted(grouped):
         scores = grouped[label]
-        withheld = round_.blinded and len(scores) < MIN_REVIEWERS_FOR_RELEASE
+        withheld = round_.is_open or (
+            round_.blinded and len(scores) < MIN_REVIEWERS_FOR_RELEASE
+        )
         entry = ItemAggregate(
             blind_label=label,
             analysis_id=identity.get(label),
@@ -467,7 +554,7 @@ def unblinded_items(
     )
     out = []
     for item, label in rows:
-        base = _blind_item(item, label)
+        base = _blind_item(item, label, round_.name)
         out.append(
             UnblindedReviewItem(
                 **base.model_dump(),

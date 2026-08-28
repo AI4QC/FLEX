@@ -1,7 +1,7 @@
 /*
  * Blinded expert-review scoring. Reviewers only ever see a blind_label and
- * descriptor fields (family, MW, fluorine count, DFT) - never a molecule
- * identity - so there is nothing here to look up by id.
+ * descriptor fields and public registry identifiers, but never the internal
+ * analysis id or screening provenance.
  */
 import { Fragment, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
@@ -12,8 +12,9 @@ import {
   ReviewRound,
   ScoreOut,
   ScoreSubmission,
-  listMyScores,
+  apiUrl,
   fetchStructure,
+  listMyScores,
   listRoundItems,
   listRounds,
   submitScore,
@@ -29,23 +30,39 @@ const NUMERIC_FIELDS = [
 ] as const;
 type NumericField = (typeof NUMERIC_FIELDS)[number];
 
+/* The column names and the questions do not match, and the questions win.
+ *
+ * These six database columns were named after one reading of the historical
+ * criteria; `prepare_first_round_score_imports.py` records the mapping that was
+ * settled then. But `oxidative_stability` holds answers to *additive
+ * suitability*, which is a different question - a reviewer shown "1 likely to
+ * oxidize · 5 stable at high voltage" is being asked something nobody asked them
+ * on the form they filled in.
+ *
+ * Renaming the columns would touch the schema, the first-round rows already
+ * loaded, and the by-reviewer endpoint, to fix a label. Renaming the labels costs
+ * nothing and makes the stored data mean what it says. Labels follow the review
+ * form; columns stay put. Do not "correct" these back. */
 const FIELD_LABELS: Record<NumericField, string> = {
-  plausibility: "Plausibility",
-  oxidative_stability: "Oxidative stability",
-  interphase_forming: "Interphase forming",
-  synthetic_accessibility: "Synthetic accessibility",
-  safety_concern: "Safety concern",
+  plausibility: "Structure reasonableness",
+  oxidative_stability: "Additive suitability",
+  interphase_forming: "Interface potential",
+  synthetic_accessibility: "Purchase / synthesis feasibility",
+  safety_concern: "Safety",
   overall_priority: "Overall priority",
 };
 
 /* What the ends of each scale mean. Without this a reviewer cannot tell whether
- * 5 on "Safety concern" means safe or alarming. */
+ * 5 on "Safety" means safe or alarming - and on this form it means safe, which is
+ * the opposite of what the word alone suggests.
+ *
+ * The form states one scale for all six: 1 = poor, 3 = adequate, 5 = excellent. */
 const FIELD_HINTS: Record<NumericField, string> = {
-  plausibility: "1 implausible · 5 clearly electrolyte-like",
-  oxidative_stability: "1 likely to oxidize · 5 stable at high voltage",
-  interphase_forming: "1 no SEI contribution · 5 strong SEI former",
-  synthetic_accessibility: "1 hard to obtain · 5 readily available",
-  safety_concern: "1 serious concern · 5 no concern",
+  plausibility: "1 poor · 5 excellent — is the structure chemically sound",
+  oxidative_stability: "1 poor · 5 excellent — fitness as an electrolyte additive",
+  interphase_forming: "1 poor · 5 excellent — likelihood of contributing to the interphase",
+  synthetic_accessibility: "1 poor · 5 excellent — can it be bought or made",
+  safety_concern: "1 poor · 5 excellent — higher means safer, less side reaction",
   overall_priority: "1 do not test · 5 test first",
 };
 
@@ -149,8 +166,6 @@ const navButtonStyle: CSSProperties = {
 const errorTextStyle: CSSProperties = { color: "var(--flex-danger)", fontSize: 13, margin: 0 };
 
 const cardStyle: CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "minmax(200px, 1fr) minmax(260px, 1.4fr)",
   gap: "var(--space-4)",
   padding: "var(--space-4)",
   border: "1px solid var(--border)",
@@ -208,7 +223,9 @@ function ScaleInput({
 /* Addressed by blind label, never by analysis_id: a URL carrying the id would
  * hand over the identity the payload withholds. */
 function blindStructureUrl(round: string, label: string): string {
-  return `/api/review/rounds/${encodeURIComponent(round)}/items/${encodeURIComponent(label)}/structure.svg`;
+  return apiUrl(
+    `/api/review/rounds/${encodeURIComponent(round)}/items/${encodeURIComponent(label)}/structure.svg`,
+  );
 }
 
 function Structure({ round, item }: { round: string; item: BlindReviewItem }) {
@@ -260,9 +277,18 @@ function Structure({ round, item }: { round: string; item: BlindReviewItem }) {
 
 function Descriptor({ item }: { item: BlindReviewItem }) {
   const rows: [string, string][] = [
+    ["CAS RN", item.cas ?? "Not available in PubChem"],
+    ["PubChem CID", item.pubchem_cid != null ? String(item.pubchem_cid) : "—"],
+    [
+      "PubChem match",
+      item.pubchem_match_scope?.replaceAll("_", " ") ?? "—",
+    ],
     ["Family", item.electrolyte_family ?? "—"],
+    ["Formula", item.formula ?? "—"],
     ["MW", item.mw != null ? item.mw.toFixed(2) : "—"],
+    ["Heavy atoms", item.n_heavy_atoms != null ? String(item.n_heavy_atoms) : "—"],
     ["Fluorine count", item.n_fluorine != null ? String(item.n_fluorine) : "—"],
+    ["O / N / S", [item.n_oxygen, item.n_nitrogen, item.n_sulfur].map((v) => v ?? "—").join(" / ")],
   ];
   if (item.dft) {
     const dft = item.dft;
@@ -304,6 +330,48 @@ function Descriptor({ item }: { item: BlindReviewItem }) {
     </div>
   );
 }
+
+const REFERENCE_SOLVENTS = [
+  ["EC", "−8.474", "0.051", "8.525", "7.642", "−50.485 / 51.923", "98.151"],
+  ["DMC", "−8.218", "0.184", "8.403", "0.370", "−37.601 / 20.917", "113.055"],
+  ["EMC", "−8.162", "0.232", "8.394", "0.494", "−37.564 / 20.183", "136.366"],
+] as const;
+
+function ReferenceSolvents() {
+  return (
+    <details
+      style={{
+        gridColumn: "1 / -1",
+        minWidth: 0,
+        fontSize: 12,
+        color: "var(--text-muted)",
+      }}
+    >
+      <summary
+        style={{
+          cursor: "pointer",
+          color: "var(--brand)",
+          paddingBlock: "var(--space-1)",
+        }}
+      >
+        EC / DMC / EMC descriptor reference
+      </summary>
+      <div style={{ maxWidth: "100%", overflowX: "auto", marginTop: "var(--space-2)" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 560 }}>
+          <thead><tr>{["Solvent", "HOMO (eV)", "LUMO (eV)", "Gap (eV)", "Dipole (D)", "ESP min/max (kcal/mol)", "Volume (Å³)"].map((v) => <th key={v} scope="col" style={referenceCell}>{v}</th>)}</tr></thead>
+          <tbody>{REFERENCE_SOLVENTS.map((row) => <tr key={row[0]}>{row.map((value) => <td key={value} style={referenceCell}>{value}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+  );
+}
+
+const referenceCell: CSSProperties = {
+  border: "1px solid var(--border)",
+  padding: "4px 6px",
+  textAlign: "center",
+  whiteSpace: "nowrap",
+};
 
 function ItemCard({
   round,
@@ -378,7 +446,7 @@ function ItemCard({
   }
 
   return (
-    <div style={cardStyle}>
+    <div className="review-card" style={cardStyle}>
       <div style={{ display: "grid", gap: "var(--space-3)" }}>
         <Structure round={round} item={item} />
         <p
@@ -453,6 +521,7 @@ function ItemCard({
         </div>
         {saveError ? <p style={errorTextStyle}>{saveError}</p> : null}
       </form>
+      <ReferenceSolvents />
     </div>
   );
 }
@@ -585,10 +654,11 @@ export default function ReviewScoring() {
       ) : null}
 
       {items.length > 0 ? (
-        <div style={{ display: "grid", gridTemplateColumns: "120px minmax(0, 1fr)", gap: "var(--space-4)" }}>
+        <div className="review-workspace">
           {/* One card at a time. Stacking twenty eight-field forms made the page
               a very long scroll with no sense of what was left. */}
           <nav
+            className="review-item-nav"
             aria-label="Items in this round"
             style={{ display: "flex", flexWrap: "wrap", gap: 4, alignContent: "start" }}
           >

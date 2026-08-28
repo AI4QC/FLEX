@@ -15,7 +15,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 import { clearColorCache, resolveVar } from "../space/geometry";
 import { onThemeChange } from "../theme";
-import { CloudEdge, CloudNode, bounds, seed, step } from "./forceLayout";
+import { CloudEdge, CloudNode, bounds, buildIndex, seed, step } from "./forceLayout";
 
 export interface CloudSelection {
   name: string;
@@ -80,7 +80,7 @@ export default function ConceptCloud({
     return built;
   }, [input]);
 
-  const index = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
+  const index = useMemo(() => buildIndex(nodes), [nodes]);
 
   // Which nodes and edges the current focus touches. Everything else is drawn
   // faint rather than hidden, so the focus keeps its place in the whole shape.

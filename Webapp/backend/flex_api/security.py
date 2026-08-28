@@ -109,7 +109,7 @@ def current_reviewer(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED, detail="session expired"
         )
-    if not row.reviewer.is_active:
+    if not row.reviewer.may_sign_in:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN, detail="account disabled"
         )
