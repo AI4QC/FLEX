@@ -30,14 +30,14 @@ import argparse
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from sqlalchemy import delete, select  # noqa: E402
+from sqlalchemy import delete
 from sqlalchemy.orm import Session  # noqa: E402
 
 from Webapp.backend.flex_api.db import Base, SessionLocal, engine  # noqa: E402

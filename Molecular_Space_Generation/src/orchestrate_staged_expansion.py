@@ -9,7 +9,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List
 
-import pandas as pd
 
 from .build_expanded_space_input import build_expanded_space_input
 from .io_utils import mkdir_path, path_exists, read_csv, record_path, resolve_io_path, write_json

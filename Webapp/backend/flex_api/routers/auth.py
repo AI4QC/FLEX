@@ -11,7 +11,7 @@ import secrets
 
 from ..config import settings
 from ..db import get_session
-from ..models import ACTIVE, DISABLED, PENDING, REJECTED, Reviewer
+from ..models import DISABLED, PENDING, REJECTED, Reviewer
 from ..schemas import AccountOut, LoginRequest, LoginResponse, RegisterRequest, ReviewerOut
 from ..security import (
     bearer,
