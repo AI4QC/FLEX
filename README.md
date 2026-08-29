@@ -16,6 +16,8 @@ See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
 
 ## The web service
 
+Live service: [**https://flex.qcatlab.com/**](https://flex.qcatlab.com/)
+
 <p align="center">
   <img src="assets/demo/flex-walkthrough.gif" alt="FLEX walkthrough" width="820">
 </p>

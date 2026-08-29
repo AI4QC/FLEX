@@ -11,6 +11,10 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from LLM_Virtual_Screening.scripts.build_model_benchmark_review_packet import (
+    rank_model_candidates,
+)
+
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = ("claude", "gpt", "gemini", "qwen", "minimax")
@@ -163,6 +167,95 @@ def build_top20(nominations: dict[tuple[str, str], list[dict[str, Any]]], top_n:
     return rows
 
 
+def ranking_record(row: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "model_tag": row["model"],
+        "candidate_id": row["candidate_id"],
+        "llm_score_0to100": row["llm_score_0to100"],
+        "normalized_rank_score": row["normalized_local_rank"],
+        "confidence": row["confidence"],
+        "rank": row["local_rank"],
+        "selection_category": "dft_supported_shortlist",
+        "review_priority": row["review_priority"],
+        "intended_role": "additive",
+        "risk_flags": row["risk_flags"],
+        "candidate_batch_id": row["part"],
+        "request_part": row["part"],
+    }
+
+
+def build_availability_top20(
+    nominations: dict[tuple[str, str], list[dict[str, Any]]],
+    cards: dict[str, dict[str, Any]],
+    availability: dict[str, dict[str, str]],
+    *,
+    top_n: int,
+    preselect_n: int,
+    availability_weight: float,
+) -> list[dict[str, Any]]:
+    summary = {
+        candidate_id: {**card, "smiles": card["smiles_canonical"]}
+        for candidate_id, card in cards.items()
+    }
+    output: list[dict[str, Any]] = []
+    preselected_candidates: set[str] = set()
+    for prompt in PROMPTS:
+        records = [
+            ranking_record(row)
+            for model in MODELS
+            for row in nominations[model, prompt]
+        ]
+        preselected = rank_model_candidates(
+            records,
+            summary,
+            MODELS,
+            top_per_model=preselect_n,
+            availability_by_candidate={},
+            availability_weight=availability_weight,
+        )
+        if len(preselected) != len(MODELS) * preselect_n:
+            raise ValueError(f"incomplete Top{preselect_n} preselection: {prompt}")
+        allowed = {(row["model_tag"], row["candidate_id"]) for row in preselected}
+        preselected_candidates.update(candidate_id for _, candidate_id in allowed)
+        missing = sorted({candidate_id for _, candidate_id in allowed} - set(availability))
+        if missing:
+            raise ValueError(
+                f"availability does not cover {prompt} Top{preselect_n}: {missing[:5]}"
+            )
+        weighted = rank_model_candidates(
+            records,
+            summary,
+            MODELS,
+            top_per_model=top_n,
+            availability_by_candidate=availability,
+            availability_weight=availability_weight,
+            allowed_model_candidates=allowed,
+        )
+        source = {
+            (row["model"], row["candidate_id"]): row
+            for model in MODELS
+            for row in nominations[model, prompt]
+        }
+        for row in weighted:
+            original = source[row["model_tag"], row["candidate_id"]]
+            output.append(
+                {
+                    **original,
+                    "model": row["model_tag"],
+                    "prompt": prompt,
+                    "model_rank": row["model_rank"],
+                    "model_rank_score_0to100": row["model_rank_score_0to100"],
+                    "combined_score_0to100": row["combined_score_0to100"],
+                    "availability_status": row["availability_status"],
+                    "availability_score_0to5": row["availability_score_0to5"],
+                }
+            )
+    extra = sorted(set(availability) - preselected_candidates)
+    if extra:
+        raise ValueError(f"availability contains candidates outside the Top{preselect_n} union: {extra[:5]}")
+    return output
+
+
 def build_unions(top20: list[dict[str, Any]], cards: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for row in top20:
@@ -170,6 +263,8 @@ def build_unions(top20: list[dict[str, Any]], cards: dict[str, dict[str, Any]]) 
     rows: list[dict[str, Any]] = []
     for (prompt, candidate_id), votes in grouped.items():
         scores = [row["llm_score_0to100"] for row in votes]
+        combined_scores = [float(row.get("combined_score_0to100", row["llm_score_0to100"])) for row in votes]
+        model_scores = [float(row.get("model_rank_score_0to100", row["llm_score_0to100"])) for row in votes]
         normalized = [row["normalized_local_rank"] for row in votes]
         models = sorted(row["model"] for row in votes)
         rows.append(
@@ -178,10 +273,15 @@ def build_unions(top20: list[dict[str, Any]], cards: dict[str, dict[str, Any]]) 
                 "candidate_id": candidate_id,
                 "model_support": len(models),
                 "supporting_models": ";".join(models),
+                "mean_combined_score_0to100": round(statistics.mean(combined_scores), 6),
+                "max_combined_score_0to100": max(combined_scores),
+                "mean_model_rank_score_0to100": round(statistics.mean(model_scores), 6),
                 "mean_llm_score_0to100": round(statistics.mean(scores), 6),
                 "median_llm_score_0to100": round(statistics.median(scores), 6),
                 "max_llm_score_0to100": max(scores),
                 "mean_normalized_local_rank": round(statistics.mean(normalized), 6),
+                "availability_status": votes[0].get("availability_status", ""),
+                "availability_score_0to5": votes[0].get("availability_score_0to5", ""),
                 **{f"selected_by_{model}": int(model in models) for model in MODELS},
                 **card_values(cards[candidate_id]),
             }
@@ -190,6 +290,8 @@ def build_unions(top20: list[dict[str, Any]], cards: dict[str, dict[str, Any]]) 
         key=lambda row: (
             PROMPTS.index(row["prompt"]),
             -row["model_support"],
+            -row["mean_combined_score_0to100"],
+            -row["max_combined_score_0to100"],
             -row["mean_llm_score_0to100"],
             -row["max_llm_score_0to100"],
             -row["mean_normalized_local_rank"],
@@ -256,13 +358,22 @@ def main() -> None:
     parser.add_argument("--candidate-cards", type=Path)
     parser.add_argument("--accepted-root", type=Path)
     parser.add_argument("--first-round-consensus", type=Path, required=True)
+    parser.add_argument("--availability-csv", type=Path)
     parser.add_argument("--top-n", type=int, default=20)
+    parser.add_argument("--preselect-n", type=int, default=200)
+    parser.add_argument("--availability-weight", type=float, default=0.10)
     args = parser.parse_args()
+
+    if not 0.0 <= args.availability_weight <= 1.0:
+        raise ValueError("availability weight must be between 0 and 1")
+    if args.top_n > args.preselect_n:
+        raise ValueError("top-n cannot exceed preselection size")
 
     runtime_root = args.runtime_root.resolve()
     candidate_path = args.candidate_cards or runtime_root / "LLM_Virtual_Screening/data/candidate_pool/rebuilt_20260822/candidate_cards_v004.jsonl"
     accepted_root = args.accepted_root or runtime_root / "LLM_Virtual_Screening/reports/formal_campaign/accepted"
     output = args.output_dir.resolve()
+    availability_path = (args.availability_csv or output / "availability.csv").resolve()
     cards = load_cards(candidate_path)
     first_round = read_csv(args.first_round_consensus)
     for row in first_round:
@@ -270,27 +381,41 @@ def main() -> None:
             raise ValueError(f"first-round candidate absent from cards: {row['candidate_id']}")
 
     nominations = load_nominations(runtime_root, accepted_root, cards)
-    top20 = build_top20(nominations, args.top_n)
+    availability_rows = read_csv(availability_path)
+    availability = {
+        row["candidate_id"]: row for row in availability_rows if row.get("candidate_id")
+    }
+    if len(availability) != len(availability_rows):
+        raise ValueError("availability table contains empty or duplicate candidate IDs")
+    if any(row.get("availability_status") == "annotation_error" for row in availability_rows):
+        raise ValueError("availability table contains unresolved annotation errors")
+    top20 = build_availability_top20(
+        nominations,
+        cards,
+        availability,
+        top_n=args.top_n,
+        preselect_n=args.preselect_n,
+        availability_weight=args.availability_weight,
+    )
     unions = build_unions(top20, cards)
     consensus = [row for row in unions if row["model_support"] >= 3]
     membership = build_prompt_membership(unions, cards)
     cross_round = build_cross_round(membership, first_round, cards)
     p4_pool = [row for row in unions if row["prompt"] == "P4"]
 
-    common = ["candidate_id", *CARD_FIELDS]
     files: list[tuple[Path, list[dict[str, Any]], list[str]]] = [
         (output / "rankings/model_prompt_top20.csv", top20,
-         ["prompt", "model", "model_rank", "part", "candidate_id", "llm_score_0to100", "local_rank", "selected_count", "normalized_local_rank", "confidence", "review_priority", *CARD_FIELDS, "score_basis", "main_mechanism", "evidence_used", "why_it_may_help", "known_risks", "risk_flags", "missing_evidence", "innovation_statement", "innovation_basis", "innovation_validation_and_risk", "source_selection_sha256"]),
+         ["prompt", "model", "model_rank", "part", "candidate_id", "model_rank_score_0to100", "combined_score_0to100", "availability_status", "availability_score_0to5", "llm_score_0to100", "local_rank", "selected_count", "normalized_local_rank", "confidence", "review_priority", *CARD_FIELDS, "score_basis", "main_mechanism", "evidence_used", "why_it_may_help", "known_risks", "risk_flags", "missing_evidence", "innovation_statement", "innovation_basis", "innovation_validation_and_risk", "source_selection_sha256"]),
         (output / "consensus/prompt_top20_union.csv", unions,
-         ["prompt", "candidate_id", "model_support", "supporting_models", "mean_llm_score_0to100", "median_llm_score_0to100", "max_llm_score_0to100", "mean_normalized_local_rank", *[f"selected_by_{m}" for m in MODELS], *CARD_FIELDS]),
+         ["prompt", "candidate_id", "model_support", "supporting_models", "mean_combined_score_0to100", "max_combined_score_0to100", "mean_model_rank_score_0to100", "availability_status", "availability_score_0to5", "mean_llm_score_0to100", "median_llm_score_0to100", "max_llm_score_0to100", "mean_normalized_local_rank", *[f"selected_by_{m}" for m in MODELS], *CARD_FIELDS]),
         (output / "consensus/prompt_consensus_ge3.csv", consensus,
-         ["prompt", "candidate_id", "model_support", "supporting_models", "mean_llm_score_0to100", "median_llm_score_0to100", "max_llm_score_0to100", "mean_normalized_local_rank", *CARD_FIELDS]),
+         ["prompt", "candidate_id", "model_support", "supporting_models", "mean_combined_score_0to100", "max_combined_score_0to100", "mean_model_rank_score_0to100", "availability_status", "availability_score_0to5", "mean_llm_score_0to100", "median_llm_score_0to100", "max_llm_score_0to100", "mean_normalized_local_rank", *CARD_FIELDS]),
         (output / "comparisons/prompt_consensus_membership.csv", membership,
          ["candidate_id", *[f"{p}_votes" for p in PROMPTS], *[f"{p}_consensus" for p in PROMPTS], *CARD_FIELDS]),
         (output / "comparisons/cross_round_consensus.csv", cross_round,
          ["candidate_id", "first_round_blind_id", "first_round_votes", *[f"{p}_votes" for p in PROMPTS], "first_to_p4_status", *CARD_FIELDS]),
         (output / "expert_review/p4_review_pool_internal.csv", p4_pool,
-         ["prompt", "candidate_id", "model_support", "supporting_models", "mean_llm_score_0to100", "median_llm_score_0to100", "max_llm_score_0to100", "mean_normalized_local_rank", *CARD_FIELDS]),
+         ["prompt", "candidate_id", "model_support", "supporting_models", "mean_combined_score_0to100", "max_combined_score_0to100", "mean_model_rank_score_0to100", "availability_status", "availability_score_0to5", "mean_llm_score_0to100", "median_llm_score_0to100", "max_llm_score_0to100", "mean_normalized_local_rank", *CARD_FIELDS]),
     ]
     for path, rows, fields in files:
         write_csv(path, rows, fields)
@@ -300,7 +425,11 @@ def main() -> None:
         "models": list(MODELS),
         "prompts": list(PROMPTS),
         "top_n_per_model_prompt": args.top_n,
-        "ranking_rule": ["llm_score_0to100 desc", "normalized_local_rank desc", "confidence desc", "candidate_id asc"],
+        "preselection_n_per_model_prompt": args.preselect_n,
+        "availability_weight": args.availability_weight,
+        "model_rank_score": "0.70*llm_score + 0.20*normalized_local_rank*100 + 0.10*confidence*100",
+        "combined_score": "(1-availability_weight)*model_rank_score + availability_weight*availability_score_0to5*20",
+        "availability_candidates": len(availability_rows),
         "prompt_union_counts": {p: sum(row["prompt"] == p for row in unions) for p in PROMPTS},
         "prompt_consensus_ge3_counts": {p: sum(row["prompt"] == p for row in consensus) for p in PROMPTS},
         "p4_review_pool_count": len(p4_pool),
@@ -312,16 +441,25 @@ def main() -> None:
     for path, _, _ in files:
         artifacts.append({"path": path.relative_to(output).as_posix(), "records": records(path), "sha256": sha256(path)})
     artifacts.append({"path": "summary.json", "records": None, "sha256": sha256(output / "summary.json")})
+    if availability_path.parent == output:
+        artifacts.append(
+            {
+                "path": availability_path.name,
+                "records": records(availability_path),
+                "sha256": sha256(availability_path),
+            }
+        )
     for nested in ("expert_review/manifest.json", "figures/manifest.json"):
         nested_path = output / nested
         if nested_path.is_file():
             artifacts.append({"path": nested, "records": None, "sha256": sha256(nested_path)})
     manifest = {
-        "schema_version": "second_round_analysis_v1",
+        "schema_version": "second_round_analysis_v2",
         "source": {
             "candidate_cards_sha256": sha256(candidate_path),
             "accepted_composite_manifest_sha256": {m: sha256(accepted_root / m / "manifest.json") for m in MODELS},
             "first_round_consensus_sha256": sha256(args.first_round_consensus),
+            "availability_sha256": sha256(availability_path),
         },
         "artifacts": artifacts,
     }

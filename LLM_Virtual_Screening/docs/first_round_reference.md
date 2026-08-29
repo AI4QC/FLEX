@@ -4,8 +4,12 @@
 
 - Baseline Prompt: `li_metal_additive_v006`.
 - Five models evaluated the same 212 fixed parts at `T=0.5`.
-- The review union is the deduplicated union of five model Top20 lists: 100
-  model rows became 75 blind candidates.
+- Each model's eligible nominations were ranked by `0.70 × LLM score + 0.20 ×
+  normalized rank × 100 + 0.10 × confidence × 100`. Commercial evidence was
+  annotated for its Top200, and the final score used 90% model-rank score plus
+  10% availability score.
+- The review union is the deduplicated union of the resulting five model Top20
+  lists: 100 model rows became 75 blind candidates.
 - The Top20 intersection is support from at least 3/5 model Top20 lists; seven
   candidates met this rule.
 - B034, B016, and B031 each entered the union from one model Top20 and later
@@ -18,6 +22,10 @@ scores are `1`; missing decisions are `uncertain`.
 
 Historical ordered Top10: B034, B016, B031, B013, B021, B073, B060, B061,
 B052, and B040.
+
+Expert scores determine the experimentally prioritized subset. Automated
+supplier/catalog evidence supports ranking but does not assert live stock,
+price, purity, lead time, or import feasibility.
 
 ## Archived review data
 

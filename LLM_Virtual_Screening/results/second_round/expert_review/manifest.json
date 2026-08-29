@@ -1,33 +1,33 @@
 {
   "schema_version": "second_round_expert_review_v1",
   "seed": 20260826,
-  "p4_molecule_review_rows": 75,
+  "p4_molecule_review_rows": 74,
   "insight_pilot_blocks": 10,
   "insight_pilot_cards": 40,
   "artifacts": [
     {
       "path": "p4_molecule_review.csv",
-      "sha256": "f60df9f3c12e8a750447b21f37a534979f0bca7442a335d4d6f99e82d0b38b5d"
+      "sha256": "4a61492856bfcfdfdeb7ad07b23e113faf3d4160d06f4cbba6ff12ef25fc1854"
     },
     {
       "path": "insight_blind_pilot.csv",
       "sha256": "75afda8fcf6e9bdc33798ca5a2626aa6a443ce1ac66b3709af499d23b1ecab7d"
     },
     {
+      "path": "p4_pubchem_identity.csv",
+      "sha256": "c234ac2826f791d47aa14ae9b9c5206e35aab43e8811a0719c77c0eeafe8c4d1"
+    },
+    {
       "path": "README.md",
-      "sha256": "e460b180a226de81205597dccf1895a013154c74418a7ba49ab81ab74ce26d0f"
+      "sha256": "83f0b2e2de32efef76c16ca460431f248ab266fb6f751632e02364f7d3469880"
     },
     {
       "path": "second_round_review_sample.xlsx",
-      "sha256": "2b6b3b49ccb21eca4c1127fc47be1cc3d20ae6340a03e4991b51affc425a8f0a"
+      "sha256": "3c8fd7b138add37730be774b3a3f140095c541e9421071fb80f14250ce174392"
     },
     {
       "path": "second_round_expert_review.html",
-      "sha256": "3ea8cf81bcd9f75d6a32680d5154432163be82b23d2a8e361f07d1f0a859a1fb"
-    },
-    {
-      "path": "p4_pubchem_identity.csv",
-      "sha256": "0dfc1d019d159c26e12ecee6503e9641ccd26243cb35a50a1e926a97ba01bf79"
+      "sha256": "7d4c0c3b051d4ab2656d8d95e292981b1b43605f9178a9d825f9e6b032e6d9ce"
     }
   ]
 }

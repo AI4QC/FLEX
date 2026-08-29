@@ -138,9 +138,9 @@ applicant is not notified; they find out by signing in.
 python Webapp/backend/scripts/ingest_review_round.py
 ```
 
-That builds `second-round-p4` from the 75 candidates in
+That builds `second-round-p4` from the 74 candidates in
 `LLM_Virtual_Screening/results/second_round/expert_review/`, keeping the blind
-labels `R2_001`-`R2_075` exactly as they appear on the XLSX and HTML forms already
+labels `R2_001`-`R2_074` exactly as they appear on the XLSX and HTML forms already
 in reviewers' hands - regenerating them would leave the interface and the paperwork
 disagreeing.
 
@@ -154,6 +154,17 @@ supplied.
 
 Re-running is safe and does nothing: rebuilding the items would orphan every score
 already entered, so a round that exists is left alone.
+
+To replace an obsolete second-round pool after creating a consistent SQLite
+backup, use:
+
+```bash
+python Webapp/backend/scripts/ingest_review_round.py --replace
+```
+
+Replacement is restricted to `second-round-p4`. It removes that round's old
+items and scores in one transaction, imports the published 74-item pool, and
+returns the round to open and blinded. It cannot alter `first-round-p0`.
 
 ### Having more than one admin
 

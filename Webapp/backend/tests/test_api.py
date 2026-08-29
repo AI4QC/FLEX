@@ -81,10 +81,16 @@ def test_blinded_items_show_structure_but_hide_provenance(
 def test_second_round_items_include_frozen_pubchem_identity(
     client: TestClient, fixture_data, session
 ) -> None:
-    from Webapp.backend.flex_api.models import ReviewRound
+    from Webapp.backend.flex_api.models import Molecule, ReviewRound
 
     round_ = session.query(ReviewRound).filter_by(name="round-a").one()
     round_.name = "second-round-p4"
+    session.query(Molecule).filter_by(analysis_id="mol_0001").one().smiles_canonical = (
+        "O=C1C=C(C(F)(F)F)C(=O)O1"
+    )
+    session.query(Molecule).filter_by(analysis_id="mol_9999").one().smiles_canonical = (
+        "N#Cc1cccc(F)c1C(F)(F)F"
+    )
     session.commit()
 
     headers = login(client, "gh", "pw-gh")
@@ -93,6 +99,9 @@ def test_second_round_items_include_frozen_pubchem_identity(
     assert b001["pubchem_cid"] == "2777531"
     assert b001["cas"] == "700-27-6"
     assert b001["pubchem_match_scope"] == "exact_structure"
+    b002 = next(item for item in items if item["blind_label"] == "B002")
+    assert b002["pubchem_cid"] == "2774783"
+    assert b002["cas"] == "261951-81-9"
 
 
 def test_first_round_items_include_frozen_pubchem_identity(

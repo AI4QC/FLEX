@@ -26,7 +26,7 @@ from Webapp.backend.flex_api.security import hash_password
 
 CODE = "let-me-in-please"
 GOOD = {"handle": "newcomer", "password": "a-long-enough-password", "invite_code": CODE}
-HANDLES = ("newcomer", "boss", "peer", "waiting", "member", "older", "newer", "other")
+HANDLES = ("newcomer", "boss", "peer", "waiting", "member", "older", "newer", "other", "xy")
 
 
 def _with_invite_code(monkeypatch, code: str) -> None:
@@ -125,6 +125,12 @@ class TestRegistration:
 
     def test_a_short_password_is_refused(self, client: TestClient, invited) -> None:
         assert client.post("/api/auth/register", json={**GOOD, "password": "short"}).status_code == 422
+
+    def test_a_two_character_handle_is_accepted(self, client: TestClient, invited) -> None:
+        assert client.post("/api/auth/register", json={**GOOD, "handle": "xy"}).status_code == 201
+
+    def test_a_one_character_handle_is_refused(self, client: TestClient, invited) -> None:
+        assert client.post("/api/auth/register", json={**GOOD, "handle": "x"}).status_code == 422
 
     def test_a_taken_handle_is_refused(self, client: TestClient, session: Session, invited) -> None:
         _account(session, "newcomer", "reviewer")

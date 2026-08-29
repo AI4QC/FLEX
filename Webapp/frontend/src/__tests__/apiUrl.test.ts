@@ -52,6 +52,33 @@ describe("API validation errors", () => {
       }),
     ).rejects.toThrow("Handle must start with a letter or number");
   });
+
+  it("renders a short handle error as readable text", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(
+        new Response(
+          JSON.stringify({
+            detail: [
+              {
+                type: "string_too_short",
+                loc: ["body", "handle"],
+                msg: "String should have at least 2 characters",
+              },
+            ],
+          }),
+          { status: 422, statusText: "Unprocessable Entity" },
+        ),
+      ),
+    );
+    await expect(
+      register({
+        handle: "x",
+        password: "a-long-enough-password",
+        invite_code: "code",
+      }),
+    ).rejects.toThrow("Handle must contain at least 2 characters");
+  });
 });
 
 describe("apiUrl with a configured base", () => {
