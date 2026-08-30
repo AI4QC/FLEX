@@ -298,6 +298,8 @@ additionally gated by the checklist in `LLM_Virtual_Screening/README.md`.
 ## Licence
 
 MIT, in [`LICENSE`](LICENSE). It covers the code in this repository.
+[`CITATION.cff`](CITATION.cff) carries the citation metadata; GitHub reads it
+for the *Cite this repository* button.
 
 The data under `results/` and `outputs/` is released with it, but two things in
 those directories are not ours to relicense: the extracted literature records

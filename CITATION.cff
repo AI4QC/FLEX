@@ -1,0 +1,40 @@
+# Cited through GitHub's "Cite this repository" button, and by anything that
+# reads CFF (Zenodo, Zotero, cffconvert).
+#
+# Two fields are deliberately absent rather than guessed: ORCID identifiers, and
+# an affiliation for the second author. Add them when you have them - a wrong
+# identifier is worse than a missing one, because it resolves to someone else.
+# When the paper is out, add `preferred-citation:` with its DOI so citing tools
+# point at the article and keep this entry for the software itself.
+cff-version: 1.2.0
+title: "FLEX"
+message: "If you use this software or its data, please cite it as below."
+type: software
+abstract: >-
+  An LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
+  discovery. It runs from literature-derived molecules and design insights,
+  through molecular-space definition and expansion, to multi-model virtual
+  screening, keeping each stage's evidence separable: outputs carry source paths
+  and SHA256 manifests, and a claim made at one stage is never silently promoted
+  to another.
+authors:
+  - given-names: Lixue
+    family-names: Cheng
+    email: lcheng2@caltech.edu
+    affiliation: "California Institute of Technology"
+  - given-names: Haoxiang
+    family-names: Yin
+    email: hxyin001@gmail.com
+repository-code: "https://github.com/AI4QC/FLEX"
+url: "https://flex.qcatlab.com/"
+license: MIT
+# The date the repository was made public. Bump it, and add `version:`, if you
+# cut a tagged release later - without a date the rendered citation has no year.
+date-released: "2026-08-30"
+keywords:
+  - electrolyte design
+  - fluorinated molecules
+  - large language models
+  - virtual screening
+  - knowledge graph
+  - reproducible research
