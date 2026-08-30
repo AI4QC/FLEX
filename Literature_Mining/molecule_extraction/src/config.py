@@ -8,11 +8,20 @@ from typing import Dict
 _ROOT = Path(__file__).resolve().parents[1]
 API_TXT_PATH = os.environ.get("API_TXT_PATH", str(_ROOT / "API.txt"))
 
-# Contact email used in User-Agent
-CONTACT_EMAIL = "2019141230195@stu.scu.edu.cn"
+# Contact address advertised to publishers in the User-Agent. Crossref and the
+# publisher TDM endpoints ask for one so they can reach whoever is crawling, which
+# is why it must name the person actually running the code - a hardcoded address
+# would attribute every user's traffic, and every complaint about it, to one
+# individual. Unset, requests fall back to the anonymous pool: slower, still
+# allowed.
+CONTACT_EMAIL = os.environ.get("FLEX_CONTACT_EMAIL", "")
 
 # Default User-Agent for publisher TDM requests and LLM calls
-USER_AGENT = f"FluorinatedElectrolyte-TDM/1.0 (mailto:{CONTACT_EMAIL})"
+USER_AGENT = (
+    f"FluorinatedElectrolyte-TDM/1.0 (mailto:{CONTACT_EMAIL})"
+    if CONTACT_EMAIL
+    else "FluorinatedElectrolyte-TDM/1.0"
+)
 
 # Default SiliconFlow OpenAI-compatible base URL
 SILICONFLOW_BASE_URL = os.environ.get(

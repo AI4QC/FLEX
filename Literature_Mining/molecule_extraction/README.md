@@ -54,6 +54,17 @@ Configure the model if needed:
 export SILICONFLOW_MODEL="deepseek-ai/DeepSeek-V4-Flash"
 ```
 
+Set your own contact address before running any TDM download:
+
+```bash
+export FLEX_CONTACT_EMAIL="you@your-institution.edu"
+```
+
+Crossref and the publisher TDM endpoints read it from the `User-Agent` so they can
+reach whoever is crawling. It has to be *your* address: complaints about traffic
+you generate should not arrive in someone else's inbox. Leave it unset and the
+requests still work, in the anonymous pool - slower, and rate-limited harder.
+
 ## Install
 
 ```bash
