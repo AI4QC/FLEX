@@ -1,11 +1,8 @@
-"""
-Build a real blinded review round from a published review pool.
+"""Ingest a blinded review round from a published review pool.
 
-The web service already has the blinding machinery - blind labels, structure
-rendering, six-dimension scoring, per-reviewer attribution, an unblind switch -
-and until now the only round in it came from `seed_demo.py`, which invents
-synthetic candidates. The real review was happening in XLSX forms outside the
-repository. This puts the real pool where the machinery is.
+The default command loads the maintained second-round pool. Existing rounds are
+left unchanged unless `--replace` is supplied; replacement is restricted to
+`second-round-p4` and is intended for use only after a consistent SQLite backup.
 
 ## Two ways a blind label finds its molecule
 
@@ -33,7 +30,7 @@ import csv
 import json
 from pathlib import Path
 
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from Webapp.backend.flex_api.db import Base, SessionLocal, engine
@@ -41,6 +38,7 @@ from Webapp.backend.flex_api.models import (
     Molecule,
     ReviewItem,
     ReviewRound,
+    ReviewScore,
 )
 
 
@@ -96,7 +94,10 @@ def ingest_round(
     items: list[dict[str, str]],
     analysis_ids: dict[str, str],
     nominators: dict[str, str],
+    replace: bool = False,
 ) -> dict[str, object]:
+    if replace and name != "second-round-p4":
+        raise ValueError("replacement is restricted to second-round-p4")
     round_ = session.scalar(select(ReviewRound).where(ReviewRound.name == name))
     if round_ is None:
         round_ = ReviewRound(name=name, target_id=target_id, blinded=True, is_open=True)
@@ -106,7 +107,7 @@ def ingest_round(
     existing = session.scalar(
         select(func.count(ReviewItem.id)).where(ReviewItem.round_id == round_.id)
     )
-    if existing:
+    if existing and not replace:
         # Re-running the ingest is a normal thing to do. Rebuilding the items would
         # orphan every score already attached to them, so an existing round is left
         # exactly as it is.
@@ -125,6 +126,22 @@ def ingest_round(
             "Run ingest.py first."
         )
 
+    scores_removed = 0
+    items_removed = 0
+    if existing:
+        item_ids = select(ReviewItem.id).where(ReviewItem.round_id == round_.id)
+        scores_removed = session.execute(
+            delete(ReviewScore).where(ReviewScore.item_id.in_(item_ids))
+        ).rowcount
+        items_removed = session.execute(
+            delete(ReviewItem).where(ReviewItem.round_id == round_.id)
+        ).rowcount
+        round_.target_id = target_id
+        round_.blinded = True
+        round_.is_open = True
+        round_.unblinded_at = None
+        session.flush()
+
     for row in items:
         label = row["blind_id"]
         session.add(
@@ -138,7 +155,13 @@ def ingest_round(
             )
         )
     session.commit()
-    return {"round": name, "items_added": len(items), "already_present": 0}
+    return {
+        "round": name,
+        "items_added": len(items),
+        "already_present": 0,
+        "items_removed": items_removed,
+        "scores_removed": scores_removed,
+    }
 
 
 def main() -> None:
@@ -148,7 +171,15 @@ def main() -> None:
     parser.add_argument("--map", type=Path, default=None)
     parser.add_argument("--round", default="second-round-p4")
     parser.add_argument("--target-id", default=None)
+    parser.add_argument(
+        "--replace",
+        action="store_true",
+        help="replace an existing second-round-p4 after making a consistent database backup",
+    )
     args = parser.parse_args()
+
+    if args.replace and args.round != "second-round-p4":
+        raise SystemExit("--replace is restricted to second-round-p4")
 
     items_path = args.items.resolve()
     pool_path = args.pool.resolve()
@@ -186,6 +217,7 @@ def main() -> None:
             items=items,
             analysis_ids=analysis_ids,
             nominators=nominators,
+            replace=args.replace,
         )
         print(f"ingested {items_path.relative_to(ROOT)}")
         for key, value in stats.items():

@@ -14,25 +14,24 @@
     "P4"
   ],
   "top_n_per_model_prompt": 20,
-  "ranking_rule": [
-    "llm_score_0to100 desc",
-    "normalized_local_rank desc",
-    "confidence desc",
-    "candidate_id asc"
-  ],
+  "preselection_n_per_model_prompt": 200,
+  "availability_weight": 0.1,
+  "model_rank_score": "0.70*llm_score + 0.20*normalized_local_rank*100 + 0.10*confidence*100",
+  "combined_score": "(1-availability_weight)*model_rank_score + availability_weight*availability_score_0to5*20",
+  "availability_candidates": 1346,
   "prompt_union_counts": {
-    "P1": 81,
-    "P2": 75,
-    "P3": 76,
-    "P4": 75
+    "P1": 78,
+    "P2": 78,
+    "P3": 73,
+    "P4": 74
   },
   "prompt_consensus_ge3_counts": {
-    "P1": 3,
-    "P2": 7,
-    "P3": 4,
+    "P1": 4,
+    "P2": 6,
+    "P3": 6,
     "P4": 7
   },
-  "p4_review_pool_count": 75,
+  "p4_review_pool_count": 74,
   "first_round_reference_count": 7,
-  "prompt_consensus_membership_count": 16
+  "prompt_consensus_membership_count": 11
 }

@@ -65,6 +65,7 @@ def main() -> None:
     parser.add_argument("--local-map-dir", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=20260826)
     parser.add_argument("--blocks-per-model", type=int, default=2)
+    parser.add_argument("--identity-map", type=Path)
     args = parser.parse_args()
 
     runtime = args.runtime_root.resolve()
@@ -77,22 +78,42 @@ def main() -> None:
 
     # Molecule review: random labels, while the candidate map stays local.
     p4 = read_csv(public_dir / "p4_review_pool_internal.csv")
+    identity_path = args.identity_map or public_dir / "p4_pubchem_identity.csv"
+    identity_rows = read_csv(identity_path)
+    identities = {row["smiles"]: row for row in identity_rows}
+    p4_smiles = {row["smiles_canonical"] for row in p4}
+    if len(identities) != len(identity_rows) or set(identities) != p4_smiles:
+        raise ValueError("PubChem identity table must match the P4 review pool exactly")
     random.Random(args.seed).shuffle(p4)
     molecule_rows: list[dict[str, Any]] = []
     molecule_map: list[dict[str, Any]] = []
     for index, row in enumerate(p4, start=1):
         blind_id = f"R2_{index:03d}"
+        card = cards[row["candidate_id"]]
+        identity = identities.get(row["smiles_canonical"], {})
         molecule_rows.append(
             {
                 "blind_id": blind_id,
                 "smiles": row["smiles_canonical"],
+                "cas": identity.get("cas", ""),
+                "pubchem_cid": identity.get("pubchem_cid", ""),
+                "pubchem_match_scope": identity.get("pubchem_match_scope", ""),
+                "cas_match_status": identity.get("cas_match_status", ""),
                 "formula": row["formula"],
                 "electrolyte_family": row["electrolyte_family"],
                 "mw": row["mw"],
+                "n_heavy_atoms": card["n_heavy_atoms"],
+                "n_fluorine": card["n_fluorine"],
+                "n_oxygen": card["n_oxygen"],
+                "n_nitrogen": card["n_nitrogen"],
+                "n_sulfur": card["n_sulfur"],
                 "dft_HOMO_eV": row["dft_HOMO_eV"],
                 "dft_LUMO_eV": row["dft_LUMO_eV"],
                 "dft_gap_eV": row["dft_gap_eV"],
                 "dft_dipole_moment_debye": row["dft_dipole_moment_debye"],
+                "dft_esp_min_kcal_mol": card["dft_esp_min_kcal_mol"],
+                "dft_esp_max_kcal_mol": card["dft_esp_max_kcal_mol"],
+                "dft_volume_ang3": card["dft_volume_ang3"],
                 **{field: "" for field in MOLECULE_SCORES},
                 "decision": "",
                 "comments": "",
@@ -171,6 +192,7 @@ def main() -> None:
     artifacts = [
         {"path": molecule_path.name, "sha256": sha256(molecule_path)},
         {"path": pilot_path.name, "sha256": sha256(pilot_path)},
+        {"path": identity_path.name, "sha256": sha256(identity_path)},
         {"path": "README.md", "sha256": sha256(public_dir / "README.md")},
     ]
     workbook_path = public_dir / "second_round_review_sample.xlsx"
@@ -179,10 +201,6 @@ def main() -> None:
     html_path = public_dir / "second_round_expert_review.html"
     if html_path.is_file():
         artifacts.append({"path": html_path.name, "sha256": sha256(html_path)})
-    identity_path = public_dir / "p4_pubchem_identity.csv"
-    if not identity_path.is_file():
-        raise FileNotFoundError(f"missing required identity audit: {identity_path}")
-    artifacts.append({"path": identity_path.name, "sha256": sha256(identity_path)})
     public_manifest = {
         "schema_version": "second_round_expert_review_v1",
         "seed": args.seed,

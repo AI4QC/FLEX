@@ -24,6 +24,10 @@ export default function RegisterForm({ onDone }: { onDone: () => void }) {
   async function submit(event: FormEvent) {
     event.preventDefault();
     const normalizedHandle = handle.trim().toLowerCase();
+    if (normalizedHandle.length < 2) {
+      setError("Handle must contain at least 2 characters.");
+      return;
+    }
     if (!/^[a-z0-9][a-z0-9_-]*$/.test(normalizedHandle)) {
       setError("Handle must start with a letter or number and use only letters, numbers, - and _.");
       return;
@@ -71,14 +75,14 @@ export default function RegisterForm({ onDone }: { onDone: () => void }) {
             setError(null);
           }}
           required
-          minLength={3}
+          minLength={2}
           maxLength={32}
           pattern="[A-Za-z0-9][A-Za-z0-9_-]*"
           title="letters, digits, dash and underscore; saved in lowercase"
           style={input}
         />
       </label>
-      <span style={hint}>Uppercase is accepted; handles are saved in lowercase.</span>
+      <span style={hint}>At least 2 characters. Uppercase is accepted; handles are saved in lowercase.</span>
       <label style={label}>
         <span>Display name <span style={{ color: "var(--text-muted)" }}>(optional)</span></span>
         <input value={displayName} onChange={(e) => setDisplayName(e.target.value)} maxLength={96} style={input} />

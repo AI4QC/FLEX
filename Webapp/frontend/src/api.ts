@@ -279,6 +279,9 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
             if (field === "handle" && item.type === "string_pattern_mismatch") {
               return "Handle must start with a letter or number and use only letters, numbers, - and _.";
             }
+            if (field === "handle" && item.type === "string_too_short") {
+              return "Handle must contain at least 2 characters.";
+            }
             if (field === "password" && item.type === "string_too_short") {
               return "Password must be at least 12 characters.";
             }

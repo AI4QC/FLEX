@@ -8,21 +8,21 @@ Two blinded tasks are kept separate. / 两项盲审任务相互独立。
 
 ## Molecule review / 分子评分
 
-The P4 review pool is the union of five model Top20 lists. Reviewers score the
-75 structures using the historical six molecule-level criteria. Model identity,
+The P4 review pool is the union of five availability-weighted model Top20 lists.
+Reviewers score the 74 structures using the historical six molecule-level
+criteria. Model identity,
 Prompt identity, support count, and LLM scores are excluded from the review file.
+The review cards show the same identity and descriptor context used in the
+first round: CAS RN when uniquely recorded by PubChem, PubChem CID, SMILES,
+formula, MW/heavy-atom and F/O/N/S counts, HOMO/LUMO/gap, ESP extrema, dipole,
+and molecular volume. Compounds without a PubChem RN cross-reference are marked
+as not available in PubChem rather than given an inferred identifier; multiple
+RN cross-references are shown together rather than reduced arbitrarily. All 74
+candidates have a PubChem CID and CAS RN cross-reference. Seventy-three are
+exact structure matches and one is a same-connectivity tautomer representation.
 
-P4 评分池为五个模型 Top20 的并集，共 75 个分子。专家沿用历史六维标准评分；
+P4 评分池为五个模型经可得性加权后的 Top20 并集，共 74 个分子。专家沿用历史六维标准评分；
 评分文件不显示模型、Prompt、支持票数或 LLM 分数。
-
-Cards use the frozen PubChem identity audit: all 75 candidates retain their
-upstream CID, while CAS RN is shown only when PubChem records it. Two explicitly
-stereochemical structures are marked as connectivity-only matches because the
-upstream PubChem records do not distinguish their enantiomers.
-
-分子卡使用冻结的 PubChem 身份核查结果：75 个候选均保留上游 CID；仅当
-PubChem 明确记录 CAS RN 时才显示。两个带立体化学标记的结构因上游记录未区分
-对映体，明确标记为仅连接关系匹配。
 
 ## Insight-quality pilot / 解释质量试评
 
@@ -50,10 +50,10 @@ P4 的创新陈述已融入解释文本，不单独标记；盲审映射不公�
 ## Reviewer files / 评分文件
 
 - `second_round_expert_review.html`: complete offline bilingual form with all
-  75 molecule records and 40 insight cards. / 完整离线双语评分页面。
+  74 molecule records and 40 insight cards. / 完整离线双语评分页面。
 - `second_round_review_sample.xlsx`: bilingual audit workbook and layout
   sample. / 双语审核工作簿与版式样例。
+- `p4_pubchem_identity.csv`: upstream PubChem CID, structure-match scope, and
+  PubChem RN cross-reference used by the molecule cards.
 - `p4_molecule_review.csv` and `insight_blind_pilot.csv`: machine-readable
   blinded source tables. / 机器可读的盲审源表。
-- `p4_pubchem_identity.csv`: frozen CID, structure-match scope, and PubChem RN
-  cross-reference used by the molecule cards. / 分子卡使用的冻结 PubChem 身份映射。

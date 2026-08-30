@@ -176,8 +176,13 @@ def plot_cross_round_structures(rows: list[dict], output: Path, master_dir: Path
     }
     handles = [plt.Line2D([0], [0], color=color, lw=3, label=display[label]) for label, color in colors.items()]
     fig.legend(handles=handles, loc="lower center", ncol=2, fontsize=6, bbox_to_anchor=(0.5, 0.0))
-    fig.suptitle("First-round and second-round ≥3/5 consensus union", fontsize=9, fontweight="bold")
-    fig.subplots_adjust(top=0.95, bottom=0.06, hspace=0.28, wspace=0.08)
+    fig.suptitle(
+        "First-round and second-round ≥3/5 consensus union",
+        fontsize=9,
+        fontweight="bold",
+        y=0.995,
+    )
+    fig.subplots_adjust(top=0.91, bottom=0.06, hspace=0.28, wspace=0.08)
     save_figure(fig, output / "cross_round_consensus_structures", master_dir)
     plt.close(fig)
 
