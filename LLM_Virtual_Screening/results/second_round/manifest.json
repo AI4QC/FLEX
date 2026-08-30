@@ -46,7 +46,7 @@
     {
       "path": "summary.json",
       "records": null,
-      "sha256": "55f4df1d419eac1460056b5c45c9c356774632b4d06ec1fb03e9acb7273f9085"
+      "sha256": "1aef65e132657bff11667edd9cb1fbe673a93e50098a3e2b28e99e4b47a47e44"
     },
     {
       "path": "availability.csv",
@@ -56,12 +56,12 @@
     {
       "path": "expert_review/manifest.json",
       "records": null,
-      "sha256": "51667bcc1c3d24a7951406810c6a6cf064fe813125301992cf0846838bec25a8"
+      "sha256": "230d227fb59d3919e63297f0f0592d9c734b27b6db225b70bcaec89ecb50aa4e"
     },
     {
       "path": "figures/manifest.json",
       "records": null,
-      "sha256": "a18e00f3377795999a506d6274180f9975083d7464851c66b4decff4933c836b"
+      "sha256": "4fadbf9cff2632c760fb1c23230a611a1cb6b45500541f06f1c64dbdaef5b2ca"
     }
   ]
 }

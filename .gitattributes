@@ -1,0 +1,16 @@
+# Never translate line endings, in either direction.
+#
+# This repository's provenance model hashes files byte for byte: a manifest
+# records the SHA256 of what is on disk, and `verify_manifests.py` re-reads it.
+# Git's default `core.autocrlf` on Windows breaks that silently - it checks out
+# an LF file as CRLF, the manifest script hashes the working tree and records the
+# CRLF digest, and the file in the repository is still LF. Verification then fails
+# on every other machine.
+#
+# That is not hypothetical. Of the 79 manifest entries that failed the first full
+# sweep, 65 had been hashed on Windows this way, and second-round manifests
+# regressed the same way again afterwards. `-text` disables the conversion
+# entirely, so what a script hashes is what Git stores.
+#
+# All 857 tracked text files are stored with LF today, so this changes no bytes.
+* -text
