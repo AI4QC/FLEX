@@ -1,5 +1,20 @@
 # Deploying the web service
 
+## Current production service
+
+The maintained deployment is available at
+[**https://flex.qcatlab.com/**](https://flex.qcatlab.com/). A Cloudflare Named
+Tunnel terminates the public HTTPS route and forwards it to the Windows lab
+host at `127.0.0.1:8000`; no public IP or router port is required. One backend
+process serves the compiled frontend and `/api/*` from the same origin.
+
+The tunnel and backend run as automatically started Windows services. Runtime
+configuration, the SQLite database, logs, backups and frontend build output are
+kept outside the Git working tree. The former Tailscale Funnel route is closed.
+Back up SQLite consistently before every database mutation.
+
+The split frontend/API deployment below remains a supported alternative.
+
 The two halves go to different places, and that is not a workaround. The interface
 is static files; the API is a FastAPI process with a database behind it. GitHub
 Pages can serve the first and cannot run the second.

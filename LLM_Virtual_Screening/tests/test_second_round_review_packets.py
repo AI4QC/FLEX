@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import re
 import unittest
 from pathlib import Path
 
@@ -9,6 +10,20 @@ from LLM_Virtual_Screening.scripts.build_second_round_review_packets import (
     MOLECULE_SCORES,
     stable_order,
 )
+
+
+CAS_PATTERN = re.compile(r"^[1-9][0-9]{1,6}-[0-9]{2}-[0-9]$")
+
+
+def valid_cas(value: str) -> bool:
+    if not CAS_PATTERN.fullmatch(value):
+        return False
+    digits = value.replace("-", "")
+    checksum = sum(
+        int(digit) * weight
+        for weight, digit in enumerate(reversed(digits[:-1]), 1)
+    )
+    return checksum % 10 == int(digits[-1])
 
 
 class SecondRoundReviewPacketTests(unittest.TestCase):
@@ -27,6 +42,8 @@ class SecondRoundReviewPacketTests(unittest.TestCase):
         self.assertIn('id="insightRubric"', html)
         self.assertIn("Score the molecule itself", html)
         self.assertIn("Score the quality of each written explanation", html)
+        self.assertIn("EC/DMC/EMC Reference Solvents", html)
+        self.assertIn('id="referenceRows"', html)
 
     def test_public_review_tables_are_blank_and_hide_provenance(self) -> None:
         review_dir = (
@@ -46,6 +63,43 @@ class SecondRoundReviewPacketTests(unittest.TestCase):
             self.assertTrue(rows)
             self.assertTrue(hidden.isdisjoint(rows[0]))
             self.assertTrue(all(not row[field] for row in rows for field in score_fields))
+
+    def test_molecule_review_has_first_round_identity_and_descriptor_context(self) -> None:
+        path = (
+            Path(__file__).resolve().parents[1]
+            / "results/second_round/expert_review/p4_molecule_review.csv"
+        )
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        expected = {
+            "cas", "cas_match_status", "pubchem_cid", "pubchem_match_scope", "n_heavy_atoms", "n_fluorine", "n_oxygen",
+            "n_nitrogen", "n_sulfur", "dft_esp_min_kcal_mol",
+            "dft_esp_max_kcal_mol", "dft_volume_ang3",
+        }
+        self.assertTrue(expected.issubset(rows[0]))
+        self.assertTrue(all(row["formula"] and row["mw"] for row in rows))
+
+    def test_pubchem_identity_table_is_unique_and_cas_checked(self) -> None:
+        path = (
+            Path(__file__).resolve().parents[1]
+            / "results/second_round/expert_review/p4_pubchem_identity.csv"
+        )
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 74)
+        self.assertEqual(len({row["smiles"] for row in rows}), 74)
+        self.assertTrue(all(row["pubchem_cid"] for row in rows))
+        self.assertEqual(
+            {row["pubchem_match_scope"] for row in rows},
+            {"exact_structure", "same_connectivity"},
+        )
+        self.assertEqual(
+            sum(row["pubchem_match_scope"] == "same_connectivity" for row in rows),
+            1,
+        )
+        self.assertTrue(
+            all(valid_cas(value) for row in rows for value in row["cas"].split(";") if value)
+        )
 
 
 if __name__ == "__main__":

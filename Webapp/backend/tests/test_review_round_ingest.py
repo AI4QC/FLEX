@@ -9,7 +9,7 @@ be blind.
 from __future__ import annotations
 
 import pytest
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from Webapp.backend.flex_api.models import (
@@ -23,6 +23,7 @@ from Webapp.backend.flex_api.security import hash_password
 from Webapp.backend.scripts.ingest_review_round import ingest_round, resolve_molecules
 
 ROUND = "test-round"
+REPLACE_ROUND = "second-round-p4"
 
 
 @pytest.fixture()
@@ -36,7 +37,7 @@ def molecules(session: Session) -> list[Molecule]:
     yield rows
     session.execute(delete(ReviewScore))
     session.execute(delete(ReviewItem))
-    session.execute(delete(ReviewRound).where(ReviewRound.name == ROUND))
+    session.execute(delete(ReviewRound).where(ReviewRound.name.in_((ROUND, REPLACE_ROUND))))
     session.execute(delete(Reviewer).where(Reviewer.handle == "scorer"))
     session.execute(delete(Molecule).where(Molecule.analysis_id.in_(("mol_a", "mol_b"))))
     session.commit()
@@ -58,7 +59,7 @@ def _build(session: Session, **kwargs) -> dict[str, object]:
     }
     return ingest_round(
         session,
-        name=ROUND,
+        name=kwargs.pop("name", ROUND),
         target_id="t",
         items=items,
         analysis_ids=resolved,
@@ -157,6 +158,54 @@ class TestIngest:
         assert session.scalar(
             select(ReviewScore.plausibility).where(ReviewScore.item_id == item.id)
         ) == 4
+
+    def test_explicit_replacement_rebuilds_only_that_round(
+        self, session: Session, molecules
+    ) -> None:
+        _build(session, name=REPLACE_ROUND)
+        item = session.scalar(
+            select(ReviewItem)
+            .join(ReviewRound)
+            .where(
+                ReviewRound.name == REPLACE_ROUND,
+                ReviewItem.blind_label == "R_01",
+            )
+        )
+        scorer = Reviewer(handle="scorer", password_hash=hash_password("x" * 12), role="reviewer")
+        session.add(scorer)
+        session.flush()
+        session.add(ReviewScore(item_id=item.id, reviewer_id=scorer.id, plausibility=4))
+        session.commit()
+
+        stats = _build(
+            session,
+            name=REPLACE_ROUND,
+            replace=True,
+            items=[{"blind_id": "R_NEW", "smiles": "CCF"}],
+            pool=[
+                {
+                    "analysis_id": "mol_a",
+                    "smiles_canonical": "CCF",
+                    "supporting_models": "gpt",
+                }
+            ],
+        )
+        assert stats["items_removed"] == 2
+        assert stats["scores_removed"] == 1
+        assert stats["items_added"] == 1
+        assert session.scalar(select(func.count(ReviewScore.id))) == 0
+        labels = session.scalars(
+            select(ReviewItem.blind_label)
+            .join(ReviewRound)
+            .where(ReviewRound.name == REPLACE_ROUND)
+        )
+        assert list(labels) == ["R_NEW"]
+
+    def test_replacement_cannot_target_another_round(
+        self, session: Session, molecules
+    ) -> None:
+        with pytest.raises(ValueError, match="restricted to second-round-p4"):
+            _build(session, replace=True)
 
     def test_a_molecule_missing_from_the_database_stops_the_run(
         self, session: Session, molecules

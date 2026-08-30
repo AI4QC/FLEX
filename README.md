@@ -5,6 +5,12 @@
   </picture>
 </h1>
 
+<p align="center">
+  <a href="https://flex.qcatlab.com/"><strong>flex.qcatlab.com</strong></a>
+  &nbsp;·&nbsp; browse the molecular space, the DFT labels and the knowledge graph
+  without an account
+</p>
+
 **FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
 discovery.
 
@@ -20,7 +26,7 @@ See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
   <img src="assets/demo/flex-walkthrough.gif" alt="FLEX walkthrough" width="820">
 </p>
 
-Forty-nine seconds through the service, or
+Forty-nine seconds through [the live service](https://flex.qcatlab.com/), or
 [the same tour at full resolution](assets/demo/flex-walkthrough.mp4). One line:
 **reading is public, writing needs an account.**
 

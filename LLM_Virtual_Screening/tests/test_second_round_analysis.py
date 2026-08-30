@@ -4,7 +4,10 @@ import json
 import unittest
 from pathlib import Path
 
-from LLM_Virtual_Screening.scripts.build_second_round_analysis import build_top20
+from LLM_Virtual_Screening.scripts.build_second_round_analysis import (
+    build_availability_top20,
+    build_top20,
+)
 
 
 class SecondRoundAnalysisTests(unittest.TestCase):
@@ -25,6 +28,57 @@ class SecondRoundAnalysisTests(unittest.TestCase):
         self.assertEqual(len(rows), 400)
         self.assertEqual(len({(r["prompt"], r["model"], r["model_rank"]) for r in rows}), 400)
         self.assertEqual([r["candidate_id"] for r in rows[:2]], ["C023", "C021"])
+
+    def test_availability_weight_is_applied_to_every_prompt_arm(self) -> None:
+        nominations = {}
+        cards = {
+            f"C{i:03d}": {
+                "smiles_canonical": f"C{'C' * i}",
+                "formula": "",
+                "electrolyte_family": "",
+            }
+            for i in range(25)
+        }
+        for model in ("claude", "gpt", "gemini", "qwen", "minimax"):
+            for prompt in ("P1", "P2", "P3", "P4"):
+                nominations[model, prompt] = [
+                    {
+                        "model": model,
+                        "prompt": prompt,
+                        "part": "part_001",
+                        "candidate_id": f"C{i:03d}",
+                        "llm_score_0to100": 80 + i / 100,
+                        "local_rank": i + 1,
+                        "normalized_local_rank": 1.0,
+                        "confidence": 0.5,
+                        "review_priority": "medium",
+                        "risk_flags": "",
+                    }
+                    for i in range(25)
+                ]
+        availability = {
+            candidate_id: {
+                "availability_status": (
+                    "catalog_supplier_evidence"
+                    if candidate_id == "C000"
+                    else "no_supplier_evidence"
+                ),
+                "availability_score_0to5": "4" if candidate_id == "C000" else "0",
+            }
+            for candidate_id in cards
+        }
+        rows = build_availability_top20(
+            nominations,
+            cards,
+            availability,
+            top_n=2,
+            preselect_n=25,
+            availability_weight=0.10,
+        )
+        self.assertEqual(len(rows), 40)
+        first = [row for row in rows if row["model_rank"] == 1]
+        self.assertEqual({row["candidate_id"] for row in first}, {"C000"})
+        self.assertEqual({row["prompt"] for row in first}, {"P1", "P2", "P3", "P4"})
 
     def test_public_figures_use_one_format(self) -> None:
         figure_dir = (

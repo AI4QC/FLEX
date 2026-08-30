@@ -168,7 +168,7 @@ class StructureInsightOut(BaseModel):
 class RegisterRequest(BaseModel):
     """A request for an account, not an account."""
 
-    handle: str = Field(min_length=3, max_length=32, pattern=r"^[a-z0-9][a-z0-9_-]*$")
+    handle: str = Field(min_length=2, max_length=32, pattern=r"^[a-z0-9][a-z0-9_-]*$")
     display_name: str | None = Field(default=None, max_length=96)
     # Long rather than ornate: length is what resists guessing, and a rule demanding
     # punctuation mostly produces one predictable substitution per word.

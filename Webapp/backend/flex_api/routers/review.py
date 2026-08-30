@@ -106,8 +106,8 @@ def _pubchem_identities(round_name: str) -> dict[str, dict[str, str]]:
         if not required.issubset(reader.fieldnames or []):
             raise RuntimeError("PubChem identity map has an unexpected schema")
         rows = list(reader)
-    if len(rows) != 75 or len({row["smiles"] for row in rows}) != len(rows):
-        raise RuntimeError("PubChem identity map must contain 75 unique structures")
+    if not rows or len({row["smiles"] for row in rows}) != len(rows):
+        raise RuntimeError("PubChem identity map must contain unique structures")
     if any(
         not row["pubchem_cid"]
         or any(not cid.isdigit() for cid in row["pubchem_cid"].split(";"))
@@ -115,12 +115,17 @@ def _pubchem_identities(round_name: str) -> dict[str, dict[str, str]]:
     ):
         raise RuntimeError("PubChem identity map contains a non-numeric CID")
     if round_name == "first-round-p0":
+        if len(rows) != 75:
+            raise RuntimeError("first-round PubChem map must contain 75 structures")
         labels = {row.get("blind_id") for row in rows}
         if labels != {f"B{index:03d}" for index in range(1, 76)}:
             raise RuntimeError("first-round PubChem map must cover B001-B075")
     else:
         with P4_REVIEW_ITEMS.open(encoding="utf-8-sig", newline="") as handle:
-            review_smiles = {row["smiles"] for row in csv.DictReader(handle)}
+            review_rows = list(csv.DictReader(handle))
+        review_smiles = {row["smiles"] for row in review_rows}
+        if len(review_smiles) != len(review_rows):
+            raise RuntimeError("P4 review pool contains duplicate structures")
         if {row["smiles"] for row in rows} != review_smiles:
             raise RuntimeError("PubChem identity map does not match the P4 review pool")
     return {row["smiles"]: row for row in rows}

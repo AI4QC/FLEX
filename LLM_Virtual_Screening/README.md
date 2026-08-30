@@ -38,10 +38,31 @@ the model registry, not hardcoded in the Prompt.
 ## First-round reference
 
 The v006 baseline used five models over 212 fixed parts. Five model Top20 lists
-were deduplicated into a 75-candidate blind-review union; the project-specific
-Top20 intersection is support from at least 3/5 lists. The five equal reviewers
-are `gh`, `lxj`, `why`, `yhx`, and `zlw`; missing scores normalize to `1` and
-missing decisions to `uncertain`. See `docs/first_round_reference.md`.
+were selected after a common Top200 commercial-evidence pass using 90% model
+rank and 10% availability, then deduplicated into a 75-candidate blind-review
+union. The project-specific Top20 intersection is support from at least 3/5
+lists. The five equal reviewers are `gh`, `lxj`, `why`, `yhx`, and `zlw`;
+missing scores normalize to `1` and missing decisions to `uncertain`. See
+`docs/first_round_reference.md`.
+
+## Iterative expert and experimental loop
+
+1. In the first round, five models rank eligible candidates; each model's
+   Top200 receives the common commercial-evidence annotation and 90/10
+   re-ranking before its Top20 enters the blinded expert-review union.
+2. Expert scores and confirmed procurement/synthesis feasibility determine the
+   experimentally prioritized subset. Experimental outcomes are retained as
+   candidate-specific evidence rather than generalized automatically.
+3. The second round evaluates P1-P4 Prompt/context arms over the same frozen
+   candidate cards. Every arm uses the same Top200 availability pass and Top20
+   rule, so molecular-space and consensus comparisons follow one protocol.
+4. Blinded matched P1-P4 explanations are scored separately for evidence,
+   specificity, mechanism, uncertainty, actionability, and novelty. P4 is the
+   prespecified leading arm taken forward to molecule review; comparative
+   insight quality remains an expert-review result rather than an assumed fact.
+5. The P4 Top20 union receives the same six-dimension molecule review used in
+   the first round. Expert priority plus confirmed purchase or synthesis
+   feasibility selects compounds for the next experimental stage.
 
 ## Maintained entry points
 
