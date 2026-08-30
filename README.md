@@ -294,3 +294,13 @@ Nothing under `tests/` costs money or touches the network. `examples/` is the
 opposite: `Literature_Mining/molecule_extraction/examples/run_pipeline_example.py`
 performs real publisher downloads and billed LLM calls. Paid screening runs are
 additionally gated by the checklist in `LLM_Virtual_Screening/README.md`.
+
+## Licence
+
+MIT, in [`LICENSE`](LICENSE). It covers the code in this repository.
+
+The data under `results/` and `outputs/` is released with it, but two things in
+those directories are not ours to relicense: the extracted literature records
+carry the terms of the publishers they were mined from, and the vendored
+third-party model source under `Molecular_Space_Definition/` keeps its own
+licence. Read the manifests next to an artifact before redistributing it.
