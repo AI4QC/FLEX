@@ -1,6 +1,6 @@
 # Second-Round Results
 
-Status: **screening and pre-review analysis complete; expert scoring in progress**.
+Status: **screening, availability ranking, and expert molecule review complete**.
 
 The frozen five-model P1-P4 campaign contains 212 strict-valid parts per arm.
 For every model and Prompt, eligible nominations are ranked by `0.70 × LLM
@@ -14,7 +14,7 @@ second_round/
 |-- rankings/       # 20 candidates per model and Prompt
 |-- consensus/      # five-model Top20 unions and >=3/5 consensus
 |-- comparisons/    # P1-P4 membership and bounded first-round comparison
-|-- expert_review/  # P4 review pool and blank blinded review materials
+|-- expert_review/  # P4 review materials and completed expert results
 |-- figures/        # prompt-space and cross-round figures + source data
 |-- availability.csv # commercial evidence for the shared Top200 union
 |-- summary.json
@@ -35,6 +35,5 @@ purity, lead time, or shipping feasibility.
 Raw provider responses, request payloads, validation scratch files, retry logs,
 credentials, and future blind-ID maps remain outside this directory.
 
-The included bilingual HTML/XLSX/CSV review materials are blank blinded forms.
-Expert scores, agreement statistics, final candidate priorities, and the P1-P4
-insight radar/comparison panels will be added only after review is complete.
+Completed aggregate scores, ranked candidates, and review figures are available
+under `../comparisons/expert_review/`.

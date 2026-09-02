@@ -30,6 +30,6 @@ price, purity, lead time, or import feasibility.
 ## Archived review data
 
 The five validated score tables and combined Webapp import are stored under
-`reports/teacher_review/first_round_scores/`. The frozen 75-card PubChem CID/CAS
+`results/first_round/expert_review/`. The frozen 75-card PubChem CID/CAS
 audit is stored in `data/first_round_reference/first_round_pubchem_identity.csv`.
 Missing first-round raw model output remains labelled missing.

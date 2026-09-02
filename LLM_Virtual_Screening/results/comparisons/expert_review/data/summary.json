@@ -1,0 +1,30 @@
+{
+  "schema_version": "expert_review_results_v1",
+  "rounds": {
+    "round_1": {
+      "molecules": 75,
+      "reviewers": 5,
+      "scores": 375,
+      "mean_overall_priority": 2.9813333333333336
+    },
+    "round_2": {
+      "molecules": 74,
+      "reviewers": 5,
+      "scores": 370,
+      "mean_overall_priority": 3.116216216216216
+    }
+  },
+  "overall_priority_difference": {
+    "round_2_minus_round_1": 0.13488288288288253,
+    "ci95": [
+      -0.04108288288288333,
+      0.3122918918918909
+    ],
+    "permutation_p_two_sided": 0.1386572268554629
+  },
+  "top20": {
+    "molecules": 20,
+    "mean_overall_priority": 3.7600000000000007,
+    "accept_ge3": 16
+  }
+}

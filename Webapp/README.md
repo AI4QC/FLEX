@@ -5,10 +5,8 @@ expert review. FastAPI + SQLite on the back, React + TypeScript on the front.
 
 ## Read this before deploying
 
-**This service serves unpublished research data.** The second-round screening
-campaign is still in progress (`LLM_Virtual_Screening/IN_PROGRESS.md`), and the
-blind-review map is exactly the thing `LLM_Virtual_Screening/README.md` requires
-be kept out of ordinary Git.
+**This service serves unpublished research data.** Private blind-review maps
+remain outside ordinary Git as required by `LLM_Virtual_Screening/README.md`.
 
 `uvicorn` binds to `127.0.0.1` unless told otherwise, and the CORS allowlist holds
 a single localhost origin. Exposing this beyond localhost means passing
