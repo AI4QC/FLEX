@@ -34,6 +34,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1+cpu"
           # Generation chains to Molecular_Space_Definition, which carries numpy,
           # pandas and the chemistry stack the pipeline suites import.
           pip install -r Molecular_Space_Generation/requirements.txt
