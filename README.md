@@ -209,18 +209,17 @@ pip install Pillow
   outputs. The formal screening set is the 21,131 generated molecules with
   complete SP/ESP labels; seed rows are excluded from model cards. The frozen
   second round publishes per-model Top20 rankings, five-model consensus sets, a
-  bounded first-round comparison, and blank blinded review materials under
-  `LLM_Virtual_Screening/results/second_round/`.
+  bounded first-round comparison, and review source materials under
+  `LLM_Virtual_Screening/results/second_round/`; completed expert-review
+  analysis is under `LLM_Virtual_Screening/results/comparisons/`.
 
 ## Current status
 
-The second-round P1-P4 screening campaign is **frozen**. Recovery has closed and
-the five-model rankings, consensus sets, cross-round comparisons and figures are
-published under `LLM_Virtual_Screening/results/second_round/` with SHA256
-manifests. **Expert scoring is what remains open**: the review materials there are
-blank blinded forms, and scores, agreement statistics and final candidate
-priorities are added only after review closes. See
-`LLM_Virtual_Screening/IN_PROGRESS.md`.
+The second-round P1-P4 screening campaign and molecule-level expert review are
+complete. Model rankings and consensus results are under
+`LLM_Virtual_Screening/results/second_round/`; first-round scores and cross-round
+review analysis are indexed under `LLM_Virtual_Screening/results/`. See
+`LLM_Virtual_Screening/STATUS.md`.
 
 Runtime payloads, raw responses, retry logs, API credentials, local model assets,
 and large external computation tables are intentionally excluded from ordinary

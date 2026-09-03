@@ -42,10 +42,11 @@ VERIFIED = (
     "LLM_Virtual_Screening/data/candidate_pool/candidate_pool_manifest.json",
     "LLM_Virtual_Screening/data/candidate_pool/candidate_pool_manifest_v004.json",
     "LLM_Virtual_Screening/data/dft_labels/processed/manifest.json",
-    "LLM_Virtual_Screening/reports/teacher_review/first_round_scores/manifest.json",
+    "LLM_Virtual_Screening/results/first_round/expert_review/manifest.json",
     "LLM_Virtual_Screening/results/second_round/manifest.json",
     "LLM_Virtual_Screening/results/second_round/figures/manifest.json",
     "LLM_Virtual_Screening/results/second_round/expert_review/manifest.json",
+    "LLM_Virtual_Screening/results/comparisons/expert_review/manifest.json",
 )
 
 HEX = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)

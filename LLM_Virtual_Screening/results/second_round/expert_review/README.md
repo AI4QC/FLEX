@@ -1,8 +1,8 @@
 # Expert Review Design / 专家评分设计
 
-Status: **blank blinded forms released; expert scoring in progress**. No expert
-response or aggregate score is included in this directory. / 当前仅发布空白盲审
-表，专家评分正在进行；本目录不包含专家作答或汇总分数。
+Status: **molecule review complete**. Blank blinded source forms remain in this
+directory, and aggregate results are reported under
+`../../comparisons/expert_review/`.
 
 Two blinded tasks are kept separate. / 两项盲审任务相互独立。
 

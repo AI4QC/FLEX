@@ -10,9 +10,8 @@ aggregation for lithium-metal electrolyte additive screening.
 - Source code, schemas, configs, and tests were rebuilt from exact Codex session
   file content and chronological patches.
 - GitHub `main` and the only remote feature branch did not contain this module.
-- Historical raw requests/responses and complete accepted composites were not
-  recovered. A new P1-P4 five-model campaign is running under the restored
-  fixed protocol; see `IN_PROGRESS.md`.
+- The P1-P4 five-model campaign and molecule-level expert review are complete;
+  see `STATUS.md` and `results/`.
 - The v004 candidate cards were rebuilt byte-for-byte: both CSV and JSONL
   SHA256 values match the historical manifest. The generated-only 21,131-card
   batch and deterministic 212-part split were also restored.
