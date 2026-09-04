@@ -23,10 +23,10 @@ See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
 ## The web service
 
 <p align="center">
-  <img src="assets/demo/flex-walkthrough.gif" alt="FLEX walkthrough" width="820">
+  <img src="assets/demo/flex-walkthrough.gif" alt="FLEX walkthrough" width="780">
 </p>
 
-Forty-nine seconds through [the live service](https://flex.qcatlab.com/), or
+Eighty-five seconds through [the live service](https://flex.qcatlab.com/), or
 [the same tour at full resolution](assets/demo/flex-walkthrough.mp4). One line:
 **reading is public, writing needs an account.**
 
