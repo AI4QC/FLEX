@@ -1,6 +1,7 @@
 # Walkthrough
 
-`assets/demo/flex-walkthrough.gif` is an 85-second tour of the web service.
+`assets/demo/flex-walkthrough.gif` is an 87-second tour of the web service, with
+English captions burnt into the picture.
 `assets/demo/flex-walkthrough.mp4` is the same tour at full resolution.
 
 One line: **reading is public, writing needs an account.**
@@ -41,6 +42,35 @@ not belong in a file committed to a public repository.
 | 14 | Scoring | Twenty blinded candidates. The card carries structure and DFT and **withholds identity** - `B001`, not the analysis id |
 | 15 | Filling it in | Six dimensions scored 1-5 - structure reasonableness, additive suitability, interface potential, purchase/synthesis feasibility, safety, overall priority - plus a decision and a note |
 | 16 | Saved | "1 of 20 scored" - that score was entered through the interface and written to SQLite |
+
+## Captions
+
+The captions are burnt into both files rather than carried as a subtitle track,
+because GIF has no track to carry them and the GIF is what the README shows.
+Reproduced here so they are searchable, and readable by anything that cannot see
+the picture:
+
+| at | caption |
+|---|---|
+| 0:01 | 24,327 molecules — 822 from literature, 23,505 generated |
+| 0:04 | Reading needs no account |
+| 0:08 | The SMILES Transformer projection, coloured by cluster |
+| 0:13 | Click any point to open the molecule |
+| 0:15 | Origin, family, and whether a paper stands behind it |
+| 0:21 | DFT descriptors: HOMO, LUMO, gap, dipole, ESP |
+| 0:26 | 4,228 papers mined into 12,821 structure–property statements |
+| 0:30 | Only terms three or more papers mention survive |
+| 0:33 | 89 concepts, 65 properties, 854 edges — each edge has a direction |
+| 0:38 | Click a node to walk the graph; every edge carries its papers |
+| 0:42 | And the statements they were read out of, with DOIs |
+| 0:47 | Review results are public — withheld while the round is open |
+| 0:51 | Reading is public. Writing needs an account |
+| 0:58 | Signed in as a reviewer — a fifth tab appears |
+| 1:03 | Twenty blinded candidates: structure and DFT, no identity |
+| 1:11 | Six dimensions, scored 1 to 5 |
+| 1:18 | …plus a decision |
+| 1:19 | Saved — 1 of 20 scored, written through the interface |
+| 1:22 | This round is synthetic. Real expert scores are not in this recording |
 
 ## The three claims it is making
 
