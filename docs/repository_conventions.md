@@ -35,9 +35,14 @@ safe to run blind; anything that spends money or downloads full text belongs in
 ### What makes something a `scripts/` file
 
 Having `argparse` and a `__main__` block is not the test. A file belongs in
-`scripts/` only if it is *also* standalone: nothing imports it, and it needs no
-package-relative imports. `Molecular_Space_Definition/scripts/` holds four such
-tools.
+`scripts/` if it is something a person runs, and in `src/` if it is something
+other code builds on.
+
+Scripts may import each other - `LLM_Virtual_Screening/scripts/` has several that
+do - by full package path, never by bare name. That became possible when the
+repository became installable; before that a script could only reach a sibling
+through `sys.path[0]`, which worked when it was the entry point and not when a
+test imported it.
 
 A module that exposes `main()` but is imported elsewhere, or that reaches its
 collaborators through relative imports, stays in `src/` and is invoked with

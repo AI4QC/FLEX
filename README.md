@@ -7,8 +7,7 @@
 
 <p align="center">
   <a href="https://flex.qcatlab.com/"><strong>flex.qcatlab.com</strong></a>
-  &nbsp;·&nbsp; browse the molecular space, the DFT labels and the knowledge graph
-  without an account
+  &nbsp;·&nbsp; live, and readable without an account
 </p>
 
 **FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
@@ -26,7 +25,7 @@ See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
   <img src="assets/demo/flex-walkthrough.gif" alt="FLEX walkthrough" width="780">
 </p>
 
-Eighty-seven captioned seconds through [the live service](https://flex.qcatlab.com/), or
+Eighty-seven captioned seconds through the interface, or
 [the same tour at full resolution](assets/demo/flex-walkthrough.mp4). One line:
 **reading is public, writing needs an account.**
 
@@ -42,9 +41,12 @@ without anyone needing to log in to read it. While a round is blinded an average
 withheld until at least two reviewers have submitted, because one reviewer's average
 is just that reviewer's score wearing a different name.
 
-The review round in the recording is **synthetic**, seeded by
-`Webapp/backend/scripts/seed_demo.py --dev`; the space, labels and literature layers
-are the project's own data. `docs/demo.md` walks through it frame by frame.
+The recording is made against a local instance, not against
+[flex.qcatlab.com](https://flex.qcatlab.com/): the live database holds the real
+expert scores from both rounds, and those are unpublished. The review round on
+camera is **synthetic**, seeded by `Webapp/backend/scripts/seed_demo.py --dev`,
+while the space, labels and literature layers are the project's own data.
+`docs/demo.md` walks through it frame by frame and reproduces the captions.
 
 ### Getting an account
 
@@ -73,10 +75,15 @@ account, which is also what keeps the service from losing its last admin.
 
 ### Deploying it
 
-The interface is static files and the API is a process, so they go to different
-places: Pages serves the first, and the second needs a host that can run it.
-`docs/deployment.md` covers the two settings that connect them - `VITE_API_BASE`
+[flex.qcatlab.com](https://flex.qcatlab.com/) runs as **one process**: a Cloudflare
+Named Tunnel terminates HTTPS and forwards to a lab host, where a single backend
+serves both the compiled frontend and `/api/*` from the same origin. No public IP,
+no open port, and no CORS problem, because there is only one origin.
+
+Splitting the halves - static frontend on Pages, API on a host that can run a
+process - is supported too, and then two settings have to agree: `VITE_API_BASE`
 baked into the build, and `FLEX_CORS_ORIGINS` naming the Pages origin exactly.
+`docs/deployment.md` covers both.
 
 ## Workflow
 
@@ -104,7 +111,7 @@ records and the review rounds from one database.
 ## Repository layout
 
 Every module follows one convention: `src/` is importable library code,
-`scripts/` is standalone CLI tools, `tests/` is offline unit tests, `examples/`
+`scripts/` is CLI entry points, `tests/` is offline unit tests, `examples/`
 is runnable demonstrations, and a `run_*.py` at the module root is the module's
 primary entry point. `docs/repository_conventions.md` is normative.
 
@@ -200,8 +207,9 @@ pip install Pillow
   provenance, combined with the 822-molecule seed library into the 24,327-row
   final space.
 - Knowledge graph: a directed concept-property graph over the mined
-  structure-property statements - 89 concepts, 86 properties, 854 edges carrying
-  paper counts and a raises/lowers/unclear direction. Properties are matched as
+  structure-property statements - 89 concepts and 86 properties, 65 of which carry
+  one of the 854 edges. Each edge carries its paper count and a
+  raises/lowers/unclear direction. Properties are matched as
   phrases, so `ionic conductivity` is a node rather than an unreachable target.
   Derived, so it is built where it is used rather than committed.
 - Virtual screening: paired P0-P4 prompts, strict candidate validation,
