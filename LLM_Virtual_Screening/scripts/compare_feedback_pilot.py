@@ -221,35 +221,35 @@ def main() -> None:
     write_csv(args.output_dir / "top20_p0_p2.csv", top_rows, ["phase", "global_rank"] + selected_fields[1:])
 
     s = summary["selection"]
-    markdown = f"""# Qwen P0–P2 半量诊断结果
+    markdown = f"""# Qwen P0-P2 half-scale diagnostic
 
-## 结论
+## Conclusion
 
-P2 已完成固定 107 批、10,700 个候选的半量诊断。107/107 批可用：106 批原始输出严格通过，1 批仅修复了一个经验证器证明的 SMILES 复制字符，未改评分、排序、理由或风险。
+P2 finished the half-scale diagnostic over a fixed 107 batches and 10,700 candidates. All 107 batches are usable: 106 passed strict validation on their raw output, and one had a single SMILES copy character repaired - proven by the validator - with no change to scores, ranking, rationale or risk.
 
-加入混合实验反馈后，Qwen 选择了 {len(p2)} 个分子，P0 在同批次选择了 {len(p0)} 个；两轮共有 {s['selected_overlap']} 个，P2 新增 {s['p2_new']} 个、移除 {s['p2_dropped']} 个。模型综合分 Top20 重合 {s['top20_overlap']}/20，新增 {s['top20_new']} 个；Top50 重合 {s['top50_overlap']}/50。
+With mixed experimental feedback added, Qwen selected {len(p2)} molecules against P0's {len(p0)} on the same batches. {s['selected_overlap']} are shared; P2 added {s['p2_new']} and dropped {s['p2_dropped']}. Their Top20 by combined model score overlaps {s['top20_overlap']}/20 with {s['top20_new']} new entries; Top50 overlaps {s['top50_overlap']}/50.
 
-## 三个实验锚点
+## The three experimental anchors
 
-- B031：正反馈被用于强化原有高优先级判断；仍为高分、高优先级，同时保留过度还原与浓度优化风险。
-- B016：由 P0 的高分候选转为 P2 的负对照，评分和优先级显著下降；模型明确承认“合理 DFT 并不保证有效界面”。
-- B034：P0 未选择，P2 将其作为混合证据案例纳入低优先级候选；理由同时包含半电池极化改善和全电池未获益的转化缺口。
+- B031: the positive feedback reinforced an already high-priority judgement. It stays high-scoring and high-priority, and keeps the over-reduction and concentration-optimisation risks.
+- B016: went from a high-scoring P0 candidate to P2's negative control, with a clear drop in score and priority. The model states outright that reasonable DFT does not guarantee a working interface.
+- B034: not selected by P0. P2 admits it as a low-priority candidate on mixed evidence, citing both the improved half-cell polarisation and the gap where the full cell showed no benefit.
 
-## 如何解读
+## How to read this
 
-这表明反馈能够改变 Qwen 的选择、评分、理由和风险表达，且方向与输入的好/坏/混合标签一致。它证明的是 prompt-context 的响应性和可解释性，不证明 P2 筛选更准确；后者必须由下一批采购与盲测实验验证。
+Feedback demonstrably changes Qwen's selections, scores, rationales and risk statements, in the direction of the good/bad/mixed labels it was given. That shows the prompt context is responsive and the response is interpretable. It does not show P2 screens more accurately - that has to come from the next round of procurement and blinded experiments.
 """
     (args.output_dir / "README.md").write_text(markdown, encoding="utf-8")
 
     anchor_display = ["blind_id", "candidate_id", "p0_selected", "p2_selected", "p0_rank", "p2_rank", "p0_llm_score", "p2_llm_score", "score_delta", "p0_category", "p2_category", "p2_priority", "p2_score_basis", "p2_known_risks"]
     top_display = ["phase", "global_rank", "candidate_id", "llm_score_0to100", "model_score", "review_priority", "score_basis", "known_risks"]
-    document = f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0–P2 诊断</title><style>
+    document = f"""<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0-P2 diagnostic</title><style>
 body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;background:#f4f7f8;color:#183036}}main{{max-width:1380px;margin:auto;padding:28px}}h1{{margin-bottom:6px}}.sub{{color:#547078}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}}.card{{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:16px}}.n{{font-size:28px;font-weight:700;color:#126b65}}section{{background:white;border:1px solid #dbe5e7;border-radius:12px;padding:20px;margin:16px 0}}.table-wrap{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:13px}}th,td{{text-align:left;vertical-align:top;border-bottom:1px solid #e4ecee;padding:8px;min-width:90px}}th{{position:sticky;top:0;background:#eaf3f3}}td:nth-last-child(-n+2){{min-width:280px}}.note{{background:#fff7dc;border-left:4px solid #c99516;padding:12px}}@media(max-width:600px){{main{{padding:14px}}}}
-</style></head><body><main><h1>Qwen P0–P2 半量诊断</h1><p class='sub'>固定 107 批 / 10,700 候选；thinking disabled；P0 冻结基线 vs P2 好、坏、混合实验反馈。</p>
-<div class='cards'><div class='card'><div class='n'>107/107</div>可用批次</div><div class='card'><div class='n'>{len(p2)}</div>P2 选择数</div><div class='card'><div class='n'>{s['selected_overlap']}</div>全体选择重合</div><div class='card'><div class='n'>{s['top20_overlap']}/20</div>Top20 重合</div><div class='card'><div class='n'>{s['top50_overlap']}/50</div>Top50 重合</div></div>
-<section><h2>三个实验锚点如何变化</h2>{html_table(anchors, anchor_display)}</section>
-<section><h2>P0 / P2 模型综合分 Top20</h2>{html_table(top_rows, top_display)}</section>
-<section><h2>判读</h2><p>反馈已实质改变选择、评分、理由和风险判断，并正确区分正面、负面和混合案例。</p><p class='note'>本报告只证明模型对反馈的响应性，不证明新候选具有更好电化学性能；优劣必须由后续盲测实验验证。</p></section>
+</style></head><body><main><h1>Qwen P0-P2 half-scale diagnostic</h1><p class='sub'>Fixed 107 batches / 10,700 candidates; thinking disabled; frozen P0 baseline vs P2 with good, bad and mixed experimental feedback.</p>
+<div class='cards'><div class='card'><div class='n'>107/107</div>usable batches</div><div class='card'><div class='n'>{len(p2)}</div>P2 selections</div><div class='card'><div class='n'>{s['selected_overlap']}</div>selections in common</div><div class='card'><div class='n'>{s['top20_overlap']}/20</div>Top20 overlap</div><div class='card'><div class='n'>{s['top50_overlap']}/50</div>Top50 overlap</div></div>
+<section><h2>How the three experimental anchors moved</h2>{html_table(anchors, anchor_display)}</section>
+<section><h2>P0 / P2 Top20 by combined model score</h2>{html_table(top_rows, top_display)}</section>
+<section><h2>Reading</h2><p>Feedback has substantially changed the selections, scores, rationales and risk judgements, and separates the positive, negative and mixed cases correctly.</p><p class='note'>This report shows only that the model responds to feedback. It does not show the new candidates perform better electrochemically; that has to be settled by blinded experiments.</p></section>
 </main></body></html>"""
     (args.output_dir / "report.html").write_text(document, encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))

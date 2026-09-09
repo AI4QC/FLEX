@@ -256,7 +256,7 @@ The screening suite includes the manifest integrity check, which re-hashes every
 file a declared manifest names and fails if a recorded checksum has stopped
 describing it. Tracked files are checked against Git's canonical bytes when the
 worktree differs only because of platform line-ending conversion. For the full
-report across all 44 manifests in the repository:
+report across all 48 manifests in the repository:
 
 ```bash
 python LLM_Virtual_Screening/scripts/verify_manifests.py --all
@@ -269,7 +269,7 @@ scatter's arithmetic, the cloud's force layout, and where the API is:
 cd Webapp/frontend && npm test
 ```
 
-Expected: `23 passed`. Not a coverage target. These are the functions that have
+Expected: `25 passed`. Not a coverage target. These are the functions that have
 actually produced defects - a hit radius that swallowed neighbours, a hub dragged
 into the middle of its own crowd, a node flung clear because two of them shared a
 name - and where the next one would look like a rendering problem rather than a
@@ -282,7 +282,7 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `110 passed` (63 backend, 29 knowledge graph, 18 corpus slice).
+Expected: `118 passed` (71 backend, 29 knowledge graph, 18 corpus slice).
 `pytest.ini` sets importlib import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite
 passes when run alone.
