@@ -2,19 +2,20 @@
 
 ## Summary
 
-本报告总结当前仓库中 `Electrolyte insight 挖掘` 的阶段性结果。
+This report summarises the current state of `electrolyte insight mining` in this
+repository.
 
-数据来源：
+Sources:
 
 - `results/electrolyte/raw/electrolyte_insight_records_raw.jsonl`
 - `results/electrolyte/processed/electrolyte_insight_records_cleaned.jsonl`
 - `results/electrolyte/processed/electrolyte_summary.json`
 
-当前采用的口径是：
+The counting rule in use:
 
-- 按 `doc_id` 去重
-- 每个 `doc_id` 优先保留最后一条非错误记录
-- 如果某个 `doc_id` 只有错误记录，则保留最后一条错误记录
+- deduplicate by `doc_id`
+- for each `doc_id`, keep the last non-error record
+- if a `doc_id` has only error records, keep the last error record
 
 ## Cleaned statistics
 
@@ -31,7 +32,7 @@
 
 ### Electrolyte type
 
-高频类型：
+Most frequent types:
 
 - `mixed`
 - `solvent`
@@ -42,7 +43,7 @@
 
 ### Application
 
-高频应用场景：
+Most frequent applications:
 
 - `LIB`
 - `Li-S`
@@ -52,7 +53,7 @@
 
 ### Performance targets
 
-高频性能目标：
+Most frequent performance targets:
 
 - `ionic conductivity`
 - `oxidation stability`
@@ -65,7 +66,7 @@
 
 ### Computational descriptors
 
-高频描述符：
+Most frequent descriptors:
 
 - `binding_energy`
 - `HOMO`
@@ -80,22 +81,28 @@
 
 ## Interpretation
 
-当前结果支持以下阶段性判断：
+The results so far support these provisional readings:
 
-- 电解液设计是一个多目标平衡问题，不只是追求高电导
-- 稳定性、界面行为、热安全和传输性质同时重要
-- 电子结构与溶剂化/动力学描述符是 insight 抽取中的高频桥梁变量
+- Electrolyte design is a multi-objective balance, not a pursuit of high
+  conductivity alone
+- Stability, interfacial behaviour, thermal safety and transport properties
+  matter at the same time
+- Electronic-structure descriptors and solvation/kinetic descriptors are the
+  bridging variables that recur most often in the extracted insights
 
 ## Limitations
 
-- 这是去重后的阶段性结果，不是最终人工校验版 benchmark
-- raw 结果中存在重复与错误记录，因此不能直接使用 raw 行数做汇报
-- 一些 target / descriptor 仍有别名、大小写和粒度不一致问题
+- This is an intermediate result after deduplication, not a manually verified
+  final benchmark
+- The raw output holds duplicates and error records, so the raw row count must
+  not be reported as a result
+- Some targets and descriptors still have inconsistent aliases, casing and
+  granularity
 
 ## Recommended use
 
-建议把这条结果线作为：
+Treat this line of results as:
 
-- 后续知识库整理的基础目录
-- prompt 与 schema 继续收敛的依据
-- 人工精读和抽查文献的候选池
+- the base index for organising the knowledge base
+- the evidence for continuing to converge the prompts and the schema
+- the candidate pool for close reading and spot-checking papers

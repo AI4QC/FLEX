@@ -1,53 +1,82 @@
-# Qwen P0–P3 诊断测试总结
+# Qwen P0-P3 diagnostic test summary
 
-## 测试设置
+## Test setup
 
-- 固定范围：107 批、10,700 个候选；`qwen3.7-max`，`T=0.5`，关闭思考。
-- P0 沿用第一轮历史结果；P1–P3 为本次调用。P1 的 8 个失败批用相同科学内容、加输出护栏的 Prompt 恢复。
-- 本次可比较实验上下文引起的候选变化；由于各组最初的输出护栏不完全一致，不能把格式失败率差异归因于科学内容。
+- Fixed scope: 107 batches, 10,700 candidates; `qwen3.7-max`, `T=0.5`, thinking
+  disabled.
+- P0 reuses the first-round historical result; P1-P3 were called for this test.
+  P1's 8 failed batches were recovered with the same scientific content plus
+  output guardrails.
+- This test can compare the candidate changes caused by experimental context. It
+  cannot attribute differences in format-failure rate to scientific content,
+  because the groups did not start with identical output guardrails.
 
-## 四组 Prompt 与统一交付版
+## The four prompt groups and the unified delivery versions
 
-| 组别 | 科学上下文 | 本次实际运行 | 后续统一交付版 |
+| Group | Scientific context | What actually ran here | Unified delivery version |
 |---|---|---|---|
-| P0 | 不加实验反馈 | 冻结 v006 | `prompts/li_metal_additive_v007_p0_delivery.jsonl` |
-| P1 | 仅正向 B031 | 原版 + 8 批加固恢复 | `prompts/li_metal_additive_v007_p1_delivery.jsonl` |
-| P2 | B031 正向、B016 负向、B034 混合 | 原版 + 重试/1 次受控复制修复 | `prompts/li_metal_additive_v007_p2_delivery.jsonl` |
-| P3 | P2 + 人工跨案例 insight | 已加固 | `prompts/li_metal_additive_v007_p3_delivery.jsonl` |
+| P0 | no experimental feedback | frozen v006 | `prompts/li_metal_additive_v007_p0_delivery.jsonl` |
+| P1 | positive B031 only | original + 8 batches recovered with hardening | `prompts/li_metal_additive_v007_p1_delivery.jsonl` |
+| P2 | B031 positive, B016 negative, B034 mixed | original + retry / one controlled copy repair | `prompts/li_metal_additive_v007_p2_delivery.jsonl` |
+| P3 | P2 + manual cross-case insight | already hardened | `prompts/li_metal_additive_v007_p3_delivery.jsonl` |
 
-四个交付版均增加相同的非科学输出护栏：只选择当前批次 ID；从同一卡片成对复制 ID/SMILES；检查连续排名、必需字段和字段拼写；保持理由简洁。反馈案例仅保留 B 编号和精确 `reference_smiles`，避免把全局候选 ID 误输出到其他批次。这些修改不改变评分规则、实验事实或科学 insight。
+All four delivery versions add the same non-scientific output guardrails: select
+only IDs from the current batch; copy ID and SMILES as a pair from the same card;
+check for consecutive ranks, required fields and field spelling; keep the
+rationale short. The feedback cases keep only the B numbers and the exact
+`reference_smiles`, so a global candidate ID cannot leak into another batch. None
+of these changes touch the scoring rules, the experimental facts or the
+scientific insight.
 
-## 选择结果
+## Selection results
 
-| 组别 | 最终可用批次 | 选择数 | 有效候选 | 相对 P0 Top20 重合 |
+| Group | Usable batches | Selections | Valid candidates | Top20 overlap with P0 |
 |---|---:|---:|---:|---:|
 | P0 | 107/107 | 1,442 | 1,324 | 20/20 |
 | P1 | 107/107 | 1,437 | 1,324 | 7/20 |
 | P2 | 107/107 | 1,451 | 1,322 | 13/20 |
 | P3 | 107/107 | 1,429 | 1,315 | 11/20 |
 
-实验反馈显著改变了选择集合、分数、理由和风险判断。P1 相对 P0 只保留 7 个 Top20，说明只输入正例会明显重排候选；P2 对正向、负向和混合案例的区分最直接；P3 的人工 insight 进一步改变了排序，但并非始终与候选特异实验结果一致。
+Experimental feedback changed the selected set, the scores, the rationales and
+the risk judgements substantially. P1 keeps only 7 of P0's Top20, which shows
+that feeding positive examples alone reorders the candidates noticeably. P2
+separates positive, negative and mixed cases most directly. P3's manual insight
+shifted the ranking further, but not always in agreement with the
+candidate-specific experimental result.
 
-## 三个实验分子的 LLM 输出变化
+## How the LLM output changed for the three experimental molecules
 
-| 分子 | P0 | P1 | P2 | P3 | 判读 |
+| Molecule | P0 | P1 | P2 | P3 | Reading |
 |---|---|---|---|---|---|
-| B031 / VS_C12810 | 92，#1 | 92，#1 | 92，#1 | 92，#1 | 正向反馈强化了理由，但原分数已接近饱和 |
-| B016 / VS_C17346 | 83，#5 | 85，#3 | 55，#13，control | 82，#4 | P2 正确响应负反馈；P3 虽提示风险却重新升分，人工 insight 稀释了直接负证据 |
-| B034 / VS_C00882 | 未选 | 未选 | 68，#12，low | 未选 | P2 将局部改善、全电池未改善识别为低优先级混合案例 |
+| B031 / VS_C12810 | 92, #1 | 92, #1 | 92, #1 | 92, #1 | positive feedback strengthened the rationale, but the score was already near saturation |
+| B016 / VS_C17346 | 83, #5 | 85, #3 | 55, #13, control | 82, #4 | P2 responds to the negative feedback correctly; P3 flags the risk yet raises the score again - the manual insight dilutes the direct negative evidence |
+| B034 / VS_C00882 | not selected | not selected | 68, #12, low | not selected | P2 recognises "improved locally, not improved in the full cell" as a low-priority mixed case |
 
-因此，**P2 当前最忠实地反映候选特异的好/坏/混合反馈**。P3 不能仅因输出更稳定就被视为科学上更好；P3 的跨案例 insight 应作为弱先验，并明确“不得覆盖候选特异负证据”。
+So **P2 currently reflects candidate-specific good/bad/mixed feedback most
+faithfully**. P3 must not be treated as scientifically better merely because its
+output is more stable; P3's cross-case insight should act as a weak prior, with
+an explicit rule that it *must not override candidate-specific negative
+evidence*.
 
-## 输出与成本口径
+## Outputs and cost accounting
 
-- `summary.json`：协议、稳定性、选择和 Token 汇总。
-- `experimental_anchor_evolution.csv`：三分子的评分、理由和风险变化。
-- `top20_shared107.csv`：四组 Top20 及 LLM 理由/风险。
-- `selection_summary_shared107.csv`、`pairwise_overlap.csv`：集合变化。
-- `report.html`：同内容的便于浏览版本。
+- `summary.json`: protocol, stability, selection and token totals.
+- `experimental_anchor_evolution.csv`: score, rationale and risk changes for the
+  three molecules.
+- `top20_shared107.csv`: the four groups' Top20 with the LLM rationale and risk.
+- `selection_summary_shared107.csv`, `pairwise_overlap.csv`: set changes.
+- `report.html`: the same content in a browsable form.
 
-P1 全部调用约 5,500,399 tokens，P3 约 5,261,046 tokens，推理 tokens 均为 0。P2 的流式响应文件没有保留接口 `usage` 计量元数据，因此其 Token 数不可得；报告中的零计数表示“无记录”，不是零消耗。主要成本来自每批 100 张候选卡以及 12–20 个结构化选择理由。
+P1 used roughly 5,500,399 tokens in total and P3 roughly 5,261,046, with zero
+reasoning tokens in both. P2's streamed response files did not retain the
+interface `usage` metadata, so its token count is unavailable; the zero in the
+report means "not recorded", not zero consumption. The cost is driven mainly by
+100 candidate cards per batch plus 12-20 structured selection rationales.
 
-## 结论边界
+## Boundary of the conclusion
 
-本测试证明实验反馈会改变 Qwen 的选择、评分、理由和风险判断，也验证了统一输出护栏的必要性；它不能证明任何 Prompt 的电化学预测更优。优劣仍需下一批候选的盲审、采购和前瞻实验验证。
+This test shows that experimental feedback changes Qwen's selections, scores,
+rationales and risk judgements, and it confirms that unified output guardrails
+are necessary. It does not show that any prompt predicts electrochemistry
+better. Which is better still has to be settled by blinded review, procurement
+and prospective experiments on the next set of candidates.
