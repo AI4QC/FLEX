@@ -436,7 +436,7 @@ def write_markdown(
         "4. DFT property layer: AutoDFT opt/SP/ESP calculations over the generated molecules, keeping those with complete DFT labels for the candidate cards.",
         "5. LLM virtual screening: a fixed v006 prompt and the same candidate cards; each of the five models screened 212 batches of 100 cards. Every output was validated against the JSON schema and checked for IDs, SMILES and duplicates.",
         "6. Commercial-availability weighting: each model's top200 is first annotated automatically with supplier evidence, then folded into the practical ranking at a weight of 0.10, so availability cannot outweigh the chemistry.",
-        "7. Blinded packet: each model's top20 deduplicates to 75 blind IDs. Reviewers see the structure, the DFT summary, the 2D image and the scoring rubrics - not the model provenance and not the LLM scores.",
+        "7. Blinded packet: the five models' top20 lists contain 100 per-model records, which deduplicate to 75 blind IDs. Reviewers see the structure, the DFT summary, the 2D image and the scoring rubrics - not the model provenance and not the LLM scores.",
         "",
         "## Key figures",
         "",

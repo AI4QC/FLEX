@@ -19,8 +19,8 @@ This stage is not about generating new molecules. It is about answering:
 - Current size: 718 molecules extracted from the literature.
 - Primary subject of the first pass: neutral, single-component organic molecules.
 - Note: salts, charged species and a small number of special-role molecules are
-  only labelled in the first pass, not included in the main space analysis, so
-  they cannot distort the similarity structure and the clustering.
+  only labelled in the first pass, not included in the main space analysis, to
+  avoid significantly disturbing the similarity structure and the clustering.
 
 ## 3. Overall approach
 Several representations are analysed in parallel. Three chemical spaces are built

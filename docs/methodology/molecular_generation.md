@@ -23,8 +23,8 @@ The goals:
 
 1. Give the LLM the SMILES rules and rewriting rules for electrolyte-like
    molecules *before* generating anything.
-2. Design three generation strategies with different objectives, from the space
-   results.
+2. Design three generation strategies with different objective functions, based
+   on the space results.
 3. Reach `20000+` deduplicated candidates through post-filtering, mapping back
    into the spaces, and multi-objective selection.
 4. Hand the DFT, MD and active-learning stages a candidate library with a clear

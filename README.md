@@ -296,7 +296,7 @@ Expected: `118 passed` (71 backend, 29 knowledge graph, 18 corpus slice).
 default mode only the first one imports and collection fails, while either suite
 passes when run alone.
 
-Expected on a fresh clone: the screening suite reports `Ran 90 tests ... OK`, and
+Expected on a fresh clone: the screening suite reports `Ran 97 tests ... OK`, and
 the generation suite `Ran 57 tests ... OK (skipped=3)`. Those three embed candidates
 by cycling through the real seed feature matrix - a large reproducibility asset kept
 out of Git - so they skip themselves with the download in the reason. A missing asset

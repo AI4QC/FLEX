@@ -582,7 +582,7 @@ def write_report_brief(
                 "blind_id": "Blind ID",
                 "candidate_id": "Candidate ID",
                 "model_count": "Models hitting",
-                "display_models": "Models hitting",
+                "display_models": "Which models",
                 "smiles": "SMILES",
                 "practical_score": "Expert practical score",
                 "keep_count": "Keep votes",

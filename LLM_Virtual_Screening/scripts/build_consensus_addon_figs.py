@@ -292,11 +292,10 @@ def plot_space_compare(top20: pd.DataFrame, top10: pd.DataFrame, background: pd.
     plt.close(fig)
 
 
-def update_report(report_path: Path) -> None:
-    text = report_path.read_text(encoding="utf-8")
+def add_report_sections(text: str) -> str:
     structure_block = (
         "\n## Structures of top20 candidates hit by at least three models\n\n"
-        "The figure collects the 7 molecules that at least 3 models picked into their top20."
+        "The figure collects the 7 molecules that at least 3 models picked into their top20. "
         "Each label carries the blind ID, candidate ID, number of models hitting, family, formula, expert practical score, keep votes and CAS.\n\n"
         "![Structures of top20 candidates hit by at least three models](assets/top20_ge3_struct.png)\n"
     )
@@ -310,12 +309,30 @@ def update_report(report_path: Path) -> None:
         "![Consensus molecules against the expert Top10 in chemical space](assets/top20_ge3_space.png)\n"
     )
 
-    if "![Structures of top20 candidates hit by at least three models]" not in text:
-        anchor = "## How the intersection changes as topN widens"
-        text = text.replace(anchor, structure_block + "\n" + anchor)
-    if "![Consensus molecules against the expert Top10 in chemical space]" not in text:
-        anchor = "## How this lines up with the expert scores"
-        text = text.replace(anchor, space_block + "\n" + anchor)
+    for marker, anchor, block in (
+        ("![Structures of top20 candidates hit by at least three models]",
+         "## How the intersection changes as topN widens", structure_block),
+        ("![Consensus molecules against the expert Top10 in chemical space]",
+         "## How this lines up with the expert scores", space_block),
+    ):
+        if marker in text:
+            continue
+        if text.splitlines().count(anchor) != 1:
+            raise ValueError(
+                f"Expected exactly one report heading: {anchor}. "
+                "Regenerate the English report with build_consensus_analysis.py "
+                "before adding figures; preserve any historical report separately."
+            )
+        # Match the complete heading, not an occurrence in prose or a longer title.
+        lines = text.splitlines(keepends=True)
+        index = next(i for i, line in enumerate(lines) if line.rstrip("\r\n") == anchor)
+        lines.insert(index, block + "\n")
+        text = "".join(lines)
+    return text
+
+
+def update_report(report_path: Path) -> None:
+    text = add_report_sections(report_path.read_text(encoding="utf-8"))
     report_path.write_text(text, encoding="utf-8")
 
 
@@ -324,6 +341,8 @@ def main() -> None:
     report_dir = root / "LLM_Virtual_Screening" / "reports" / "teacher_review" / "consensus_20260703"
     assets_dir = report_dir / "assets"
     table_dir = report_dir / "tables"
+    report_path = report_dir / "report.md"
+    report_text = add_report_sections(report_path.read_text(encoding="utf-8"))
     top20, top10, background = load_data(root)
     draw_top20_ge3_structures(top20, assets_dir / "top20_ge3_struct.png")
     plot_space_compare(top20, top10, background, assets_dir / "top20_ge3_space")
@@ -343,7 +362,7 @@ def main() -> None:
         ignore_index=True,
     )
     source.to_csv(table_dir / "space_compare.csv", index=False)
-    update_report(report_dir / "report.md")
+    report_path.write_text(report_text, encoding="utf-8")
 
     manifest_path = report_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))

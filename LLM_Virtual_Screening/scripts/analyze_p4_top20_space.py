@@ -127,11 +127,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--candidate-cards", type=Path, required=True)
     parser.add_argument("--batch-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--overwrite-readme", action="store_true",
+        help="Replace an existing README with the generated English report; otherwise use a fresh output directory.",
+    )
     return parser.parse_args()
+
+
+def check_readme_output(output_dir: Path, overwrite: bool) -> None:
+    if (output_dir / "README.md").exists() and not overwrite:
+        raise FileExistsError(
+            "README.md already exists. Use a fresh --output-dir to preserve it, "
+            "or --overwrite-readme to replace it with the generated English report."
+        )
 
 
 def main() -> None:
     args = parse_args()
+    check_readme_output(args.output_dir, args.overwrite_readme)
     p1, parts1, _ = load_run(args.p1_run, "P1")
     p1_recovery, recovery_parts, _ = load_run(args.p1_recovery_run, "P1")
     if parts1 & recovery_parts:
@@ -278,8 +291,7 @@ def main() -> None:
 An innovation hypothesis is a mechanism awaiting test, not a performance fact and not a bonus. The UMAP coordinates are qualitative; a two-dimensional distance cannot be read as a difference in electrochemical performance.
 """
     readme_path = args.output_dir / "README.md"
-    if not readme_path.exists():
-        readme_path.write_text(markdown, encoding="utf-8")
+    readme_path.write_text(markdown, encoding="utf-8")
 
     report = f"""<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0-P4 Top20 and the molecular space</title><style>
 body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;background:#f2f6f7;color:#173137}}main{{max-width:1500px;margin:auto;padding:24px}}h1{{margin-bottom:4px}}.sub{{color:#5b7379}}section{{background:white;border:1px solid #d8e3e5;border-radius:12px;padding:16px;margin:14px 0}}img{{width:100%;height:auto}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:12px}}th,td{{text-align:left;vertical-align:top;border-bottom:1px solid #e5ecee;padding:7px;min-width:78px}}th{{background:#e7f2f1;position:sticky;top:0}}.note{{border-left:4px solid #c59018;background:#fff7dd;padding:11px}}@media(max-width:640px){{main{{padding:10px}}h1{{font-size:26px}}}}

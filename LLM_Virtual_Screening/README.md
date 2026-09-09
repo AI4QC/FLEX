@@ -88,6 +88,18 @@ python -m unittest LLM_Virtual_Screening.tests.test_multimodel_payloads
 The focused offline suite currently contains 79 tests and makes no paid
 provider calls.
 
+## Regenerating reports
+
+Report generators produce English. For `analyze_p4_top20_space.py`, use a fresh
+`--output-dir` to preserve an existing README, or explicitly pass
+`--overwrite-readme` to replace it with the generated English report. The check
+runs before any output is changed.
+
+Run `build_consensus_analysis.py` before `build_consensus_addon_figs.py`. The addon
+requires the current English report headings and fails before changing outputs
+if a required heading is missing or ambiguous. Keep historical reports separately
+when rebuilding; rerunning the addon does not duplicate its figure sections.
+
 ## Run and publication gate
 
 Do not call a provider until all of the following are restored and approved:
