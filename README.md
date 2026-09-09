@@ -41,9 +41,10 @@ rather than that two words appeared together.
 
 Signing in adds a fifth tab. A reviewer scores blinded candidates - structure and
 DFT, no identity - across six dimensions, and the result appears on the public page
-without anyone needing to log in to read it. While a round is blinded an average is
-withheld until at least two reviewers have submitted, because one reviewer's average
-is just that reviewer's score wearing a different name.
+without anyone needing to log in to read it. While a round is blinded, each
+molecule's means and decision counts are published once at least two distinct
+reviewers have scored that molecule, even while scoring remains open. Individual
+reviews and the blind-to-molecule mapping remain restricted.
 
 The recording is made against a local instance, not against
 [flex.qcatlab.com](https://flex.qcatlab.com/): the live database holds the real
@@ -168,6 +169,10 @@ FLEX/
 AutoDFT and AutoMD implementations are maintained separately. This repository
 records their exported property tables only as external, hash-traceable inputs
 when required by the screening workflow.
+
+Existing Chinese supplementary reports are indexed in
+[`docs/zh-CN/`](docs/zh-CN/README.md). The maintained documentation and generated
+reports use English.
 
 ## Running anything
 

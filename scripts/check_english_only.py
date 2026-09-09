@@ -30,6 +30,19 @@ ALLOWED: dict[str, str] = {
     "README.zh-CN.md":
         "the Chinese translation of README.md, linked from it",
 
+    "docs/zh-CN/README.md":
+        "index of existing Chinese supplementary reports and methodology notes",
+    "docs/zh-CN/molecular_generation.md":
+        "Chinese supplementary methodology note; the maintained workflow is English",
+    "docs/zh-CN/molecular_space_analysis.md":
+        "Chinese supplementary methodology note; the maintained workflow is English",
+    "docs/zh-CN/electrolyte_insight_report.md":
+        "existing Chinese supplementary insight report; generators emit English only",
+    "docs/zh-CN/molecular_space_822_three_method_report.md":
+        "one Chinese supplementary copy of the 822-molecule representation report",
+    "docs/zh-CN/feedback_pilot/README.md":
+        "existing Chinese supplementary Qwen feedback-pilot report",
+
     "LLM_Virtual_Screening/scripts/run_prompt_sweep.py":
         "matches the billing errors Chinese LLM providers return; translating "
         "them classifies a spent quota as an unknown failure",

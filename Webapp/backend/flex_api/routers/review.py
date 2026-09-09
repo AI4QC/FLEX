@@ -259,9 +259,9 @@ def round_results(name: str, session: Session = Depends(get_session)) -> ReviewR
     """Aggregated results. Public - no login.
 
     Means and decision tallies only, never who said what: attribution is what
-    would break mutual blindness, and it stays on the admin routes. Every
-    aggregate stays withheld while the round is open so later reviewers cannot
-    read the panel before submitting independently.
+    would break mutual blindness, and it stays on the admin routes. While the
+    round is blinded, each item needs at least two reviewers before its means
+    and decision tallies are released, including while scoring is open.
     """
     round_ = _load_round(session, name)
     rows = session.execute(
@@ -289,9 +289,7 @@ def round_results(name: str, session: Session = Depends(get_session)) -> ReviewR
     aggregates: list[ItemAggregate] = []
     for label in sorted(grouped):
         scores = grouped[label]
-        withheld = round_.is_open or (
-            round_.blinded and len(scores) < MIN_REVIEWERS_FOR_RELEASE
-        )
+        withheld = round_.blinded and len(scores) < MIN_REVIEWERS_FOR_RELEASE
         entry = ItemAggregate(
             blind_label=label,
             analysis_id=identity.get(label),

@@ -12,10 +12,16 @@ per-module requirements files.
 
 ## Language
 
-The repository is English. One file is not: `README.zh-CN.md`, a translation of
-`README.md`, linked from it. `README.md` is authoritative, and a change to it is
-not finished until the translation follows - otherwise the two drift and the
-Chinese one quietly becomes wrong.
+English is the primary language for documentation and generated reports.
+`README.zh-CN.md` is the Chinese translation of `README.md`, linked from it;
+keep the two synchronized, with English authoritative.
+
+Existing Chinese reports and methodology notes are supplementary reading under
+`docs/zh-CN/`, indexed by its README and named like their English counterparts.
+They retain the data scope of the source documents. The English documents
+describe the maintained workflow; report generators continue to emit English
+only. Keep bilingual expert-review forms and original reviewer comments in their
+established locations with their existing provenance.
 
 Three places keep Chinese on purpose, and each says so in a comment where it sits:
 the provider billing strings in `run_prompt_sweep.classify_provider_error` and the

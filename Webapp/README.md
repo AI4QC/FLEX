@@ -79,6 +79,14 @@ restricted, exported, or dropped without touching anything else.
    The unblinded map is admin-only *and* refused with 409 until the round is
    explicitly unblinded.
 
+## Public review results
+
+Public results release each blinded item's means and decision counts after at
+least two distinct reviewers have scored that item, including during an open
+round. Repeated edits by one reviewer count once; scores on other items do not
+contribute to its threshold. Individual reviews and the blind map keep their
+existing access restrictions. Unblinding releases the remaining aggregates.
+
 ## Running it
 
 Backend, from the repository root:
