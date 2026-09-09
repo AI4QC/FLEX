@@ -295,26 +295,26 @@ def plot_space_compare(top20: pd.DataFrame, top10: pd.DataFrame, background: pd.
 def update_report(report_path: Path) -> None:
     text = report_path.read_text(encoding="utf-8")
     structure_block = (
-        "\n## top20 至少三模型共识分子结构\n\n"
-        "下图汇总当前每个模型 top20 中至少 3 个模型共同命中的 7 个分子。"
-        "标签中保留盲审 ID、候选 ID、命中模型数、类别、分子式、专家实用分、保留票和 CAS。\n\n"
-        "![top20至少三模型共识分子结构](assets/top20_ge3_struct.png)\n"
+        "\n## Structures of top20 candidates hit by at least three models\n\n"
+        "The figure collects the 7 molecules that at least 3 models picked into their top20."
+        "Each label carries the blind ID, candidate ID, number of models hitting, family, formula, expert practical score, keep votes and CAS.\n\n"
+        "![Structures of top20 candidates hit by at least three models](assets/top20_ge3_struct.png)\n"
     )
     space_block = (
-        "\n## 共识分子与专家 Top10 的化学空间位置对比\n\n"
-        "空间图以 24,327 个合并候选卡分子为背景，保持和前序化学空间映射图一致。蓝色圆点为 top20 至少三模型共识分子，"
-        "橙色方块为专家评分 Top10。当前 7 个共识分子与专家 Top10 没有完全相同的候选 ID；"
-        "但其中 5 个位于低 y 的 carbonate/ester 区域，接近专家 Top10 中的 B031、B013 和 B052；"
-        "另有 2 个位于 y≈10 附近，接近专家 Top10 中的 B034 和 B060。专家 Top10 在右侧高 x 区域的 nitrile/sulfone 分子，"
-        "当前 top20 三票共识未覆盖。\n\n"
-        "![共识分子与专家Top10化学空间对比](assets/top20_ge3_space.png)\n"
+        "\n## Consensus molecules against the expert Top10 in chemical space\n\n"
+        "The map keeps the same background as the earlier chemical-space figures: all 24,327 merged candidate-card molecules. Blue circles are the top20 molecules with at least three models behind them, "
+        "orange squares are the expert-score Top10. None of the 7 consensus molecules shares a candidate ID with the expert Top10; "
+        "but 5 of them sit in the low-y carbonate/ester region, close to B031, B013 and B052 from the expert Top10; "
+        "the other 2 sit near y=10, close to B034 and B060. The nitrile/sulfone molecules the expert Top10 has in the high-x region on the right "
+        "are not covered by the current three-vote consensus in the top20.\n\n"
+        "![Consensus molecules against the expert Top10 in chemical space](assets/top20_ge3_space.png)\n"
     )
 
-    if "![top20至少三模型共识分子结构]" not in text:
-        anchor = "## 扩宽 topN 后的交集数量变化"
+    if "![Structures of top20 candidates hit by at least three models]" not in text:
+        anchor = "## How the intersection changes as topN widens"
         text = text.replace(anchor, structure_block + "\n" + anchor)
-    if "![共识分子与专家Top10化学空间对比]" not in text:
-        anchor = "## 与专家评分结果的对应关系"
+    if "![Consensus molecules against the expert Top10 in chemical space]" not in text:
+        anchor = "## How this lines up with the expert scores"
         text = text.replace(anchor, space_block + "\n" + anchor)
     report_path.write_text(text, encoding="utf-8")
 
