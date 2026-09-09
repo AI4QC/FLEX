@@ -10,6 +10,27 @@ namespace: modules are imported by their directory names
 introduce a namespace - it declares no dependencies, since those stay in the
 per-module requirements files.
 
+## Language
+
+The repository is English. One file is not: `README.zh-CN.md`, a translation of
+`README.md`, linked from it. `README.md` is authoritative, and a change to it is
+not finished until the translation follows - otherwise the two drift and the
+Chinese one quietly becomes wrong.
+
+Three places keep Chinese on purpose, and each says so in a comment where it sits:
+the provider billing strings in `run_prompt_sweep.classify_provider_error` and the
+two tests that guard them, which match what Chinese LLM providers put in an error
+body; and the reviewer-facing review artifacts under
+`LLM_Virtual_Screening/results/second_round/expert_review/`, which are bilingual
+because the panel reads Chinese. One reviewer's own comments in the first round
+stay as written, with English beside them in `comment_translations.csv`.
+
+`scripts/check_english_only.py` enforces this, and its allowlist is the full
+list. It sits in a repository-level `scripts/` rather than a module's, because
+the rule is not any one module's - the same would be true of
+`verify_manifests.py` and `check_deterministic.py`, which predate the
+directory and still live under the module they were written for.
+
 ## Directory layout
 
 Every module follows one layout:

@@ -10,6 +10,10 @@
   &nbsp;·&nbsp; live, and readable without an account
 </p>
 
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">中文</a>
+</p>
+
 **FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
 discovery.
 
