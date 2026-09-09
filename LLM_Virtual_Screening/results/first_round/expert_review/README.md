@@ -10,7 +10,7 @@ One reviewer wrote their comments in Chinese. Those are kept exactly as written 
 `scripts/prepare_first_round_score_imports.py` - so the English lives beside them
 in `comment_translations.csv`, with the original wording in the same row.
 
-The glosses are a reading aid, not the record. Where the original is ambiguous the
-gloss says so rather than choosing a reading: `添加剂不同同时作用正负极` is marked
-`[uncertain]`, because it can be read as *a different additive* or as *an additive
-should not*, and only the reviewer can settle which.
+The glosses are a reading aid, not the record. The clarified wording for
+`zlw / B039` is `添加剂不能同时作用正负极`: "The additive cannot act on both the
+positive and negative electrodes simultaneously." The original wording remains
+in the source comment column.
