@@ -305,25 +305,40 @@ def select_molecules():
     return select(Molecule).order_by(Molecule.id)
 
 
-def test_open_round_results_are_withheld_even_after_two_reviews(
+def test_open_round_releases_aggregates_after_two_reviewers(
     client: TestClient, fixture_data
 ) -> None:
+    initial = client.get("/api/review/rounds/round-a/results").json()
+    assert all(item["withheld"] and item["n_reviewers"] == 0 for item in initial["items"])
     gh = login(client, "gh", "pw-gh")
     lxj = login(client, "lxj", "pw-lxj")
+    fields = (
+        "plausibility", "oxidative_stability", "interphase_forming",
+        "synthetic_accessibility", "safety_concern", "overall_priority",
+    )
     for headers, priority, decision in ((gh, 5, "accept"), (lxj, 1, "reject")):
-        client.put(
+        response = client.put(
             "/api/review/rounds/round-a/scores",
             headers=headers,
-            json={"blind_label": "B001", "overall_priority": priority, "decision": decision},
+            json={
+                "blind_label": "B001", "decision": decision,
+                **{field: priority for field in fields},
+            },
         )
+        assert response.status_code == 200
 
     results = client.get("/api/review/rounds/round-a/results")
     assert results.status_code == 200, "results must not require a login"
     body = results.json()
     b001 = next(item for item in body["items"] if item["blind_label"] == "B001")
-    assert b001["n_reviewers"] == 2 and b001["withheld"] is True
-    assert b001["mean_overall_priority"] is None
-    assert (b001["accept"], b001["reject"]) == (0, 0)
+    assert body["is_open"] is True and body["blinded"] is True
+    assert body["min_reviewers_for_release"] == 2
+    assert b001["n_reviewers"] == 2 and b001["withheld"] is False
+    assert all(b001[f"mean_{field}"] == 3.0 for field in fields)
+    assert (b001["accept"], b001["reject"], b001["uncertain"]) == (1, 1, 0)
+    assert all(item["analysis_id"] is None for item in body["items"])
+    b002 = next(item for item in body["items"] if item["blind_label"] == "B002")
+    assert b002["withheld"] is True and b002["mean_overall_priority"] is None
     # No handle anywhere: attribution is what would break the blind.
     for handle in ("gh", "lxj", "boss"):
         assert handle not in str(body)
@@ -333,12 +348,24 @@ def test_single_reviewer_aggregate_is_withheld_while_blinded(
     client: TestClient, fixture_data
 ) -> None:
     gh = login(client, "gh", "pw-gh")
-    client.put(
-        "/api/review/rounds/round-a/scores",
-        headers=gh,
-        json={"blind_label": "B002", "overall_priority": 4, "decision": "accept"},
+    # Editing a score does not add a second reviewer.
+    for priority in (2, 4):
+        response = client.put(
+            "/api/review/rounds/round-a/scores",
+            headers=gh,
+            json={"blind_label": "B002", "overall_priority": priority, "decision": "accept"},
+        )
+        assert response.status_code == 200
+    # A second reviewer on another item does not release this item's aggregate.
+    lxj = login(client, "lxj", "pw-lxj")
+    response = client.put(
+        "/api/review/rounds/round-a/scores", headers=lxj,
+        json={"blind_label": "B001", "overall_priority": 5, "decision": "accept"},
     )
+    assert response.status_code == 200
     body = client.get("/api/review/rounds/round-a/results").json()
+    assert body["n_reviewers_submitted"] == 2
+    assert all(item["withheld"] for item in body["items"])
     b002 = next(item for item in body["items"] if item["blind_label"] == "B002")
     # One submission means the "average" would be that reviewer's raw score.
     assert b002["n_reviewers"] == 1 and b002["withheld"] is True

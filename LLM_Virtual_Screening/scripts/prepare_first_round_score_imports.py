@@ -105,6 +105,16 @@ def main() -> None:
             "sha256": sha256(webapp_path)
         },
     }
+
+    # English glosses for the comments one reviewer wrote in Chinese. Hashed here
+    # if present, never written: the reviewer CSVs are preserved byte for byte -
+    # that is what this script is for - so a translation cannot live inside them.
+    translations = args.output_dir / "comment_translations.csv"
+    if translations.exists():
+        manifest["comment_translations"] = {
+            "path": "comment_translations.csv",
+            "sha256": sha256(translations),
+        }
     (args.output_dir / "manifest.json").write_text(
         json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )

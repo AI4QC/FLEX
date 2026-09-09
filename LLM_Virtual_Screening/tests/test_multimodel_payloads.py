@@ -667,6 +667,9 @@ class MultiModelPayloadTests(TestCase):
         runner = load_runner_module()
 
         with self.assertRaisesRegex(RuntimeError, "non-ASCII"):
+            # Chinese by design: the literal placeholder MicuAPI ships in its own
+            # docs. It is the thing under test - a pasted placeholder must not be
+            # sent as a key - so translating it removes the test.
             runner.clean_api_key_value("MICUAPI_MINIMAX_API_KEY", "你的MiniMax对应MicuAPI key")
         with self.assertRaisesRegex(RuntimeError, "wrapping quote"):
             runner.clean_api_key_value("MICUAPI_MINIMAX_API_KEY", '"sk-real-looking-token"')
@@ -693,6 +696,8 @@ class MultiModelPayloadTests(TestCase):
             runner.classify_provider_error("SSLError: UNEXPECTED_EOF_WHILE_READING"),
             "transport_error",
         )
+        # Chinese by design: guards the provider-supplied strings in
+        # run_prompt_sweep.classify_provider_error.
         self.assertEqual(runner.classify_provider_error("账户余额不足"), "billing_or_quota")
         state = runner.new_provider_abort_state()
         self.assertIsNone(runner.provider_abort_reason(state))

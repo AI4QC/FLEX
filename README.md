@@ -10,6 +10,10 @@
   &nbsp;·&nbsp; live, and readable without an account
 </p>
 
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">中文</a>
+</p>
+
 **FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
 discovery.
 
@@ -37,9 +41,10 @@ rather than that two words appeared together.
 
 Signing in adds a fifth tab. A reviewer scores blinded candidates - structure and
 DFT, no identity - across six dimensions, and the result appears on the public page
-without anyone needing to log in to read it. While a round is blinded an average is
-withheld until at least two reviewers have submitted, because one reviewer's average
-is just that reviewer's score wearing a different name.
+without anyone needing to log in to read it. While a round is blinded, each
+molecule's means and decision counts are published once at least two distinct
+reviewers have scored that molecule, even while scoring remains open. Individual
+reviews and the blind-to-molecule mapping remain restricted.
 
 The recording is made against a local instance, not against
 [flex.qcatlab.com](https://flex.qcatlab.com/): the live database holds the real
@@ -165,6 +170,10 @@ AutoDFT and AutoMD implementations are maintained separately. This repository
 records their exported property tables only as external, hash-traceable inputs
 when required by the screening workflow.
 
+Existing Chinese supplementary reports are indexed in
+[`docs/zh-CN/`](docs/zh-CN/README.md). The maintained documentation and generated
+reports use English.
+
 ## Running anything
 
 Install the repository once, in editable mode:
@@ -256,7 +265,7 @@ The screening suite includes the manifest integrity check, which re-hashes every
 file a declared manifest names and fails if a recorded checksum has stopped
 describing it. Tracked files are checked against Git's canonical bytes when the
 worktree differs only because of platform line-ending conversion. For the full
-report across all 44 manifests in the repository:
+report across all 48 manifests in the repository:
 
 ```bash
 python LLM_Virtual_Screening/scripts/verify_manifests.py --all
@@ -269,7 +278,7 @@ scatter's arithmetic, the cloud's force layout, and where the API is:
 cd Webapp/frontend && npm test
 ```
 
-Expected: `23 passed`. Not a coverage target. These are the functions that have
+Expected: `25 passed`. Not a coverage target. These are the functions that have
 actually produced defects - a hit radius that swallowed neighbours, a hub dragged
 into the middle of its own crowd, a node flung clear because two of them shared a
 name - and where the next one would look like a rendering problem rather than a
@@ -282,12 +291,12 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `110 passed` (63 backend, 29 knowledge graph, 18 corpus slice).
+Expected: `118 passed` (71 backend, 29 knowledge graph, 18 corpus slice).
 `pytest.ini` sets importlib import mode because both modules name their suite directory `tests`; under the
 default mode only the first one imports and collection fails, while either suite
 passes when run alone.
 
-Expected on a fresh clone: the screening suite reports `Ran 90 tests ... OK`, and
+Expected on a fresh clone: the screening suite reports `Ran 97 tests ... OK`, and
 the generation suite `Ran 57 tests ... OK (skipped=3)`. Those three embed candidates
 by cycling through the real seed feature matrix - a large reproducibility asset kept
 out of Git - so they skip themselves with the download in the reason. A missing asset

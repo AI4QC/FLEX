@@ -36,7 +36,7 @@ not belong in a file committed to a public repository.
 | 08 | Concept graph | 89 concepts around 65 properties, 854 edges. **Edges carry a direction**: solid with an arrow where the wording commits (343 raise, 103 drop), dashed for the 408 that hedge. Nothing is coloured by direction, because raising and lowering are not good and bad |
 | 09 | Walking the graph | Clicking `mechanical stability` opens its 14 edges, each with a paper count and a raise/drop tally - `sei` at 17 papers, `polymer` at 13 |
 | 10 | Structure-property statements | The statements the edges were read out of, each with its DOI |
-| 11 | Review results | Public as well - and while the round is open, 20 of 20 items are withheld, so a reviewer cannot be influenced by the panel before submitting |
+| 11 | Review results | Public aggregates; the recording shows 20 of 20 items withheld. Each blinded item requires two distinct reviewers before its means and decision tallies are released |
 | 12 | Sign in | Reading needs no account. Writing does |
 | 13 | Signed in | The header becomes `gh · reviewer` and a fifth tab, Score, appears |
 | 14 | Scoring | Twenty blinded candidates. The card carries structure and DFT and **withholds identity** - `B001`, not the analysis id |
@@ -47,8 +47,9 @@ not belong in a file committed to a public repository.
 
 The captions are burnt into both files rather than carried as a subtitle track,
 because GIF has no track to carry them and the GIF is what the README shows.
-Reproduced here so they are searchable, and readable by anything that cannot see
-the picture:
+The table transcribes the recording exactly, so it is searchable and readable
+by anything that cannot see the picture. The current per-item release rule is
+documented in [Public review results](../Webapp/README.md#public-review-results).
 
 | at | caption |
 |---|---|
@@ -77,8 +78,9 @@ the picture:
 1. **The data is legible.** Space, DFT labels and the literature layers are browsable
    down to a single molecule without an account.
 2. **Writing is controlled.** Adding scores or changing review data requires a
-   session, and blinded rounds withhold both the panel and the average until enough
-   reviewers have submitted.
+   session. During a blinded round, each item's means and decision tallies become
+   public after two distinct reviewers score it. Individual reviews and the blind
+   map remain subject to the API's access restrictions.
 3. **Every number traces back.** A molecule links to its literature source; every
    knowledge-graph edge carries the papers behind it, rather than a score with
    nothing underneath.

@@ -248,115 +248,115 @@ def main() -> None:
     top_fields = ["phase", "global_rank", "request_part", "candidate_id", "llm_score_0to100", "model_score", "review_priority", "score_basis", "known_risks"]
     write_csv(args.output_dir / "top20_shared107.csv", top_rows, top_fields)
 
-    markdown = """# Qwen P0–P3 实验反馈 Prompt 对比
+    markdown = """# Qwen P0-P3: prompts with experimental feedback compared
 
-## 1. 测试目的
+## 1. What the test is for
 
-在相同的 10,700 个候选、相同 Qwen 模型和参数下，只改变 Prompt 中的实验知识，观察分子选择、评分、理由和风险判断如何变化。这里的“优化”指判断是否更符合已知实验边界，不等同于已证明预测性能提高。
+Over the same 10,700 candidates, the same Qwen model and the same parameters, only the experimental knowledge in the prompt changes; the question is how the selections, scores, rationales and risk judgements move. "Improvement" here means the judgement lines up better with known experimental limits. It does not mean predictive performance has been shown to improve.
 
-## 2. 每个 Prompt 比 P0 增加了什么
+## 2. What each prompt adds over P0
 
-四组共用 P0 的电解液知识、DFT 解释、评分规则和候选卡；差异仅在新增实验上下文。
+All four share P0's electrolyte knowledge, DFT interpretation, scoring rules and candidate cards. The only difference is the experimental context added.
 
-| Prompt | 相对 P0 的新增内容 | 最希望改善的判断 |
+| Prompt | Added over P0 | Judgement it aims to improve |
 |---|---|---|
-| P0 | 无 | 第一轮结构/DFT 基线 |
-| P1 | B031 正向但浓度依赖：高 Li/Cu CE、较低 Li/Li 极化及特定浓度下的全电池保持 | 识别“有效但需要浓度优化”的成膜候选 |
-| P2 | P1 + B016 负向 + B034 混合结果 | 避免仅凭有利 DFT/局部负极指标给出过高评价 |
-| P3 | P2 + 由三例归纳的五条人工 insight | 将浓度、测试端点和负极—全电池转化风险迁移到未测试分子 |
+| P0 | none | first-round structure/DFT baseline |
+| P1 | B031 positive but concentration-dependent: high Li/Cu CE, lower Li/Li polarisation, full-cell retention at particular concentrations | recognising film-forming candidates that work but need concentration tuning |
+| P2 | P1 + B016 negative + B034 mixed | not over-rating a candidate on favourable DFT or a local anode metric alone |
+| P3 | P2 + five manual insights generalised from the three cases | carrying concentration, test endpoint and anode-to-full-cell translation risk over to untested molecules |
 
-P3 的 insight 不是新增实验事实，而是从三例中提取并人工审核的跨案例规则：
+P3's insights are not new experimental facts. They are cross-case rules drawn from the three cases and reviewed by hand:
 
-| 实验依据 | 加入 P3 的 insight |
+| Experimental basis | Insight added to P3 |
 |---|---|
-| B034：Li/Li 极化改善但全电池未改善 | 局部负极改善不等于全电池获益 |
-| B016：结构/DFT 看似合理但 CE、电压窗口和全电池表现较差 | 强成膜倾向也可能导致不可逆损失或失控分解 |
-| B031 与 B034 的浓度、端点差异 | 效果依赖浓度和评价端点，需同时看 Li/Cu、Li/Li 与全电池 |
-| 三例分别为正向、负向、混合 | 正例与失败/权衡案例应同时保留 |
-| 只有三个已测分子 | 结构相似性只能提示风险，不能外推实验性能 |
+| B034: Li/Li polarisation improved, full cell did not | a local anode improvement is not a full-cell benefit |
+| B016: structure/DFT look reasonable, but CE, voltage window and full-cell behaviour are poor | a strong film-forming tendency can also mean irreversible loss or runaway decomposition |
+| the concentration and endpoint differences between B031 and B034 | the effect depends on concentration and on which endpoint is measured; Li/Cu, Li/Li and the full cell all have to be read together |
+| the three cases are positive, negative and mixed | keep the successes alongside the failures and the trade-offs |
+| only three molecules have been tested | structural similarity can flag a risk; it cannot extrapolate experimental performance |
 
-## 3. 整体筛选结果如何变化
+## 3. How the overall screening result changes
 
-| Prompt | 选择数 | 与 P0 重合 | 相对 P0 新增 / 删除 | P0 Top20 保留 |
+| Prompt | Selected | Shared with P0 | Added / dropped vs P0 | P0 Top20 kept |
 |---|---:|---:|---:|---:|
 | P0 | 1,442 | 1,442 | 0 / 0 | 20/20 |
 | P1 | 1,437 | 926 | 511 / 516 | 7/20 |
 | P2 | 1,451 | 902 | 549 / 540 | 13/20 |
 | P3 | 1,429 | 901 | 528 / 541 | 11/20 |
 
-新增上下文明显改变了候选集合，但没有把全部分数整体抬高或压低。与 P0 共同入选的分子中，各组分数变化中位数均为 0；P1/P2/P3 分别只有 28/30/27 个分子升高至少 10 分，46/53/38 个降低至少 10 分。说明主要变化集中在少数被重新解释的结构，而不是全局分数漂移。
+The added context clearly changes the candidate set without shifting all scores up or down. Among molecules selected by both, the median score change is 0 in every group; only 28/30/27 molecules rose by at least 10 points under P1/P2/P3, and 46/53/38 fell by at least 10. The change is concentrated in a few structures that got reinterpreted, not a global drift in scores.
 
-## 4. 三个实验分子的直接响应
+## 4. Direct response on the three experimental molecules
 
-三个已测分子仅用于检查模型是否理解反馈，第二轮会从候选排序中排除，因此其分数变化不用于直接评价下一轮候选质量。
+The three tested molecules only check whether the model understood the feedback. They are excluded from the second round's ranking, so their score changes are not used to judge the quality of the next round's candidates.
 
-| 分子 | P0 | P1 | P2 | P3 | 主要变化 |
+| Molecule | P0 | P1 | P2 | P3 | Main change |
 |---|---|---|---|---|---|
-| B031 | 92，#1 | 92，#1 | 92，#1 | 92，#1 | 分数已饱和；理由从低 LUMO/环开裂转为引用正向实验，风险转为浓度、不可逆损失和阻抗 |
-| B016 | 83，#5 | 85，#3 | 55，#13，control | 82，#4 | P2 最直接复现负向反馈；P3 仍保留全电池和电压窗口风险。该分数差只反映上下文组织对参考案例的影响，不进入第二轮排序 |
-| B034 | 未选 | 未选 | 68，#12，low | 未选 | P2 明确识别“极化改善但无全电池获益”的混合结果 |
+| B031 | 92, #1 | 92, #1 | 92, #1 | 92, #1 | score already saturated; the rationale moves from low LUMO / ring opening to citing the positive experiment, and the risks move to concentration, irreversible loss and impedance |
+| B016 | 83, #5 | 85, #3 | 55, #13, control | 82, #4 | P2 reproduces the negative feedback most directly; P3 still keeps the full-cell and voltage-window risks. This score gap reflects how the context was organised around a reference case, and does not enter the second-round ranking |
+| B034 | not selected | not selected | 68, #12, low | not selected | P2 identifies the mixed result - polarisation improved, no full-cell benefit - explicitly |
 
-## 5. 其他分子的代表性变化
+## 5. Representative changes on the other molecules
 
-这些分子没有实验标签，可用于观察 Prompt 如何迁移规则，但不能据此判断真实性能。
+These molecules carry no experimental label. They show how a prompt carries a rule across, but nothing about them settles real performance.
 
-| 分子 | 分数变化 | LLM 理由如何改变 | 科学判读 |
+| Molecule | Score change | How the LLM rationale changed | Scientific reading |
 |---|---|---|---|
-| VS_C02205 | 58→84/84/82 | 从“LUMO −2.21 eV，过度还原负对照”改为“强牺牲还原、双键聚合和 CF3 促进 LiF”；同时保留过度消耗风险 | P1 正例使高反应性由刚性否决转为剂量与自限成膜权衡 |
-| VS_C19937 | 85→55/45/未选 | 从“有利 LUMO 与含硫/氟复合 SEI”改为“游离磺酸会直接消耗 Li、腐蚀并扰乱盐平衡” | 各反馈版本均更重视基础化学相容性 |
-| VS_C04019 | P2 78→P3 58 | P2 强调全氟杂环的 LiF 前驱体密度；P3 强调 LUMO −2.15 eV、快速消耗、低 CE 和阻抗增长 | 直接体现 P3 insight 中“强成膜倾向也可能失控”的迁移 |
-| VS_C17849 | P2 55→P3 77 | P2 因类似 B016 而作为失败对照；P3 回到该分子自身的硫酸酯、LUMO、分子量和窄能隙权衡 | 体现“结构相似性不能直接转移实验结果”；升分不代表已证明有效 |
-| VS_C09277 / VS_C21966 | P2→P3：78→55 / 55→78 | 两者都有游离羧酸；P3 对前者让酸性风险覆盖有利 LUMO，却对后者重新强调含氟羧酸盐成膜可能 | 人工 insight 确实改变了判断，但同类风险应用仍不一致，需多模型和专家复核 |
+| VS_C02205 | 58 -> 84/84/82 | from "LUMO -2.21 eV, over-reduction negative control" to "strong sacrificial reduction, double-bond polymerisation and CF3 promoting LiF", while keeping the over-consumption risk | the P1 positive case turns high reactivity from a flat veto into a trade-off about dose and self-limiting film formation |
+| VS_C19937 | 85 -> 55/45/not selected | from "favourable LUMO and a sulfur/fluorine composite SEI" to "free sulfonic acid consumes Li directly, corrodes, and upsets the salt balance" | every feedback version weighs basic chemical compatibility more heavily |
+| VS_C04019 | P2 78 -> P3 58 | P2 stresses the LiF-precursor density of the perfluorinated heterocycle; P3 stresses LUMO -2.15 eV, rapid consumption, low CE and rising impedance | a direct instance of P3's insight that a strong film-forming tendency can also run away |
+| VS_C17849 | P2 55 -> P3 77 | P2 treats it as a failure control because it resembles B016; P3 returns to this molecule's own sulfate ester, LUMO, molecular weight and narrow gap | shows that structural similarity does not transfer an experimental result; the higher score is not evidence it works |
+| VS_C09277 / VS_C21966 | P2 -> P3: 78 -> 55 / 55 -> 78 | both carry a free carboxylic acid; for the first, P3 lets the acidity risk override a favourable LUMO, while for the second it re-emphasises the film-forming potential of a fluorinated carboxylate | the manual insight does change the judgement, but it is applied inconsistently to the same class of risk, so it needs several models and expert review |
 
-## 6. 每个 Prompt 最能体现的优化
+## 6. What each prompt improves most clearly
 
-- **P1：从刚性阈值转向反应性—剂量权衡。** 对高反应候选更多讨论能否快速成膜、自限和浓度优化；但只有正例，容易过度推广。
-- **P2：候选特异实验校准最直接。** 在参考案例中能区分正向、负向和混合结果，并明确区分局部负极改善与全电池收益；VS_C17849 也显示它可能把失败案例过度外推给类似物。
-- **P3：形成了不同于 P2 的跨案例迁移。** 它一方面加强对过度反应、浓度和端点风险的关注，另一方面减少“结构相似即性能相同”的机械外推。其变化是双向的，且对相似酸性结构仍有不一致，因此应以未测试候选和后续实验评价，而不能仅从分数变化判断优劣。
+- **P1: from a rigid threshold to a reactivity-dose trade-off.** For highly reactive candidates it discusses fast film formation, self-limiting behaviour and concentration tuning far more - but it has only positive cases, so it over-generalises easily.
+- **P2: the most direct candidate-specific experimental calibration.** Across the reference cases it separates positive, negative and mixed results, and distinguishes a local anode improvement from a full-cell benefit. VS_C17849 also shows it can over-extend a failure case to an analogue.
+- **P3: a cross-case transfer different from P2's.** It pays more attention to over-reaction, concentration and endpoint risk, and at the same time does less mechanical extrapolation from "similar structure" to "same performance". The movement goes both ways, and it is still inconsistent across similar acidic structures, so it has to be judged on untested candidates and later experiments rather than on score changes.
 
-总体上，实验反馈确实让 Qwen 从单纯结构/DFT 排序转向“结构/DFT + 浓度 + 端点 + 失败风险”的判断。P2 主要保留原始实验案例的直接约束，P3 则进一步改变未测试分子的风险迁移方式。两者代表不同的上下文策略，是否真正提高发现效率，必须依据未测试候选的盲审和前瞻实验验证。
+Overall, experimental feedback does move Qwen from ranking on structure and DFT alone to judging on structure/DFT plus concentration, endpoint and failure risk. P2 mainly preserves the direct constraints of the original experimental cases; P3 goes further and changes how risk is carried over to untested molecules. They are two different context strategies, and whether either actually improves discovery efficiency has to be settled by blinded review of untested candidates and by prospective experiments.
 """
     (args.output_dir / "README.md").write_text(markdown, encoding="utf-8")
 
     prompt_rows = [
-        {"Prompt": "P0", "新增内容": "无", "最希望改善": "第一轮结构/DFT基线"},
-        {"Prompt": "P1", "新增内容": "B031正向、浓度依赖结果", "最希望改善": "有效性与剂量边界"},
-        {"Prompt": "P2", "新增内容": "P1 + B016负向 + B034混合", "最希望改善": "抑制DFT-only过度乐观"},
-        {"Prompt": "P3", "新增内容": "P2 + 五条人工跨案例insight", "最希望改善": "浓度、端点和全电池风险迁移"},
+        {"Prompt": "P0", "added_vs_p0": "none", "intended_improvement": "first-round structure/DFT baseline"},
+        {"Prompt": "P1", "added_vs_p0": "B031 positive, concentration-dependent", "intended_improvement": "efficacy and dose limits"},
+        {"Prompt": "P2", "added_vs_p0": "P1 + B016 negative + B034 mixed", "intended_improvement": "curbing DFT-only optimism"},
+        {"Prompt": "P3", "added_vs_p0": "P2 + five manual cross-case insights", "intended_improvement": "carrying over concentration, endpoint and full-cell risk"},
     ]
     insight_rows = [
-        {"实验依据": "B034", "人工insight": "局部负极改善不等于全电池获益"},
-        {"实验依据": "B016", "人工insight": "强成膜倾向也可能导致不可逆损失或失控分解"},
-        {"实验依据": "B031 + B034", "人工insight": "效果依赖浓度与评价端点"},
-        {"实验依据": "正向/负向/混合三例", "人工insight": "成功与失败/权衡案例同时保留"},
-        {"实验依据": "仅三个已测分子", "人工insight": "结构相似性只提示风险，不外推性能"},
+        {"experimental_basis": "B034", "manual_insight": "a local anode improvement is not a full-cell benefit"},
+        {"experimental_basis": "B016", "manual_insight": "a strong film-forming tendency can also cause irreversible loss or runaway decomposition"},
+        {"experimental_basis": "B031 + B034", "manual_insight": "the effect depends on concentration and on the endpoint measured"},
+        {"experimental_basis": "the positive, negative and mixed cases", "manual_insight": "keep successes alongside failures and trade-offs"},
+        {"experimental_basis": "only three molecules tested", "manual_insight": "structural similarity flags risk; it does not extrapolate performance"},
     ]
     selection_rows = [
-        {"Prompt": row["phase"], "选择数": row["selected"], "与P0重合": row["overlap_with_p0"], "新增": row["new_vs_p0"], "删除": row["dropped_vs_p0"], "P0 Top20保留": row["top20_overlap_with_p0"]}
+        {"Prompt": row["phase"], "selected": row["selected"], "overlap_with_p0": row["overlap_with_p0"], "added": row["new_vs_p0"], "dropped": row["dropped_vs_p0"], "p0_top20_kept": row["top20_overlap_with_p0"]}
         for row in selection_summary
     ]
     expression_rows = [
-        {"分子": "B031", "评分变化": "92→92/92/92", "理由/风险变化": "从低LUMO/环开裂，转为正向实验与浓度、不可逆损失风险", "判读": "证据表达改善，分数已饱和"},
-        {"分子": "B016", "评分变化": "83→85/55/82", "理由/风险变化": "P2直接复现负向反馈；P3仍保留全电池与电压窗口风险", "判读": "仅作反馈理解诊断，不进入第二轮排序"},
-        {"分子": "B034", "评分变化": "未选→未选/68/未选", "理由/风险变化": "P2识别极化改善但无全电池收益", "判读": "混合端点权衡被识别"},
+        {"molecule": "B031", "score_change": "92 -> 92/92/92", "rationale_and_risk_change": "from low LUMO / ring opening to the positive experiment plus concentration and irreversible-loss risk", "reading": "better stated evidence; the score was already saturated"},
+        {"molecule": "B016", "score_change": "83 -> 85/55/82", "rationale_and_risk_change": "P2 reproduces the negative feedback directly; P3 still keeps the full-cell and voltage-window risks", "reading": "a diagnostic of feedback comprehension only; not part of the second-round ranking"},
+        {"molecule": "B034", "score_change": "not selected -> not selected/68/not selected", "rationale_and_risk_change": "P2 identifies improved polarisation with no full-cell benefit", "reading": "the mixed-endpoint trade-off is recognised"},
     ]
     transfer_rows = [
-        {"分子": "VS_C02205", "分数变化": "P0 58→P1/P2/P3 84/84/82", "LLM解释变化": "过度还原负对照→牺牲还原/双键聚合；保留剂量与自限风险", "判读": "正例带来反应性—剂量权衡"},
-        {"分子": "VS_C19937", "分数变化": "P0 85→P1/P2/P3 55/45/未选", "LLM解释变化": "有利LUMO/含硫氟SEI→游离磺酸直接耗Li与腐蚀", "判读": "反馈版本更重视化学相容性"},
-        {"分子": "VS_C04019", "分数变化": "P2 78→P3 58", "LLM解释变化": "LiF前驱体密度→过度还原、快速消耗与阻抗增长", "判读": "P3迁移失控成膜风险"},
-        {"分子": "VS_C17849", "分数变化": "P2 55→P3 77", "LLM解释变化": "B016类似物失败对照→按自身DFT/结构重新权衡", "判读": "P3减少机械类比，不代表已证明有效"},
-        {"分子": "VS_C09277 / VS_C21966", "分数变化": "P2→P3：78→55 / 55→78", "LLM解释变化": "同为游离羧酸，P3分别采取风险压倒与成膜潜力优先", "判读": "P3改变判断但同类风险仍不一致"},
+        {"molecule": "VS_C02205", "score_change": "P0 58 -> P1/P2/P3 84/84/82", "llm_explanation_change": "over-reduction negative control -> sacrificial reduction / double-bond polymerisation, keeping the dose and self-limiting risks", "reading": "the positive case brings in a reactivity-dose trade-off"},
+        {"molecule": "VS_C19937", "score_change": "P0 85 -> P1/P2/P3 55/45/not selected", "llm_explanation_change": "favourable LUMO / S,F-containing SEI -> free sulfonic acid consuming Li directly, and corrosion", "reading": "the feedback versions weigh chemical compatibility more"},
+        {"molecule": "VS_C04019", "score_change": "P2 78 -> P3 58", "llm_explanation_change": "LiF-precursor density -> over-reduction, rapid consumption and rising impedance", "reading": "P3 carries over the runaway film-formation risk"},
+        {"molecule": "VS_C17849", "score_change": "P2 55 -> P3 77", "llm_explanation_change": "B016-analogue failure control -> reweighed on its own DFT and structure", "reading": "P3 does less mechanical analogy; that is not evidence it works"},
+        {"molecule": "VS_C09277 / VS_C21966", "score_change": "P2 -> P3: 78 -> 55 / 55 -> 78", "llm_explanation_change": "both are free carboxylic acids; P3 lets risk dominate for one and film-forming potential for the other", "reading": "P3 changes the judgement but stays inconsistent on the same class of risk"},
     ]
-    document = f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0–P3 Prompt 对比</title><style>
+    document = f"""<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0-P3 prompt comparison</title><style>
 body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;background:#f3f7f7;color:#183237}}main{{max-width:1440px;margin:auto;padding:28px}}h1{{margin-bottom:4px}}.sub{{color:#587178}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}}.card,section{{background:#fff;border:1px solid #d8e4e5;border-radius:12px;padding:18px}}section{{margin:16px 0}}.n{{font-size:27px;font-weight:750;color:#126b65}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:13px}}th,td{{text-align:left;vertical-align:top;border-bottom:1px solid #e4ecec;padding:8px;min-width:90px}}th{{position:sticky;top:0;background:#e7f2f1}}td:nth-last-child(-n+2){{min-width:300px}}.note{{border-left:4px solid #c99416;background:#fff7dd;padding:12px}}@media(max-width:620px){{main{{padding:12px}}}}
-</style></head><body><main><h1>Qwen P0–P3 实验反馈 Prompt 对比</h1><p class='sub'>10,700 个相同候选；只比较 Prompt 实验知识对筛选判断的影响</p>
-<div class='cards'><div class='card'><div class='n'>1,442</div>P0选择数</div><div class='card'><div class='n'>7/20</div>P1保留P0 Top20</div><div class='card'><div class='n'>13/20</div>P2保留P0 Top20</div><div class='card'><div class='n'>11/20</div>P3保留P0 Top20</div></div>
-<section><h2>Prompt 增加了什么</h2>{html_table(prompt_rows, ['Prompt', '新增内容', '最希望改善'])}</section>
-<section><h2>P3 insight 如何得到</h2>{html_table(insight_rows, ['实验依据', '人工insight'])}</section>
-<section><h2>候选集合变化</h2>{html_table(selection_rows, ['Prompt', '选择数', '与P0重合', '新增', '删除', 'P0 Top20保留'])}<p>共同入选分子的分数变化中位数均为0；明显变化集中于少数被重新解释的结构，而非全局分数漂移。</p></section>
-<section><h2>三个实验分子的直接响应</h2><p>三个已测分子仅用于检查模型是否理解反馈，第二轮会从候选排序中排除。</p>{html_table(expression_rows, ['分子', '评分变化', '理由/风险变化', '判读'])}</section>
-<section><h2>其他分子的代表性变化</h2>{html_table(transfer_rows, ['分子', '分数变化', 'LLM解释变化', '判读'])}</section>
-<section><h2>结论</h2><p><strong>P1：</strong>突出反应性—剂量权衡，但容易从单个正例过度迁移。</p><p><strong>P2：</strong>最直接吸收正向、负向和混合的候选特异结果，也可能过度迁移失败类似物。</p><p><strong>P3：</strong>同时加强失控反应风险、减少机械类比，形成不同于 P2 的双向迁移；同类风险处理仍不完全一致。</p><p class='note'>P2与P3代表不同上下文策略，优劣需由未测试候选的盲审和前瞻实验验证。</p></section>
+</style></head><body><main><h1>Qwen P0-P3: prompts with experimental feedback compared</h1><p class='sub'>The same 10,700 candidates; the only variable is the experimental knowledge in the prompt</p>
+<div class='cards'><div class='card'><div class='n'>1,442</div>P0 selections</div><div class='card'><div class='n'>7/20</div>P1 keeps of P0 Top20</div><div class='card'><div class='n'>13/20</div>P2 keeps of P0 Top20</div><div class='card'><div class='n'>11/20</div>P3 keeps of P0 Top20</div></div>
+<section><h2>What each prompt adds</h2>{html_table(prompt_rows, ['Prompt', 'added_vs_p0', 'intended_improvement'])}</section>
+<section><h2>How P3's insights were derived</h2>{html_table(insight_rows, ['experimental_basis', 'manual_insight'])}</section>
+<section><h2>Changes in the candidate set</h2>{html_table(selection_rows, ['Prompt', 'selected', 'overlap_with_p0', 'added', 'dropped', 'p0_top20_kept'])}<p>The median score change among jointly selected molecules is 0 in every group; the visible change sits in a few reinterpreted structures rather than a global drift.</p></section>
+<section><h2>Direct response on the three experimental molecules</h2><p>The three tested molecules only check whether the model understood the feedback; they are excluded from the second round's ranking.</p>{html_table(expression_rows, ['molecule', 'score_change', 'rationale_and_risk_change', 'reading'])}</section>
+<section><h2>Representative changes on other molecules</h2>{html_table(transfer_rows, ['molecule', 'score_change', 'llm_explanation_change', 'reading'])}</section>
+<section><h2>Conclusions</h2><p><strong>P1:</strong> foregrounds the reactivity-dose trade-off, but over-transfers easily from a single positive case.</p><p><strong>P2:</strong> absorbs candidate-specific positive, negative and mixed results most directly, and can over-transfer a failure to an analogue.</p><p><strong>P3:</strong> strengthens the runaway-reaction risk and reduces mechanical analogy at the same time, giving a two-way transfer unlike P2's; it is still not fully consistent on the same class of risk.</p><p class='note'>P2 and P3 are different context strategies. Which is better has to be settled by blinded review of untested candidates and prospective experiments.</p></section>
 </main></body></html>"""
     (args.output_dir / "report.html").write_text(document, encoding="utf-8")
 
@@ -397,7 +397,7 @@ body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;backgro
     )
     matrix_rows = []
     for candidate_id in union_ids:
-        row = {"候选": candidate_id, "分子式": metadata[candidate_id]["formula"]}
+        row = {"candidate": candidate_id, "formula": metadata[candidate_id]["formula"]}
         for phase in phases:
             value = top10_rank[phase].get(candidate_id)
             row[phase] = "—" if value is None else f"#{value[0]} · {value[1]['llm_score_0to100']:.0f}"
@@ -417,7 +417,7 @@ body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;backgro
     )
     top20_matrix_rows = []
     for candidate_id in top20_union_ids:
-        row = {"候选": candidate_id, "分子式": metadata[candidate_id]["formula"]}
+        row = {"candidate": candidate_id, "formula": metadata[candidate_id]["formula"]}
         for phase in phases:
             value = top20_rank[phase].get(candidate_id)
             row[phase] = "—" if value is None else f"#{value[0]} · {value[1]['llm_score_0to100']:.0f}"
@@ -431,11 +431,11 @@ body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;backgro
         never_selected = sum(candidate_id not in {row["candidate_id"] for row in phase_rows["P0"]} for candidate_id in additions)
         top20_change_rows.append(
             {
-                "版本": phase,
-                "与P0重合": f"{len(top20_sets[phase] & p0_top20)}/20",
-                "新进入Top20": "；".join(additions),
-                "退出Top20": "；".join(removals),
-                "新增中P0未选择": never_selected,
+                "phase": phase,
+                "overlap_with_p0": f"{len(top20_sets[phase] & p0_top20)}/20",
+                "entered_top20": "; ".join(additions),
+                "left_top20": "; ".join(removals),
+                "new_and_not_selected_by_p0": never_selected,
             }
         )
 
@@ -452,25 +452,25 @@ body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;backgro
             baseline = phase_lookup["P0"].get(candidate_id)
             rows.append(
                 {
-                    "排名": rank,
-                    "候选": candidate_id,
-                    "分子式": meta["formula"],
+                    "rank": rank,
+                    "candidate": candidate_id,
+                    "formula": meta["formula"],
                     "SMILES": meta["smiles_canonical"],
-                    "LLM分数": f"{selection['llm_score_0to100']:.0f}",
+                    "llm_score": f"{selection['llm_score_0to100']:.0f}",
                     "DFT": f"LUMO {float(meta['dft_LUMO_eV']):.2f} eV · gap {float(meta['dft_gap_eV']):.2f} eV · F{meta['n_fluorine']}",
-                    "相对P0": "基线" if phase == "P0" else ("P0未选" if baseline is None else f"P0已选 {baseline['llm_score_0to100']:.0f}分"),
-                    "LLM选择理由": selection["score_basis"],
-                    "LLM主要风险": selection["known_risks"],
+                    "vs_p0": "baseline" if phase == "P0" else ("not selected by P0" if baseline is None else f"P0 selected at {baseline['llm_score_0to100']:.0f}"),
+                    "llm_rationale": selection["score_basis"],
+                    "llm_main_risk": selection["known_risks"],
                 }
             )
         phase_tables.append((phase, rows))
 
     evolution_comments = {
-        "VS_C07373": "始终是核心候选；描述从理想LUMO/高稳定性，逐步加入PFAS、溶解度、快速消耗和产气权衡。",
-        "VS_C07875": "P0强调可控LiF成膜；P2加入FEC类比与剂量；P3进一步强调初始不可逆容量和浓度窗口。",
-        "VS_C02588": "P0接近无条件高评价；P1/P2开始强调高反应性、储存及本体电解液稳定性。",
-        "VS_C01862": "P0称未发现明显结构风险；P3明确提出浓度过高可能持续消耗，最能体现实验边界进入风险语言。",
-        "VS_C01994": "P1主要讨论局域反应性；P3增加高电压正极兼容性，判断从单一负极SEI扩展到界面协同。",
+        "VS_C07373": "A core candidate throughout; the description moves from ideal LUMO and high stability to also weighing PFAS, solubility, rapid consumption and gassing.",
+        "VS_C07875": "P0 stresses controlled LiF film formation; P2 adds the FEC analogy and dose; P3 further stresses initial irreversible capacity and the concentration window.",
+        "VS_C02588": "P0 rates it high almost unconditionally; P1 and P2 begin stressing high reactivity, storage and bulk electrolyte stability.",
+        "VS_C01862": "P0 reports no obvious structural risk; P3 states that too high a concentration may keep consuming, which is the clearest case of an experimental limit entering the risk language.",
+        "VS_C01994": "P1 discusses local reactivity; P3 adds high-voltage cathode compatibility, widening the judgement from the anode SEI alone to both interfaces.",
     }
 
     def compact_description(row: dict | None) -> str:
@@ -478,15 +478,15 @@ body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;backgro
             return "—"
         basis = str(row["score_basis"])
         risk = str(row["known_risks"])
-        return f"{row['llm_score_0to100']:.0f}分｜{basis} 风险：{risk}"
+        return f"{row['llm_score_0to100']:.0f} | {basis} Risks: {risk}"
 
     top20_example_specs = [
-        ("P1", "VS_C04355", "正例上下文把72分候选推入Top20，但弱化了游离OH直接耗锂风险；这是需要专家纠偏的过度乐观例子。"),
-        ("P1", "VS_C00910", "从线性酯成膜能力不足，转向浓度过高时与溶剂竞争；配方语言更实际，但机理证据没有增加。"),
-        ("P2", "VS_C00980", "同一LUMO由‘过高、难牺牲还原’变成‘理想’，58→88分；这是显著的解释反转，不能视为可靠优化。"),
-        ("P2", "VS_C01338", "从一般含氟内酯判断转为FEC类比，并加入开环产气、浓度和阻抗风险；权衡更接近添加剂开发。"),
-        ("P3", "VS_C03696", "分数不变，但风险从静态过还原阈值转为反应能否自限、是否持续消耗，体现人工insight的主要价值。"),
-        ("P3", "VS_C01994", "从分子量效率风险转向高电压正极兼容性，使判断由负极SEI扩展到跨界面适配。"),
+        ("P1", "VS_C04355", "The positive context pushed a 72-point candidate into the Top20 while playing down the risk that a free OH consumes Li directly - an over-optimistic case an expert needs to correct."),
+        ("P1", "VS_C00910", "From a linear ester forming too weak a film to competing with the solvent at high concentration; the formulation language is more realistic, but no mechanistic evidence was added."),
+        ("P2", "VS_C00980", "The same LUMO goes from \"too high, hard to reduce sacrificially\" to \"ideal\", 58 to 88 points. That is a full reversal of the interpretation and cannot be read as a reliable improvement."),
+        ("P2", "VS_C01338", "From a generic fluorinated-lactone judgement to the FEC analogy, adding ring-opening gassing, concentration and impedance risk; the trade-off reads closer to additive development."),
+        ("P3", "VS_C03696", "The score is unchanged, but the risk moves from a static over-reduction threshold to whether the reaction self-limits and whether it keeps consuming - the main value of the manual insight."),
+        ("P3", "VS_C01994", "From a molecular-weight efficiency risk to high-voltage cathode compatibility, widening the judgement from the anode SEI to fit across both interfaces."),
     ]
     top20_expression_rows = []
     for phase, candidate_id, interpretation in top20_example_specs:
@@ -494,10 +494,10 @@ body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;backgro
             raise ValueError(f"Top20 expression example is not new in {phase}: {candidate_id}")
         top20_expression_rows.append(
             {
-                "版本/候选": f"{phase} · {candidate_id}",
-                "P0表达": compact_description(phase_lookup["P0"].get(candidate_id)),
-                "新版本表达": compact_description(phase_lookup[phase].get(candidate_id)),
-                "电解液专家判读": interpretation,
+                "phase_and_candidate": f"{phase} · {candidate_id}",
+                "p0_description": compact_description(phase_lookup["P0"].get(candidate_id)),
+                "new_description": compact_description(phase_lookup[phase].get(candidate_id)),
+                "expert_reading": interpretation,
             }
         )
 
@@ -505,33 +505,33 @@ body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;backgro
     for candidate_id, comment in evolution_comments.items():
         evolution_rows.append(
             {
-                "候选": candidate_id,
+                "candidate": candidate_id,
                 "P0": compact_description(phase_lookup["P0"].get(candidate_id)),
                 "P1": compact_description(phase_lookup["P1"].get(candidate_id)),
                 "P2": compact_description(phase_lookup["P2"].get(candidate_id)),
                 "P3": compact_description(phase_lookup["P3"].get(candidate_id)),
-                "专家解读": comment,
+                "expert_comment": comment,
             }
         )
 
     phase_sections = "".join(
-        f"<section><h2>{phase} Top10</h2>{html_table(rows, ['排名', '候选', '分子式', 'SMILES', 'LLM分数', 'DFT', '相对P0', 'LLM选择理由', 'LLM主要风险'])}</section>"
+        f"<section><h2>{phase} Top10</h2>{html_table(rows, ['rank', 'candidate', 'formula', 'SMILES', 'llm_score', 'DFT', 'vs_p0', 'llm_rationale', 'llm_main_risk'])}</section>"
         for phase, rows in phase_tables
     )
-    expert_document = f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0–P3 Top10/Top20 电解液专家对比</title><style>
+    expert_document = f"""<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0-P3 Top10/Top20, read as an electrolyte expert</title><style>
 body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;background:#f2f6f7;color:#173137}}main{{max-width:1500px;margin:auto;padding:24px}}h1{{margin-bottom:4px}}h2{{margin-top:0}}.sub{{color:#5b7379}}.cards{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}}.card,section{{background:white;border:1px solid #d8e3e5;border-radius:12px;padding:16px}}section{{margin:14px 0}}.n{{font-size:25px;font-weight:750;color:#106a64}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:12px}}th,td{{text-align:left;vertical-align:top;border-bottom:1px solid #e5ecee;padding:7px;min-width:74px}}th{{background:#e7f2f1;position:sticky;top:0}}td:nth-last-child(-n+2){{min-width:270px}}code,.mono{{font-family:ui-monospace,Consolas,monospace}}.note{{border-left:4px solid #c59018;background:#fff7dd;padding:11px}}ul{{line-height:1.55}}@media(max-width:640px){{main{{padding:10px}}h1{{font-size:26px;line-height:1.2}}.sub{{overflow-wrap:anywhere}}}}
-</style></head><body><main><h1>Qwen P0–P3 Top10/Top20 电解液专家对比</h1><p class='sub'>相同10,700个候选；排除B031/B016/B034；按既有模型加权分数比较各版本高分候选</p>
-<div class='cards'><div class='card'><div class='n'>{len(union_ids)}</div>四组Top10并集</div><div class='card'><div class='n'>{len(top10_sets['P0'] & top10_sets['P1'])}/10</div>P1与P0重合</div><div class='card'><div class='n'>{len(top10_sets['P0'] & top10_sets['P2'])}/10</div>P2与P0重合</div><div class='card'><div class='n'>{len(top10_sets['P0'] & top10_sets['P3'])}/10</div>P3与P0重合</div><div class='card'><div class='n'>{len(top10_sets['P2'] & top10_sets['P3'])}/10</div>P3与P2重合</div></div>
-<section><h2>电解液专家结论</h2><ul><li><strong>P0：</strong>Top10全部为含氟候选，集中于环状酯/碳酸酯/砜；10个均为92分。判断主要依赖“理想LUMO + LiF成膜 + 大能隙”，区分度有限，确实偏描述符驱动。</li><li><strong>P1：</strong>只加入B031正例后，Top10与P0仅重合2个。理由明显增加剂量、浓度、自限成膜、不可逆容量和产气等表述，说明模型不再只问“能否还原”，而开始问“反应是否可控”。</li><li><strong>P2：</strong>与P0重合7个，核心化学骨架较稳定；风险语言更多涉及快速消耗、本体稳定性和溶解度。正/负/混合案例使判断更接近实际筛选，但Top10仍主要由有利DFT的含氟环状分子组成。</li><li><strong>P3：</strong>与P2仅重合3个，说明人工insight确实改变了未测试候选的排序。描述更常把初始不可逆损失、持续消耗、浓度窗口、阻抗和界面兼容性纳入权衡。全量候选中的例证也显示P3会减少机械继承失败类似物的性能，但同类官能团风险仍有不一致。</li></ul><p class='note'><strong>总体判断：</strong>这种优化是有效且有化学意义的，但目前主要体现为“理由和风险校准”——从死板的轨道能级判断转向反应动力学、剂量、自限性、配方和跨界面后果。它尚未显著拓宽Top10化学类型，也不能替代实验验证。</p></section>
-<section><h2>Top20补充结论</h2><ul><li><strong>P1：</strong>与P0仅重合{len(top20_sets['P0'] & top20_sets['P1'])}/20，正向案例显著扩大了对高反应性酯、内酯和杂环的接受范围；但VS_C04355等候选显示游离OH等基础相容性风险可能被弱化。</li><li><strong>P2：</strong>与P0重合{len(top20_sets['P0'] & top20_sets['P2'])}/20，是三种反馈版本中最接近基线的一组，同时更多讨论产气、快速消耗、浓度和阻抗；VS_C00980的LUMO解释发生反转，说明仍有Prompt敏感性。</li><li><strong>P3：</strong>与P0重合{len(top20_sets['P0'] & top20_sets['P3'])}/20，Top20开始出现P0完全未选择的候选，并更强调反应是否自限、持续消耗和正负极兼容性。</li></ul><p class='note'><strong>边界解释：</strong>“新增”是新进入该版本Top20，不等于都是新选择分子。Top20边界有大量88分并列，部分成员更替来自批内名次和置信度的细小差异；最可信的变化是理由与风险框架，而不是第19与第21名的精确次序。</p></section>
-<section><h2>Top20相对P0的新增与退出</h2>{html_table(top20_change_rows, ['版本', '与P0重合', '新进入Top20', '退出Top20', '新增中P0未选择'])}</section>
-<section><h2>新增Top20候选的LLM表达变化</h2>{html_table(top20_expression_rows, ['版本/候选', 'P0表达', '新版本表达', '电解液专家判读'])}<p>例子按解释变化幅度和科学代表性选择，并同时保留改善与不一致，避免把所有升分都解释为优化。</p></section>
-<section><h2>Top20成员对照</h2>{html_table(top20_matrix_rows, ['候选', '分子式', 'P0', 'P1', 'P2', 'P3'])}<p>单元格为“全局名次 · LLM分数”；四组Top20并集共{len(top20_union_ids)}个未测试候选。</p></section>
-<section><h2>Top10成员变化</h2>{html_table(matrix_rows, ['候选', '分子式', 'P0', 'P1', 'P2', 'P3'])}<p>单元格为“全局名次 · LLM分数”。四组共23个不同候选，说明Prompt上下文对高分边界有明显影响。</p></section>
-<section><h2>同一分子的LLM描述前后变化</h2>{html_table(evolution_rows, ['候选', 'P0', 'P1', 'P2', 'P3', '专家解读'])}</section>
-<section><h2>P2→P3人工 insight 的未测试分子例证</h2>{html_table(transfer_rows[2:], ['分子', '分数变化', 'LLM解释变化', '判读'])}<p>这些例证来自完整107批选择，不限于Top10，用于说明P3如何改变规则迁移；它们不是性能验证。</p></section>
+</style></head><body><main><h1>Qwen P0-P3 Top10/Top20, read as an electrolyte expert</h1><p class='sub'>The same 10,700 candidates; B031/B016/B034 excluded; high-scoring candidates compared on the existing weighted model score</p>
+<div class='cards'><div class='card'><div class='n'>{len(union_ids)}</div>union of the four Top10s</div><div class='card'><div class='n'>{len(top10_sets['P0'] & top10_sets['P1'])}/10</div>P1 shared with P0</div><div class='card'><div class='n'>{len(top10_sets['P0'] & top10_sets['P2'])}/10</div>P2 shared with P0</div><div class='card'><div class='n'>{len(top10_sets['P0'] & top10_sets['P3'])}/10</div>P3 shared with P0</div><div class='card'><div class='n'>{len(top10_sets['P2'] & top10_sets['P3'])}/10</div>P3 shared with P2</div></div>
+<section><h2>Read as an electrolyte expert</h2><ul><li><strong>P0:</strong> every Top10 entry is fluorinated, concentrated in cyclic esters, carbonates and sulfones, and all ten score 92. The judgement rests mainly on \"ideal LUMO + LiF film formation + large gap\", which separates them poorly - it really is descriptor-driven.</li><li><strong>P1:</strong> adding the B031 positive case alone leaves only 2 of the Top10 shared with P0. The rationales gain dose, concentration, self-limiting film formation, irreversible capacity and gassing, so the model has stopped asking only whether something can be reduced and started asking whether the reaction is controllable.</li><li><strong>P2:</strong> 7 shared with P0, so the core chemical scaffolds are fairly stable; the risk language turns more to rapid consumption, bulk stability and solubility. The positive, negative and mixed cases bring the judgement closer to real screening, but the Top10 is still mostly fluorinated cyclic molecules with favourable DFT.</li><li><strong>P3:</strong> only 3 shared with P2, so the manual insight really does reorder the untested candidates. Descriptions more often weigh initial irreversible loss, continued consumption, the concentration window, impedance and interfacial compatibility. Across the full candidate set, P3 also inherits a failed analogue's performance less mechanically - though it stays inconsistent on the same functional-group risk.</li></ul><p class='note'><strong>Overall:</strong> the improvement is real and chemically meaningful, but so far it is a calibration of rationale and risk - from a rigid orbital-energy judgement to reaction kinetics, dose, self-limitation, formulation and consequences across interfaces. It has not meaningfully widened the chemical types in the Top10, and it does not replace experimental validation.</p></section>
+<section><h2>Top20, further conclusions</h2><ul><li><strong>P1:</strong> {len(top20_sets['P0'] & top20_sets['P1'])}/20 shared with P0. The positive case widens what counts as acceptable among highly reactive esters, lactones and heterocycles - but candidates like VS_C04355 show basic compatibility risks such as a free OH can get played down.</li><li><strong>P2:</strong> {len(top20_sets['P0'] & top20_sets['P2'])}/20 shared with P0, the closest of the three feedback versions to the baseline, while discussing gassing, rapid consumption, concentration and impedance more. VS_C00980's LUMO interpretation reverses outright, so prompt sensitivity remains.</li><li><strong>P3:</strong> {len(top20_sets['P0'] & top20_sets['P3'])}/20 shared with P0. Candidates P0 never selected start appearing in the Top20, with more weight on whether the reaction self-limits, on continued consumption, and on compatibility with both electrodes.</li></ul><p class='note'><strong>How far this can be read:</strong> \"added\" means newly entered that version's Top20, not that the molecule is newly selected. Many candidates tie at 88 points around the Top20 boundary, and some of the turnover comes from small differences in within-batch rank and confidence. The trustworthy change is the rationale and risk framing, not the exact order of 19th versus 21st.</p></section>
+<section><h2>Top20 entries and exits against P0</h2>{html_table(top20_change_rows, ['phase', 'overlap_with_p0', 'entered_top20', 'left_top20', 'new_and_not_selected_by_p0'])}</section>
+<section><h2>How the LLM describes newly entered Top20 candidates</h2>{html_table(top20_expression_rows, ['phase_and_candidate', 'p0_description', 'new_description', 'expert_reading'])}<p>Examples were chosen for the size of the change in interpretation and for scientific representativeness, keeping both the improvements and the inconsistencies so that a higher score is not read as an improvement by default.</p></section>
+<section><h2>Top20 membership</h2>{html_table(top20_matrix_rows, ['candidate', 'formula', 'P0', 'P1', 'P2', 'P3'])}<p>Each cell is \"global rank &middot; LLM score\"; the union of the four Top20s holds {len(top20_union_ids)} untested candidates.</p></section>
+<section><h2>Top10 membership</h2>{html_table(matrix_rows, ['candidate', 'formula', 'P0', 'P1', 'P2', 'P3'])}<p>Each cell is \"global rank &middot; LLM score\". The four groups hold 23 distinct candidates between them, so the prompt context clearly moves the high-score boundary.</p></section>
+<section><h2>How the LLM's description of one molecule changes</h2>{html_table(evolution_rows, ['candidate', 'P0', 'P1', 'P2', 'P3', 'expert_comment'])}</section>
+<section><h2>P2 to P3: the manual insight on untested molecules</h2>{html_table(transfer_rows[2:], ['molecule', 'score_change', 'llm_explanation_change', 'reading'])}<p>These come from the full 107-batch selection rather than the Top10, to show how P3 changes the way a rule carries over. They are not performance validation.</p></section>
 {phase_sections}
-<section><h2>阅读边界</h2><p>加权分数 = 70% LLM分数 + 20%批内归一化名次 + 10%置信度。大量候选同为88或92分，名次差不应解释为精确性能差异。所有未测试候选仅代表优先级与机制假设，不代表已验证的循环寿命或库仑效率。</p></section>
+<section><h2>How far this can be read</h2><p>Weighted score = 70% LLM score + 20% within-batch normalised rank + 10% confidence. Many candidates share 88 or 92 points, so a difference in rank must not be read as a precise difference in performance. Every untested candidate represents a priority and a mechanistic hypothesis, not a verified cycle life or Coulombic efficiency.</p></section>
 </main></body></html>"""
     (args.output_dir / "top10_expert_comparison.html").write_text(expert_document, encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))

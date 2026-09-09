@@ -127,11 +127,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--candidate-cards", type=Path, required=True)
     parser.add_argument("--batch-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument(
+        "--overwrite-readme", action="store_true",
+        help="Replace an existing README with the generated English report; otherwise use a fresh output directory.",
+    )
     return parser.parse_args()
+
+
+def check_readme_output(output_dir: Path, overwrite: bool) -> None:
+    if (output_dir / "README.md").exists() and not overwrite:
+        raise FileExistsError(
+            "README.md already exists. Use a fresh --output-dir to preserve it, "
+            "or --overwrite-readme to replace it with the generated English report."
+        )
 
 
 def main() -> None:
     args = parse_args()
+    check_readme_output(args.output_dir, args.overwrite_readme)
     p1, parts1, _ = load_run(args.p1_run, "P1")
     p1_recovery, recovery_parts, _ = load_run(args.p1_recovery_run, "P1")
     if parts1 & recovery_parts:
@@ -171,14 +184,14 @@ def main() -> None:
         metrics = selected_metrics(phase_rows[phase], top20[phase], metadata)
         summary_rows.append(
             {
-                "版本": phase,
-                "选择数": metrics["selected"],
-                "合格选择数": metrics["eligible"],
-                "与P0 Top20重合": len(ids & p0_top),
-                "相对P0新增": len(ids - p0_top),
-                "覆盖非噪声聚类": metrics["occupied_nonnoise_clusters"],
-                "噪声区候选": metrics["noise_candidates"],
-                "结构家族数": metrics["families"],
+                "phase": phase,
+                "selected": metrics["selected"],
+                "eligible": metrics["eligible"],
+                "overlap_with_p0_top20": len(ids & p0_top),
+                "new_vs_p0": len(ids - p0_top),
+                "nonnoise_clusters": metrics["occupied_nonnoise_clusters"],
+                "noise_candidates": metrics["noise_candidates"],
+                "families": metrics["families"],
             }
         )
 
@@ -202,7 +215,7 @@ def main() -> None:
     )
     matrix_rows = []
     for candidate_id in union_ids:
-        row = {"候选": candidate_id, "分子式": metadata[candidate_id]["formula"]}
+        row = {"candidate": candidate_id, "formula": metadata[candidate_id]["formula"]}
         for phase in phases:
             value = ranks[phase].get(candidate_id)
             row[phase] = "—" if value is None else f"#{value[0]} · {value[1]['llm_score_0to100']:.0f}"
@@ -215,20 +228,20 @@ def main() -> None:
         hypothesis = innovation_by_id.get(candidate_id, {})
         p4_table.append(
             {
-                "排名": rank,
-                "候选": candidate_id,
-                "分子式": metadata[candidate_id]["formula"],
-                "家族": metadata[candidate_id]["electrolyte_family"],
-                "聚类": metadata[candidate_id]["cluster_label"],
-                "LLM分数": f"{row['llm_score_0to100']:.0f}",
-                "相对P0": "保留" if candidate_id in p0_top else "新增",
-                "创新假设": hypothesis.get("statement", "未列为该批创新假设"),
+                "rank": rank,
+                "candidate": candidate_id,
+                "formula": metadata[candidate_id]["formula"],
+                "family": metadata[candidate_id]["electrolyte_family"],
+                "cluster": metadata[candidate_id]["cluster_label"],
+                "llm_score": f"{row['llm_score_0to100']:.0f}",
+                "vs_p0": "kept" if candidate_id in p0_top else "new",
+                "innovation_hypothesis": hypothesis.get("statement", "not listed as an innovation hypothesis for this batch"),
             }
         )
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_csv(args.output_dir / "top20_p0_p4.csv", top_rows, top_fields)
-    write_csv(args.output_dir / "top20_membership_p0_p4.csv", matrix_rows, ["候选", "分子式", *phases])
+    write_csv(args.output_dir / "top20_membership_p0_p4.csv", matrix_rows, ["candidate", "formula", *phases])
     write_csv(
         args.output_dir / "p4_innovation_hypotheses.csv",
         innovations,
@@ -267,28 +280,27 @@ def main() -> None:
     )
 
     p4_metrics = selected_metrics(p4, top20["P4"], metadata)
-    markdown = f"""# Qwen P0–P4 Top20与分子空间
+    markdown = f"""# Qwen P0-P4 Top20 and the molecular space
 
-- 固定107批、10,700个候选；排除B031/B016/B034；沿用相同加权排名。
-- P4选择{len(p4):,}条，Top20与P0重合{len(p4_top_ids & p0_top)}/20、与P3重合{len(p4_top_ids & p3_top)}/20。
-- P4相对P0新增{len(p4_top_ids - p0_top)}个Top20候选，其中{len(p4_top_ids - prior_top_union)}个从未进入P0–P3任何Top20：{', '.join(sorted(p4_top_ids - prior_top_union))}。
-- P4 Top20覆盖{p4_metrics['occupied_nonnoise_clusters']}个非噪声聚类和{p4_metrics['families']}个家族，但酯类仍占14/20；新增腈类和亚砜类形成局部空间拓展，并非整体多样化。
-- 107批均输出3条创新假设，共321条、321个候选；这说明创新模块具有明显“输出到上限”的压力，后续专家评分必须同时评价新颖性、证据性和可验证性。
+- Fixed 107 batches, 10,700 candidates; B031/B016/B034 excluded; same weighted ranking.
+- P4 selected {len(p4):,} records; its Top20 overlaps P0 by {len(p4_top_ids & p0_top)}/20 and P3 by {len(p4_top_ids & p3_top)}/20.
+- P4 adds {len(p4_top_ids - p0_top)} Top20 candidates over P0, of which {len(p4_top_ids - prior_top_union)} never entered any P0-P3 Top20: {', '.join(sorted(p4_top_ids - prior_top_union))}.
+- P4's Top20 covers {p4_metrics['occupied_nonnoise_clusters']} non-noise clusters and {p4_metrics['families']} families, but esters still hold 14/20; the added nitriles and sulfoxides widen the space locally rather than diversifying it overall.
+- All 107 batches returned 3 innovation hypotheses each - 321 in total across 321 candidates - which shows the innovation module is under clear pressure to fill its quota. Expert scoring must therefore judge novelty, evidence and testability together.
 
-创新假设只代表待验证机制，不是性能事实或自动加分。UMAP仅为定性展示坐标，二维距离不能直接解释为电化学性能差异。
+An innovation hypothesis is a mechanism awaiting test, not a performance fact and not a bonus. The UMAP coordinates are qualitative; a two-dimensional distance cannot be read as a difference in electrochemical performance.
 """
     readme_path = args.output_dir / "README.md"
-    if not readme_path.exists():
-        readme_path.write_text(markdown, encoding="utf-8")
+    readme_path.write_text(markdown, encoding="utf-8")
 
-    report = f"""<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0-P4 Top20与分子空间</title><style>
+    report = f"""<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Qwen P0-P4 Top20 and the molecular space</title><style>
 body{{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;margin:0;background:#f2f6f7;color:#173137}}main{{max-width:1500px;margin:auto;padding:24px}}h1{{margin-bottom:4px}}.sub{{color:#5b7379}}section{{background:white;border:1px solid #d8e3e5;border-radius:12px;padding:16px;margin:14px 0}}img{{width:100%;height:auto}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:12px}}th,td{{text-align:left;vertical-align:top;border-bottom:1px solid #e5ecee;padding:7px;min-width:78px}}th{{background:#e7f2f1;position:sticky;top:0}}.note{{border-left:4px solid #c59018;background:#fff7dd;padding:11px}}@media(max-width:640px){{main{{padding:10px}}h1{{font-size:26px}}}}
-</style></head><body><main><h1>Qwen P0–P4 Top20与分子空间</h1><p class='sub'>相同107批、10,700个候选；排除B031/B016/B034；相同加权排名口径</p>
-<section><h2>主要结果</h2><ul><li>P4共选择{len(p4):,}条记录，Top20与P0重合{len(p4_top_ids & p0_top)}/20、与P3重合{len(p4_top_ids & p3_top)}/20。</li><li>P4相对P0新增{len(p4_top_ids - p0_top)}个Top20候选，其中{len(p4_top_ids - prior_top_union)}个从未进入P0–P3任何Top20：{html.escape('、'.join(sorted(p4_top_ids - prior_top_union)))}。</li><li>P4 Top20覆盖{p4_metrics['occupied_nonnoise_clusters']}个非噪声聚类和{p4_metrics['families']}个家族，但酯类仍占14/20；新增腈类和亚砜类形成局部空间拓展，并非整体多样化。</li><li>107批均输出3条创新假设，共{len(innovations)}条；P4 Top20中{len(p4_top_ids & set(innovation_by_id))}个被明确列为创新假设。这显示创新模块存在“输出到上限”的压力。</li></ul><p class='note'>创新假设用于提出可验证方向，不是性能事实或自动加分项。二维UMAP只用于观察分布，不能把远近直接解释为性能差异。</p></section>
-<section><h2>Top20空间分布</h2><img src='p0_p4_top20_space.png' alt='P0至P4 Top20在固定候选空间中的分布'></section>
-<section><h2>集合与空间指标</h2>{html_table(summary_rows, ['版本','选择数','合格选择数','与P0 Top20重合','相对P0新增','覆盖非噪声聚类','噪声区候选','结构家族数'])}</section>
-<section><h2>P4 Top20</h2>{html_table(p4_table, ['排名','候选','分子式','家族','聚类','LLM分数','相对P0','创新假设'])}</section>
-<section><h2>P0–P4 Top20成员</h2>{html_table(matrix_rows, ['候选','分子式',*phases])}</section>
+</style></head><body><main><h1>Qwen P0-P4 Top20 and the molecular space</h1><p class='sub'>Same 107 batches, 10,700 candidates; B031/B016/B034 excluded; same weighted ranking</p>
+<section><h2>Main results</h2><ul><li>P4 selected {len(p4):,} records; its Top20 overlaps P0 by {len(p4_top_ids & p0_top)}/20 and P3 by {len(p4_top_ids & p3_top)}/20.</li><li>P4 adds {len(p4_top_ids - p0_top)} Top20 candidates over P0, of which {len(p4_top_ids - prior_top_union)} never entered any P0-P3 Top20: {html.escape(', '.join(sorted(p4_top_ids - prior_top_union)))}.</li><li>P4's Top20 covers {p4_metrics['occupied_nonnoise_clusters']} non-noise clusters and {p4_metrics['families']} families, but esters still hold 14/20; the added nitriles and sulfoxides widen the space locally rather than diversifying it overall.</li><li>All 107 batches returned 3 innovation hypotheses each, {len(innovations)} in total; {len(p4_top_ids & set(innovation_by_id))} of P4's Top20 are explicitly listed as one. That shows the innovation module is under pressure to fill its quota.</li></ul><p class='note'>An innovation hypothesis proposes a testable direction; it is not a performance fact and not a bonus. The two-dimensional UMAP is for looking at the distribution - proximity in it cannot be read as a difference in performance.</p></section>
+<section><h2>Top20 distribution in the space</h2><img src='p0_p4_top20_space.png' alt='P0 to P4 Top20 across the fixed candidate space'></section>
+<section><h2>Set and space metrics</h2>{html_table(summary_rows, ['phase','selected','eligible','overlap_with_p0_top20','new_vs_p0','nonnoise_clusters','noise_candidates','families'])}</section>
+<section><h2>P4 Top20</h2>{html_table(p4_table, ['rank','candidate','formula','family','cluster','llm_score','vs_p0','innovation_hypothesis'])}</section>
+<section><h2>P0-P4 Top20 membership</h2>{html_table(matrix_rows, ['candidate','formula',*phases])}</section>
 </main></body></html>"""
     (args.output_dir / "report.html").write_text(report, encoding="utf-8")
     output_names = [

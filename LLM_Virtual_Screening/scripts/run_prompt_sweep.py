@@ -1423,7 +1423,11 @@ def classify_provider_error(message: str) -> str:
             "insufficient balance", "insufficient_balance", "insufficient quota",
             "insufficient_quota", "quota exceeded", "payment required",
             "arrearage", "overdue-payment", "account is in good standing",
-            "billing", "credit exhausted", "credits exhausted", "余额不足", "欠费",
+            "billing", "credit exhausted", "credits exhausted",
+            # Chinese by design: these are the strings the Chinese providers put
+            # in the error body, not text of ours. Translating them classifies a
+            # spent quota as an unknown failure and the sweep keeps retrying.
+            "余额不足", "欠费",
         )
     ):
         return "billing_or_quota"

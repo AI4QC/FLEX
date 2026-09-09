@@ -1,7 +1,7 @@
 # ML Benchmark Report
 
-该文件保留为兼容入口。
+Kept as a compatibility entry point.
 
-正式报告请查看：
+The report itself is at:
 
 - [reports/ml_method_mining_report.md](reports/ml_method_mining_report.md)

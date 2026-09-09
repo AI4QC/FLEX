@@ -47,5 +47,9 @@
     "path": "webapp/first_round_scores.csv",
     "rows": 375,
     "sha256": "bb9b40e19db90c9b966bfde8ef2fcb510a0c7b73bcd636cbc3505a1ee9a5ca63"
+  },
+  "comment_translations": {
+    "path": "comment_translations.csv",
+    "sha256": "9f962a11f19bf17cb71aadad3d98159fc259cee5b2aa8e716eaf3013d6a4c10b"
   }
 }

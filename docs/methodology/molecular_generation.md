@@ -1,139 +1,156 @@
-# 基于分子空间分析结果的分子生成实施方案
+# Generation plan, driven by the molecular-space analysis
 
-## 1. 当前项目状态
+## 1. Where the project stands
 
-- 文献分子挖掘已完成，并形成用于后续空间分析的清洗种子库。
-- 分子空间定义模块 `Molecular_Space_Definition/` 已完成，主分析数据集为 `680` 个中性、单组分、RDKit 可解析分子。
-- 当前最重要的空间分析结论已经明确：
-  - `SMILES Transformer` 是主空间。
-  - `GROVER` 是图空间交叉验证。
-  - `ECFP / Morgan` 是保守结构基线。
-- 旧的 `Molecular_Space_Expansion/scripts/expansion/` 已不再保留；生成工作已迁移到新的并列模块 `Molecular_Space_Generation/`。
+- Literature molecule mining is complete, and produced the cleaned seed library
+  the space analysis runs on.
+- The space-definition module `Molecular_Space_Definition/` is complete. Its main
+  analysis set is `680` neutral, single-component, RDKit-parseable molecules.
+- The conclusions that matter most from the space analysis are settled:
+  - `SMILES Transformer` is the primary space.
+  - `GROVER` is the graph-space cross-check.
+  - `ECFP / Morgan` is the conservative structural baseline.
+- The old `Molecular_Space_Expansion/scripts/expansion/` is no longer kept;
+  generation has moved to the new parallel module
+  `Molecular_Space_Generation/`.
 
-## 2. 生成阶段的总体目标
+## 2. Goal of the generation stage
 
-下一阶段不再做“无差别扩充”，而是做“空间分析驱动生成”。
+The next stage is not indiscriminate expansion. It is generation driven by the
+space analysis.
 
-核心目标：
+The goals:
 
-1. 在生成前先向 LLM 注入电解液样分子的 SMILES 规则与改写规则。
-2. 基于空间结果设计三种不同目标函数的生成策略。
-3. 通过后过滤、空间回映射和多目标选择，得到去重后 `20000+` 候选分子。
-4. 为后续的 DFT、MD 和主动学习阶段提供结构清晰、策略可解释的候选库。
+1. Give the LLM the SMILES rules and rewriting rules for electrolyte-like
+   molecules *before* generating anything.
+2. Design three generation strategies with different objective functions, based
+   on the space results.
+3. Reach `20000+` deduplicated candidates through post-filtering, mapping back
+   into the spaces, and multi-objective selection.
+4. Hand the DFT, MD and active-learning stages a candidate library with a clear
+   structure and a strategy that can be explained.
 
-## 3. 生成模块的结构
+## 3. Structure of the generation module
 
-`Molecular_Space_Generation/` 采用四阶段流程：
+`Molecular_Space_Generation/` runs in four stages:
 
 1. `context`
-   - 读取 `analysis_dataset.csv`
-   - 读取聚类摘要、代表分子、方法比较结果
-   - 生成机器可读的上下文
+   - reads `analysis_dataset.csv`
+   - reads the cluster summaries, representative molecules and method comparison
+   - writes machine-readable context
 2. `generate`
-   - 按策略构建提示词
-   - 调用 LLM 或本地模板后端产出原始候选
+   - builds the prompts for each strategy
+   - calls the LLM or the local template backend to produce raw candidates
 3. `select`
-   - 进行 RDKit 过滤、去重、空间回映射和多目标打分
-   - 输出最终候选表
+   - RDKit filtering, deduplication, mapping back into the spaces, and
+     multi-objective scoring
+   - writes the final candidate table
 4. `report`
-   - 输出策略配额、空间覆盖和选择摘要
+   - writes the strategy quotas, space coverage and selection summary
 
-主入口：
+Main entry point:
 
 ```bash
 python Molecular_Space_Generation/run_generation.py --stage all
 ```
 
-## 4. 规则注入方案
+## 4. How the rules are injected
 
-本项目采用“规则手册 + 后过滤”的双层方案。
+Two layers: a rulebook up front, and post-filtering afterwards.
 
-### 4.1 LLM 前置规则手册
+### 4.1 The rulebook given to the LLM
 
-规则手册文件：
+Rulebook file:
 
 - `Molecular_Space_Generation/docs/electrolyte_smiles_rulebook.md`
 
-规则重点不是单纯的 SMILES 语法，而是电解液样分子的写法与修改方式，包括：
+The rules are not about SMILES syntax as such. They are about how
+electrolyte-like molecules are written and modified:
 
-- 只允许单分子、闭壳层、中性结构。
-- 禁止盐、金属、自由基、多片段、同位素标记和占位符原子。
-- 优先围绕已有电解液家族做局部改写，而不是发散式生成。
-- 每条输出必须带简短设计理由。
-- 输出必须是固定 JSON schema。
+- Single molecules only: closed-shell, neutral.
+- No salts, metals, radicals, multiple fragments, isotope labels or placeholder
+  atoms.
+- Rewrite locally around the electrolyte families already present, rather than
+  generating divergently.
+- Every output carries a short design rationale.
+- Output must follow a fixed JSON schema.
 
-### 4.2 后过滤逻辑
+### 4.2 Post-filtering
 
-后过滤不再依赖简单的固定元素白名单，而以以下约束为主：
+Post-filtering no longer relies on a simple fixed element whitelist. Its main
+constraints are:
 
-- 当前种子空间中真实出现的结构类型
-- 中性、单组分、RDKit sanitize 成功
-- 策略级描述符包络
-- 明显反应性结构剔除
-- 去重与原始种子排重
+- The structural types that actually occur in the current seed space
+- Neutral, single-component, and passing RDKit sanitisation
+- The strategy-level descriptor envelope
+- Removal of obviously reactive structures
+- Deduplication, including against the original seeds
 
-## 5. 三类生成策略
+## 5. The three generation strategies
 
-### 5.1 Strategy A：保守强化
+### 5.1 Strategy A: conservative reinforcement
 
-- 目标数量：`12000`
-- 主簇：`SMILES Transformer 2 / 7 / 9`
-- 交叉参考：`GROVER 1 / 4 / 6 / 9`，`ECFP 1 / 3 / 4`
-- 设计重点：
-  - 局部取代
-  - 轻度氟化变化
-  - 链长微调
-  - 支链切换
-  - 环上保守改写
+- Target count: `12000`
+- Main clusters: `SMILES Transformer 2 / 7 / 9`
+- Cross-reference: `GROVER 1 / 4 / 6 / 9`, `ECFP 1 / 3 / 4`
+- Design focus:
+  - local substitution
+  - light changes in fluorination
+  - small adjustments to chain length
+  - switching branches
+  - conservative rewriting on rings
 
-该策略优先追求高质量、高成功率和与已知有效区域的邻近性。
+This strategy goes for quality, a high success rate, and proximity to regions
+already known to work.
 
-### 5.2 Strategy B：桥接扩充
+### 5.2 Strategy B: bridging expansion
 
-- 目标数量：`6000`
-- 主簇：`SMILES Transformer 4 / 6`
-- 交叉参考：`GROVER 5 / 8 / 9`，`ECFP 4`
-- 设计重点：
+- Target count: `6000`
+- Main clusters: `SMILES Transformer 4 / 6`
+- Cross-reference: `GROVER 5 / 8 / 9`, `ECFP 4`
+- Design focus:
   - ether/ester/carbonate bridge
   - scaffold grafting
-  - 双源片段拼接
+  - joining fragments from two sources
 
-该策略用于探索簇间过渡带，兼顾合理性与新颖性。
+This strategy explores the transition zones between clusters, balancing
+plausibility against novelty.
 
-### 5.3 Strategy C：前沿探索
+### 5.3 Strategy C: frontier exploration
 
-- 目标数量：`2000`
-- 主簇：`SMILES Transformer 1 / 3 / 5 / 8`
-- 交叉参考：`GROVER 2 / 3 / 7 / 10`
-- 默认不把 noise cluster 作为主来源
-- 设计重点：
+- Target count: `2000`
+- Main clusters: `SMILES Transformer 1 / 3 / 5 / 8`
+- Cross-reference: `GROVER 2 / 3 / 7 / 10`
+- The noise cluster is not used as a primary source by default
+- Design focus:
   - specialist additive
-  - 高氟区域探索
-  - 多杂原子含氟骨架
-  - 较大步长结构修改
+  - exploring highly fluorinated regions
+  - fluorinated scaffolds with several heteroatoms
+  - structural modification in larger steps
 
-该策略新颖性最高，但过滤应最严格。
+This strategy has the highest novelty and should have the strictest filtering.
 
-## 6. 空间回映射与选择
+## 6. Mapping back into the spaces, and selection
 
-每个通过基础过滤的候选都需要重新映射回三种空间，并记录：
+Every candidate that passes the basic filters is mapped back into all three
+spaces, recording:
 
-- 最近邻 seed
-- 最近簇
-- 与最近 seed 的相似度
-- 是否命中预设目标区域
+- nearest seed
+- nearest cluster
+- similarity to the nearest seed
+- whether it lands in a target region
 
-最终选择器需要综合考虑：
+The final selector weighs:
 
-- 结构有效性
-- 去重唯一性
-- 区域命中度
+- structural validity
+- uniqueness after deduplication
+- how well it hits the intended region
 - novelty
-- 跨空间一致性
-- cluster coverage 增益
-- 描述符包络合理性
+- consistency across the spaces
+- gain in cluster coverage
+- whether the descriptors stay inside a sensible envelope
 
-输出的最终候选表至少包括：
+The final candidate table carries at least:
 
 - `candidate_id`
 - `smiles_canonical`
@@ -146,57 +163,61 @@ python Molecular_Space_Generation/run_generation.py --stage all
 - `selector_score`
 - `selection_reason`
 
-## 7. LLM4OPT 在本项目中的位置
+## 7. Where LLM4OPT sits
 
-本项目中的 `LLM4OPT` 不定义为新的分子表示模型，而定义为“优化与决策层”。
+In this project `LLM4OPT` is not a new molecular representation model. It is the
+optimisation and decision layer.
 
-在 v1 中：
+In v1:
 
-- 默认后端是 `heuristic`
-- 预留 `llm4opt` 接口
+- the default backend is `heuristic`
+- an `llm4opt` interface is reserved
 
-其未来职责包括：
+Its eventual responsibilities:
 
-- 汇总当前轮的覆盖缺口
-- 给下一轮分配策略预算
-- 对边界候选排序
-- 选择回流 seed
+- summarise the coverage gaps of the current round
+- allocate the strategy budget for the next round
+- rank borderline candidates
+- choose which seeds feed back in
 
-也就是说，`LLM4OPT` 更适合放在“候选选择与轮次调度”阶段，而不是直接替代 LLM 做 SMILES 生成。
+In other words, `LLM4OPT` belongs at the candidate-selection and round-scheduling
+stage, not as a replacement for the LLM that generates SMILES.
 
-## 8. 当前实现说明
+## 8. What is implemented
 
-`Molecular_Space_Generation/` 已经实现：
+`Molecular_Space_Generation/` already implements:
 
-- 上下文构建
-- 规则手册生成
-- 提示词构建
-- 原始候选生成
-- RDKit 后过滤
-- 空间回映射
-- 选择与报告输出
-- `heuristic` 选择后端
-- `llm4opt` 接口占位
+- context building
+- rulebook generation
+- prompt construction
+- raw candidate generation
+- RDKit post-filtering
+- mapping back into the spaces
+- selection and report output
+- the `heuristic` selection backend
+- a placeholder for the `llm4opt` interface
 
-目前还提供一个 `template` 生成后端，用于本地 smoke test。
+A `template` generation backend is also provided, for local smoke tests.
 
-注意：
+Note:
 
-- `template` 后端只是验证工作流是否能跑通。
-- 真正要得到去重后 `20000+` 的研究级候选库，必须使用 `llm` 后端。
+- The `template` backend only proves the workflow runs end to end.
+- A research-grade library of `20000+` deduplicated candidates requires the `llm`
+  backend.
 
-## 9. 建议执行顺序
+## 9. Suggested order of work
 
-1. 使用 `template` 后端跑通本地测试与小规模流程。
-2. 检查 `cluster_rulebook.json` 和 `electrolyte_smiles_rulebook.md` 是否符合导师预期。
-3. 使用真实 LLM 后端开展大规模过采样生成。
-4. 运行选择器，得到三策略最终库。
-5. 抽样人工检查候选分子质量。
-6. 将最终库送入后续 DFT / MD / active learning 阶段。
+1. Use the `template` backend to get the local tests and a small run working.
+2. Check `cluster_rulebook.json` and `electrolyte_smiles_rulebook.md` against
+   what the supervisor expects.
+3. Run large-scale oversampled generation on a real LLM backend.
+4. Run the selector to get the final library for the three strategies.
+5. Inspect a sample of candidates by hand for quality.
+6. Pass the final library to the DFT / MD / active-learning stages.
 
-## 10. 参考命令
+## 10. Reference commands
 
-小规模流程验证：
+Small-scale workflow check:
 
 ```bash
 python Molecular_Space_Generation/run_generation.py \
@@ -208,7 +229,7 @@ python Molecular_Space_Generation/run_generation.py \
   --selector-backend heuristic
 ```
 
-研究级生成：
+Research-grade generation:
 
 ```bash
 python Molecular_Space_Generation/run_generation.py \

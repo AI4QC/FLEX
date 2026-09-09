@@ -3,8 +3,9 @@
  *
  * Means and decision tallies only - never who voted which way. Attribution is the
  * part that would break mutual blindness, so it stays on the authenticated
- * routes. While a round is still blinded, items with too few submissions come
- * back withheld, because an average over one reviewer is that reviewer's score.
+ * routes. While a round is still blinded, an item's aggregate stays withheld
+ * until enough distinct reviewers have scored it, because an average over one
+ * reviewer is that reviewer's score.
  */
 
 import { useEffect, useState } from "react";
@@ -225,8 +226,9 @@ export default function ReviewResultsPage({
 
       {results && withheldCount ? (
         <p style={{ margin: 0, fontSize: 13, color: "var(--flex-warn)" }}>
-          {withheldCount} of {results.n_items} items are withheld while the round is open, so
-          reviewers cannot be influenced by the panel before submitting independently.
+          {withheldCount} of {results.n_items} items have aggregates withheld until at least{" "}
+          {results.min_reviewers_for_release} distinct reviewers score each item. Identity and
+          per-reviewer details remain hidden while the round is blinded.
         </p>
       ) : null}
 
