@@ -33,7 +33,7 @@ from Webapp.backend.flex_api.models import (
 from Webapp.backend.flex_api.security import hash_password
 
 # The five equal reviewers named in LLM_Virtual_Screening/docs/first_round_reference.md.
-REVIEWER_HANDLES = ("gh", "lxj", "why", "yhx", "zlw")
+REVIEWER_HANDLES = ("reviewer1", "reviewer2", "reviewer3", "reviewer4", "reviewer5")
 ADMIN_HANDLE = "admin"
 ROUND_NAME = "demo-round-01"
 N_ITEMS = 20
@@ -42,6 +42,14 @@ MODEL_TAGS = ("claude", "gpt", "gemini", "qwen", "minimax")
 
 
 def ensure_accounts(session: Session) -> dict[str, str]:
+    # This is a fresh-demo helper, not an account migration. Public file IDs
+    # must never cause parallel accounts to be added to an existing review site.
+    if session.scalar(
+        select(Reviewer.id).where(
+            Reviewer.role == "reviewer", Reviewer.handle.not_in(REVIEWER_HANDLES)
+        ).limit(1)
+    ) is not None:
+        raise SystemExit("database contains other reviewer accounts; use a fresh development database")
     created: dict[str, str] = {}
     for handle, role in [(ADMIN_HANDLE, "admin")] + [(h, "reviewer") for h in REVIEWER_HANDLES]:
         if session.scalar(select(Reviewer).where(Reviewer.handle == handle)) is not None:

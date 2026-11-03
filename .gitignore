@@ -323,3 +323,17 @@ Literature_Mining/molecule_extraction/data/corpus/
 # directory ships a self-ignoring .gitignore that keeps the database out but
 # still leaves that stub tracked.
 .codegraph/
+
+# Local research runs, private originals and superseded deployment code
+/.local/
+/review_bundle/
+LLM_Virtual_Screening/data/experimental/raw/
+LLM_Virtual_Screening/scripts/v3_md_parsefix/
+LLM_Virtual_Screening/scripts/v3_md_v31/
+LLM_Virtual_Screening/scripts/v3_md_v32/
+LLM_Virtual_Screening/scripts/v3_md_v33/
+
+# Paper-selected trace archives are retained locally for the planned HF deposit.
+LLM_Virtual_Screening/data/experimental/traces/floating.csv.gz
+LLM_Virtual_Screening/data/experimental/traces/li_cu.csv.gz
+LLM_Virtual_Screening/data/experimental/traces/li_li.csv.gz

@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "scope": "Public third-round, committee, prompt and validation curation",
+  "source_root_conventions": {
+    "canonical": "Read-only scientific repository root at curation time.",
+    "figure_workspace": "Read-only maintained manuscript figure workspace."
+  },
+  "records": [
+    {
+      "audit_row": 1,
+      "source_sha256": "5f1f651d90a1ffaea5da537aee521abc5359cea6551e8555d6dd4c4541cf53f6",
+      "sha256": "5f1f651d90a1ffaea5da537aee521abc5359cea6551e8555d6dd4c4541cf53f6",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/rankings.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/rankings/rankings.csv"
+    },
+    {
+      "audit_row": 2,
+      "source_sha256": "c79ced09c1dc64293069c6c226eb809b624a49d8859874ae32eccced6e32d6b4",
+      "sha256": "c79ced09c1dc64293069c6c226eb809b624a49d8859874ae32eccced6e32d6b4",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/composition.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/composition/composition.csv"
+    },
+    {
+      "audit_row": 3,
+      "source_sha256": "d04066c9d733c096c0d6f1902b99d9a34e473f97ef82da19c32f25fa5c4dec7b",
+      "sha256": "d04066c9d733c096c0d6f1902b99d9a34e473f97ef82da19c32f25fa5c4dec7b",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/availability_p5_new.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/availability.csv"
+    },
+    {
+      "audit_row": 4,
+      "source_sha256": "e7d164250e3c58c9eab0cb552690a0002295987b6e06956eda5d025b81925d45",
+      "sha256": "e7d164250e3c58c9eab0cb552690a0002295987b6e06956eda5d025b81925d45",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/tested_scores.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/tested_scores.csv"
+    },
+    {
+      "audit_row": 5,
+      "source_sha256": "5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
+      "sha256": "5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/molecule_checks.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/molecule_checks.csv"
+    },
+    {
+      "audit_row": 6,
+      "source_sha256": "0b6c58839652b86fe6bd01ab0d5d7eccfcade8867b1327fb93c85fe6a3ca4707",
+      "sha256": "0b6c58839652b86fe6bd01ab0d5d7eccfcade8867b1327fb93c85fe6a3ca4707",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/endpoint_directions.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/endpoint_directions.csv"
+    },
+    {
+      "audit_row": 8,
+      "source_sha256": "ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58",
+      "sha256": "ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/F6_evidence_pairs.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/F6_evidence_pairs.csv"
+    },
+    {
+      "audit_row": 9,
+      "source_sha256": "4a402e7a019058989a62a920d258018c89e26be38074f4f51f4772e6e8fa078e",
+      "sha256": "4a402e7a019058989a62a920d258018c89e26be38074f4f51f4772e6e8fa078e",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/F6_heatmap.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/F6_heatmap.csv"
+    },
+    {
+      "audit_row": 10,
+      "source_sha256": "acbddaf93f430e39d8386eab2f7cffc893c68768a86ac8d53e55830edface809",
+      "sha256": "acbddaf93f430e39d8386eab2f7cffc893c68768a86ac8d53e55830edface809",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/anhydride_signature_candidates.csv",
+      "path": "LLM_Virtual_Screening/results/third_round/anhydride_signature_candidates.csv"
+    },
+    {
+      "audit_row": 11,
+      "source_sha256": "9c9d8088a97abe348d99519e1e92d9cf9bf0183ed243682d2d808984265ec229",
+      "sha256": "9c9d8088a97abe348d99519e1e92d9cf9bf0183ed243682d2d808984265ec229",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/A/A2_categorical.csv",
+      "path": "LLM_Virtual_Screening/results/committee/blind/A2_categorical.csv"
+    },
+    {
+      "audit_row": 12,
+      "source_sha256": "6514820fca4802862b8636a708d9ce349f349d3c55c1923e3afd876564fef656",
+      "sha256": "6514820fca4802862b8636a708d9ce349f349d3c55c1923e3afd876564fef656",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/A/A2_ordinal.csv",
+      "path": "LLM_Virtual_Screening/results/committee/blind/A2_ordinal.csv"
+    },
+    {
+      "audit_row": 13,
+      "source_sha256": "f930ca4bf9e5b5962dc79372c49a154b1181f85dc6f761a0a18b0f26984a9f8b",
+      "sha256": "f930ca4bf9e5b5962dc79372c49a154b1181f85dc6f761a0a18b0f26984a9f8b",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/A/A2_cells.csv",
+      "path": "LLM_Virtual_Screening/results/committee/blind/A2_cells.csv"
+    },
+    {
+      "audit_row": 14,
+      "source_sha256": "47d3f2e4c5d2bb475aa24a5f353216d84f1d6a92657d686e83fcf03ee50000c6",
+      "sha256": "47d3f2e4c5d2bb475aa24a5f353216d84f1d6a92657d686e83fcf03ee50000c6",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/A/A2_descriptor_baselines.csv",
+      "path": "LLM_Virtual_Screening/results/committee/blind/A2_descriptor_baselines.csv"
+    },
+    {
+      "audit_row": 15,
+      "source_sha256": "2b982ad5f2babf7ecb85cc6a59ba81220742f6b516ad20c92b1afbfadd39c104",
+      "sha256": "2b982ad5f2babf7ecb85cc6a59ba81220742f6b516ad20c92b1afbfadd39c104",
+      "transformation": "byte-identical structured accepted data",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/A/A2_scores.json",
+      "path": "LLM_Virtual_Screening/results/committee/blind/A2_scores.json"
+    },
+    {
+      "audit_row": 18,
+      "source_sha256": "27be3335c0b22409737349cad699c479fcc3995a2c80b4748ba329b7ff7386d5",
+      "sha256": "27be3335c0b22409737349cad699c479fcc3995a2c80b4748ba329b7ff7386d5",
+      "transformation": "byte-identical structured accepted data",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C1/feedback_records.json",
+      "path": "LLM_Virtual_Screening/results/committee/evidence/feedback_records.json"
+    },
+    {
+      "audit_row": 19,
+      "source_sha256": "745d0766513a5f2977bb42c400b323dc913143c5e1244fdea7feba1b2f356732",
+      "sha256": "745d0766513a5f2977bb42c400b323dc913143c5e1244fdea7feba1b2f356732",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C1/lessons_mapping.csv",
+      "path": "LLM_Virtual_Screening/results/committee/evidence/lessons_mapping.csv"
+    },
+    {
+      "audit_row": 22,
+      "source_sha256": "3e0415e999d076e4f091ac22bc489341ec05724d9560b583175760ec3f64e4c7",
+      "sha256": "3e0415e999d076e4f091ac22bc489341ec05724d9560b583175760ec3f64e4c7",
+      "transformation": "byte-identical structured accepted data",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C1/P5.schema.json",
+      "path": "LLM_Virtual_Screening/results/committee/evidence/P5.schema.json"
+    },
+    {
+      "audit_row": 38,
+      "source_sha256": "89545799d056115a93d7e26df0f48206df1600d6bd55708659a1deb6fdd361d2",
+      "sha256": "7eeed145fe0f972dfa20e929a4b8f66d1f02fbb73a1fab79fc44ae46e7b4f0e1",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/work/C3/round3_dft/validation_20261103/results.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft_summary_prospective.csv"
+    },
+    {
+      "audit_row": 51,
+      "source_sha256": "f89a9cf8db4d89557ddca8d40c92d7cdc75f29491cb91d195e743a45bad7f161",
+      "sha256": "f89a9cf8db4d89557ddca8d40c92d7cdc75f29491cb91d195e743a45bad7f161",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/dft/method_summary.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft/method_summary.csv"
+    },
+    {
+      "audit_row": 52,
+      "source_sha256": "ced8a1711b4da53fe74e0b1fec776404f4beaa32de88c757fa2c4ff19018b0dc",
+      "sha256": "302e4263ad0dc30a5904ebbd3cca3f26015c169fbbf4b0a1ff07766159fa04c5",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/dft/actual_method_routes.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft/actual_method_routes.csv"
+    },
+    {
+      "audit_row": 53,
+      "source_sha256": "712413e0edb18b7d29dd0d1228bd7ecf34f7c8d0686c7bb3c87382922a5fe07f",
+      "sha256": "712413e0edb18b7d29dd0d1228bd7ecf34f7c8d0686c7bb3c87382922a5fe07f",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/dft/orbitals.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft/orbitals.csv"
+    },
+    {
+      "audit_row": 54,
+      "source_sha256": "6a0fac2ae0cdc009e5150f1c0e2db2275a8880743777123aafc6e712f5516ae2",
+      "sha256": "8030734d2ac1ad2119897965b793d16c8a02eb0b36424b45913f166d0eaffab9",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/dft/cp_binding.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft/cp_binding.csv"
+    },
+    {
+      "audit_row": 55,
+      "source_sha256": "35a8ffdcff5c9598ff1dd50ecdb6302224448c80e1eec7ecfbd021312923224a",
+      "sha256": "8b56fa86ac814a205c9aa275a4b713ac64dc5cc1355ea68d1ea76dee6abe7490",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/dft/coordinate_index.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft/coordinate_index.csv"
+    },
+    {
+      "audit_row": 56,
+      "source_sha256": "e349753ce8c93de8b11a3926c7b8006cc852e16f632b91a0d4cb1b81c2d92bab",
+      "sha256": "69c65965fbd0386eeb534130c95e2620f54047b0d1fd7aac7178ddf46b91afd7",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/dft/first_electron_bonds.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft/first_electron_bonds.csv"
+    },
+    {
+      "audit_row": 57,
+      "source_sha256": "dcc27502cb4c95d139615a297d96becdd3c07b75d0209b46e9ec07d914d4d227",
+      "sha256": "8f3f914c56950caa6dfc18bc3194b7be19e24168b45924469776f4e403158da6",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/dft/net_defluorination.csv",
+      "path": "LLM_Virtual_Screening/data/validation/dft/net_defluorination.csv"
+    },
+    {
+      "audit_row": 58,
+      "source_sha256": "0504a4270ab23f53b70d867a83dfcbb2050974cb6aefa89085b42a1aab7fc21a",
+      "sha256": "e60e55aa72e20907dc37e9955177b79a816d2788c607713af10e5a003ebec41d",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/systems.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/systems.csv"
+    },
+    {
+      "audit_row": 59,
+      "source_sha256": "dcc87474399b08147f2cfb73eededa60b179575af1e91ddc04046da8f90b04f6",
+      "sha256": "dcc87474399b08147f2cfb73eededa60b179575af1e91ddc04046da8f90b04f6",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/forcefield_sources.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/forcefield_sources.csv"
+    },
+    {
+      "audit_row": 60,
+      "source_sha256": "98da9faf6042382625f6e02f9b09b007a62900f07dc38cc16f3d5b24c652b390",
+      "sha256": "98da9faf6042382625f6e02f9b09b007a62900f07dc38cc16f3d5b24c652b390",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/ion_parameters.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/ion_parameters.csv"
+    },
+    {
+      "audit_row": 61,
+      "source_sha256": "356730afa0018e4b5886145bad835c41fc6f710f8773e33fb088fd0d26afbc6b",
+      "sha256": "356730afa0018e4b5886145bad835c41fc6f710f8773e33fb088fd0d26afbc6b",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/rdf_curves.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/rdf_curves.csv"
+    },
+    {
+      "audit_row": 62,
+      "source_sha256": "3717e9ac01ac939ae3f0c1958669c2a44c89780efcae6eda2c201c2725063eda",
+      "sha256": "63b887b85445b39a6d51cce09bbd2bddbc310200a4ad0f9bf197bbd724e535be",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/site_definitions.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/site_definitions.csv"
+    },
+    {
+      "audit_row": 63,
+      "source_sha256": "a388d936a3e024b04fa62af54d900c6adf3f20a1b1034e500d11297ff34b5e61",
+      "sha256": "1ea7c57edbbf69d2b01d49d14ab4fcd32579f6dde2e3386e808437f690917b62",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/enrichment.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/enrichment.csv"
+    },
+    {
+      "audit_row": 64,
+      "source_sha256": "be23588c491fabb21f8682e374973006116f3fcb6d42944e8584878f71204def",
+      "sha256": "a867f64b2d369cf434f7ae50631083e1356d78ea60346d343a782c520fbc39f4",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/time_blocks.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/time_blocks.csv"
+    },
+    {
+      "audit_row": 65,
+      "source_sha256": "0b5005c4e77af85b5183e775a2974d1cafef696d2c5c6ab4395a2beb3df030fb",
+      "sha256": "45fb002b793b333bb9e282c46a29820a893c962db4658f96754e94970bb48a11",
+      "transformation": "source locators normalized; scientific cells unchanged",
+      "provenance_locator": "figure_workspace/work/F6/si/calculation/md/first_shell.csv",
+      "path": "LLM_Virtual_Screening/data/validation/md/first_shell.csv"
+    },
+    {
+      "audit_row": 78,
+      "source_sha256": "fe32095ff0d6226af01538f6f9158dbbf430cb75d028291edbdeec85223ffaba",
+      "sha256": "fe32095ff0d6226af01538f6f9158dbbf430cb75d028291edbdeec85223ffaba",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/closeout/S32_source.csv",
+      "path": "LLM_Virtual_Screening/data/validation/paper_source/S32_source.csv"
+    },
+    {
+      "audit_row": 79,
+      "source_sha256": "76281d98d6d047bb488bace8aa43d3bc60934640879c5bab2bb51c41a568e028",
+      "sha256": "76281d98d6d047bb488bace8aa43d3bc60934640879c5bab2bb51c41a568e028",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/closeout/S35_source.csv",
+      "path": "LLM_Virtual_Screening/data/validation/paper_source/S35_source.csv"
+    },
+    {
+      "audit_row": 80,
+      "source_sha256": "06ee5d088d22be7c53ce07809258939010c9c53392055d267e6db43dae7c2161",
+      "sha256": "06ee5d088d22be7c53ce07809258939010c9c53392055d267e6db43dae7c2161",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/closeout/S35_membership_source.csv",
+      "path": "LLM_Virtual_Screening/data/validation/paper_source/S35_membership_source.csv"
+    },
+    {
+      "audit_row": 81,
+      "source_sha256": "e6d1beb5806d57cf84cdab36ee44d6354e63a7f4a306b81a2485431416bbfd13",
+      "sha256": "e6d1beb5806d57cf84cdab36ee44d6354e63a7f4a306b81a2485431416bbfd13",
+      "transformation": "byte-identical accepted table",
+      "provenance_locator": "figure_workspace/work/F6/si/closeout/score_heatmap_source.csv",
+      "path": "LLM_Virtual_Screening/data/validation/paper_source/score_heatmap_source.csv"
+    },
+    {
+      "audit_row": 7,
+      "source_sha256": "c9a43628638cb9716e7304fed2ba3f1db869211b7e8dcc9b6f3526bf67c2ec34",
+      "sha256": "93bdd05096fc5e4fc5732c15a8499031be7895c0139383ef2dad4be32acb1526",
+      "transformation": "projection: flags, field paths, match counts, source hash; response snippets excluded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C3/rationale_evidence.jsonl",
+      "path": "LLM_Virtual_Screening/results/third_round/rationale_references.csv"
+    },
+    {
+      "audit_row": 16,
+      "source_sha256": "0098a7886432cc08119f53a094238461a6b4ae1d780eb325aa9a3e4472d46d5f",
+      "sha256": "5a00bbc55b355bcbb0f8720ce7ee94f905442360af1408bad10f9e37a7424f41",
+      "transformation": "chair rules/hypotheses/unresolved; candidate decisions without verbatim quotes; aggregate votes",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/B/B_results.json",
+      "path": "LLM_Virtual_Screening/results/committee/evidence/rules.json"
+    },
+    {
+      "audit_row": 17,
+      "source_sha256": "ac44445a0f879ae586ccb7663ef32af3aee71419e0198790e0804e35f438899c",
+      "sha256": "b3b4564c619b2ee5f2a73ee289f9ad83e77cb38995da1d527a81f651f9858d8c",
+      "transformation": "audit aggregate and rule scope only; operational/raw records excluded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/B/B2_audit.json",
+      "path": "LLM_Virtual_Screening/results/committee/evidence/audit_summary.json"
+    },
+    {
+      "audit_row": 31,
+      "source_sha256": "d15c5adfa441731aaeaa19e1471d071628a12526bd5afb1f6168b9d1947b2cbb",
+      "sha256": "d15c5adfa441731aaeaa19e1471d071628a12526bd5afb1f6168b9d1947b2cbb",
+      "transformation": "byte-identical frozen JSON object",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C1/P5_editorial_draft.json",
+      "path": "LLM_Virtual_Screening/prompts/li_metal_additive_v009_p6.json"
+    },
+    {
+      "audit_row": 23,
+      "source_sha256": "3e1d5e4eadca2b443b6dcc7e7243019b0246700bb63545a88396ea05b20abc1d",
+      "sha256": "3e1d5e4eadca2b443b6dcc7e7243019b0246700bb63545a88396ea05b20abc1d",
+      "transformation": "byte-identical accepted request template; audited config candidate superseded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/config/A_independent.md",
+      "path": "LLM_Virtual_Screening/prompts/committee/A_independent.md"
+    },
+    {
+      "audit_row": 24,
+      "source_sha256": "0ffbe5df74bc7cd58c35e12a7fa3b85a6e20f8bcddd10cb227ba85b9b61321b0",
+      "sha256": "0ffbe5df74bc7cd58c35e12a7fa3b85a6e20f8bcddd10cb227ba85b9b61321b0",
+      "transformation": "byte-identical accepted request template; audited config candidate superseded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/config/A_discussion.md",
+      "path": "LLM_Virtual_Screening/prompts/committee/A_discussion.md"
+    },
+    {
+      "audit_row": 25,
+      "source_sha256": "93d332014490c94eecadff2846d8d73c138e84f91a03d24d27acb8d1d3f6a40a",
+      "sha256": "93d332014490c94eecadff2846d8d73c138e84f91a03d24d27acb8d1d3f6a40a",
+      "transformation": "byte-identical accepted request template; audited config candidate superseded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/config/A_moderator.md",
+      "path": "LLM_Virtual_Screening/prompts/committee/A_moderator.md"
+    },
+    {
+      "audit_row": 26,
+      "source_sha256": "231cfc416ad8e99513f82321fd4f3cc161944f54e49af7c8499eef0d845d541c",
+      "sha256": "231cfc416ad8e99513f82321fd4f3cc161944f54e49af7c8499eef0d845d541c",
+      "transformation": "byte-identical accepted request template; audited config candidate superseded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/config/B_evidence.md",
+      "path": "LLM_Virtual_Screening/prompts/committee/B_evidence.md"
+    },
+    {
+      "audit_row": 27,
+      "source_sha256": "7f941120a13bc16508cc579f84243fe458759e5d75cd85101a914cc40b79763f",
+      "sha256": "7f941120a13bc16508cc579f84243fe458759e5d75cd85101a914cc40b79763f",
+      "transformation": "byte-identical accepted request template; audited config candidate superseded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/config/B_discussion.md",
+      "path": "LLM_Virtual_Screening/prompts/committee/B_discussion.md"
+    },
+    {
+      "audit_row": 28,
+      "source_sha256": "a75058caede719cdc1be5e2d5bbe4be8d57930f5f7520faccbfea8a3f3efa66e",
+      "sha256": "a75058caede719cdc1be5e2d5bbe4be8d57930f5f7520faccbfea8a3f3efa66e",
+      "transformation": "byte-identical accepted request template; audited config candidate superseded",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/config/B_moderator.md",
+      "path": "LLM_Virtual_Screening/prompts/committee/B_moderator.md"
+    },
+    {
+      "audit_row": null,
+      "source_sha256": "8ffe95cf40dd35927bb9591e1c1d4fadecda629e42fed363b98b2ce3e377fdd2",
+      "sha256": "ee9781003bd2605ab2ce3a8e8764357df2c7747f737a6b342f437404927424b8",
+      "transformation": "only actual accepted editorial request prompt, excluding context/provider/response",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C1/raw/attempts/draft_chair/001/request.json",
+      "path": "LLM_Virtual_Screening/prompts/committee/C1_draft_chair.md"
+    },
+    {
+      "audit_row": null,
+      "source_sha256": "3206b21eb5f0040b32a3c68c20f6ffe751d8f9fbdc4a86d3341d58dab02097ce",
+      "sha256": "18ae2162cbaab5e1ddffcfadf75c44be997e61d9a91d5fa0b5527491c0f72321",
+      "transformation": "only actual accepted editorial request prompt, excluding context/provider/response",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C1/raw/attempts/review_member_A/001/request.json",
+      "path": "LLM_Virtual_Screening/prompts/committee/C1_review_member_A.md"
+    },
+    {
+      "audit_row": null,
+      "source_sha256": "9991f9fafb0bf14c4aab23dfac73697efc3acae5ae0cb02516edd9ae886a39dd",
+      "sha256": "e8537647b03aea54bc83f99c7c87f89214d15289c3d03df5ddafcd01764de7c3",
+      "transformation": "only actual accepted editorial request prompt, excluding context/provider/response",
+      "provenance_locator": "canonical/.local/validation_hpc/v43/explainability/roundtable/official_v2/C1/raw/attempts/revise_chair/001/request.json",
+      "path": "LLM_Virtual_Screening/prompts/committee/C1_revise_chair.md"
+    },
+    {
+      "audit_row": 50,
+      "source_sha256": "5e9c3cfc9d40fd1ee26b236637509612486e951721e7f8e7c7ab2eb76bdbff0d",
+      "sha256": "4893e447b251a497437b5a54f6732ee5f97c209e3797989d9e218e7c76e8af21",
+      "transformation": "allowlisted scientific settings only; historical execution, D5, private paths, budgets excluded",
+      "provenance_locator": "canonical/LLM_Virtual_Screening/configs/validation_protocol.json",
+      "path": "LLM_Virtual_Screening/configs/validation_protocol.json"
+    }
+  ]
+}

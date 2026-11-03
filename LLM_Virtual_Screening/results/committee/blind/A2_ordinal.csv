@@ -1,0 +1,25 @@
+﻿role,axis,rho,n,missing_pairs,tie_method,inference,undefined_reason,missing_ids,prediction_has_ties,target_has_ties
+member_A,anode_CE,0.27386127875258304,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_A,full_cell_retention,0.6928203230275509,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_A,float49,0.47635131526109503,9,0,average ranks,descriptive only; no p-value,,[],True,True
+member_A,polar05,0.20497289793748072,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_B,anode_CE,-0.4564354645876384,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_B,full_cell_retention,0.34641016151377546,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_B,float49,0.7110571291368637,9,0,average ranks,descriptive only; no p-value,,[],True,True
+member_B,polar05,-0.08660254037844387,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_C,anode_CE,0.744793247238504,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_C,full_cell_retention,0.3457968647893055,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_C,float49,0.7308770348448452,9,0,average ranks,descriptive only; no p-value,,[],True,True
+member_C,polar05,0.8198915917499229,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_D,anode_CE,0.62066103936542,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_D,full_cell_retention,-0.009960238411119947,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_D,float49,0.12925888601730254,9,0,average ranks,descriptive only; no p-value,,[],True,True
+member_D,polar05,0.3105295017040594,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_E,anode_CE,0.6498440561375455,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_E,full_cell_retention,0.37267799624996495,9,0,average ranks,descriptive only; no p-value,,[],True,False
+member_E,float49,0.20478654674776048,9,0,average ranks,descriptive only; no p-value,,[],True,True
+member_E,polar05,0.6937819061732103,9,0,average ranks,descriptive only; no p-value,,[],True,False
+committee,anode_CE,0.6928203230275509,9,0,average ranks,descriptive only; no p-value,,[],True,False
+committee,full_cell_retention,0.6928203230275509,9,0,average ranks,descriptive only; no p-value,,[],True,False
+committee,float49,0.5481577761336339,9,0,average ranks,descriptive only; no p-value,,[],True,True
+committee,polar05,0.45643546458763845,9,0,average ranks,descriptive only; no p-value,,[],True,False

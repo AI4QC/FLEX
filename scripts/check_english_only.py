@@ -62,7 +62,7 @@ ALLOWED: dict[str, str] = {
     "second_round_expert_review.html":
         "the review form the panel actually used; bilingual, and manifest-covered",
 
-    "LLM_Virtual_Screening/results/first_round/expert_review/scores/zlw.csv":
+    "LLM_Virtual_Screening/results/first_round/expert_review/scores/reviewer5.csv":
         "one reviewer's own comments, preserved as written; English is in "
         "comment_translations.csv",
     "LLM_Virtual_Screening/results/first_round/expert_review/webapp/"
@@ -86,15 +86,20 @@ ALLOWED: dict[str, str] = {
 }
 
 
-def tracked_text_files(root: Path) -> list[Path]:
+def tracked_text_files(root: Path, include_untracked: bool = False) -> list[Path]:
+    command = ["git", "ls-files", "-z"]
+    if include_untracked:
+        command += ["--cached", "--others", "--exclude-standard"]
     out = subprocess.run(
-        ["git", "ls-files", "-z"], cwd=root, capture_output=True, check=True
+        command, cwd=root, capture_output=True, check=True
     ).stdout
     files = []
     for raw in out.split(b"\0"):
         if not raw:
             continue
         path = root / raw.decode()
+        if path.name.lower() == "api.txt":
+            continue
         try:
             head = path.read_bytes()[:8000]
         except OSError:
@@ -109,13 +114,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true",
                         help="print every file with Chinese, allowed or not")
+    parser.add_argument("--include-untracked", action="store_true",
+                        help="also check non-ignored files before staging")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parents[1]
     offenders: list[tuple[str, int]] = []
     allowed_seen: set[str] = set()
 
-    for path in tracked_text_files(root):
+    for path in tracked_text_files(root, args.include_untracked):
         rel = path.relative_to(root).as_posix()
         try:
             text = path.read_text(encoding="utf-8")

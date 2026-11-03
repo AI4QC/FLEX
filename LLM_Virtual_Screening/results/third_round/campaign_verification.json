@@ -1,0 +1,29 @@
+{
+  "accepted_receipts_checked": 1060,
+  "candidate_batches_checked": 212,
+  "current_config_sha256": "2604fb32f6ca89beffb17403a2ad0890717dedacc6353cc73fe4b70fe031818f",
+  "accepted_config_counts": {
+    "2604fb32f6ca89beffb17403a2ad0890717dedacc6353cc73fe4b70fe031818f": 1060
+  },
+  "returned_models_by_member": {
+    "member_A": [
+      "openai/gpt-5.5"
+    ],
+    "member_B": [
+      "qwen3.7-max"
+    ],
+    "member_C": [
+      "gemini-3.1-pro-preview"
+    ],
+    "member_D": [
+      "claude-opus-4-8"
+    ],
+    "member_E": [
+      "minimax-m3"
+    ]
+  },
+  "prompt_and_schema_match_all_accepted_receipts": true,
+  "batch_sources_match_all_accepted_receipts": true,
+  "selection_hashes_verified": true,
+  "limit": "Receipt values establish observable identifiers only; they do not establish undisclosed backend model builds. No response bodies, provider credentials, billing fields or runtime configuration published."
+}

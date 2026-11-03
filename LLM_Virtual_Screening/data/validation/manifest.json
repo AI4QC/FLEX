@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "hash_basis": "SHA256 of current public file bytes; source hashes are separately recorded in the curation manifest.",
+  "files": [
+    {
+      "path": "curation_manifest.json",
+      "sha256": "7535fc8f2c9dca7e52e5ebce921ac566d9a29863efa14f8ca08b7ac878971503",
+      "bytes": 25249
+    },
+    {
+      "path": "dft/actual_method_routes.csv",
+      "sha256": "302e4263ad0dc30a5904ebbd3cca3f26015c169fbbf4b0a1ff07766159fa04c5",
+      "bytes": 113511
+    },
+    {
+      "path": "dft/coordinate_index.csv",
+      "sha256": "8b56fa86ac814a205c9aa275a4b713ac64dc5cc1355ea68d1ea76dee6abe7490",
+      "bytes": 7756
+    },
+    {
+      "path": "dft/cp_binding.csv",
+      "sha256": "8030734d2ac1ad2119897965b793d16c8a02eb0b36424b45913f166d0eaffab9",
+      "bytes": 6994
+    },
+    {
+      "path": "dft/first_electron_bonds.csv",
+      "sha256": "69c65965fbd0386eeb534130c95e2620f54047b0d1fd7aac7178ddf46b91afd7",
+      "bytes": 1750
+    },
+    {
+      "path": "dft/method_summary.csv",
+      "sha256": "f89a9cf8db4d89557ddca8d40c92d7cdc75f29491cb91d195e743a45bad7f161",
+      "bytes": 2615
+    },
+    {
+      "path": "dft/net_defluorination.csv",
+      "sha256": "8f3f914c56950caa6dfc18bc3194b7be19e24168b45924469776f4e403158da6",
+      "bytes": 5337
+    },
+    {
+      "path": "dft/orbitals.csv",
+      "sha256": "712413e0edb18b7d29dd0d1228bd7ecf34f7c8d0686c7bb3c87382922a5fe07f",
+      "bytes": 8017
+    },
+    {
+      "path": "dft_summary_prospective.csv",
+      "sha256": "7eeed145fe0f972dfa20e929a4b8f66d1f02fbb73a1fab79fc44ae46e7b4f0e1",
+      "bytes": 19945
+    },
+    {
+      "path": "dft_summary_tested.csv",
+      "sha256": "1612039f0d5027db19052516086529861787534b0510a5a86132fecffd968fa0",
+      "bytes": 3247
+    },
+    {
+      "path": "md/enrichment.csv",
+      "sha256": "1ea7c57edbbf69d2b01d49d14ab4fcd32579f6dde2e3386e808437f690917b62",
+      "bytes": 13579
+    },
+    {
+      "path": "md/first_shell.csv",
+      "sha256": "45fb002b793b333bb9e282c46a29820a893c962db4658f96754e94970bb48a11",
+      "bytes": 12222
+    },
+    {
+      "path": "md/forcefield_sources.csv",
+      "sha256": "dcc87474399b08147f2cfb73eededa60b179575af1e91ddc04046da8f90b04f6",
+      "bytes": 1412
+    },
+    {
+      "path": "md/ion_parameters.csv",
+      "sha256": "98da9faf6042382625f6e02f9b09b007a62900f07dc38cc16f3d5b24c652b390",
+      "bytes": 255
+    },
+    {
+      "path": "md/rdf_curves.csv",
+      "sha256": "356730afa0018e4b5886145bad835c41fc6f710f8773e33fb088fd0d26afbc6b",
+      "bytes": 1316429
+    },
+    {
+      "path": "md/README.md",
+      "sha256": "8d6c2e57d3136b13c7edfeed64eedaf95938f2d1d5b4b574e7eb9430ef9d2a07",
+      "bytes": 1498
+    },
+    {
+      "path": "md/site_definitions.csv",
+      "sha256": "63b887b85445b39a6d51cce09bbd2bddbc310200a4ad0f9bf197bbd724e535be",
+      "bytes": 70120
+    },
+    {
+      "path": "md/systems.csv",
+      "sha256": "e60e55aa72e20907dc37e9955177b79a816d2788c607713af10e5a003ebec41d",
+      "bytes": 15576
+    },
+    {
+      "path": "md/time_blocks.csv",
+      "sha256": "a867f64b2d369cf434f7ae50631083e1356d78ea60346d343a782c520fbc39f4",
+      "bytes": 431081
+    },
+    {
+      "path": "md_summary.csv",
+      "sha256": "464c972163669e23f5714c525b8337f99f8aa5f6cb97fc0090056ac66c74223f",
+      "bytes": 8791
+    },
+    {
+      "path": "paper_source/S32_source.csv",
+      "sha256": "fe32095ff0d6226af01538f6f9158dbbf430cb75d028291edbdeec85223ffaba",
+      "bytes": 326
+    },
+    {
+      "path": "paper_source/S35_membership_source.csv",
+      "sha256": "06ee5d088d22be7c53ce07809258939010c9c53392055d267e6db43dae7c2161",
+      "bytes": 3242
+    },
+    {
+      "path": "paper_source/S35_source.csv",
+      "sha256": "76281d98d6d047bb488bace8aa43d3bc60934640879c5bab2bb51c41a568e028",
+      "bytes": 2054
+    },
+    {
+      "path": "paper_source/score_heatmap_source.csv",
+      "sha256": "e6d1beb5806d57cf84cdab36ee44d6354e63a7f4a306b81a2485431416bbfd13",
+      "bytes": 1769
+    },
+    {
+      "path": "README.md",
+      "sha256": "afca1b8030bcf2680a8ea36caf3b54f86a784e32a48e2dbcde82eca358e93c79",
+      "bytes": 2877
+    },
+    {
+      "path": "../../scripts/rebuild_public_analysis.py",
+      "sha256": "9456b835970826dc2f1db24578844d1558967b4c0c0fe18b1bcce87e2f236704",
+      "bytes": 11895
+    },
+    {
+      "path": "../../configs/validation_protocol.json",
+      "sha256": "4893e447b251a497437b5a54f6732ee5f97c209e3797989d9e218e7c76e8af21",
+      "bytes": 2342
+    },
+    {
+      "path": "../../prompts/li_metal_additive_v009_p6.json",
+      "sha256": "d15c5adfa441731aaeaa19e1471d071628a12526bd5afb1f6168b9d1947b2cbb",
+      "bytes": 50493
+    }
+  ]
+}

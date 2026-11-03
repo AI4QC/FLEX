@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "hash_basis": "SHA256 of current public file bytes; source hashes are separately recorded in the curation manifest.",
+  "files": [
+    {
+      "path": "A_discussion.md",
+      "sha256": "0ffbe5df74bc7cd58c35e12a7fa3b85a6e20f8bcddd10cb227ba85b9b61321b0",
+      "bytes": 5072
+    },
+    {
+      "path": "A_independent.md",
+      "sha256": "3e1d5e4eadca2b443b6dcc7e7243019b0246700bb63545a88396ea05b20abc1d",
+      "bytes": 4801
+    },
+    {
+      "path": "A_moderator.md",
+      "sha256": "93d332014490c94eecadff2846d8d73c138e84f91a03d24d27acb8d1d3f6a40a",
+      "bytes": 5218
+    },
+    {
+      "path": "B_discussion.md",
+      "sha256": "7f941120a13bc16508cc579f84243fe458759e5d75cd85101a914cc40b79763f",
+      "bytes": 260
+    },
+    {
+      "path": "B_evidence.md",
+      "sha256": "231cfc416ad8e99513f82321fd4f3cc161944f54e49af7c8499eef0d845d541c",
+      "bytes": 4663
+    },
+    {
+      "path": "B_moderator.md",
+      "sha256": "a75058caede719cdc1be5e2d5bbe4be8d57930f5f7520faccbfea8a3f3efa66e",
+      "bytes": 335
+    },
+    {
+      "path": "bindings.json",
+      "sha256": "213406bc45c668e21b38911c2e9d79ee0f9bfc062de856bebab6175ba40b8921",
+      "bytes": 9005
+    },
+    {
+      "path": "C1_draft_chair.md",
+      "sha256": "ee9781003bd2605ab2ce3a8e8764357df2c7747f737a6b342f437404927424b8",
+      "bytes": 4692
+    },
+    {
+      "path": "C1_review_member_A.md",
+      "sha256": "18ae2162cbaab5e1ddffcfadf75c44be997e61d9a91d5fa0b5527491c0f72321",
+      "bytes": 4826
+    },
+    {
+      "path": "C1_revise_chair.md",
+      "sha256": "e8537647b03aea54bc83f99c7c87f89214d15289c3d03df5ddafcd01764de7c3",
+      "bytes": 4844
+    },
+    {
+      "path": "README.md",
+      "sha256": "6a5c1ade6d0ff87e3df8f8196534dbb29e88e9529ee5495c8ca2c3fbe31206a3",
+      "bytes": 1524
+    }
+  ]
+}

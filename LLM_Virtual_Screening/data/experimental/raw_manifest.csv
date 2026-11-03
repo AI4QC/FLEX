@@ -1,0 +1,6 @@
+source_id,file_format,bytes,sha256,access,canonical_root_id,source_filename_json,source_role
+raw_01,xlsx,7983917,5da748a524ab154ddb57d1ed893efe2933bdceb5ab5128b6e172834edf7fcb5e,Proprietary original retained locally; available on reasonable request,round2_originals,"""\u6570\u636e.xlsx""",Corrected R2-026 and R2-034 floating-current source
+raw_02,opju,42572231,389846769b57ede7211e54f9ceab0b58d5bd7f3562c87c0b97bcb28b39ebb3d8,Proprietary original retained locally; available on reasonable request,round2_originals,"""\u6d4b\u8bd5.opju""",Original Origin project retained for provenance
+raw_03,xlsx,60636629,4d4ad6e0c0f8407e104e0720bb3366793b0211c9859c75e8c336aa6f86f68030,Proprietary original retained locally; available on reasonable request,round2_originals,"""\u6d4b\u8bd5_\u7ed8\u56fe\u6570\u636e.xlsx""",Primary measured traces and cycling source
+raw_04,pdf,2816001,c937069752d6cd9793ae80c0cbf2e98a3d1c4217fd1489b9cc49074a8c846006,Proprietary original retained locally; available on reasonable request,round2_originals,"""\u7b2c\u4e8c\u8f6e.pdf""",Annotated reported Coulombic-efficiency source
+raw_05,xlsx,12603022,17ad6e709607e23d84f84258a4485edf8f88728365f63b28bbf41a71a21d7b22,Proprietary original retained locally; available on reasonable request,round2_originals,"""\u6570\u636e_Final.xlsx""",Adopted supplementary B016 cycling and B016/R2-012 floating source

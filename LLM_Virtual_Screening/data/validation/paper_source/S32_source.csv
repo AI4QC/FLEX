@@ -1,0 +1,10 @@
+molecule,candidate_id,CE_class,P4,P5
+B031,VS_C12810,improved,4,4
+R2-012,VS_C01019,improved,1,4
+B034,VS_C00882,improved,0,4
+R2-027,VS_C04130,improved,1,4
+R2-026,VS_C01352,improved,1,0
+R2-034,VS_C03559,mixed,1,0
+B016,VS_C17346,no_improvement,0,0
+R2-062,VS_C02589,no_improvement,2,0
+R2-064,VS_C07659,no_improvement,1,0

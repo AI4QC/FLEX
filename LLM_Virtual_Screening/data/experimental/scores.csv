@@ -1,0 +1,11 @@
+additive_id,delta_ce_pp,delta_ce_pp_n_concentrations,retention80_pct,retention80_pct_n_concentrations,float49_uA,float49_uA_n_concentrations,polar05_mV,polar05_mV_n_concentrations,score,dimensions,rank,better_than_BE,status
+B034,5.570000000000007,3,26.14091070252748,3,15.0,3,40.9,3,0.41721705593032554,4,7.0,3,descriptive; verified per-cell 0.5 mA cm-2 step
+B016,-0.0499999999999971,3,13.214285714285714,3,18.0,3,67.5,3,0.060054949958956556,4,10.0,1,descriptive; verified per-cell 0.5 mA cm-2 step
+B031,12.090000000000003,3,84.72655437720938,3,0.0,3,47.4,3,0.8850806451612904,4,1.0,3,descriptive; verified per-cell 0.5 mA cm-2 step
+R2-027,4.439999999999998,3,80.20059057122494,3,5.0,3,30.3,3,0.7877874198087047,4,2.0,3,descriptive; verified per-cell 0.5 mA cm-2 step
+R2-026,3.0,3,62.14723615544409,3,8.0,3,38.1,3,0.609770314423397,4,4.0,3,descriptive; verified per-cell 0.5 mA cm-2 step
+R2-034,-1.5499999999999972,3,9.357258718572588,3,9.0,3,48.59999999999999,3,0.2742272178766135,4,9.0,0,descriptive; verified per-cell 0.5 mA cm-2 step
+R2-064,-2.8799999999999955,3,60.1770359129995,3,12.6,3,41.2,3,0.42031654400109636,4,6.0,2,descriptive; verified per-cell 0.5 mA cm-2 step
+R2-012,7.930000000000007,3,68.53461344113188,3,9.0,3,38.4,3,0.6973835602080397,4,3.0,3,descriptive; verified per-cell 0.5 mA cm-2 step
+R2-062,-1.7299999999999898,3,80.47424035593305,3,7.0,3,40.59999999999999,3,0.5886574962697351,4,5.0,2,descriptive; verified per-cell 0.5 mA cm-2 step
+BE,0.0,1,11.255433134539572,1,5.0,1,46.5,1,0.37607702590222436,4,8.0,0,descriptive; verified per-cell 0.5 mA cm-2 step

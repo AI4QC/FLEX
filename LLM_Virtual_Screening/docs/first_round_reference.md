@@ -17,7 +17,7 @@
 
 ## Expert review
 
-Five equal reviewers are used: `gh`, `lxj`, `why`, `yhx`, and `zlw`. Missing
+Five equal reviewers are used: `reviewer1`, `reviewer2`, `reviewer3`, `reviewer4`, and `reviewer5`. Missing
 scores are `1`; missing decisions are `uncertain`.
 
 Historical ordered Top10: B034, B016, B031, B013, B021, B073, B060, B061,

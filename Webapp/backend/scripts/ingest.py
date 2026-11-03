@@ -13,7 +13,7 @@ Usage (from repository root):
 
     python Webapp/backend/scripts/ingest.py
     python Webapp/backend/scripts/ingest.py --create-admin admin
-    python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
+    python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer reviewer1
 
 There is no self-service registration, and adding one is not an oversight: this
 service holds unpublished research data, so an account is something a maintainer

@@ -20,6 +20,17 @@ aggregation for lithium-metal electrolyte additive screening.
   reconstructed from the exact historical builder, feedback config, schema,
   and tests.
 
+## Paper closeout data
+
+The four-endpoint committee assessment, P5 screening, and the 13-molecule
+prospective DFT check are complete. Curated numerical records are in
+`results/committee/`, `results/third_round/`, `data/experimental/`, and
+`data/validation/`. Paper P5 retains the internal P6 prompt identifier in
+`prompts/li_metal_additive_v009_p6.json`. The exact JSON prompt is preserved.
+See `../docs/paper_reproduction.md`, `../docs/curation.md`, and
+`../docs/repo_closeout_audit.md` for coverage, offline checks and release status.
+No new screening or quantum-chemical calculations are needed for this export.
+
 ## P0-P4
 
 | Variant | Added context |
@@ -40,7 +51,7 @@ The v006 baseline used five models over 212 fixed parts. Five model Top20 lists
 were selected after a common Top200 commercial-evidence pass using 90% model
 rank and 10% availability, then deduplicated into a 75-candidate blind-review
 union. The project-specific Top20 intersection is support from at least 3/5
-lists. The five equal reviewers are `gh`, `lxj`, `why`, `yhx`, and `zlw`;
+lists. The five equal reviewers are `reviewer1` through `reviewer5`;
 missing scores normalize to `1` and missing decisions to `uncertain`. See
 `docs/first_round_reference.md`.
 

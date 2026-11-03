@@ -35,3 +35,21 @@ traceable.
 Large feature matrices, local model assets, raw provider responses, credentials,
 and retry workspaces remain outside ordinary Git. Publication results must carry
 source hashes sufficient to map them back to their frozen inputs.
+
+## Paper closeout exports
+
+The curated packages under `LLM_Virtual_Screening/results/committee`,
+`results/third_round`, `data/experimental`, and `data/validation` preserve the
+accepted numerical results and explicit missingness. The ABC DFT table has
+14 group entries for 13 distinct molecules; VS_C01909 belongs to A and B.
+Coupled-cleavage endpoints retain their reported potentials and bond labels.
+Human review identifiers are reviewer1 through reviewer5; the identity key is
+local only. Raw proprietary experimental files remain in the canonical local archive
+declared in `data/experimental/provenance.json` and `raw_manifest.csv`. The
+ignored worktree `raw/` copies are not authoritative. Three dense selected
+trace archives are uploaded private HF assets; Git keeps their SHA256 inventory in
+`data/experimental/hf_manifest.csv` alongside the endpoint and cycling tables.
+See `docs/curation_sources.csv` and package manifests for source bindings.
+The accepted-only HF inventory is `docs/hf_release_manifest.csv`.
+See `docs/hf_release_plan.md` for the private dataset URL, immutable revision,
+archive hashes and download verification. No DOI was created.
