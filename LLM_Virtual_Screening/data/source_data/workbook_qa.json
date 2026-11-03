@@ -1,0 +1,430 @@
+{
+  "authoring": "@oai/artifact-tool",
+  "verification": "Authored-state source spot checks, formula scan and rendered view for every worksheet; independent saved-file validation is separate.",
+  "workbooks": [
+    {
+      "workbook": "SourceData_Figure2.xlsx",
+      "sha256": "4da1aed39bf798d594432e589fa482041fe74f0f70a059da07bcd8fc8343284c",
+      "bytes": 1212607,
+      "panels": [
+        {
+          "sheet": "Fig2a",
+          "sections": [
+            {
+              "section": "F2_a_schematic",
+              "headerRow": 10,
+              "dataRow": 11,
+              "endRow": 11,
+              "cols": 3,
+              "rows": 1,
+              "range": "A11:C11"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig2b",
+          "sections": [
+            {
+              "section": "F2_b_projection",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 831,
+              "cols": 6,
+              "rows": 822,
+              "range": "A10:F831"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig2c",
+          "sections": [
+            {
+              "section": "F2_c_projection",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 831,
+              "cols": 6,
+              "rows": 822,
+              "range": "A10:F831"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig2d",
+          "sections": [
+            {
+              "section": "F2_d_projection",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 831,
+              "cols": 6,
+              "rows": 822,
+              "range": "A10:F831"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig2e",
+          "sections": [
+            {
+              "section": "F2_e_direct_metrics",
+              "headerRow": 11,
+              "dataRow": 12,
+              "endRow": 26,
+              "cols": 6,
+              "rows": 15,
+              "range": "A12:F26"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig2f",
+          "sections": [
+            {
+              "section": "F2_f_expanded_space",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 24336,
+              "cols": 6,
+              "rows": 24327,
+              "range": "A10:F24336"
+            }
+          ]
+        }
+      ],
+      "errorScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+    },
+    {
+      "workbook": "SourceData_Figure3.xlsx",
+      "sha256": "4a5edf569141021cf03a627eff992dd61667f3ae8a7b0c8de59d9b0c07cf2b1e",
+      "bytes": 1539506,
+      "panels": [
+        {
+          "sheet": "Fig3a",
+          "sections": [
+            {
+              "section": "F3_a_schematic",
+              "headerRow": 10,
+              "dataRow": 11,
+              "endRow": 11,
+              "cols": 3,
+              "rows": 1,
+              "range": "A11:C11"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig3b",
+          "sections": [
+            {
+              "section": "F3_b_CE",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 18,
+              "cols": 5,
+              "rows": 9,
+              "range": "A10:E18"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig3c",
+          "sections": [
+            {
+              "section": "F3_c_retention",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 21,
+              "cols": 8,
+              "rows": 12,
+              "range": "A10:H21"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig3d",
+          "sections": [
+            {
+              "section": "F3_d_ratings",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 33,
+              "cols": 6,
+              "rows": 24,
+              "range": "A10:F33"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig3e",
+          "sections": [
+            {
+              "section": "F3_e_review_pool",
+              "headerRow": 8,
+              "dataRow": 9,
+              "endRow": 83,
+              "cols": 8,
+              "rows": 75,
+              "range": "A9:H83"
+            },
+            {
+              "section": "F3_e_density_reference",
+              "headerRow": 91,
+              "dataRow": 92,
+              "endRow": 24418,
+              "cols": 4,
+              "rows": 24327,
+              "range": "A92:D24418"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig3f",
+          "sections": [
+            {
+              "section": "F3_f_review_pool",
+              "headerRow": 8,
+              "dataRow": 9,
+              "endRow": 82,
+              "cols": 8,
+              "rows": 74,
+              "range": "A9:H82"
+            },
+            {
+              "section": "F3_f_density_reference",
+              "headerRow": 90,
+              "dataRow": 91,
+              "endRow": 24417,
+              "cols": 4,
+              "rows": 24327,
+              "range": "A91:D24417"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig3g",
+          "sections": [
+            {
+              "section": "F3_g_priority",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 158,
+              "cols": 4,
+              "rows": 149,
+              "range": "A10:D158"
+            }
+          ]
+        }
+      ],
+      "errorScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+    },
+    {
+      "workbook": "SourceData_Figure4.xlsx",
+      "sha256": "10596aed712994f2441da6d134c0fe067e61739621f19d1d14afa2e88ce848f0",
+      "bytes": 111143,
+      "panels": [
+        {
+          "sheet": "Fig4a",
+          "sections": [
+            {
+              "section": "F4_a_schematic",
+              "headerRow": 10,
+              "dataRow": 11,
+              "endRow": 11,
+              "cols": 3,
+              "rows": 1,
+              "range": "A11:C11"
+            },
+            {
+              "section": "F4_a_identities",
+              "headerRow": 18,
+              "dataRow": 19,
+              "endRow": 28,
+              "cols": 10,
+              "rows": 10,
+              "range": "A19:J28"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig4b",
+          "sections": [
+            {
+              "section": "F4_b_CE",
+              "headerRow": 11,
+              "dataRow": 12,
+              "endRow": 39,
+              "cols": 4,
+              "rows": 28,
+              "range": "A12:D39"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig4c",
+          "sections": [
+            {
+              "section": "F4_c_cycling",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 2862,
+              "cols": 8,
+              "rows": 2853,
+              "range": "A10:H2862"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig4d",
+          "sections": [
+            {
+              "section": "F4_d_R80",
+              "headerRow": 11,
+              "dataRow": 12,
+              "endRow": 39,
+              "cols": 3,
+              "rows": 28,
+              "range": "A12:C39"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig4e",
+          "sections": [
+            {
+              "section": "F4_e_endpoints",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 19,
+              "cols": 5,
+              "rows": 10,
+              "range": "A10:E19"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig4f",
+          "sections": [
+            {
+              "section": "F4_f_composite",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 19,
+              "cols": 4,
+              "rows": 10,
+              "range": "A10:D19"
+            },
+            {
+              "section": "F4_f_normalized",
+              "headerRow": 27,
+              "dataRow": 28,
+              "endRow": 37,
+              "cols": 8,
+              "rows": 10,
+              "range": "A28:H37"
+            }
+          ]
+        }
+      ],
+      "errorScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+    },
+    {
+      "workbook": "SourceData_Figure6.xlsx",
+      "sha256": "423eedcaf1f445bddaf4501e3fe0dcab12e5b1235cded240f7d2a0c9b8440ba7",
+      "bytes": 682777,
+      "panels": [
+        {
+          "sheet": "Fig6a",
+          "sections": [
+            {
+              "section": "F6_a_schematic",
+              "headerRow": 10,
+              "dataRow": 11,
+              "endRow": 11,
+              "cols": 3,
+              "rows": 1,
+              "range": "A11:C11"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig6b",
+          "sections": [
+            {
+              "section": "F6_b_outcomes",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 18,
+              "cols": 11,
+              "rows": 9,
+              "range": "A10:K18"
+            },
+            {
+              "section": "F6_b_display_classes",
+              "headerRow": 26,
+              "dataRow": 27,
+              "endRow": 80,
+              "cols": 6,
+              "rows": 54,
+              "range": "A27:F80"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig6c",
+          "sections": [
+            {
+              "section": "F6_c_correlations",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 37,
+              "cols": 12,
+              "rows": 28,
+              "range": "A10:L37"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig6d",
+          "sections": [
+            {
+              "section": "F6_d_nominations",
+              "headerRow": 11,
+              "dataRow": 12,
+              "endRow": 138,
+              "cols": 10,
+              "rows": 127,
+              "range": "A12:J138"
+            },
+            {
+              "section": "F6_d_density_reference",
+              "headerRow": 148,
+              "dataRow": 149,
+              "endRow": 21279,
+              "cols": 4,
+              "rows": 21131,
+              "range": "A149:D21279"
+            }
+          ]
+        },
+        {
+          "sheet": "Fig6e",
+          "sections": [
+            {
+              "section": "F6_e_redox_map",
+              "headerRow": 9,
+              "dataRow": 10,
+              "endRow": 18,
+              "cols": 10,
+              "rows": 9,
+              "range": "A10:J18"
+            }
+          ]
+        }
+      ],
+      "errorScan": "{\"kind\":\"notice\",\"message\":\"Cell search matched 0 entries.\"}"
+    }
+  ],
+  "authoring_version": "2.8.106",
+  "node_version": "v24.22.1"
+}

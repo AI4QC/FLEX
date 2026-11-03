@@ -1,0 +1,1712 @@
+[
+  {
+    "feedback_record_id": "B034",
+    "reference_smiles": "CCOC(=O)C(F)(F)C(F)(F)C(=O)OCC",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          89.9,
+          90.73,
+          91.69
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "improved",
+          "improved",
+          "improved"
+        ],
+        "endpoint_label": "improved",
+        "aggregate": {
+          "value": 5.6133333333333395,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 5.6133333333333395,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          52.05673042951597,
+          25.450565115568683,
+          26.140910702527478
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 26.140910702527478,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 26.140910702527478
+        },
+        "C80_cycles": [
+          57.0,
+          55.0,
+          54.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          412.0,
+          412.0,
+          412.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          15.0,
+          24.0,
+          15.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 15.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -15.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          37.8,
+          43.4,
+          40.9
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 40.9,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -40.9
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 1.5873935656189642,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "C-F",
+        "net_defluorination_V": 3.0108644057424496,
+        "verdict": "first_electron_CF_cleavage",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": 0.45338019489356585,
+        "FEC_relative_verdict": "at_least_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.12321733148940378,
+        "verdict": "excluded",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": 0.21502948190663496,
+        "verdict": "more_stable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "B016",
+    "reference_smiles": "Cc1ccc(S(=O)(=O)OCC(F)(F)C(F)(F)F)cc1",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          84.65,
+          85.28,
+          85.11
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "worse",
+          "equivalent",
+          "equivalent"
+        ],
+        "endpoint_label": "not_improved",
+        "aggregate": {
+          "value": -0.14666666666666667,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": -0.14666666666666667,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          69.4100399373136,
+          5.848758349905665,
+          13.214285714285714
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "unfavorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 13.214285714285714,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 13.214285714285714
+        },
+        "C80_cycles": [
+          73.0,
+          54.0,
+          61.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          270,
+          243.0,
+          95.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          27.0,
+          18.0,
+          16.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 18.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -18.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          67.5,
+          59.5,
+          72.5
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 67.5,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -67.5
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 2.2550312128634546,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "S-O",
+        "net_defluorination_V": 2.7194173627782328,
+        "verdict": "no_first_electron_CF_net_ge_FEC",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": 0.16193315192934898,
+        "FEC_relative_verdict": "at_least_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.19668856006162574,
+        "verdict": "excluded",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": -1.2364100041892812,
+        "verdict": "less_stable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "B031",
+    "reference_smiles": "O=C1C=C(C(F)(F)F)C(=O)O1",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          93.81,
+          97.25,
+          98.63
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "improved",
+          "improved",
+          "improved"
+        ],
+        "endpoint_label": "improved",
+        "aggregate": {
+          "value": 11.403333333333336,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 11.403333333333336,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          82.26130380502634,
+          85.52820512820513,
+          84.72655437720938
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 84.72655437720938,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 84.72655437720938
+        },
+        "C80_cycles": [
+          90.0,
+          98.0,
+          91.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          304.0,
+          304.0,
+          304.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          0.0,
+          6.0,
+          0.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "favorable_direction",
+          "unfavorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 0.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -0.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          42.1,
+          53.90000000000001,
+          47.4
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "favorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 47.4,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -47.4
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 2.6666330950762998,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "none",
+        "net_defluorination_V": 3.2378486096170174,
+        "verdict": "no_first_electron_CF_net_ge_FEC",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": 0.6803643987681336,
+        "FEC_relative_verdict": "at_least_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.08179370432086774,
+        "verdict": "excluded",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": 0.7070550586148929,
+        "verdict": "more_stable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "R2-027",
+    "reference_smiles": "O=C1OC(=O)C(F)(F)C1(F)F",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          88.48,
+          90.71,
+          89.6
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "improved",
+          "improved",
+          "improved"
+        ],
+        "endpoint_label": "improved",
+        "aggregate": {
+          "value": 4.436666666666667,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 4.436666666666667,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          80.30705935477397,
+          78.85880757446381,
+          80.20059057122494
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 80.20059057122494,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 80.20059057122494
+        },
+        "C80_cycles": [
+          83.0,
+          80.0,
+          83.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          304.0,
+          290.0,
+          307.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          5.0,
+          6.0,
+          5.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "equal_to_BE",
+          "unfavorable_direction",
+          "equal_to_BE"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 5.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -5.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          40.59999999999999,
+          30.3,
+          28.8
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 30.3,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -30.3
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 2.067417079587706,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "none",
+        "net_defluorination_V": 3.345537415352888,
+        "verdict": "no_first_electron_CF_net_ge_FEC",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": 0.7880532045040041,
+        "FEC_relative_verdict": "at_least_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.02922559512354069,
+        "verdict": "excluded",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": 0.9997112693505219,
+        "verdict": "more_stable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "R2-026",
+    "reference_smiles": "COC(=O)c1ccc(F)c(C(F)(F)F)c1",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          87.2,
+          88.67,
+          88.16
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "improved",
+          "improved",
+          "improved"
+        ],
+        "endpoint_label": "improved",
+        "aggregate": {
+          "value": 2.8500000000000036,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 2.8500000000000036,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          77.14474486684286,
+          62.14723615544409,
+          25.375959079283888
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 62.14723615544409,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 62.14723615544409
+        },
+        "C80_cycles": [
+          74.0,
+          50.0,
+          40.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          105.0,
+          412.0,
+          412.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          10.0,
+          8.0,
+          8.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 8.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -8.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          38.1,
+          38.7,
+          35.0
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 38.1,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -38.1
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 0.9957492451576875,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "none",
+        "net_defluorination_V": 2.142547118582077,
+        "verdict": "no_first_electron_CF_net_lt_FEC",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": -0.41493709226680675,
+        "FEC_relative_verdict": "below_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.40804494603177205,
+        "verdict": "excluded",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": -0.872691981583392,
+        "verdict": "less_stable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "R2-034",
+    "reference_smiles": "N#Cc1cccc(F)c1C(F)(F)F",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          77.81,
+          83.61,
+          86.48
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "worse",
+          "worse",
+          "improved"
+        ],
+        "endpoint_label": "mixed",
+        "aggregate": {
+          "value": -2.5266666666666615,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": -2.5266666666666615,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          67.38655419482699,
+          9.357258718572588,
+          5.59193696920086
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 9.357258718572588,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 9.357258718572588
+        },
+        "C80_cycles": [
+          68.0,
+          39.0,
+          26.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          412.0,
+          409.0,
+          412.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          8.0,
+          9.0,
+          9.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 9.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -9.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          81.8,
+          48.59999999999999,
+          38.7
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 48.59999999999999,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -48.59999999999999
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 1.2140041917257904,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "none",
+        "net_defluorination_V": 2.7739784325369397,
+        "verdict": "no_first_electron_CF_net_ge_FEC",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": 0.21649422168805588,
+        "FEC_relative_verdict": "at_least_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.04565736081451352,
+        "verdict": "excluded",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": -0.7685831406891612,
+        "verdict": "less_stable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "R2-062",
+    "reference_smiles": "O=C1OCC(CF)O1",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          84.88,
+          83.43,
+          81.63
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "equivalent",
+          "worse",
+          "worse"
+        ],
+        "endpoint_label": "not_improved",
+        "aggregate": {
+          "value": -1.846666666666664,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": -1.846666666666664,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          2.0614901484070303,
+          82.15337734890807,
+          80.47424035593305
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "unfavorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 80.47424035593305,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 80.47424035593305
+        },
+        "C80_cycles": [
+          32.0,
+          90.0,
+          84.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          412.0,
+          114.0,
+          116.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          6.0,
+          7.0,
+          7.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 7.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -7.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          32.5,
+          45.5,
+          40.59999999999999
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 40.59999999999999,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -40.59999999999999
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 0.15507185359593256,
+        "verdict": "weak_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "none",
+        "net_defluorination_V": 2.7220652526254363,
+        "verdict": "no_first_electron_CF_net_ge_FEC",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": 0.16458104177655253,
+        "FEC_relative_verdict": "at_least_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.6643874107779951,
+        "verdict": "neutral",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": -0.054459997956097794,
+        "verdict": "comparable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "R2-012",
+    "reference_smiles": "COC(=O)C(F)(F)C(=O)OC",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          88.68,
+          93.09,
+          96.4
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "improved",
+          "improved",
+          "improved"
+        ],
+        "endpoint_label": "improved",
+        "aggregate": {
+          "value": 7.563333333333342,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 7.563333333333342,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          68.53461344113188,
+          76.29506210239322,
+          67.99616297268642
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 68.53461344113188,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 68.53461344113188
+        },
+        "C80_cycles": [
+          70.0,
+          73.0,
+          67.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          129.0,
+          120.0,
+          132.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          10.0,
+          0.0,
+          9.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "unfavorable_direction",
+          "favorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 9.0,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -9.0
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          38.4,
+          40.9,
+          36.2
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 38.4,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -38.4
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 1.8863105407472043,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "C-F",
+        "net_defluorination_V": 3.313600134316237,
+        "verdict": "first_electron_CF_cleavage",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": 0.7561159234673531,
+        "FEC_relative_verdict": "at_least_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.2199942265057042,
+        "verdict": "excluded",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": -0.16527601709305983,
+        "verdict": "comparable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  },
+  {
+    "feedback_record_id": "R2-064",
+    "reference_smiles": "COC(=O)c1ccc(C#N)cc1F",
+    "measured": {
+      "anode_CE": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          84.77,
+          82.28,
+          76.44
+        ],
+        "unit": "%",
+        "BE_reference": 85.16,
+        "condition_labels": [
+          "equivalent",
+          "worse",
+          "worse"
+        ],
+        "endpoint_label": "not_improved",
+        "aggregate": {
+          "value": -3.996666666666665,
+          "unit": "percentage_points",
+          "aggregation": "mean_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 85.16,
+          "benefit_direction": 1,
+          "benefit_oriented_value": -3.996666666666665,
+          "classification_rule": "Per concentration: delta CE > +0.5 pp improved; delta CE < -0.5 pp worse; otherwise equivalent (inclusive boundaries). Molecule: all three improved => improved; at least one but not all improved => mixed; none improved => not_improved."
+        }
+      },
+      "full_cell_retention": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          76.45085882711658,
+          60.1770359129995,
+          49.48951084471987
+        ],
+        "unit": "%",
+        "BE_reference": 11.255433134539572,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 60.1770359129995,
+          "unit": "percent",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 11.255433134539572,
+          "benefit_direction": 1,
+          "benefit_oriented_value": 60.1770359129995
+        },
+        "C80_cycles": [
+          73.0,
+          65.0,
+          56.0
+        ],
+        "C80_right_censored": [
+          false,
+          false,
+          false
+        ],
+        "last_observed_cycles": [
+          85.0,
+          89.0,
+          101.0
+        ]
+      },
+      "float49": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          17.0,
+          12.6,
+          12.0
+        ],
+        "unit": "uA",
+        "BE_reference": 5.0,
+        "condition_labels": [
+          "unfavorable_direction",
+          "unfavorable_direction",
+          "unfavorable_direction"
+        ],
+        "endpoint_label": "not_favorable_direction",
+        "aggregate": {
+          "value": 12.6,
+          "unit": "uA",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 5.0,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -12.6
+        }
+      },
+      "polar05": {
+        "concentrations_wt_percent": [
+          1,
+          3,
+          5
+        ],
+        "values": [
+          44.3,
+          41.2,
+          37.2
+        ],
+        "unit": "mV",
+        "BE_reference": 46.5,
+        "condition_labels": [
+          "favorable_direction",
+          "favorable_direction",
+          "favorable_direction"
+        ],
+        "endpoint_label": "favorable_direction",
+        "aggregate": {
+          "value": 41.2,
+          "unit": "mV",
+          "aggregation": "median_available_concentrations",
+          "n_available": 3,
+          "n_expected": 3,
+          "available_concentrations_wt_percent": [
+            1,
+            3,
+            5
+          ],
+          "missing_concentrations_wt_percent": [],
+          "matched_BE": 46.5,
+          "benefit_direction": -1,
+          "benefit_oriented_value": -41.2
+        }
+      }
+    },
+    "modeled_not_measured": {
+      "reduction": {
+        "dE_red_Li_vs_EC_V": 1.2774981797346814,
+        "verdict": "strong_priority"
+      },
+      "decomposition": {
+        "first_electron_cleavage": "none",
+        "net_defluorination_V": 2.2144537009941456,
+        "verdict": "no_first_electron_CF_net_lt_FEC",
+        "FEC_reference_V": 2.5574842108488838,
+        "delta_net_vs_FEC_V": -0.34303050985473815,
+        "FEC_relative_verdict": "below_FEC"
+      },
+      "solvation": {
+        "enrichment": 0.5878030304158016,
+        "verdict": "neutral",
+        "evidence_status": "uniform_HF631Gstar_nine_technical_results"
+      },
+      "oxidation": {
+        "dE_ox_vs_EC_V": -0.9121679229971544,
+        "verdict": "less_stable"
+      }
+    },
+    "limitation": "single reported value per condition, no replicate statistics"
+  }
+]

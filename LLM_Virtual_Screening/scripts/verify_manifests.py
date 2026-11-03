@@ -224,10 +224,14 @@ def main() -> int:
     args = parser.parse_args()
 
     if args.all:
+        public_paths = subprocess.run(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+            cwd=ROOT, capture_output=True, check=True,
+        ).stdout.decode("utf-8").split("\0")
         manifests = sorted(
-            str(p.relative_to(ROOT))
-            for p in ROOT.rglob("*manifest*.json")
-            if ".git" not in p.parts and "node_modules" not in p.parts
+            relative for relative in set(public_paths)
+            if relative and "manifest" in Path(relative).name
+            and relative.endswith(".json") and (ROOT / relative).is_file()
         )
     else:
         manifests = list(VERIFIED)

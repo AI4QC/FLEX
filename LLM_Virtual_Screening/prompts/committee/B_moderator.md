@@ -1,0 +1,1 @@
+Act as nonvoting chair. Consolidate supplied five member B2 discussions. Return complete committee B2 forecast and one rule_decision for every candidate rule, with member, verbatim quote from their vote reason, and your reason. Preserve vote counts, endpoint distinctions, unresolved uncertainty and prospective tests. No sixth vote.

@@ -322,3 +322,9 @@ those directories are not ours to relicense: the extracted literature records
 carry the terms of the publishers they were mined from, and the vendored
 third-party model source under `Molecular_Space_Definition/` keeps its own
 licence. Read the manifests next to an artifact before redistributing it.
+
+## Paper data and reproduction
+
+See [paper reproduction](docs/paper_reproduction.md) for figure-to-data mapping,
+[closeout checks](docs/repo_closeout_audit.md) for this branch, and
+[data/code statement drafts](docs/data_code_availability_draft.md).

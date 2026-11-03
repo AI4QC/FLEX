@@ -26,8 +26,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--reviewers", nargs="+", default=["gh", "lxj", "why", "yhx", "zlw"])
+    parser.add_argument("--reviewers", nargs="+", default=["reviewer1", "reviewer2", "reviewer3", "reviewer4", "reviewer5"])
+    parser.add_argument(
+        "--source-map", type=Path,
+        help="local-only JSON object mapping public reviewer IDs to source filenames; "
+        "keep this file in ignored storage, never in the published results",
+    )
     args = parser.parse_args()
+
+    source_map = {}
+    if args.source_map:
+        source_map = json.loads(args.source_map.read_text(encoding="utf-8-sig"))
+        if not isinstance(source_map, dict) or set(source_map) != set(args.reviewers):
+            raise ValueError("source map must contain exactly the requested reviewer IDs")
+        if not all(isinstance(name, str) and name and Path(name).name == name for name in source_map.values()):
+            raise ValueError("source map values must be source filenames without directories")
+        if len(set(source_map.values())) != len(source_map):
+            raise ValueError("source map must use one distinct source file per reviewer")
+    if len(set(args.reviewers)) != len(args.reviewers) or not all(
+        reviewer in {f"reviewer{i}" for i in range(1, 6)} for reviewer in args.reviewers
+    ):
+        raise ValueError("reviewers must be unique public IDs reviewer1 through reviewer5")
 
     score_output = args.output_dir / "scores"
     webapp_output = args.output_dir / "webapp"
@@ -37,7 +56,9 @@ def main() -> None:
     records = []
     webapp_rows = []
     for reviewer in args.reviewers:
-        input_path = args.source_dir / f"li_v6_weighted_review_r1_scores_{reviewer}.csv"
+        input_path = args.source_dir / source_map.get(
+            reviewer, f"li_v6_weighted_review_r1_scores_{reviewer}.csv"
+        )
         if not input_path.exists():
             raise FileNotFoundError(input_path)
         score_path = score_output / f"{reviewer}.csv"

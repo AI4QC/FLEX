@@ -288,3 +288,8 @@ vendored 的第三方模型源码保留各自的许可。再分发某个产物�
 ---
 
 本文件是 [`README.md`](README.md) 的中文翻译。英文版是权威版本；两者应当同时更新。
+
+## 论文数据与复现
+
+图与数据的对应关系见 [paper_reproduction.md](docs/paper_reproduction.md)，
+本分支整理结果见 [repo_closeout_audit.md](docs/repo_closeout_audit.md)。

@@ -1,0 +1,1 @@
+Respond to the supplied anonymous disagreements. Return a revised complete B2 forecast, 2-3 short comments, and one keep/modify/delete vote with reason for EVERY deduplicated candidate rule. Do not merge distinct endpoints. Use only provided A2 and evidence.

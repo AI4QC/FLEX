@@ -57,3 +57,8 @@ P4 的创新陈述已融入解释文本，不单独标记；盲审映射不公�
   PubChem RN cross-reference used by the molecule cards.
 - `p4_molecule_review.csv` and `insight_blind_pilot.csv`: machine-readable
   blinded source tables. / 机器可读的盲审源表。
+
+Use the same anonymous IDs, `reviewer1` through `reviewer5`, in both rounds.
+The offline form accepts only those IDs or a blank value. A blank source form
+does not imply a reviewer assignment. CSV and filled-HTML exports retain the
+selected anonymous ID; existing score and comment fields are preserved.

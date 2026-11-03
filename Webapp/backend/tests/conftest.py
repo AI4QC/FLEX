@@ -77,8 +77,8 @@ def fixture_data(session: Session) -> dict[str, object]:
         ),
     ]
     reviewers = [
-        Reviewer(handle="gh", password_hash=hash_password("pw-gh"), role="reviewer"),
-        Reviewer(handle="lxj", password_hash=hash_password("pw-lxj"), role="reviewer"),
+        Reviewer(handle="reviewer1", password_hash=hash_password("pw-reviewer1"), role="reviewer"),
+        Reviewer(handle="reviewer2", password_hash=hash_password("pw-reviewer2"), role="reviewer"),
         Reviewer(handle="boss", password_hash=hash_password("pw-boss"), role="admin"),
     ]
     session.add_all(molecules + reviewers)

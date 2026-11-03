@@ -22,6 +22,14 @@ python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 ```
 
-The current campaign is explicitly marked in progress. Final accepted JSONL,
-coverage summaries, usage/cost tables, and SHA256 manifests will be published
-only after strict-valid recovery closes.
+The P1-P4 campaign and the later five-model P5 campaign are complete. P5
+accepted all 1,060 model/batch combinations; raw responses remain outside Git.
+Public committee, third-round, experimental and validation tables carry source
+hashes and per-package manifests. The paper-to-file map is in
+[paper_reproduction.md](paper_reproduction.md). The new offline export command
+is `python LLM_Virtual_Screening/scripts/rebuild_public_analysis.py --help`.
+It does not call a model or launch a calculation.
+
+The HF list contains only accepted records and frozen batch inputs; it is a
+proposed publication inventory, not a completed data deposit. Review and commit
+of this branch are still pending. F5 remains a manuscript placeholder.

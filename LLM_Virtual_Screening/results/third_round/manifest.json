@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "hash_basis": "SHA256 of current public file bytes; source hashes are separately recorded in the curation manifest.",
+  "files": [
+    {
+      "path": "accepted_campaign.csv",
+      "sha256": "7138589df76d686ca0908d8fe60c4eea88ee62646936a94956bcc3673a93d373",
+      "bytes": 614858
+    },
+    {
+      "path": "anhydride_signature_candidates.csv",
+      "sha256": "acbddaf93f430e39d8386eab2f7cffc893c68768a86ac8d53e55830edface809",
+      "bytes": 15147
+    },
+    {
+      "path": "availability.csv",
+      "sha256": "d04066c9d733c096c0d6f1902b99d9a34e473f97ef82da19c32f25fa5c4dec7b",
+      "bytes": 229466
+    },
+    {
+      "path": "batch_sources.csv",
+      "sha256": "dbcf14252c46f5880319e4e51ed62033508b5ca2462958c6c933194c97ba097d",
+      "bytes": 50245
+    },
+    {
+      "path": "campaign_verification.json",
+      "sha256": "41f10f51d26a20f67b520c643a3a2439e0f896cc76e3f82b334fb91deff25603",
+      "bytes": 955
+    },
+    {
+      "path": "composition/composition.csv",
+      "sha256": "c79ced09c1dc64293069c6c226eb809b624a49d8859874ae32eccced6e32d6b4",
+      "bytes": 9653
+    },
+    {
+      "path": "endpoint_directions.csv",
+      "sha256": "0b6c58839652b86fe6bd01ab0d5d7eccfcade8867b1327fb93c85fe6a3ca4707",
+      "bytes": 20689
+    },
+    {
+      "path": "F6_evidence_pairs.csv",
+      "sha256": "ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58",
+      "bytes": 5693
+    },
+    {
+      "path": "F6_heatmap.csv",
+      "sha256": "4a402e7a019058989a62a920d258018c89e26be38074f4f51f4772e6e8fa078e",
+      "bytes": 9284
+    },
+    {
+      "path": "model_settings.json",
+      "sha256": "9f3dcad8770ad538c09681e38f8e1fa5f3efc555919ac66ae5a5a394438c86de",
+      "bytes": 2063
+    },
+    {
+      "path": "molecule_checks.csv",
+      "sha256": "5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
+      "bytes": 20858
+    },
+    {
+      "path": "rankings/model_support.csv",
+      "sha256": "5749d4ca4b7918477b48569a9737302cfe16b0525a8719bda28f400ff9a616c7",
+      "bytes": 62083
+    },
+    {
+      "path": "rankings/rankings.csv",
+      "sha256": "5f1f651d90a1ffaea5da537aee521abc5359cea6551e8555d6dd4c4541cf53f6",
+      "bytes": 257675
+    },
+    {
+      "path": "rationale_references.csv",
+      "sha256": "93bdd05096fc5e4fc5732c15a8499031be7895c0139383ef2dad4be32acb1526",
+      "bytes": 428245
+    },
+    {
+      "path": "README.md",
+      "sha256": "418ab6b34e2db06f82c9f20845ce433ab87aca17e16f83092e2e8f129bd97c2f",
+      "bytes": 2922
+    },
+    {
+      "path": "tested_scores.csv",
+      "sha256": "e7d164250e3c58c9eab0cb552690a0002295987b6e06956eda5d025b81925d45",
+      "bytes": 3381
+    }
+  ]
+}

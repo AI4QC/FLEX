@@ -96,7 +96,7 @@ pip install -r Webapp/backend/requirements.txt
 pip install -e .   # registers the module names; imports fail without it
 python Webapp/backend/scripts/ingest.py
 python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
-python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
+python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer reviewer1
 python Webapp/backend/scripts/ingest_insights.py
 python Knowledge_Graph/scripts/build_graph.py
 python Webapp/backend/scripts/ingest_concepts.py
@@ -109,7 +109,7 @@ Accounts are granted, never taken. There are two ways to grant one.
 
 ```bash
 python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
-python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer gh
+python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer reviewer1
 ```
 
 Both prompt for the password rather than taking it as an argument, where it would
@@ -268,3 +268,18 @@ layer. The P0-P4/model-consensus screening dashboard is not built yet because th
 second-round campaign remains in progress. DFT labels are available through the
 processed external-computation export and `ingest_dft.py`; they remain
 computational descriptors, not measured electrochemical performance.
+
+## Anonymous reviewer IDs and existing databases
+
+Published review files use `reviewer1` through `reviewer5` consistently across
+rounds. These file identifiers do not migrate or rename existing login accounts.
+The score API selects the reviewer from the authenticated account and updates
+by `(item_id, reviewer_id)`; it does not import the CSV reviewer column. The
+round loader imports review items, not historical scores. Any future import
+into an existing site must use an explicit private lookup to existing accounts
+and preserve their database IDs. Never create parallel accounts from public
+file IDs. Keep that lookup outside Git in ignored local storage.
+
+The account-creation examples above are for fresh installations. `seed_demo.py`
+is for a separate development database and refuses a database containing other
+reviewer handles. No production account migration is part of this release.

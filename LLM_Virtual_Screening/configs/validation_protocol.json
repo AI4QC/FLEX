@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Retrospective scientific method disclosure; no execution authorization or runtime settings.",
+  "source_sha256": "5e9c3cfc9d40fd1ee26b236637509612486e951721e7f8e7c7ab2eb76bdbff0d",
+  "dft": {
+    "engine": "Gaussian16 A03 (runtime verified)",
+    "functional": "B3LYP-D3(BJ)",
+    "basis": "opt/freq6-31+G(d,p);SP6-311+G(d,p)",
+    "solvation_model": "SMD acetone built-in proxy; no dielectric sensitivity",
+    "open_shell": "unrestricted;Stable=Opt;S2deviation>10percentfrom0.75 flagged",
+    "thermal": {
+      "program": "GoodVibes",
+      "version": "3.2",
+      "temperature_K": 298.15,
+      "entropy": "GrimmeqRRHO",
+      "cutoff_cm_1": 100,
+      "enthalpy_correction": false,
+      "frequency_scale_factor": 1,
+      "standard_state": "same solute speciescounts in intact D1D2D3D6 1to1 and D5 2to2, cancels; D4 electronic only; changedfragmentsto belabelled"
+    },
+    "reduction_reference_V": 1.4,
+    "oxidation_reference_V": 1.4,
+    "D4": "Gas electronic association relative relaxedneutral andLi+, additive counterpoise BSSE correction including ligand deformation; no solutionDeltaG",
+    "D6": "One C-F site with smallest Li-F distance in D2 structure (ties atomindex); atomconservingneutraldoubletproductcomplex. NoF=>NA; no kinetic or exhaustivepathclaim.",
+    "frequency_acceptance": {
+      "no_imaginary": true,
+      "small_imaginary_abs_below_cm1": 30,
+      "small_imaginary": "accept with explicit flag; GoodVibes3.2 excludes negative thermal modes without abs/inversion",
+      "at_or_above_cm1": 30,
+      "action": "one mode displacement and reoptimization within prescribed repair policy"
+    },
+    "reaction_identity_comparisons": "Coupled decomposition values separate; EC-relative same-reaction comparisons unavailable if either candidate or EC reference changes identity."
+  },
+  "dft_actual_routes": "../data/validation/dft/actual_method_routes.csv",
+  "md_actual_systems": "../data/validation/md/systems.csv",
+  "md_forcefield_sources": "../data/validation/md/forcefield_sources.csv",
+  "md_analysis": "../data/validation/md/README.md",
+  "limits": "Executed method tables govern actual run settings. Historical protocol contained superseded pilots and execution receipts; these are excluded. D5 is outside this release."
+}

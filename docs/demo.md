@@ -38,7 +38,7 @@ not belong in a file committed to a public repository.
 | 10 | Structure-property statements | The statements the edges were read out of, each with its DOI |
 | 11 | Review results | Public aggregates; the recording shows 20 of 20 items withheld. Each blinded item requires two distinct reviewers before its means and decision tallies are released |
 | 12 | Sign in | Reading needs no account. Writing does |
-| 13 | Signed in | The header becomes `gh · reviewer` and a fifth tab, Score, appears |
+| 13 | Signed in | The header shows the reviewer handle and role, and a fifth tab, Score, appears |
 | 14 | Scoring | Twenty blinded candidates. The card carries structure and DFT and **withholds identity** - `B001`, not the analysis id |
 | 15 | Filling it in | Six dimensions scored 1-5 - structure reasonableness, additive suitability, interface potential, purchase/synthesis feasibility, safety, overall priority - plus a decision and a note |
 | 16 | Saved | "1 of 20 scored" - that score was entered through the interface and written to SQLite |

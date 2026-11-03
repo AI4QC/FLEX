@@ -3,42 +3,42 @@
   "rows": 375,
   "reviewers": [
     {
-      "reviewer": "gh",
+      "reviewer": "reviewer1",
       "rows": 75,
       "file": {
-        "path": "scores/gh.csv",
+        "path": "scores/reviewer1.csv",
         "sha256": "83b7e477a7c8ff5fc51250106fe3046d179cf932d4c747ecb3690454ac69e0ec"
       }
     },
     {
-      "reviewer": "lxj",
+      "reviewer": "reviewer2",
       "rows": 75,
       "file": {
-        "path": "scores/lxj.csv",
+        "path": "scores/reviewer2.csv",
         "sha256": "6214d9e26ce0d2c9c7dbbb5236f100f920a61af7e2c5225f14043eeac7731551"
       }
     },
     {
-      "reviewer": "why",
+      "reviewer": "reviewer3",
       "rows": 75,
       "file": {
-        "path": "scores/why.csv",
+        "path": "scores/reviewer3.csv",
         "sha256": "eb9b94a68dc3ff97c5d5cedacd1b169b558d44a6b8e0e80753937d3665c70cfd"
       }
     },
     {
-      "reviewer": "yhx",
+      "reviewer": "reviewer4",
       "rows": 75,
       "file": {
-        "path": "scores/yhx.csv",
+        "path": "scores/reviewer4.csv",
         "sha256": "6346dd629aaca8a5a4964db431d475354faa0aa6ce71efa6d091545b18aec11c"
       }
     },
     {
-      "reviewer": "zlw",
+      "reviewer": "reviewer5",
       "rows": 75,
       "file": {
-        "path": "scores/zlw.csv",
+        "path": "scores/reviewer5.csv",
         "sha256": "f7e24e6278a09a2ef64c77aa7e720fbdd23052a75b9e6d161f3dc0e95f7534e4"
       }
     }
@@ -46,10 +46,10 @@
   "webapp": {
     "path": "webapp/first_round_scores.csv",
     "rows": 375,
-    "sha256": "bb9b40e19db90c9b966bfde8ef2fcb510a0c7b73bcd636cbc3505a1ee9a5ca63"
+    "sha256": "24ce7f3719582452c1643f246444ad7251c24609d14297e814e7ba8f40bb733e"
   },
   "comment_translations": {
     "path": "comment_translations.csv",
-    "sha256": "9f962a11f19bf17cb71aadad3d98159fc259cee5b2aa8e716eaf3013d6a4c10b"
+    "sha256": "d74f8c0b9ca17b97f260f48d723b02b9589b1855f3c5d1d9f24757447a822d59"
   }
 }

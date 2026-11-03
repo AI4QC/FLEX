@@ -48,7 +48,7 @@ def test_writes_require_login(client: TestClient, fixture_data) -> None:
 
 
 def test_login_rejects_bad_password_and_unknown_handle(client: TestClient, fixture_data) -> None:
-    bad_pw = client.post("/api/auth/login", json={"handle": "gh", "password": "wrong"})
+    bad_pw = client.post("/api/auth/login", json={"handle": "reviewer1", "password": "wrong"})
     unknown = client.post("/api/auth/login", json={"handle": "nobody", "password": "wrong"})
     assert bad_pw.status_code == unknown.status_code == 401
     # Identical message, so the response does not reveal which handles exist.
@@ -56,7 +56,7 @@ def test_login_rejects_bad_password_and_unknown_handle(client: TestClient, fixtu
 
 
 def test_logout_revokes_the_session(client: TestClient, fixture_data) -> None:
-    headers = login(client, "gh", "pw-gh")
+    headers = login(client, "reviewer1", "pw-reviewer1")
     assert client.get("/api/auth/me", headers=headers).status_code == 200
     assert client.post("/api/auth/logout", headers=headers).status_code == 204
     assert client.get("/api/auth/me", headers=headers).status_code == 401
@@ -65,7 +65,7 @@ def test_logout_revokes_the_session(client: TestClient, fixture_data) -> None:
 def test_blinded_items_show_structure_but_hide_provenance(
     client: TestClient, fixture_data
 ) -> None:
-    headers = login(client, "gh", "pw-gh")
+    headers = login(client, "reviewer1", "pw-reviewer1")
     items = client.get("/api/review/rounds/round-a/items", headers=headers).json()
     assert {item["blind_label"] for item in items} == {"B001", "B002"}
     for item in items:
@@ -93,7 +93,7 @@ def test_second_round_items_include_frozen_pubchem_identity(
     )
     session.commit()
 
-    headers = login(client, "gh", "pw-gh")
+    headers = login(client, "reviewer1", "pw-reviewer1")
     items = client.get("/api/review/rounds/second-round-p4/items", headers=headers).json()
     b001 = next(item for item in items if item["blind_label"] == "B001")
     assert b001["pubchem_cid"] == "2777531"
@@ -119,7 +119,7 @@ def test_first_round_items_include_frozen_pubchem_identity(
     )
     session.commit()
 
-    headers = login(client, "gh", "pw-gh")
+    headers = login(client, "reviewer1", "pw-reviewer1")
     items = client.get("/api/review/rounds/first-round-p0/items", headers=headers).json()
     b001 = next(item for item in items if item["blind_label"] == "B001")
     assert b001["pubchem_cid"] == "67421548"
@@ -130,7 +130,7 @@ def test_first_round_items_include_frozen_pubchem_identity(
 def test_blinded_structure_is_addressed_by_label_not_analysis_id(
     client: TestClient, fixture_data
 ) -> None:
-    headers = login(client, "gh", "pw-gh")
+    headers = login(client, "reviewer1", "pw-reviewer1")
     response = client.get(
         "/api/review/rounds/round-a/items/B001/structure.svg", headers=headers
     )
@@ -156,41 +156,41 @@ def test_public_structure_endpoint_renders_svg(client: TestClient, fixture_data)
 
 
 def test_reviewer_cannot_read_another_reviewers_scores(client: TestClient, fixture_data) -> None:
-    gh = login(client, "gh", "pw-gh")
-    lxj = login(client, "lxj", "pw-lxj")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
+    reviewer2 = login(client, "reviewer2", "pw-reviewer2")
     client.put(
         "/api/review/rounds/round-a/scores",
-        headers=gh,
+        headers=reviewer1,
         json={"blind_label": "B001", "overall_priority": 5, "decision": "accept"},
     )
-    assert len(client.get("/api/review/rounds/round-a/my-scores", headers=gh).json()) == 1
-    # lxj scored nothing, so lxj sees nothing - not gh's verdict.
-    assert client.get("/api/review/rounds/round-a/my-scores", headers=lxj).json() == []
+    assert len(client.get("/api/review/rounds/round-a/my-scores", headers=reviewer1).json()) == 1
+    # reviewer2 scored nothing, so reviewer2 sees nothing - not reviewer1's verdict.
+    assert client.get("/api/review/rounds/round-a/my-scores", headers=reviewer2).json() == []
 
 
 def test_score_upsert_is_idempotent_per_reviewer(client: TestClient, fixture_data) -> None:
-    gh = login(client, "gh", "pw-gh")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
     for priority in (2, 4):
         response = client.put(
             "/api/review/rounds/round-a/scores",
-            headers=gh,
+            headers=reviewer1,
             json={"blind_label": "B001", "overall_priority": priority, "decision": "uncertain"},
         )
         assert response.status_code == 200
-    scores = client.get("/api/review/rounds/round-a/my-scores", headers=gh).json()
+    scores = client.get("/api/review/rounds/round-a/my-scores", headers=reviewer1).json()
     assert len(scores) == 1 and scores[0]["overall_priority"] == 4
 
 
 def test_score_rejects_bad_decision_and_unknown_label(client: TestClient, fixture_data) -> None:
-    gh = login(client, "gh", "pw-gh")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
     bad_decision = client.put(
         "/api/review/rounds/round-a/scores",
-        headers=gh,
+        headers=reviewer1,
         json={"blind_label": "B001", "decision": "maybe"},
     )
     unknown_label = client.put(
         "/api/review/rounds/round-a/scores",
-        headers=gh,
+        headers=reviewer1,
         json={"blind_label": "B999", "decision": "accept"},
     )
     assert bad_decision.status_code == 422
@@ -198,26 +198,26 @@ def test_score_rejects_bad_decision_and_unknown_label(client: TestClient, fixtur
 
 
 def test_reviewer_cannot_reach_admin_routes(client: TestClient, fixture_data) -> None:
-    gh = login(client, "gh", "pw-gh")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
     for path in (
         "/api/review/rounds/round-a/progress",
         "/api/review/rounds/round-a/unblinded",
     ):
-        assert client.get(path, headers=gh).status_code == 403, path
-    assert client.post("/api/review/rounds/round-a/unblind", headers=gh).status_code == 403
+        assert client.get(path, headers=reviewer1).status_code == 403, path
+    assert client.post("/api/review/rounds/round-a/unblind", headers=reviewer1).status_code == 403
 
 
 def test_admin_progress_reports_coverage_without_verdicts(client: TestClient, fixture_data) -> None:
-    gh = login(client, "gh", "pw-gh")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
     client.put(
         "/api/review/rounds/round-a/scores",
-        headers=gh,
+        headers=reviewer1,
         json={"blind_label": "B001", "decision": "accept"},
     )
     boss = login(client, "boss", "pw-boss")
     progress = client.get("/api/review/rounds/round-a/progress", headers=boss).json()
     assert progress["items"] == 2
-    assert progress["scored_by_reviewer"] == {"gh": 1}
+    assert progress["scored_by_reviewer"] == {"reviewer1": 1}
     # Coverage only: no decision or score value anywhere in the payload.
     assert "accept" not in str(progress)
 
@@ -235,8 +235,8 @@ def test_unblinded_map_is_refused_until_the_round_is_unblinded(
 def test_reviewer_items_stay_blinded_after_unblinding(client: TestClient, fixture_data) -> None:
     boss = login(client, "boss", "pw-boss")
     client.post("/api/review/rounds/round-a/unblind", headers=boss)
-    gh = login(client, "gh", "pw-gh")
-    for item in client.get("/api/review/rounds/round-a/items", headers=gh).json():
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
+    for item in client.get("/api/review/rounds/round-a/items", headers=reviewer1).json():
         for field in PROVENANCE_FIELDS:
             assert field not in item
 
@@ -244,17 +244,17 @@ def test_reviewer_items_stay_blinded_after_unblinding(client: TestClient, fixtur
 def test_closed_round_refuses_new_scores(client: TestClient, fixture_data) -> None:
     boss = login(client, "boss", "pw-boss")
     client.post("/api/review/rounds/round-a/unblind", headers=boss)
-    gh = login(client, "gh", "pw-gh")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
     response = client.put(
         "/api/review/rounds/round-a/scores",
-        headers=gh,
+        headers=reviewer1,
         json={"blind_label": "B001", "decision": "accept"},
     )
     assert response.status_code == 409
 
 
 def test_molecule_filters(client: TestClient, fixture_data) -> None:
-    headers = login(client, "gh", "pw-gh")
+    headers = login(client, "reviewer1", "pw-reviewer1")
     seed = client.get("/api/molecules?origin=seed", headers=headers).json()
     assert [m["analysis_id"] for m in seed] == ["mol_0001"]
     ether = client.get("/api/molecules?family=ether", headers=headers).json()
@@ -263,7 +263,7 @@ def test_molecule_filters(client: TestClient, fixture_data) -> None:
 
 
 def test_unknown_molecule_and_missing_dft(client: TestClient, fixture_data) -> None:
-    headers = login(client, "gh", "pw-gh")
+    headers = login(client, "reviewer1", "pw-reviewer1")
     assert client.get("/api/molecules/mol_0000", headers=headers).status_code == 404
     assert client.get("/api/molecules/mol_0001/dft", headers=headers).status_code == 404
 
@@ -310,13 +310,13 @@ def test_open_round_releases_aggregates_after_two_reviewers(
 ) -> None:
     initial = client.get("/api/review/rounds/round-a/results").json()
     assert all(item["withheld"] and item["n_reviewers"] == 0 for item in initial["items"])
-    gh = login(client, "gh", "pw-gh")
-    lxj = login(client, "lxj", "pw-lxj")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
+    reviewer2 = login(client, "reviewer2", "pw-reviewer2")
     fields = (
         "plausibility", "oxidative_stability", "interphase_forming",
         "synthetic_accessibility", "safety_concern", "overall_priority",
     )
-    for headers, priority, decision in ((gh, 5, "accept"), (lxj, 1, "reject")):
+    for headers, priority, decision in ((reviewer1, 5, "accept"), (reviewer2, 1, "reject")):
         response = client.put(
             "/api/review/rounds/round-a/scores",
             headers=headers,
@@ -340,26 +340,26 @@ def test_open_round_releases_aggregates_after_two_reviewers(
     b002 = next(item for item in body["items"] if item["blind_label"] == "B002")
     assert b002["withheld"] is True and b002["mean_overall_priority"] is None
     # No handle anywhere: attribution is what would break the blind.
-    for handle in ("gh", "lxj", "boss"):
+    for handle in ("reviewer1", "reviewer2", "boss"):
         assert handle not in str(body)
 
 
 def test_single_reviewer_aggregate_is_withheld_while_blinded(
     client: TestClient, fixture_data
 ) -> None:
-    gh = login(client, "gh", "pw-gh")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
     # Editing a score does not add a second reviewer.
     for priority in (2, 4):
         response = client.put(
             "/api/review/rounds/round-a/scores",
-            headers=gh,
+            headers=reviewer1,
             json={"blind_label": "B002", "overall_priority": priority, "decision": "accept"},
         )
         assert response.status_code == 200
     # A second reviewer on another item does not release this item's aggregate.
-    lxj = login(client, "lxj", "pw-lxj")
+    reviewer2 = login(client, "reviewer2", "pw-reviewer2")
     response = client.put(
-        "/api/review/rounds/round-a/scores", headers=lxj,
+        "/api/review/rounds/round-a/scores", headers=reviewer2,
         json={"blind_label": "B001", "overall_priority": 5, "decision": "accept"},
     )
     assert response.status_code == 200
@@ -376,10 +376,10 @@ def test_single_reviewer_aggregate_is_withheld_while_blinded(
 def test_closing_the_round_releases_single_reviewer_items(
     client: TestClient, fixture_data
 ) -> None:
-    gh = login(client, "gh", "pw-gh")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
     client.put(
         "/api/review/rounds/round-a/scores",
-        headers=gh,
+        headers=reviewer1,
         json={"blind_label": "B002", "overall_priority": 4, "decision": "accept"},
     )
     boss = login(client, "boss", "pw-boss")
@@ -398,11 +398,11 @@ def _score(client: TestClient, headers: dict[str, str], label: str, priority: in
 
 
 def test_by_reviewer_is_admin_only_and_needs_unblinding(client: TestClient, fixture_data) -> None:
-    gh = login(client, "gh", "pw-gh")
-    _score(client, gh, "B001", 5, "accept")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
+    _score(client, reviewer1, "B001", 5, "accept")
 
     assert client.get("/api/review/rounds/round-a/by-reviewer").status_code == 401
-    assert client.get("/api/review/rounds/round-a/by-reviewer", headers=gh).status_code == 403
+    assert client.get("/api/review/rounds/round-a/by-reviewer", headers=reviewer1).status_code == 403
 
     boss = login(client, "boss", "pw-boss")
     # Blinded rounds refuse: reports are frozen before they are compared.
@@ -412,32 +412,32 @@ def test_by_reviewer_is_admin_only_and_needs_unblinding(client: TestClient, fixt
 def test_by_reviewer_attributes_each_expert_after_unblinding(
     client: TestClient, fixture_data
 ) -> None:
-    gh = login(client, "gh", "pw-gh")
-    lxj = login(client, "lxj", "pw-lxj")
-    _score(client, gh, "B001", 5, "accept")
-    _score(client, lxj, "B001", 1, "reject")
-    _score(client, gh, "B002", 3, "uncertain")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
+    reviewer2 = login(client, "reviewer2", "pw-reviewer2")
+    _score(client, reviewer1, "B001", 5, "accept")
+    _score(client, reviewer2, "B001", 1, "reject")
+    _score(client, reviewer1, "B002", 3, "uncertain")
 
     boss = login(client, "boss", "pw-boss")
     client.post("/api/review/rounds/round-a/unblind", headers=boss)
     body = client.get("/api/review/rounds/round-a/by-reviewer", headers=boss).json()
 
     b001 = next(item for item in body["items"] if item["blind_label"] == "B001")
-    assert {cell["reviewer"] for cell in b001["scores"]} == {"gh", "lxj"}
-    gh_cell = next(cell for cell in b001["scores"] if cell["reviewer"] == "gh")
+    assert {cell["reviewer"] for cell in b001["scores"]} == {"reviewer1", "reviewer2"}
+    gh_cell = next(cell for cell in b001["scores"] if cell["reviewer"] == "reviewer1")
     assert (gh_cell["overall_priority"], gh_cell["decision"]) == (5, "accept")
 
     summaries = {entry["reviewer"]: entry for entry in body["reviewers"]}
-    assert summaries["gh"]["n_scored"] == 2
-    assert summaries["gh"]["mean_overall_priority"] == 4.0
-    assert summaries["lxj"]["n_scored"] == 1 and summaries["lxj"]["reject"] == 1
+    assert summaries["reviewer1"]["n_scored"] == 2
+    assert summaries["reviewer1"]["mean_overall_priority"] == 4.0
+    assert summaries["reviewer2"]["n_scored"] == 1 and summaries["reviewer2"]["reject"] == 1
 
 
 def test_results_reveal_identity_only_after_unblinding(client: TestClient, fixture_data) -> None:
-    gh = login(client, "gh", "pw-gh")
-    lxj = login(client, "lxj", "pw-lxj")
-    _score(client, gh, "B001", 4, "accept")
-    _score(client, lxj, "B001", 2, "reject")
+    reviewer1 = login(client, "reviewer1", "pw-reviewer1")
+    reviewer2 = login(client, "reviewer2", "pw-reviewer2")
+    _score(client, reviewer1, "B001", 4, "accept")
+    _score(client, reviewer2, "B001", 2, "reject")
 
     blinded = client.get("/api/review/rounds/round-a/results").json()
     assert all(item["analysis_id"] is None for item in blinded["items"]), (

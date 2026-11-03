@@ -1,0 +1,9 @@
+label,state,atom_i_zero_based,atom_j_zero_based,atomic_numbers,length_A,status,source,interpretation,spin_isosurface_status,Li_Mulliken_spin
+B034,li_plus_complex,5,7,6-9,1.3685913409652277,actual_selected_geometry,canonical/.local/validation_hpc/v43/core/selected_review/B034__li_plus_complex/sp.log,coupled-cleavage,available_actual_grid,
+B034,li_complex_radical,5,7,6-9,2.2145564664397246,actual_selected_geometry,canonical/.local/validation_hpc/v43/core/selected_review/B034__li_complex_radical/sp.log,coupled-cleavage,available_actual_grid,0.000137
+R2-012,li_plus_complex,4,5,6-9,1.3764006219070086,actual_selected_geometry,canonical/.local/validation_hpc/v43/core/six_review/R2-012__li_plus_complex/sp.log,coupled-cleavage,available_actual_grid,
+R2-012,li_complex_radical,4,5,6-9,2.180917954048249,actual_selected_geometry,canonical/.local/validation_hpc/v43/core/six_review/R2-012__li_complex_radical/sp.log,coupled-cleavage,available_actual_grid,-0.003069
+B016,li_plus_complex,5,8,16-8,1.655338091712687,actual_selected_geometry,canonical/.local/validation_hpc/v43/core/six_review/B016__li_plus_complex/sp.log,coupled-cleavage,available_actual_grid,
+B016,li_complex_radical,5,8,16-8,2.4673929556876426,actual_selected_geometry,canonical/.local/validation_hpc/v43/core/six_review/B016__li_complex_radical/sp.log,coupled-cleavage,available_actual_grid,-0.00684
+B031,li_plus_complex,4,7,6-9,1.3521425486127563,actual_selected_geometry,canonical/.local/validation_hpc/v33/pilot_review/raw/B031__li_plus_complex/sp.log,ligand,available_actual_grid,
+B031,li_complex_radical,4,7,6-9,1.369645192550976,actual_selected_geometry,canonical/.local/validation_hpc/v33/pilot_review/raw/B031__li_complex_radical/sp.log,ligand,available_actual_grid,-0.002745
