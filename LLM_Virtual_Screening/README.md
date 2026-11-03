@@ -27,9 +27,7 @@ prospective DFT check are complete. Curated numerical records are in
 `results/committee/`, `results/third_round/`, `data/experimental/`, and
 `data/validation/`. Paper P5 retains the internal P6 prompt identifier in
 `prompts/li_metal_additive_v009_p6.json`. The exact JSON prompt is preserved.
-See `../docs/paper_reproduction.md`, `../docs/curation.md`, and
-`../docs/repo_closeout_audit.md` for coverage, offline checks and release status.
-No new screening or quantum-chemical calculations are needed for this export.
+See `../docs/paper_reproduction.md` for the figure-to-data mapping.
 
 ## P0-P4
 

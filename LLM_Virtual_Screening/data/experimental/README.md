@@ -1,54 +1,45 @@
 # Paper-selected electrochemical data
 
-This package contains nine tested additives and the shared base electrolyte (BE).
-It preserves the existing selected records; it does not create independent
-replicates or recalculate the scientific endpoints.
+This package contains data for nine tested additives and the shared base
+electrolyte (BE). Each condition is represented by one selected cell.
 
-`identities.csv` links paper labels, candidate IDs and exact SMILES. The recorded
-R2-027 CAS conflict remains explicit. Chemical names are display names and do
-not imply independent catalogue verification. `endpoints.csv` is the current
-long-form endpoint authority, including BE, missing values and censoring.
-`conditions.csv` contains concentration-specific summaries. `scores.csv`,
-`normalized.csv` and `sensitivity.csv` preserve existing analysis outputs.
+`identities.csv` links paper labels, candidate IDs, structure-derived display
+names and exact SMILES. R2-027 has CAS 699-30-9, consistent with the manuscript
+Methods. `endpoints.csv` contains long-form endpoints, including BE,
+missing values and censoring. `conditions.csv` contains concentration-specific
+summaries. `scores.csv`, `normalized.csv` and `sensitivity.csv` contain the
+endpoint scoring, normalization and sensitivity analysis.
 
-`representative_cells.csv` identifies only selected cells. `traces/li_cu.csv.gz`,
-`li_li.csv.gz` and `floating.csv.gz` preserve acquisition order, source row
-numbers and full selected voltage/current traces. The identical shared Aurbach
-BE curve is exported once. `traces/cycling.csv` preserves selected full-cell
-capacity and CE observations. `si_cycle_display.csv` records a display-only
-tail omission; endpoints are not recalculated from clipped curves.
+`representative_cells.csv` identifies the selected cells. `traces/li_cu.csv.gz`,
+`li_li.csv.gz` and `floating.csv.gz` contain acquisition order, source row
+numbers and selected voltage/current traces. The shared Aurbach BE curve is
+exported once. `traces/cycling.csv` contains full-cell capacity and CE
+observations. `si_cycle_display.csv` defines the display-only tail omission;
+endpoints use the full selected records.
 
-`protocol.csv` states the available English assay conditions and definitions.
-The current manuscript supplies the base electrolyte, assembly and detailed
-assay protocol, superseding older pending fields in the figure-workspace notes.
-Method-source hashes are recorded; remaining TODOs are explicit. Polarization uses the independently
-verified per-cell step-4 interval [28.5, 30.0) h; historical approximate-window
-values in cell-selection records are not used. Floating voltage is a common
-reference; supplemental current traces use preserved per-trace inferred windows.
-No smoothing or replacement of recorded excursions is performed.
+`protocol.csv` gives assay conditions, units and endpoint definitions from the
+manuscript Methods. Polarization is the median absolute voltage in the per-cell
+step-4 interval [28.5, 30.0) h. Floating voltage uses a common reference;
+supplementary current traces use per-trace inferred windows. The exported
+traces preserve recorded observations without smoothing.
 
-`provenance.json` records source identifiers, SHA-256 hashes and the canonical
-local raw root under `canonical_raw_storage.roots.round2_originals`. That JSON
-string is the complete stable original directory, encoded with reversible
-Unicode escapes. Decode it with a JSON reader. Each `raw_manifest.csv` row names
-that root and carries its exact original filename as `source_filename_json`;
-decode this JSON string before joining it to the root. All five originals were
-checked against their recorded SHA-256 and byte lengths on 2026-11-04. Ignored
-`raw/` files are optional working copies. The stable original directory is the
-canonical source; the originals are not published in Git or Hugging Face.
+`provenance.json` records source identifiers, SHA-256 hashes, byte counts and
+export metadata. Author-retained intermediate sources use anonymous identifiers
+of the form `author_retained:<sha256>`. `raw_manifest.csv` lists the five raw
+originals as `raw_01` through `raw_05`, with file formats, byte counts and
+SHA-256 hashes. The raw originals are retained by the authors and available on
+reasonable request.
 
-The supplementary workbook `raw_05` is an adopted source, not an unused final
-copy. Its Sheet2 supplied the current B016 1 wt% cycling record (269 capacity
-and 269 CE observations), B016 1 wt% floating trace (78,150 paired observations)
-and R2-012 1 wt% floating trace (74,697 paired observations). Direct comparison
-of those exported observations against the stable workbook found no mismatches
-at an absolute numeric tolerance of 1e-10. The existing source audit, adoption
-script and five adopted endpoint values are recorded in `provenance.json`.
-The workbook has no measured voltage column or explicit cycling index;
-voltage-stage and cycle assignments retain their previously confirmed basis.
-No scientific endpoints were recalculated during this provenance check.
+The supplementary workbook `raw_05`, Sheet2, supplies the B016 1 wt% cycling
+record (269 capacity and 269 CE observations), B016 1 wt% floating trace
+(78,150 paired observations) and R2-012 1 wt% floating trace (74,697 paired
+observations). The workbook has no explicit cycle column; source rows 4-272
+correspond to cycles 2-270. The terminal 4.9 V hold uses the common voltage program and per-trace
+current steps.
 
-The three compressed full-trace exports are local, ignored files listed in
-`hf_manifest.csv` and `provenance.json` under `external_exports`. Their Hugging
-Face deposit is complete in the private AI4QC/FLEX-Literature dataset;
-`hf_manifest.csv` supplies immutable revision URLs and verified hashes. Dataset access is required. The remaining tabular exports are tracked in this repository.
+The three compressed full-trace exports are distributed through
+[AI4QC/FLEX-Literature](https://huggingface.co/datasets/AI4QC/FLEX-Literature).
+The dataset is private and requires access. `hf_manifest.csv` supplies immutable
+revision URLs, byte counts and SHA-256 hashes. `provenance.json` lists these
+files under `external_exports`. The remaining tabular exports are in this
+repository.

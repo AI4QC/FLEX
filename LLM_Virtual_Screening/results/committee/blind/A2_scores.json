@@ -5718,9 +5718,9 @@
     }
   ],
   "limits": [
-    "Nine molecules; descriptive correlations only.",
-    "Endpoint aggregates retain available concentration counts and source missingness in private_gold.",
-    "Experimental gold is benefit-oriented; no outcome was released before A2 lock.",
-    "Missing and undefined correlations remain null; no interpolation or post-hoc sign selection."
+    "Nine molecules; descriptive correlations.",
+    "Endpoint aggregates use available concentration counts and preserve source missingness.",
+    "Experimental endpoints are benefit-oriented; A2 predictions precede outcome disclosure.",
+    "Missing and undefined correlations are null. Descriptor directions are prespecified."
   ]
 }

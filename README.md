@@ -325,6 +325,4 @@ licence. Read the manifests next to an artifact before redistributing it.
 
 ## Paper data and reproduction
 
-See [paper reproduction](docs/paper_reproduction.md) for figure-to-data mapping,
-[closeout checks](docs/repo_closeout_audit.md) for this branch, and
-[data/code statement drafts](docs/data_code_availability_draft.md).
+See [paper reproduction](docs/paper_reproduction.md) for figure-to-data mapping.

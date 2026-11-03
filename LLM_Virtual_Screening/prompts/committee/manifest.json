@@ -34,8 +34,8 @@
     },
     {
       "path": "bindings.json",
-      "sha256": "213406bc45c668e21b38911c2e9d79ee0f9bfc062de856bebab6175ba40b8921",
-      "bytes": 9005
+      "sha256": "7f3c55051a96b18b5b7401fb5a0ed166bfcee4b54d3a976afb13eb001158d998",
+      "bytes": 8702
     },
     {
       "path": "C1_draft_chair.md",
@@ -54,8 +54,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "6a5c1ade6d0ff87e3df8f8196534dbb29e88e9529ee5495c8ca2c3fbe31206a3",
-      "bytes": 1524
+      "sha256": "df48d1aa5520a0a52be2b62826ebc7b2171805150c9d080589ab17f790c5bf41",
+      "bytes": 641
     }
   ]
 }

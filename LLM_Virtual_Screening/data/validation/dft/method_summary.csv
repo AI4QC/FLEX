@@ -1,14 +1,14 @@
 ﻿item,value,evidence,status
-geometry_frequency,"B3LYP-D3BJ/6-31+G(d,p)",completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-single_point,"B3LYP-D3BJ/6-311+G(d,p)",completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-solvent,SMD acetone proxy; adaptation,completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-temperature_kelvin,298.15,completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-li_reference_volts,1.4,completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-standard_state_delta_nu,0,completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-qrrho,"{""cutoff_cm1"": 100.0, ""enthalpy_correction"": false, ""entropy"": ""grimme"", ""package"": ""GoodVibes"", ""temperature_kelvin"": 298.15, ""version"": ""3.2""}",completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-SMD_optimization,Gaussian default convergence; PF6 Cartesian from outset,completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-frequency_acceptance,negative modes >-30 cm-1 accepted with explicit flag; never invert/abs thermal modes; <=-30 one prescribed remedy,completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-sensitivity_single_point,M06-2X pilot only; no new rollout sensitivity jobs,completed thermochemistry review; route-by-route verification in actual_method_routes.csv,executed_record; not prospective plan
-free_redox_formula,Ered=−(Ganion−Gneutral)*Hartree_to_eV−1.40; Eox=(Gcation−Gneutral)*Hartree_to_eV−1.40,free_integrated.json + raw selected logs where present,existing result definition
-CP_binding,"B3LYP-D3BJ/6-311+G(d,p), gas, Counterpoise=2; electronic energy with relaxed-fragment deformation; not solution Gibbs energy",CP_integrated.json logs.routes,actual CP route records
-orbital_methods,Each orbital is from its selected SP/formchk; see row-level raw_SP_route and verification. Missing routes must not be assumed identical.,orbitals_integrated.json SP_source SHA and actual_method_routes.csv,partial_raw_log_availability
+geometry_frequency,"B3LYP-D3BJ/6-31+G(d,p)",Calculation routes in actual_method_routes.csv,executed_record
+single_point,"B3LYP-D3BJ/6-311+G(d,p)",Calculation routes in actual_method_routes.csv,executed_record
+solvent,SMD acetone proxy; adaptation,Calculation routes in actual_method_routes.csv,executed_record
+temperature_kelvin,298.15,Calculation routes in actual_method_routes.csv,executed_record
+li_reference_volts,1.4,Calculation routes in actual_method_routes.csv,executed_record
+standard_state_delta_nu,0,Calculation routes in actual_method_routes.csv,executed_record
+qrrho,"{""cutoff_cm1"": 100.0, ""enthalpy_correction"": false, ""entropy"": ""grimme"", ""package"": ""GoodVibes"", ""temperature_kelvin"": 298.15, ""version"": ""3.2""}",Calculation routes in actual_method_routes.csv,executed_record
+SMD_optimization,Gaussian default convergence; PF6 Cartesian from outset,Calculation routes in actual_method_routes.csv,executed_record
+frequency_acceptance,negative modes >-30 cm-1 accepted with explicit flag; never invert/abs thermal modes; <=-30 one prescribed remedy,Calculation routes in actual_method_routes.csv,executed_record
+sensitivity_single_point,M06-2X single-point pilot,Calculation routes in actual_method_routes.csv,executed_record
+free_redox_formula,Ered=−(Ganion−Gneutral)*Hartree_to_eV−1.40; Eox=(Gcation−Gneutral)*Hartree_to_eV−1.40,Redox energies and source calculation logs,existing result definition
+CP_binding,"B3LYP-D3BJ/6-311+G(d,p), gas, Counterpoise=2; electronic energy with relaxed-fragment deformation",Counterpoise routes in actual_method_routes.csv,actual CP route records
+orbital_methods,Each orbital uses its selected SP/formchk. Row-level raw_SP_route and source hashes identify available calculation methods.,Source hashes and raw_SP_route in orbitals.csv; actual_method_routes.csv,partial_raw_log_availability

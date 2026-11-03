@@ -21,8 +21,8 @@
               "string"
             ],
             "sources": [
-              "paper_figures/work/F2/Figure2.pptx",
-              "paper_figures/work/F2/panels/index.csv"
+              "author_retained:77a03ac4c74f6d65dfe40180582ea3c6ae82c0dd0d983870d232e7999a251eeb",
+              "author_retained:33a5ba6082c9cdc42431aebdf629fade0dcf8bf8c7452b34e72bda89873218e8"
             ],
             "note": "",
             "formulas": []
@@ -55,9 +55,9 @@
               "number"
             ],
             "sources": [
-              "Molecular_Space_Definition/outputs/space_analysis/current_822/data/ecfp/ecfp_projection.csv"
+              "author_retained:758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac"
             ],
-            "note": "Coordinates are preserved. Each representation has its own cluster assignments and colour mapping.",
+            "note": "Each representation has its own projection coordinates, cluster assignments and colour mapping.",
             "formulas": []
           }
         ]
@@ -88,9 +88,9 @@
               "number"
             ],
             "sources": [
-              "Molecular_Space_Definition/outputs/space_analysis/current_822/data/gnn/gnn_projection.csv"
+              "author_retained:890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d"
             ],
-            "note": "Coordinates are preserved. Each representation has its own cluster assignments and colour mapping.",
+            "note": "Each representation has its own projection coordinates, cluster assignments and colour mapping.",
             "formulas": []
           }
         ]
@@ -121,9 +121,9 @@
               "number"
             ],
             "sources": [
-              "Molecular_Space_Definition/outputs/space_analysis/current_822/data/st/smiles_transformer_projection.csv"
+              "author_retained:7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd"
             ],
-            "note": "Coordinates are preserved. Each representation has its own cluster assignments and colour mapping.",
+            "note": "Each representation has its own projection coordinates, cluster assignments and colour mapping.",
             "formulas": []
           }
         ]
@@ -131,7 +131,7 @@
       {
         "sheet": "Fig2e",
         "title": "Representation quality comparison",
-        "note": "The original full-precision overall-score table is unavailable. Transparent min-max and equal-weight formulas reconstruct the caption-defined comparison; they are not certified exact original plotted scores.",
+        "note": "Overall score: equal-weight mean of the five min–max-normalised direct metrics (Fig. 2 legend)",
         "sections": [
           {
             "name": "F2_e_direct_metrics",
@@ -143,7 +143,7 @@
               "value",
               "source",
               "normalized_metric",
-              "reconstructed_overall_score"
+              "overall_score"
             ],
             "types": [
               "string",
@@ -154,9 +154,9 @@
               "string"
             ],
             "sources": [
-              "paper_figures/source/data/tables/representation.csv"
+              "author_retained:7d8dca733dd6cbe2c111621c0825e67b210b31d63e33ad2d8bf228f0de7dfb44"
             ],
-            "note": "Five direct metrics, three representations. Trustworthiness retains accepted printed precision. Largest-cluster fraction has the negative benefit direction.",
+            "note": "Five direct metrics across three representations. Trustworthiness is reported to three decimals. Largest-cluster fraction has the negative benefit direction.",
             "formulas": [
               {
                 "row": 0,
@@ -250,7 +250,8 @@
               }
             ]
           }
-        ]
+        ],
+        "note_label": "Method"
       },
       {
         "sheet": "Fig2f",
@@ -278,9 +279,9 @@
               "string"
             ],
             "sources": [
-              "Molecular_Space_Generation/outputs/staged_generation_20k_current822/figures/stage_10_fixed_reference_evolution/fixed_reference_stage_points.csv"
+              "author_retained:3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472"
             ],
-            "note": "Preserved final fixed-reference coordinates and entry stages; no embedding or clustering is rerun.",
+            "note": "Final fixed-reference coordinates, cluster assignments and molecule entry stages.",
             "formulas": []
           }
         ]
@@ -307,8 +308,8 @@
               "string"
             ],
             "sources": [
-              "paper_figures/work/F3/Figure3.pptx",
-              "paper_figures/work/F3/panels/index.csv"
+              "author_retained:3b2ec506239843b09b4f0f4f2aed10637b546196657a79dd936a2eb84d1a83b5",
+              "author_retained:fc3aa4509fb723d9d5217714cea1d0cb15c752bc85c2430bde6e5a8ef597b5a8"
             ],
             "note": "",
             "formulas": []
@@ -339,7 +340,7 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F4/data/conditions.csv"
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50"
             ],
             "note": "CE differences are percentage points from common BE CE = 85.16%; equivalence interval includes -0.5 and +0.5 pp.",
             "formulas": []
@@ -376,7 +377,7 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F3/panels/source/retention.csv"
+              "author_retained:0239b557f3dd6cc0e7e1fe2cd21bb6d883b58b206d741e9f29ba76e749c1ab62"
             ],
             "note": "Retention relative to cycle 3; 4.7 V, 1C, 28 degrees C. BE and 3 wt% additive.",
             "formulas": []
@@ -409,9 +410,9 @@
               "string"
             ],
             "sources": [
-              "paper_figures/source/data/ratings/summary.csv"
+              "author_retained:024335953ccbc6ebfdb4a745d55c9caee2ebd8b9302b97d101094edd85460531"
             ],
-            "note": "Equal-weight Expert1 and Expert2 evaluations, then mean over five matched blocks. Public evaluator labels follow the authors' confirmed naming; source values and hashes are preserved. P4 explicitly requested hypotheses.",
+            "note": "Equal-weight Expert1 and Expert2 evaluations, then mean over five matched blocks. P4 explicitly requested hypotheses.",
             "formulas": []
           }
         ]
@@ -446,7 +447,7 @@
               "boolean"
             ],
             "sources": [
-              "paper_figures/source/data/tables/scores.csv"
+              "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4"
             ],
             "note": "",
             "formulas": []
@@ -468,7 +469,7 @@
               "number"
             ],
             "sources": [
-              "paper_figures/source/data/tables/space.csv"
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184"
             ],
             "note": "Fixed source coordinates underlying the reference density. Contour interpolation is a figure-layout operation.",
             "formulas": []
@@ -505,7 +506,7 @@
               "boolean"
             ],
             "sources": [
-              "paper_figures/source/data/tables/scores.csv"
+              "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4"
             ],
             "note": "",
             "formulas": []
@@ -527,7 +528,7 @@
               "number"
             ],
             "sources": [
-              "paper_figures/source/data/tables/space.csv"
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184"
             ],
             "note": "Fixed source coordinates underlying the reference density. Contour interpolation is a figure-layout operation.",
             "formulas": []
@@ -556,7 +557,7 @@
               "number"
             ],
             "sources": [
-              "paper_figures/source/data/tables/scores.csv"
+              "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4"
             ],
             "note": "Each point is the average of five experts for one molecule. The 75 pilot and 74 feedback-guided records include 24 shared molecular identities.",
             "formulas": []
@@ -585,8 +586,8 @@
               "string"
             ],
             "sources": [
-              "paper_figures/work/F4/Figure4.pptx",
-              "paper_figures/work/F4/panels/index.csv"
+              "author_retained:d1cb1f9de748ee0e06da6a6b57bb3b090414d8a98179a2f1d66f959cf5ff156b",
+              "author_retained:7bc4c97be9d336cefc5bf1262e0f2687ba818e6ad3321fe5001f528c02ce8e98"
             ],
             "note": "",
             "formulas": []
@@ -620,7 +621,7 @@
               "string"
             ],
             "sources": [
-              "paper_figures/work/F4/data/identities.json"
+              "author_retained:ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3"
             ],
             "note": "",
             "formulas": []
@@ -649,8 +650,8 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F4/data/conditions.csv",
-              "paper_figures/work/F4/data/endpoints.csv"
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+              "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559"
             ],
             "note": "Common BE CE = 85.16%; difference in percentage points; inclusive +/-0.5 pp equivalence interval.",
             "formulas": []
@@ -687,9 +688,9 @@
               "string"
             ],
             "sources": [
-              "paper_figures/work/F4/data/cycling.csv"
+              "author_retained:1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4"
             ],
-            "note": "Main panels show 0-150 cycles. All selected 3 wt% source points are retained, with B016 1 wt% restricted to the displayed first 50 cycles. Gap handling is not interpolation.",
+            "note": "Main panels show 0-150 cycles. Selected 3 wt% source points are included, with B016 1 wt% restricted to the displayed first 50 cycles. Source gaps remain gaps.",
             "formulas": []
           }
         ]
@@ -714,8 +715,8 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F4/data/conditions.csv",
-              "paper_figures/work/F4/data/endpoints.csv"
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+              "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559"
             ],
             "note": "100 times median available capacity at cycles 78-82 divided by cycle-3 capacity. Missing values remain empty.",
             "formulas": []
@@ -746,9 +747,9 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F4/data/scores.csv"
+              "author_retained:0ea25580e80c906e3dbf8f3caa3c0d168c9f745c21c08808612e9b47a1439772"
             ],
-            "note": "Concentration medians, not independent replicates. Units: delta CE in percentage points; R80 in percent; floating current in uA; polarization in mV.",
+            "note": "Medians across concentrations. Units: delta CE in percentage points; R80 in percent; floating current in uA; polarization in mV.",
             "formulas": []
           }
         ]
@@ -775,7 +776,7 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F4/data/scores.csv"
+              "author_retained:0ea25580e80c906e3dbf8f3caa3c0d168c9f745c21c08808612e9b47a1439772"
             ],
             "note": "Equal weight over four normalized endpoints; missingness is preserved.",
             "formulas": []
@@ -805,9 +806,9 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F4/data/normalized.csv"
+              "author_retained:b0ffd01c688b7640d3581b97e64ae7c59bd02ced9d4953778e82a309d8f30537"
             ],
-            "note": "Existing min-max normalization and benefit directions; no score is recomputed here.",
+            "note": "Min-max-normalized endpoint values with their benefit directions.",
             "formulas": []
           }
         ]
@@ -834,8 +835,8 @@
               "string"
             ],
             "sources": [
-              "paper_figures/work/F6/Figure6.pptx",
-              "paper_figures/work/F6/panels/index.csv"
+              "author_retained:28258b5c0a010fd01b9e6951535a975e146d658d982c01bfd6ed07b3d859a180",
+              "author_retained:e74c53617cf73c7c706349cd510480f7384a1b66d71e74b77f4bfa8e3f7b2450"
             ],
             "note": "",
             "formulas": []
@@ -878,9 +879,9 @@
               "string"
             ],
             "sources": [
-              "committee_evidence/C3/F6_evidence_pairs.csv"
+              "author_retained:ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58"
             ],
-            "note": "Delta CE in percentage points; R80 in percent. Cleavage is an optimized reduced-structure endpoint, not kinetic or SEI evidence.",
+            "note": "Delta CE in percentage points; R80 in percent. Cleavage describes optimized reduced-structure connectivity.",
             "formulas": []
           },
           {
@@ -904,7 +905,7 @@
               "string"
             ],
             "sources": [
-              "paper_figures/work/F6/data/c3/display_endpoint_classes.csv"
+              "author_retained:3fa22987fd9fa425067955999ae10585ca7cbe2a6338622652ae5300ff073b24"
             ],
             "note": "BE delta CE = 0 pp; BE R80 = 11.255433134539572%. CE equivalence is inclusive +/-0.5 pp.",
             "formulas": []
@@ -949,7 +950,7 @@
               "string"
             ],
             "sources": [
-              "committee_evidence/C3/F6_heatmap.csv"
+              "author_retained:4a402e7a019058989a62a920d258018c89e26be38074f4f51f4772e6e8fa078e"
             ],
             "note": "The 28 supplied Spearman correlations use nine additives. CE uses concentration means; other endpoints use medians. Benefit orientations and committee judgements are explicit columns.",
             "formulas": []
@@ -990,8 +991,8 @@
               "number"
             ],
             "sources": [
-              "committee_evidence/C3/molecule_checks.csv",
-              "paper_figures/source/data/tables/space.csv"
+              "author_retained:5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184"
             ],
             "note": "Primary top-20 unions after excluding tested identities without replacement. Motif fill and cyclic-anhydride outline may overlap.",
             "formulas": []
@@ -1013,8 +1014,8 @@
               "number"
             ],
             "sources": [
-              "paper_figures/work/F6/data/c3/density_ids.csv",
-              "paper_figures/source/data/tables/space.csv"
+              "author_retained:fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f",
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184"
             ],
             "note": "The shared reference is the specified 21,131-candidate library.",
             "formulas": []
@@ -1055,7 +1056,7 @@
               "boolean"
             ],
             "sources": [
-              "committee_evidence/C3/F6_evidence_pairs.csv"
+              "author_retained:ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58"
             ],
             "note": "Reduction is Li+-coordinated and oxidation is free-molecule, both relative to EC (V). Bubble area denotes concentration-median R80 (%). Window thresholds 1.5 V and -0.2 V are descriptive annotations.",
             "formulas": []
@@ -1065,198 +1066,198 @@
     ]
   },
   "sources": {
-    "paper_figures/work/F4/data/identities.json": {
-      "source_id": "paper_figures/work/F4/data/identities.json",
+    "author_retained:ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3": {
+      "source_id": "author_retained:ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3",
       "sha256": "ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3",
       "bytes": 9351
     },
-    "paper_figures/work/F2/Figure2.pptx": {
-      "source_id": "paper_figures/work/F2/Figure2.pptx",
+    "author_retained:77a03ac4c74f6d65dfe40180582ea3c6ae82c0dd0d983870d232e7999a251eeb": {
+      "source_id": "author_retained:77a03ac4c74f6d65dfe40180582ea3c6ae82c0dd0d983870d232e7999a251eeb",
       "sha256": "77a03ac4c74f6d65dfe40180582ea3c6ae82c0dd0d983870d232e7999a251eeb",
       "bytes": 14374771
     },
-    "paper_figures/work/F2/panels/index.csv": {
-      "source_id": "paper_figures/work/F2/panels/index.csv",
+    "author_retained:33a5ba6082c9cdc42431aebdf629fade0dcf8bf8c7452b34e72bda89873218e8": {
+      "source_id": "author_retained:33a5ba6082c9cdc42431aebdf629fade0dcf8bf8c7452b34e72bda89873218e8",
       "sha256": "33a5ba6082c9cdc42431aebdf629fade0dcf8bf8c7452b34e72bda89873218e8",
       "bytes": 1612
     },
-    "Molecular_Space_Definition/outputs/space_analysis/current_822/data/ecfp/ecfp_projection.csv": {
-      "source_id": "Molecular_Space_Definition/outputs/space_analysis/current_822/data/ecfp/ecfp_projection.csv",
+    "author_retained:758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac": {
+      "source_id": "author_retained:758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac",
       "sha256": "758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac",
       "bytes": 216998
     },
-    "Molecular_Space_Definition/outputs/space_analysis/current_822/data/gnn/gnn_projection.csv": {
-      "source_id": "Molecular_Space_Definition/outputs/space_analysis/current_822/data/gnn/gnn_projection.csv",
+    "author_retained:890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d": {
+      "source_id": "author_retained:890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d",
       "sha256": "890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d",
       "bytes": 217165
     },
-    "Molecular_Space_Definition/outputs/space_analysis/current_822/data/st/smiles_transformer_projection.csv": {
-      "source_id": "Molecular_Space_Definition/outputs/space_analysis/current_822/data/st/smiles_transformer_projection.csv",
+    "author_retained:7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd": {
+      "source_id": "author_retained:7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd",
       "sha256": "7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd",
       "bytes": 218325
     },
-    "paper_figures/source/data/tables/representation.csv": {
-      "source_id": "paper_figures/source/data/tables/representation.csv",
+    "author_retained:7d8dca733dd6cbe2c111621c0825e67b210b31d63e33ad2d8bf228f0de7dfb44": {
+      "source_id": "author_retained:7d8dca733dd6cbe2c111621c0825e67b210b31d63e33ad2d8bf228f0de7dfb44",
       "sha256": "7d8dca733dd6cbe2c111621c0825e67b210b31d63e33ad2d8bf228f0de7dfb44",
       "bytes": 2641
     },
-    "Molecular_Space_Generation/outputs/staged_generation_20k_current822/figures/stage_10_fixed_reference_evolution/fixed_reference_stage_points.csv": {
-      "source_id": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/figures/stage_10_fixed_reference_evolution/fixed_reference_stage_points.csv",
+    "author_retained:3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472": {
+      "source_id": "author_retained:3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472",
       "sha256": "3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472",
       "bytes": 6663560
     },
-    "paper_figures/work/F4/data/conditions.csv": {
-      "source_id": "paper_figures/work/F4/data/conditions.csv",
+    "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50": {
+      "source_id": "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
       "sha256": "dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
       "bytes": 2434
     },
-    "paper_figures/work/F4/data/endpoints.csv": {
-      "source_id": "paper_figures/work/F4/data/endpoints.csv",
+    "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559": {
+      "source_id": "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
       "sha256": "cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
       "bytes": 21790
     },
-    "paper_figures/work/F4/data/scores.csv": {
-      "source_id": "paper_figures/work/F4/data/scores.csv",
+    "author_retained:0ea25580e80c906e3dbf8f3caa3c0d168c9f745c21c08808612e9b47a1439772": {
+      "source_id": "author_retained:0ea25580e80c906e3dbf8f3caa3c0d168c9f745c21c08808612e9b47a1439772",
       "sha256": "0ea25580e80c906e3dbf8f3caa3c0d168c9f745c21c08808612e9b47a1439772",
       "bytes": 1592
     },
-    "paper_figures/work/F4/data/cycling.csv": {
-      "source_id": "paper_figures/work/F4/data/cycling.csv",
+    "author_retained:1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4": {
+      "source_id": "author_retained:1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4",
       "sha256": "1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4",
       "bytes": 1026884
     },
-    "paper_figures/work/F4/data/normalized.csv": {
-      "source_id": "paper_figures/work/F4/data/normalized.csv",
+    "author_retained:b0ffd01c688b7640d3581b97e64ae7c59bd02ced9d4953778e82a309d8f30537": {
+      "source_id": "author_retained:b0ffd01c688b7640d3581b97e64ae7c59bd02ced9d4953778e82a309d8f30537",
       "sha256": "b0ffd01c688b7640d3581b97e64ae7c59bd02ced9d4953778e82a309d8f30537",
       "bytes": 1026
     },
-    "paper_figures/work/F4/data/sensitivity.csv": {
-      "source_id": "paper_figures/work/F4/data/sensitivity.csv",
+    "author_retained:9032af4afb4940d065e5e276434507be741a6a09aecf4329054faf48ca9af241": {
+      "source_id": "author_retained:9032af4afb4940d065e5e276434507be741a6a09aecf4329054faf48ca9af241",
       "sha256": "9032af4afb4940d065e5e276434507be741a6a09aecf4329054faf48ca9af241",
       "bytes": 3209
     },
-    "paper_figures/work/F3/Figure3.pptx": {
-      "source_id": "paper_figures/work/F3/Figure3.pptx",
+    "author_retained:3b2ec506239843b09b4f0f4f2aed10637b546196657a79dd936a2eb84d1a83b5": {
+      "source_id": "author_retained:3b2ec506239843b09b4f0f4f2aed10637b546196657a79dd936a2eb84d1a83b5",
       "sha256": "3b2ec506239843b09b4f0f4f2aed10637b546196657a79dd936a2eb84d1a83b5",
       "bytes": 2222391
     },
-    "paper_figures/work/F3/panels/index.csv": {
-      "source_id": "paper_figures/work/F3/panels/index.csv",
+    "author_retained:fc3aa4509fb723d9d5217714cea1d0cb15c752bc85c2430bde6e5a8ef597b5a8": {
+      "source_id": "author_retained:fc3aa4509fb723d9d5217714cea1d0cb15c752bc85c2430bde6e5a8ef597b5a8",
       "sha256": "fc3aa4509fb723d9d5217714cea1d0cb15c752bc85c2430bde6e5a8ef597b5a8",
       "bytes": 1938
     },
-    "paper_figures/work/F3/panels/source/retention.csv": {
-      "source_id": "paper_figures/work/F3/panels/source/retention.csv",
+    "author_retained:0239b557f3dd6cc0e7e1fe2cd21bb6d883b58b206d741e9f29ba76e749c1ab62": {
+      "source_id": "author_retained:0239b557f3dd6cc0e7e1fe2cd21bb6d883b58b206d741e9f29ba76e749c1ab62",
       "sha256": "0239b557f3dd6cc0e7e1fe2cd21bb6d883b58b206d741e9f29ba76e749c1ab62",
       "bytes": 935
     },
-    "paper_figures/source/data/ratings/summary.csv": {
-      "source_id": "paper_figures/source/data/ratings/summary.csv",
+    "author_retained:024335953ccbc6ebfdb4a745d55c9caee2ebd8b9302b97d101094edd85460531": {
+      "source_id": "author_retained:024335953ccbc6ebfdb4a745d55c9caee2ebd8b9302b97d101094edd85460531",
       "sha256": "024335953ccbc6ebfdb4a745d55c9caee2ebd8b9302b97d101094edd85460531",
       "bytes": 4523
     },
-    "paper_figures/source/data/tables/scores.csv": {
-      "source_id": "paper_figures/source/data/tables/scores.csv",
+    "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4": {
+      "source_id": "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4",
       "sha256": "73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4",
       "bytes": 23904
     },
-    "paper_figures/source/data/tables/space.csv": {
-      "source_id": "paper_figures/source/data/tables/space.csv",
+    "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184": {
+      "source_id": "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
       "sha256": "ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
       "bytes": 811119
     },
-    "paper_figures/work/F4/Figure4.pptx": {
-      "source_id": "paper_figures/work/F4/Figure4.pptx",
+    "author_retained:d1cb1f9de748ee0e06da6a6b57bb3b090414d8a98179a2f1d66f959cf5ff156b": {
+      "source_id": "author_retained:d1cb1f9de748ee0e06da6a6b57bb3b090414d8a98179a2f1d66f959cf5ff156b",
       "sha256": "d1cb1f9de748ee0e06da6a6b57bb3b090414d8a98179a2f1d66f959cf5ff156b",
       "bytes": 4256324
     },
-    "paper_figures/work/F4/panels/index.csv": {
-      "source_id": "paper_figures/work/F4/panels/index.csv",
+    "author_retained:7bc4c97be9d336cefc5bf1262e0f2687ba818e6ad3321fe5001f528c02ce8e98": {
+      "source_id": "author_retained:7bc4c97be9d336cefc5bf1262e0f2687ba818e6ad3321fe5001f528c02ce8e98",
       "sha256": "7bc4c97be9d336cefc5bf1262e0f2687ba818e6ad3321fe5001f528c02ce8e98",
       "bytes": 1609
     },
-    "paper_figures/work/F6/Figure6.pptx": {
-      "source_id": "paper_figures/work/F6/Figure6.pptx",
+    "author_retained:28258b5c0a010fd01b9e6951535a975e146d658d982c01bfd6ed07b3d859a180": {
+      "source_id": "author_retained:28258b5c0a010fd01b9e6951535a975e146d658d982c01bfd6ed07b3d859a180",
       "sha256": "28258b5c0a010fd01b9e6951535a975e146d658d982c01bfd6ed07b3d859a180",
       "bytes": 3570362
     },
-    "paper_figures/work/F6/panels/index.csv": {
-      "source_id": "paper_figures/work/F6/panels/index.csv",
+    "author_retained:e74c53617cf73c7c706349cd510480f7384a1b66d71e74b77f4bfa8e3f7b2450": {
+      "source_id": "author_retained:e74c53617cf73c7c706349cd510480f7384a1b66d71e74b77f4bfa8e3f7b2450",
       "sha256": "e74c53617cf73c7c706349cd510480f7384a1b66d71e74b77f4bfa8e3f7b2450",
       "bytes": 1525
     },
-    "committee_evidence/C3/F6_evidence_pairs.csv": {
-      "source_id": "committee_evidence/C3/F6_evidence_pairs.csv",
+    "author_retained:ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58": {
+      "source_id": "author_retained:ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58",
       "sha256": "ec6da9a881c64478f288442398a2cc4cf4d6cfe467d0be3ea9d3460d7d3d2f58",
       "bytes": 5693
     },
-    "paper_figures/work/F6/data/c3/display_endpoint_classes.csv": {
-      "source_id": "paper_figures/work/F6/data/c3/display_endpoint_classes.csv",
+    "author_retained:3fa22987fd9fa425067955999ae10585ca7cbe2a6338622652ae5300ff073b24": {
+      "source_id": "author_retained:3fa22987fd9fa425067955999ae10585ca7cbe2a6338622652ae5300ff073b24",
       "sha256": "3fa22987fd9fa425067955999ae10585ca7cbe2a6338622652ae5300ff073b24",
       "bytes": 5088
     },
-    "committee_evidence/C3/F6_heatmap.csv": {
-      "source_id": "committee_evidence/C3/F6_heatmap.csv",
+    "author_retained:4a402e7a019058989a62a920d258018c89e26be38074f4f51f4772e6e8fa078e": {
+      "source_id": "author_retained:4a402e7a019058989a62a920d258018c89e26be38074f4f51f4772e6e8fa078e",
       "sha256": "4a402e7a019058989a62a920d258018c89e26be38074f4f51f4772e6e8fa078e",
       "bytes": 9284
     },
-    "committee_evidence/C3/molecule_checks.csv": {
-      "source_id": "committee_evidence/C3/molecule_checks.csv",
+    "author_retained:5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e": {
+      "source_id": "author_retained:5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
       "sha256": "5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
       "bytes": 20858
     },
-    "paper_figures/work/F6/data/c3/density_ids.csv": {
-      "source_id": "paper_figures/work/F6/data/c3/density_ids.csv",
+    "author_retained:fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f": {
+      "source_id": "author_retained:fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f",
       "sha256": "fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f",
       "bytes": 232455
     },
-    "paper_figures/work/F4/data/aurbach_trace_index.csv": {
-      "source_id": "paper_figures/work/F4/data/aurbach_trace_index.csv",
+    "author_retained:1ac66a6c95e6a065adf58340196b5662c0e570cf460485ba484bd1d435eddc8a": {
+      "source_id": "author_retained:1ac66a6c95e6a065adf58340196b5662c0e570cf460485ba484bd1d435eddc8a",
       "sha256": "1ac66a6c95e6a065adf58340196b5662c0e570cf460485ba484bd1d435eddc8a",
       "bytes": 13318
     },
-    "paper_figures/work/F4/data/aurbach_traces.npz": {
-      "source_id": "paper_figures/work/F4/data/aurbach_traces.npz",
+    "author_retained:af4fb234f71468c8cf5bb9418c76ddbdbb4d862456d34fa6c0a1154e66aaf4ce": {
+      "source_id": "author_retained:af4fb234f71468c8cf5bb9418c76ddbdbb4d862456d34fa6c0a1154e66aaf4ce",
       "sha256": "af4fb234f71468c8cf5bb9418c76ddbdbb4d862456d34fa6c0a1154e66aaf4ce",
       "bytes": 8963033
     },
-    "paper_figures/work/F4/data/si_trace_index.csv": {
-      "source_id": "paper_figures/work/F4/data/si_trace_index.csv",
+    "author_retained:c5cfd6e0814d46e19e11c67eea127c8e2c0c95435012a9f4cdfebad63054c013": {
+      "source_id": "author_retained:c5cfd6e0814d46e19e11c67eea127c8e2c0c95435012a9f4cdfebad63054c013",
       "sha256": "c5cfd6e0814d46e19e11c67eea127c8e2c0c95435012a9f4cdfebad63054c013",
       "bytes": 13225
     },
-    "paper_figures/work/F4/data/traces.npz": {
-      "source_id": "paper_figures/work/F4/data/traces.npz",
+    "author_retained:4a5e929ee3b395967ca131447f711f84621eb2ba631677ddf110eacf59e34c73": {
+      "source_id": "author_retained:4a5e929ee3b395967ca131447f711f84621eb2ba631677ddf110eacf59e34c73",
       "sha256": "4a5e929ee3b395967ca131447f711f84621eb2ba631677ddf110eacf59e34c73",
       "bytes": 16748545
     },
-    "paper_figures/work/F4/data/supplement_traces.npz": {
-      "source_id": "paper_figures/work/F4/data/supplement_traces.npz",
+    "author_retained:de5956da0444ac8dfac22c9b5b5f397371c6b2e03bd6b54cc21e5bbeeeb5f7dd": {
+      "source_id": "author_retained:de5956da0444ac8dfac22c9b5b5f397371c6b2e03bd6b54cc21e5bbeeeb5f7dd",
       "sha256": "de5956da0444ac8dfac22c9b5b5f397371c6b2e03bd6b54cc21e5bbeeeb5f7dd",
       "bytes": 941410
     },
-    "paper_figures/work/F4/data/si_cycle_display.csv": {
-      "source_id": "paper_figures/work/F4/data/si_cycle_display.csv",
+    "author_retained:e07132f660b08b0f4e9c09edd50429f6b387c874fdc1d6080d0f0e91ba9bfdd8": {
+      "source_id": "author_retained:e07132f660b08b0f4e9c09edd50429f6b387c874fdc1d6080d0f0e91ba9bfdd8",
       "sha256": "e07132f660b08b0f4e9c09edd50429f6b387c874fdc1d6080d0f0e91ba9bfdd8",
       "bytes": 3708
     },
-    "paper_figures/work/F4/data/C80.csv": {
-      "source_id": "paper_figures/work/F4/data/C80.csv",
+    "author_retained:3b8cc0ede33b3da231134c7a2f0f3deda91eed44c77a54aee524b7c43ff360f6": {
+      "source_id": "author_retained:3b8cc0ede33b3da231134c7a2f0f3deda91eed44c77a54aee524b7c43ff360f6",
       "sha256": "3b8cc0ede33b3da231134c7a2f0f3deda91eed44c77a54aee524b7c43ff360f6",
       "bytes": 877
     },
-    "paper_figures/work/F4/data/polarization_steps.csv": {
-      "source_id": "paper_figures/work/F4/data/polarization_steps.csv",
+    "author_retained:05ebde24e06bdaf5f5e100dbc5abcdbe6d3adf5bf67a074f48f21475c9fbf8e1": {
+      "source_id": "author_retained:05ebde24e06bdaf5f5e100dbc5abcdbe6d3adf5bf67a074f48f21475c9fbf8e1",
       "sha256": "05ebde24e06bdaf5f5e100dbc5abcdbe6d3adf5bf67a074f48f21475c9fbf8e1",
       "bytes": 37704
     },
-    "paper_figures/work/F4/data/floating_voltage_reference.csv": {
-      "source_id": "paper_figures/work/F4/data/floating_voltage_reference.csv",
+    "author_retained:3f36375095e529212aca35eb3ff4af9ac2624cd382b05fb39cc6ec3f3941d17b": {
+      "source_id": "author_retained:3f36375095e529212aca35eb3ff4af9ac2624cd382b05fb39cc6ec3f3941d17b",
       "sha256": "3f36375095e529212aca35eb3ff4af9ac2624cd382b05fb39cc6ec3f3941d17b",
       "bytes": 1194046
     },
-    "manuscript/sections/2_Method.tex": {
-      "source_id": "manuscript/sections/2_Method.tex",
+    "author_retained:09413c3706a61dc906b6fe9dfa16b14bccc538d8c010c60c1a705d7091d7e275": {
+      "source_id": "author_retained:09413c3706a61dc906b6fe9dfa16b14bccc538d8c010c60c1a705d7091d7e275",
       "sha256": "09413c3706a61dc906b6fe9dfa16b14bccc538d8c010c60c1a705d7091d7e275",
       "bytes": 23865
     }

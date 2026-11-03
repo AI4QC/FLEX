@@ -24,13 +24,8 @@
     },
     {
       "path": "blind/A2_scores.json",
-      "sha256": "2b982ad5f2babf7ecb85cc6a59ba81220742f6b516ad20c92b1afbfadd39c104",
-      "bytes": 134506
-    },
-    {
-      "path": "evidence/audit_summary.json",
-      "sha256": "b3b4564c619b2ee5f2a73ee289f9ad83e77cb38995da1d527a81f651f9858d8c",
-      "bytes": 1059
+      "sha256": "1286cb6e7acc07e4cea4b5149b8dc0faee71e6383ca63744cbba45c8a54fa656",
+      "bytes": 134492
     },
     {
       "path": "evidence/feedback_records.json",
@@ -39,8 +34,8 @@
     },
     {
       "path": "evidence/lessons_mapping.csv",
-      "sha256": "745d0766513a5f2977bb42c400b323dc913143c5e1244fdea7feba1b2f356732",
-      "bytes": 5959
+      "sha256": "4228f9feeff335b9f03b9e49071965d41fc1d41c9630c830dddab835d8ea3511",
+      "bytes": 5414
     },
     {
       "path": "evidence/P5.schema.json",
@@ -54,8 +49,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "e57e9618f6ac352d1089e681d6874aebbab6f8f0a83418811bf29a1828379c65",
-      "bytes": 1698
+      "sha256": "95c7c4fe29153c4184a12f91c0970e1ed43df30ee0cafc1c1743f5d280d6740f",
+      "bytes": 1117
     }
   ]
 }

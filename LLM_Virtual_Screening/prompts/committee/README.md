@@ -1,23 +1,7 @@
-# Actual committee prompt dependencies
+# Committee prompts
 
-A_* and B_* are byte-identical templates from official_v2/config, each matched
-against a valid accepted A2 or B2 request. The audit's roundtable/config candidates
-all differ from these six accepted templates and were not substituted.
-B_evidence.md matches the later evidence-cleanup and supplement freeze, rather
-than the initial freeze. `bindings.json` records template, request, receipt and
-candidate hashes, observable model identifiers and scientific sampling parameters.
+`A_*.md` contains the blind-assessment instructions, `B_*.md` the evidence-discussion instructions, and `C1_*.md` the editorial draft, review and revision instructions. Shared experimental context accompanies the templates in the serialized requests.
 
-The templates can be extended by shared experiment context in the actual requests.
-The bindings prove the template is an exact prefix, not that the template alone
-is the full serialized request. Context and accepted response bodies remain
-outside this package. C1_*.md are the complete prompt strings from valid accepted
-editorial draft, member_A review and revision requests, excluding their separate
-context/provider/response fields. The audit C_moderator/C_scoring candidates are
-not dependencies of those actual C1 requests and are excluded. C1 review_member_A
-is one representative editorial review instruction; no claim of complete C1
-per-member request publication is made.
+`bindings.json` links each template to request and response records by SHA256 and reports the model identifiers and sampling parameters. The corresponding records are indexed in `docs/hf_release_manifest.csv` at the repository root.
 
-Paper P5 = internal P6. Its exact frozen JSON object is in
-`../li_metal_additive_v009_p6.json`; the public extension intentionally describes
-the true JSON format. Its SHA256 matches the completed C2 campaign inputs and
-format-revision freeze. No earlier P5 draft or duplicate prompt is published here.
+The P5 screening prompt is `../li_metal_additive_v009_p6.json`. Paper P5 corresponds to the repository's P6 prompt identifier.
