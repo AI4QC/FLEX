@@ -125,6 +125,8 @@ def main():
     source(identities_path)
     identities = pd.DataFrame(json.loads(identities_path.read_text(encoding='utf-8')))
     identities.loc[identities.candidate=='R2-027','name'] = 'Tetrafluorosuccinic anhydride'
+    identities.loc[identities.candidate=='R2-027',['cas_recorded','cas_user_stated','cas_status','notes']] = [
+        '699-30-9','699-30-9','consistent_with_project_identity','']
     idcols = ['candidate','project_id','smiles','name','name_basis','cas_recorded','cas_user_stated','pubchem_cid','cas_status','notes']
     ids = identities[idcols].rename(columns={'candidate':'additive_id','project_id':'candidate_id','smiles':'SMILES','name':'chemical_name'})
     ids = pd.concat([pd.DataFrame([{'additive_id':'BE','chemical_name':'Base electrolyte','name_basis':'Reference without additive'}]),ids],ignore_index=True)

@@ -17,7 +17,8 @@
 **FLEX** —— 一条 LLM 辅助的、可溯源的氟代液态电解液发现流水线。
 
 流水线从文献分子与设计洞见出发，经分子空间定义与扩充，到多模型虚拟筛选。每个
-阶段的产物都记录来源标识和 SHA256 manifest。参见 `docs/workflow_claim_boundaries.md` 与
+阶段的证据都保持可分离：产物携带来源路径和 SHA256 manifest，某一阶段的结论不会
+被悄悄挪用为另一阶段的结论。参见 `docs/workflow_claim_boundaries.md` 与
 `docs/repository_conventions.md`。
 
 ## 网页服务
@@ -215,7 +216,8 @@ pip install Pillow
 ## 验证
 
 每一次 push 和 pull request 都会跑全部内容：`.github/workflows/tests.yml` 覆盖四个
-套件、manifest 校验和，以及一项"知识图谱能逐字节重建"的检查。
+套件、manifest 校验和，以及一项"知识图谱能逐字节重建"的检查。这个 workflow 存在
+之前，测试就在这里但没人跑它，回归和 `main` 之间唯一的屏障是谁还记得。
 
 每个套件都是离线的、不调用任何供应商，所以随时可以安全运行。
 
@@ -244,7 +246,9 @@ python LLM_Virtual_Screening/scripts/verify_manifests.py --all
 cd Webapp/frontend && npm test
 ```
 
-预期：`25 passed`。
+预期：`25 passed`。这不是覆盖率目标。这些正是实际出过缺陷的函数 —— 一个把邻居一起
+吞掉的命中半径、一个被拖进自己人群中心的枢纽节点、一个因为两者同名而被甩飞的节点
+—— 而且下一个缺陷会看起来像渲染问题，而不是算错了数。
 
 网页服务和知识图谱使用 `pytest`，一起运行：
 
@@ -254,12 +258,13 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
 ```
 
 预期：`118 passed`（71 个后端、29 个知识图谱、18 个语料切片）。`pytest.ini` 设置了
-importlib 导入模式，用于同名的 `tests` 目录。
+importlib 导入模式，因为这两个模块都把测试目录命名为 `tests`；在默认模式下只有第
+一个能导入、收集就失败，而单独运行任一套件都能通过。
 
 在全新克隆上的预期：筛选套件报告 `Ran 97 tests ... OK`，生成套件报告
 `Ran 57 tests ... OK (skipped=3)`。那三个被跳过的测试通过循环真实的种子特征矩阵来
 嵌入候选 —— 那是一份保留在 Git 之外的大型可复现性资产 —— 所以它们自行跳过，并把下载
-方式写在原因里。下载该资产后即可运行这三个测试：
+方式写在原因里。缺资产不等于套件坏了，也不应该被读成那样。取回它就能运行：
 
 ```bash
 python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer
@@ -267,8 +272,8 @@ python Molecular_Space_Definition/scripts/download_model_assets.py --assets smil
 
 `tests/` 下没有任何东西花钱或访问网络。`examples/` 正相反：
 `Literature_Mining/molecule_extraction/examples/run_pipeline_example.py` 会执行真实
-的出版商下载和计费的 LLM 调用。付费筛选的配置说明见
-`LLM_Virtual_Screening/README.md`。
+的出版商下载和计费的 LLM 调用。付费的筛选运行另外还受
+`LLM_Virtual_Screening/README.md` 中的检查清单约束。
 
 ## 许可
 
@@ -286,5 +291,5 @@ vendored 的第三方模型源码保留各自的许可。再分发某个产物�
 
 ## 论文数据与复现
 
-图与数据的对应关系及复现命令见
-[paper_reproduction.md](docs/paper_reproduction.md)。
+图与数据的对应关系见 [paper_reproduction.md](docs/paper_reproduction.md)，
+本分支整理结果见 [repo_closeout_audit.md](docs/repo_closeout_audit.md)。

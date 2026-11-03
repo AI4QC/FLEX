@@ -10,7 +10,7 @@ and definitions accompany the worksheet tables. Stored numeric values retain
 source precision; number formatting controls the display.
 
 Figure 2e contains 15 direct metric values across three representations.
-Overall score: equal-weight mean of the five min–max-normalised direct metrics (Fig. 2 legend)
+Overall score: equal-weight mean of the five min–max-normalised direct metrics (Fig. 2 legend).
 The worksheet includes normalization and overall-score formulas.
 Figure 3d averages equal-weight Expert1 and Expert2 evaluations over five
 matched blocks. Missing observations remain empty.

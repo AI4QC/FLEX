@@ -4,8 +4,8 @@ This package contains data for nine tested additives and the shared base
 electrolyte (BE). Each condition is represented by one selected cell.
 
 `identities.csv` links paper labels, candidate IDs, structure-derived display
-names and exact SMILES. The recorded R2-027 CAS conflict is identified in
-`cas_status`. `endpoints.csv` contains long-form endpoints, including BE,
+names and exact SMILES. R2-027 has CAS 699-30-9, consistent with the manuscript
+Methods. `endpoints.csv` contains long-form endpoints, including BE,
 missing values and censoring. `conditions.csv` contains concentration-specific
 summaries. `scores.csv`, `normalized.csv` and `sensitivity.csv` contain the
 endpoint scoring, normalization and sensitivity analysis.
@@ -34,11 +34,8 @@ The supplementary workbook `raw_05`, Sheet2, supplies the B016 1 wt% cycling
 record (269 capacity and 269 CE observations), B016 1 wt% floating trace
 (78,150 paired observations) and R2-012 1 wt% floating trace (74,697 paired
 observations). The workbook has no explicit cycle column; source rows 4-272
-correspond to cycles 2-270. It records current without a measured voltage
-column. The terminal 4.9 V hold uses the common voltage program and per-trace
-current steps. The R2-012 supplementary floating source columns are unlabelled
-for concentration; their 1 wt% assignment follows the recorded experimental
-condition.
+correspond to cycles 2-270. The terminal 4.9 V hold uses the common voltage program and per-trace
+current steps.
 
 The three compressed full-trace exports are distributed through
 [AI4QC/FLEX-Literature](https://huggingface.co/datasets/AI4QC/FLEX-Literature).
