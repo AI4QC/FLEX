@@ -1,55 +1,63 @@
-# Data Provenance
+# Data provenance
 
-## Maintained sources
+## Repository sources
 
-| Workflow stage | Maintained input/output |
+| Workflow stage | Inputs and outputs |
 |---|---|
-| Literature mining | Clean seed library, structured RAG records, and Insight summaries under `Literature_Mining/` |
-| Space definition | Curated analysis tables, projections, clusters, and reports under `Molecular_Space_Definition/outputs/` |
-| Space generation | Final staged selected molecules and manifests under `Molecular_Space_Generation/outputs/staged_generation_20k_current822/` |
-| Virtual screening | Prompt/config/schema source, processed DFT labels, and consolidated results under `LLM_Virtual_Screening/` |
+| Literature mining | Clean seed library, structured RAG records and Insight summaries under `Literature_Mining/` |
+| Space definition | Analysis tables, projections, clusters and reports under `Molecular_Space_Definition/outputs/` |
+| Space generation | Staged selected molecules and manifests under `Molecular_Space_Generation/outputs/staged_generation_20k_current822/` |
+| Virtual screening | Prompts, configuration, schemas, processed DFT labels and consolidated results under `LLM_Virtual_Screening/` |
 
 The final molecular space contains 822 literature-derived seed rows and 23,505
-generated PubChem-validated rows. The formal screening set uses the 21,131
-generated rows with complete SP/ESP labels and excludes seed rows from model
-cards.
+generated PubChem-validated rows. The formal screening set contains the 21,131
+generated rows with complete SP/ESP labels. Candidate cards use this generated
+subset.
 
-## External computation inputs
+`Literature_Mining/rag_records/` contains structured molecule, property,
+evidence and DOI records. Insight JSONL provides document-level graph/search
+records with source attribution. Publisher PDF/XML full texts are retained
+outside Git.
 
-AutoDFT and AutoMD implementations are maintained outside this repository.
-Their exported tables are optional inputs to candidate-pool construction and
-must be identified by path, version, and SHA256 in run manifests. Historical
-manifests retain original computation paths as provenance rather than current
-repository dependencies.
+## Computational and paper data
 
-The repository publishes one processed 24,327-row DFT export for the Webapp.
-Rows with all published descriptors are `complete`; calculations awaiting a
-usable result are `pending` with null descriptor fields. Source-export hashes
-preserve provenance without making AutoDFT a repository dependency.
+AutoDFT and AutoMD are external computation implementations. Their exported
+tables are identified by version and SHA-256 in run manifests. The processed
+24,327-row DFT export serves the Webapp: `complete` rows have published
+descriptors, and `pending` rows have null descriptor fields.
 
-`Literature_Mining/rag_records/` is the structured molecule, property, evidence,
-and DOI handoff. Publisher PDF/XML full text is excluded. The separate Insight
-JSONL is a document-level graph/search projection and remains independently
-traceable.
+`LLM_Virtual_Screening/results/committee/`, `results/third_round/`,
+`data/experimental/` and `data/validation/` contain paper tables with source
+bindings and package manifests. Fourteen prospective DFT set entries represent
+thirteen unique molecules; VS_C01909 belongs to A and B. Coupled-cleavage
+endpoints retain their potentials and bond labels. Human review identifiers
+are `reviewer1` through `reviewer5`.
 
-Large feature matrices, local model assets, raw provider responses, credentials,
-and retry workspaces remain outside ordinary Git. Publication results must carry
-source hashes sufficient to map them back to their frozen inputs.
+The four workbooks and panel CSVs in `LLM_Virtual_Screening/data/source_data/`
+provide main-figure numerical Source Data. The
+[paper reproduction map](paper_reproduction.md) connects figure subjects,
+inputs and processing scripts; [source_data.md](source_data.md) defines units
+and workbook commands.
 
-## Paper closeout exports
+## Data distribution
 
-The curated packages under `LLM_Virtual_Screening/results/committee`,
-`results/third_round`, `data/experimental`, and `data/validation` preserve the
-accepted numerical results and explicit missingness. The ABC DFT table has
-14 group entries for 13 distinct molecules; VS_C01909 belongs to A and B.
-Coupled-cleavage endpoints retain their reported potentials and bond labels.
-Human review identifiers are reviewer1 through reviewer5; the identity key is
-local only. Raw proprietary experimental files remain in the canonical local archive
-declared in `data/experimental/provenance.json` and `raw_manifest.csv`. The
-ignored worktree `raw/` copies are not authoritative. Three dense selected
-trace archives are uploaded private HF assets; Git keeps their SHA256 inventory in
-`data/experimental/hf_manifest.csv` alongside the endpoint and cycling tables.
-See `docs/curation_sources.csv` and package manifests for source bindings.
-The accepted-only HF inventory is `docs/hf_release_manifest.csv`.
-See `docs/hf_release_plan.md` for the private dataset URL, immutable revision,
-archive hashes and download verification. No DOI was created.
+Git contains the curated numerical tables, cycling observations, code, prompts
+and SHA-256 manifests. Large accepted evidence is stored in the
+[HF dataset](https://huggingface.co/datasets/AI4QC/FLEX-Literature): frozen
+prompt batches, accepted model responses and committee records, DFT structures
+and compressed logs, and MD inputs and analysis outputs.
+[The HF inventory](hf_release_manifest.csv) maps these records to remote objects
+and archive members.
+
+Source identifiers use `huggingface:AI4QC/FLEX-Literature:<object>#<member>`
+for files inside HF archives and `author_retained:<SHA256>` for files retained
+by the authors and available on reasonable request. The hash identifies the
+source bytes; package manifests separately identify the distributed file bytes.
+
+The three dense selected electrochemical traces use the download URLs,
+revisions, sizes and hashes in
+`LLM_Virtual_Screening/data/experimental/hf_manifest.csv`. The dataset is
+private and requires access. Original electrochemical workbooks, Origin files
+and acquisition PDFs are retained by the authors and available on request.
+Their integrity identifiers are in
+`LLM_Virtual_Screening/data/experimental/raw_manifest.csv`.

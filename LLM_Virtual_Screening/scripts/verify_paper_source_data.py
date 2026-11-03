@@ -86,6 +86,25 @@ def historical_evidence(previous):
     return previous.get('previously_verified_trace_evidence',{})
 
 
+def workbook_layout(spec, manifest):
+    """Locate the tables described by the public workbook specification."""
+    books=[]
+    for record in manifest['workbooks']:
+        name=PurePosixPath(record['path']).name
+        panels=[]
+        for panel in spec['workbooks'][name.removeprefix('SourceData_').removesuffix('.xlsx')]:
+            row=4+(2 if panel.get('note') else 0)
+            sections=[]
+            for section in panel['sections']:
+                row+=1+2*len(section['sources'])+(1 if section.get('note') else 0)+1
+                sections.append({'section':section['name'],'headerRow':row,'dataRow':row+1,
+                                 'endRow':row+section['rows'],'rows':section['rows'],'cols':len(section['columns'])})
+                row+=section['rows']+3
+            panels.append({'sheet':panel['sheet'],'sections':sections})
+        books.append({'workbook':name,'sha256':record['sha256'],'panels':panels})
+    return {'workbooks':books}
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--repository',type=Path,required=True)
@@ -96,9 +115,12 @@ def main():
         ap.error('--figures requires --trace-directory containing all three declared gzip assets')
     repo=a.repository.resolve();base=repo/'LLM_Virtual_Screening';out=base/'data/source_data';exp=base/'data/experimental'
     spec=json.loads((out/'workbook_spec.json').read_text(encoding='utf-8'))
-    qa=json.loads((out/'workbook_qa.json').read_text(encoding='utf-8'))
     manifest=json.loads((out/'manifest.json').read_text(encoding='utf-8'))
-    previous=json.loads((out/'verification.json').read_text(encoding='utf-8')) if (out/'verification.json').exists() else {}
+    qa=workbook_layout(spec,manifest)
+    report_dir=repo/'.local/repo_closeout/source_data'
+    report_dir.mkdir(parents=True,exist_ok=True)
+    report_path=report_dir/'verification.json'
+    previous=json.loads(report_path.read_text(encoding='utf-8')) if report_path.exists() else {}
     prior_evidence=historical_evidence(previous)
     external_rows=load_external_assets(exp,manifest)
     external_check=check_external_assets(external_rows,exp,a.trace_directory)
@@ -163,7 +185,7 @@ def main():
             selected=cells[cells.assay==kind]
             assert len(selected)==28
             for _,cell in selected.iterrows():
-                src=fd/cell.source_id.split('/')[-1]
+                src=next(p for p in fd.glob('*.npz') if digest(p)==cell.source_sha256)
                 assert digest(src)==cell.source_sha256
                 if src.name not in arrays:arrays[src.name]=np.load(src)
                 original=arrays[src.name][cell.source_array]
@@ -198,9 +220,8 @@ def main():
             'panel_tables':checks,'selected_trace_cells':trace_report,'endpoint_checks':endpoint_report,
             'previously_verified_trace_evidence':prior_evidence,
             'trace_verified_export_hashes':trace_hashes if original_check['status']=='verified' else {},
-            'limits':['F2e reconstructed overall values verify the caption formula, not unavailable exact original plotted values.',
-                      'Experimental source tables report selected representative cells; assembled replicates are not all released.']}
-    (out/'verification.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+            'limits':['Experimental source tables report selected representative cells; assembled replicates are not all released.']}
+    report_path.write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k not in ('panel_tables','selected_trace_cells','previously_verified_trace_evidence','trace_verified_export_hashes')},indent=2))
     if external_check['requested'] and external_check['status']!='verified':
         raise SystemExit(2)

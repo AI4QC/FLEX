@@ -19,8 +19,7 @@ discovery.
 
 The pipeline runs from literature-derived molecules and design insights, through
 molecular-space definition and expansion, to multi-model virtual screening. Every
-stage keeps its evidence separable: outputs carry source paths and SHA256
-manifests, and a claim made at one stage is never silently promoted to another.
+stage records source identifiers and SHA256 manifests for its outputs.
 See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
 
 ## The web service
@@ -246,8 +245,7 @@ Git.
 
 Every push and pull request runs all of it: `.github/workflows/tests.yml` covers the
 four suites, the manifest checksums, and a check that the knowledge graph rebuilds
-byte-identical. Before that workflow existed the tests were here and nothing ran
-them, so the only thing between a regression and `main` was whoever remembered.
+byte-identical.
 
 Every suite is offline and calls no provider, so they are always safe to run.
 
@@ -278,11 +276,7 @@ scatter's arithmetic, the cloud's force layout, and where the API is:
 cd Webapp/frontend && npm test
 ```
 
-Expected: `25 passed`. Not a coverage target. These are the functions that have
-actually produced defects - a hit radius that swallowed neighbours, a hub dragged
-into the middle of its own crowd, a node flung clear because two of them shared a
-name - and where the next one would look like a rendering problem rather than a
-wrong number.
+Expected: `25 passed`.
 
 The web service and the knowledge graph use `pytest`, and run together:
 
@@ -292,15 +286,12 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
 ```
 
 Expected: `118 passed` (71 backend, 29 knowledge graph, 18 corpus slice).
-`pytest.ini` sets importlib import mode because both modules name their suite directory `tests`; under the
-default mode only the first one imports and collection fails, while either suite
-passes when run alone.
+`pytest.ini` uses importlib import mode for suites with the same `tests` directory name.
 
 Expected on a fresh clone: the screening suite reports `Ran 97 tests ... OK`, and
 the generation suite `Ran 57 tests ... OK (skipped=3)`. Those three embed candidates
 by cycling through the real seed feature matrix - a large reproducibility asset kept
-out of Git - so they skip themselves with the download in the reason. A missing asset
-is not a broken suite and should not read as one. Fetch it to run them:
+out of Git. Download it to run these three tests:
 
 ```bash
 python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer
@@ -309,7 +300,7 @@ python Molecular_Space_Definition/scripts/download_model_assets.py --assets smil
 Nothing under `tests/` costs money or touches the network. `examples/` is the
 opposite: `Literature_Mining/molecule_extraction/examples/run_pipeline_example.py`
 performs real publisher downloads and billed LLM calls. Paid screening runs are
-additionally gated by the checklist in `LLM_Virtual_Screening/README.md`.
+configured as described in `LLM_Virtual_Screening/README.md`.
 
 ## Licence
 
@@ -325,6 +316,5 @@ licence. Read the manifests next to an artifact before redistributing it.
 
 ## Paper data and reproduction
 
-See [paper reproduction](docs/paper_reproduction.md) for figure-to-data mapping,
-[closeout checks](docs/repo_closeout_audit.md) for this branch, and
-[data/code statement drafts](docs/data_code_availability_draft.md).
+See [paper reproduction](docs/paper_reproduction.md) for figure-to-data mappings
+and reproduction commands.

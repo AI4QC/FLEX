@@ -44,5 +44,5 @@
       "max_output_tokens": 12000
     }
   },
-  "limits": "Requested sampling fields and output limits from frozen P5 configuration; returned model aliases are listed separately in accepted_campaign.csv. Member A uses model-default sampling. API endpoints, credentials, costs, transport and execution controls excluded."
+  "limits": "Requested sampling fields and output limits from the P5 configuration. Returned model aliases are recorded in accepted_campaign.csv. Member A uses model-default sampling."
 }

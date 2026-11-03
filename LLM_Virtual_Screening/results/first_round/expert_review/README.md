@@ -1,23 +1,18 @@
-# First-Round Expert Scores
+# First-round expert scores
 
-- `scores/`: five complete reviewer score tables.
-- `webapp/first_round_scores.csv`: combined table using the current Webapp schema.
-- `comment_translations.csv`: English glosses for the free-text comments.
-- `manifest.json`: file paths, row counts, and SHA-256 hashes.
+| File | Contents |
+|---|---|
+| `scores/` | Five complete reviewer score tables |
+| `webapp/first_round_scores.csv` | Combined table in the Webapp schema |
+| `comment_translations.csv` | English glosses paired with original free-text comments |
+| `manifest.json` | File paths, row counts and SHA-256 hashes |
 
-One reviewer wrote their comments in Chinese. Those are kept exactly as written -
-`scores/` holds the reviewer tables byte for byte, which is the point of
-`scripts/prepare_first_round_score_imports.py` - so the English lives beside them
-in `comment_translations.csv`, with the original wording in the same row.
+Public reviewer IDs are `reviewer1` through `reviewer5`, shared across rounds.
+Original comments are retained in the score tables. English glosses accompany
+the original wording in `comment_translations.csv`; the clarified gloss for
+`reviewer5 / B039` reads: "The additive cannot act on both the positive and
+negative electrodes simultaneously."
 
-The glosses are a reading aid, not the record. The clarified wording for
-`reviewer5 / B039` is `添加剂不能同时作用正负极`: "The additive cannot act on both the
-positive and negative electrodes simultaneously." The original wording remains
-in the source comment column.
-
-The stable public IDs are `reviewer1` through `reviewer5`, shared across rounds.
-The source filename lookup is retained only in ignored local storage. To rebuild
-from private source filenames, pass `--source-map path/to/local-map.json` to
-`prepare_first_round_score_imports.py`; the JSON maps public IDs to source
-filenames. Without that option, source filenames use the public IDs directly.
-The map changes input lookup only. It is never emitted into the public manifest.
+`scripts/prepare_first_round_score_imports.py` builds the combined table from
+reviewer files named with public IDs. Its optional `--source-map` argument
+accepts a privately maintained JSON mapping from public IDs to source filenames.

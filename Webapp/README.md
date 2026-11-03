@@ -1,221 +1,134 @@
 # FLEX web application
 
-Skeleton and data layer for browsing the FLEX molecular space and running blinded
-expert review. FastAPI + SQLite on the back, React + TypeScript on the front.
+Browse the FLEX molecular space, literature knowledge and DFT descriptors, and
+conduct blinded expert review. The backend uses FastAPI and SQLite; the
+frontend uses React and TypeScript.
 
-## Read this before deploying
+## Data and access
 
-**This service serves unpublished research data.** Private blind-review maps
-remain outside ordinary Git as required by `LLM_Virtual_Screening/README.md`.
+Public routes provide molecular-space data, literature records and eligible
+review aggregates. Writing scores requires an authenticated reviewer account.
+Admin routes manage accounts, rounds and blind maps.
 
-`uvicorn` binds to `127.0.0.1` unless told otherwise, and the CORS allowlist holds
-a single localhost origin. Exposing this beyond localhost means passing
-`--host 0.0.0.0` and setting `FLEX_CORS_ORIGINS` deliberately, and that is a
-decision for whoever owns the data, not something to reach by default.
+Pipeline tables hold molecules, space versions, projections and DFT labels.
+Account tables hold reviewers and sessions. Review tables hold rounds, items
+and scores. The review-item table connects a molecule ID to its blind label.
+Reviewers see their own scores; round progress counts and unblinded maps use
+admin access. A map becomes available through the admin route after explicit
+unblinding.
 
-## Layout
-
-```text
-Webapp/
-|-- backend/
-|   |-- flex_api/
-|   |   |-- config.py        # settings, all env-overridable
-|   |   |-- db.py            # engine, session, SQLite pragmas
-|   |   |-- models.py        # 15 tables in four groups
-|   |   |-- schemas.py       # request/response shapes
-|   |   |-- security.py      # scrypt passwords, server-side sessions
-|   |   |-- depiction.py     # RDKit 2D structure SVGs
-|   |   |-- dft_ingest.py    # external DFT export reader
-|   |   |-- main.py          # app factory
-|   |   `-- routers/         # auth, molecules, review
-|   |-- scripts/ingest.py    # load pipeline CSVs into the database
-|   |-- scripts/ingest_insights.py  # literature terms, links, statements
-|   |-- scripts/ingest_concepts.py  # the directed concept-property graph
-|   |-- scripts/ingest_dft.py       # DFT labels from the external export
-|   |-- scripts/ingest_review_round.py  # a real blinded round from a published pool
-|   |-- scripts/seed_demo.py        # synthetic review round, for the walkthrough
-|   |-- tests/               # 63 tests, weighted to the blinding invariants
-|   `-- requirements.txt
-`-- frontend/
-    |-- src/theme.css        # design tokens
-    |-- src/api.ts           # typed client
-    |-- src/knowledge/       # the concept cloud and its force layout
-    |-- src/space/           # the UMAP scatter and its geometry
-    |-- src/App.tsx          # shell
-    `-- package.json
-```
-
-The rest of the repository uses `src/` for library code and `scripts/` for CLI
-tools. This is a deployable application rather than a pipeline stage, so it splits
-`backend/` and `frontend/` instead; `docs/repository_conventions.md` records the
-exception.
-
-## Data model
-
-Three groups, deliberately separated:
-
-| Group | Tables |
-|---|---|
-| Pipeline data | `molecule`, `space_version`, `projection`, `dft_label` |
-| Accounts | `reviewer`, `session_token` |
-| Review | `review_round`, `review_item`, `review_score` |
-
-Pipeline tables are reproducible: drop them and re-run `ingest.py`. Account and
-review tables are not - they hold work that only exists here.
-
-`review_item` is the sensitive one. `molecule_id` paired with `blind_label` **is**
-the blind-review map, which is why it lives in its own table: it can be
-restricted, exported, or dropped without touching anything else.
-
-## Two invariants the tests enforce
-
-1. **A blinded round leaks no identity.** Reviewer routes return
-   `schemas.BlindReviewItem`, which has no field for a molecule id, SMILES, name,
-   or formula. A route cannot leak identity by forgetting a filter, because there
-   is nowhere to put it. Reviewer items stay blinded even after an admin unblinds
-   the round.
-2. **Reviewers are mutually blind.** Every score query filters on the caller's own
-   id. `progress` is admin-only and reports counts per reviewer, never verdicts.
-   The unblinded map is admin-only *and* refused with 409 until the round is
-   explicitly unblinded.
+Published score files use `reviewer1` through `reviewer5` across both rounds.
+These are file identifiers. Existing login accounts retain their database IDs.
+The score API assigns ownership from the authenticated account and updates by
+`(item_id, reviewer_id)`. The round loader imports items. Importing score files
+into an existing installation requires a privately maintained mapping from
+public file identifiers to existing accounts.
 
 ## Public review results
 
-Public results release each blinded item's means and decision counts after at
-least two distinct reviewers have scored that item, including during an open
-round. Repeated edits by one reviewer count once; scores on other items do not
-contribute to its threshold. Individual reviews and the blind map keep their
-existing access restrictions. Unblinding releases the remaining aggregates.
+Each blinded item's means and decision counts become public after two distinct
+reviewers score it, including during an open round. Repeated edits by one
+reviewer count once. Unblinding releases the remaining aggregates. Individual
+reviews and blind maps retain their role-based access restrictions.
 
-## Running it
+## Run the backend
 
-Backend, from the repository root:
+From the repository root:
 
 ```bash
 pip install -r Webapp/backend/requirements.txt
-pip install -e .   # registers the module names; imports fail without it
+pip install -e .
 python Webapp/backend/scripts/ingest.py
-python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
-python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer reviewer1
+python Webapp/backend/scripts/ingest_dft.py
 python Webapp/backend/scripts/ingest_insights.py
 python Knowledge_Graph/scripts/build_graph.py
 python Webapp/backend/scripts/ingest_concepts.py
 uvicorn Webapp.backend.flex_api.main:app --reload
 ```
 
-Accounts are granted, never taken. There are two ways to grant one.
+Ingest loads the 24,327-row space and is idempotent. DFT ingest requires the
+same unique `analysis_id` set and rejects incomplete identity coverage or
+duplicates. `complete` DFT rows contain descriptors; `pending` rows have null
+descriptor fields. The concept-graph build reads the mined statements, and
+concept ingest replaces the derived vocabulary and edge tables.
 
-**From the command line**, for the first admin and for anyone you already know:
+The API defaults to `127.0.0.1:8000`; interactive API documentation is at
+`http://127.0.0.1:8000/docs`. For another deployment interface or port, use
+Uvicorn's `--host` and `--port` options. Set `FLEX_CORS_ORIGINS` to the allowed
+frontend origins.
+
+## Accounts
+
+Create accounts for a fresh installation using the CLI; each command prompts
+for a password and preserves an existing handle:
 
 ```bash
 python Webapp/backend/scripts/ingest.py --skip-projection --create-admin admin
 python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer reviewer1
 ```
 
-Both prompt for the password rather than taking it as an argument, where it would
-sit in the shell history and the process list, and both leave an existing handle
-alone - re-running the ingest is normal, and quietly resetting someone's password
-because of it would be the worst reading of the flag. `--display-name` sets the name
-shown in the interface and defaults to the handle.
+`--display-name` sets the displayed name and defaults to the handle. For
+request-based registration, set `FLEX_INVITE_CODE` in the server environment.
+The sign-in page then displays a *Request an account* link. Requests start as
+`pending`; an admin approves them under Accounts before sign-in is enabled.
+An admin can promote an active reviewer. Account states are `pending`,
+`active`, `rejected` and `disabled`. Administrators cannot change their own
+account's status or role. Applicants check approval by signing in.
 
-**Through the interface**, for people you cannot reach a terminal for. Set an invite
-code and a *Request an account* link appears beside the sign-in form:
+Passwords use scrypt. Sessions use opaque tokens stored as hashes on the
+server; deleting a session revokes it. The frontend holds the active token
+in memory.
 
-```bash
-FLEX_INVITE_CODE=some-shared-secret uvicorn Webapp.backend.flex_api.main:app
-```
-
-Registering records a **request**, not an account: it arrives `pending` and cannot
-sign in until an admin approves it under the Accounts tab. Without
-`FLEX_INVITE_CODE` the endpoint returns 403 and the link never appears, so a
-deployment that never read these settings does not end up with an open sign-up form
-in front of unpublished data.
-
-The invite code is one shared string handed out off-line. It cannot be revoked for
-one person without rotating it for everyone - the trade for not carrying a table of
-codes nobody has asked for yet. There is no email on this service, so an approved
-applicant is not notified; they find out by signing in.
-
-### Loading a real review round
-
-`seed_demo.py` invents candidates. To put a published pool in front of reviewers:
+## Load a review round
 
 ```bash
 python Webapp/backend/scripts/ingest_review_round.py
 ```
 
-That builds `second-round-p4` from the 74 candidates in
-`LLM_Virtual_Screening/results/second_round/expert_review/`, keeping the blind
-labels `R2_001`-`R2_074` exactly as they appear on the XLSX and HTML forms already
-in reviewers' hands - regenerating them would leave the interface and the paperwork
-disagreeing.
+This creates `second-round-p4` from the 74 structures in
+`LLM_Virtual_Screening/results/second_round/expert_review/`, preserving blind
+labels `R2_001` through `R2_074`. Cards provide chemical structures and DFT
+context while blinding origin, model, prompt and LLM scores. The second-round
+SMILES join to the internal pool's `analysis_id`.
 
-A blind label finds its molecule two ways. The second round's reviewer file carries
-SMILES, so it joins against the internal pool that carries `analysis_id`; the
-protocol blinds origin, model, Prompt and LLM scores, not the structure, which a
-chemist needs in order to score anything. The first round's score files carry only
-labels and scores, so when its blind map is published, pass it with `--map` - any
-CSV with `blind_id` and `analysis_id`. Nothing reconstructs a map that was not
-supplied.
-
-Re-running is safe and does nothing: rebuilding the items would orphan every score
-already entered, so a round that exists is left alone.
-
-To replace an obsolete second-round pool after creating a consistent SQLite
-backup, use:
+An existing round is preserved on repeated import. A first-round import uses
+an explicit `--map` CSV with `blind_id` and `analysis_id` columns. For an
+intentional second-round replacement, first create a consistent SQLite backup,
+then run:
 
 ```bash
 python Webapp/backend/scripts/ingest_review_round.py --replace
 ```
 
-Replacement is restricted to `second-round-p4`. It removes that round's old
-items and scores in one transaction, imports the published 74-item pool, and
-returns the round to open and blinded. It cannot alter `first-round-p0`.
+This replaces `second-round-p4` items and scores in one transaction and sets
+the round to open and blinded.
 
-### Having more than one admin
+`Webapp/backend/scripts/seed_demo.py --dev` creates the synthetic review round
+used in the [walkthrough](../docs/demo.md). Use a separate development database;
+the script accepts only the demonstration reviewer handles in that database.
 
-A project wants two or three, and creating the second should not need a shell on the
-server. An admin can promote any **active** reviewer under the Accounts tab, or from
-the command line with `--create-admin` for someone who has no account yet.
-
-Nobody may act on their own account - not to disable it, not to change its role.
-That single rule is also what keeps the service from losing its last admin: dropping
-active admins to zero means acting on the last one, who by then is the only admin
-who can authenticate, so the act would have to be on themselves. A separate
-"last admin" check was written and then removed, because it could never fire.
-
-Promoting is refused for an account that is not active. Approving a request and
-granting it a role are two decisions, in that order.
-
-An account is in one of four states. `pending` is a request nobody has ruled on.
-`active` may sign in. `rejected` was ruled on and refused, and stays refused -
-re-registering the same handle does not clear it. `disabled` was active and had
-access taken away, which is deliberately distinct from `rejected`: one was never
-admitted, the other has scores attached. An admin cannot rule on their own account,
-because the last one could otherwise lock everybody out.
-
-Ingest takes about 9 seconds for the 24,327-row space and is idempotent, so it is
-safe to re-run.
-
-The concept graph needs `build_graph.py` first: its output is derived from the
-mined statements and is deliberately not committed, so it has to be built where it
-is used. `ingest_concepts.py` rebuilds those two tables rather than merging into
-them - the vocabulary and the edge weights are derived, so a partial update would
-leave stale edges behind. Interactive API docs are at `http://127.0.0.1:8000/docs`.
-
-Frontend:
+## Run the frontend
 
 ```bash
-cd Webapp/frontend && npm install && npm run dev
+cd Webapp/frontend
+npm install
+npm run dev
 ```
 
-Vite proxies `/api` to `127.0.0.1:8000`, so the browser sees one origin in
-development and the CORS allowlist stays short.
+Vite proxies `/api` to `127.0.0.1:8000`. Set `FLEX_API_TARGET` to change the
+backend proxy target; use `npm run dev -- --port 5174` to change the frontend
+port.
 
-Ports are the servers' own flags rather than settings this app invents:
-`uvicorn --port 8001` and `npm run dev -- --port 5174`. The one exception is
-`FLEX_API_TARGET`, which repoints the Vite proxy when the API is not on 8000 -
-Vite has no CLI flag for a proxy target, so there is nothing to defer to.
+## Layout and visual settings
+
+`backend/flex_api/` contains configuration, database models, schemas,
+authentication, depiction and routes. `backend/scripts/` contains ingest and
+seed commands; `backend/tests/` contains API tests. `frontend/src/` contains
+the application, API client, molecular-space view and knowledge view.
+
+The design tokens in `frontend/src/theme.css` use the FLEX logo's green and
+white palette. Components use semantic roles such as `--brand`, `--surface`
+and `--text`; tokens include dark-mode values.
 
 ## Tests
 
@@ -223,63 +136,4 @@ Vite has no CLI flag for a proxy target, so there is nothing to defer to.
 python -m pytest Webapp/backend/tests -q
 ```
 
-Offline, no network, no provider calls. Each run uses a throwaway database, so it
-never touches `Webapp/backend/flex.db`.
-
-## Auth
-
-scrypt for passwords and opaque server-side session tokens, both standard library
-- no `passlib`, no JWT dependency. A session is revoked by deleting one row, which
-is the property that matters when a reviewer has to be cut off mid-round; a JWT
-stays valid until it expires. Tokens are stored hashed, so a copy of the database
-does not hand over live sessions.
-
-The frontend keeps the token in memory only. `localStorage` would leave a
-reviewer's session readable by any script that runs on the page, and these
-sessions can reach unpublished data.
-
-## DFT data import
-
-After the molecular-space ingest, load the processed 24,327-row DFT export:
-
-```bash
-python Webapp/backend/scripts/ingest_dft.py
-```
-
-The importer covers the same unique `analysis_id` set, is idempotent, and
-rejects partial or duplicate identity coverage instead of silently dropping
-labels. Rows are marked `complete` or `pending`; descriptor fields for pending
-calculations remain null.
-
-## Design tokens
-
-Dark green and white are primary, taken straight from the logo so the app and the
-mark are one system: `--flex-green-700` (`#0D6E63`) is the logo tile,
-`--flex-green-600` its scatter dots, `--flex-green-300` the atomic number. Other
-hues are allowed but confined to the accent and status roles in
-`frontend/src/theme.css`. Components reference semantic roles (`--brand`,
-`--surface`, `--text`) rather than raw ramps, and every token has a dark-mode
-value.
-
-## Not built yet
-
-The space explorer, literature knowledge view, and blinded review UI sit on this
-layer. The P0-P4/model-consensus screening dashboard is not built yet because the
-second-round campaign remains in progress. DFT labels are available through the
-processed external-computation export and `ingest_dft.py`; they remain
-computational descriptors, not measured electrochemical performance.
-
-## Anonymous reviewer IDs and existing databases
-
-Published review files use `reviewer1` through `reviewer5` consistently across
-rounds. These file identifiers do not migrate or rename existing login accounts.
-The score API selects the reviewer from the authenticated account and updates
-by `(item_id, reviewer_id)`; it does not import the CSV reviewer column. The
-round loader imports review items, not historical scores. Any future import
-into an existing site must use an explicit private lookup to existing accounts
-and preserve their database IDs. Never create parallel accounts from public
-file IDs. Keep that lookup outside Git in ignored local storage.
-
-The account-creation examples above are for fresh installations. `seed_demo.py`
-is for a separate development database and refuses a database containing other
-reviewer handles. No production account migration is part of this release.
+Tests run offline with temporary databases.

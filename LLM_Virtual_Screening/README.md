@@ -1,35 +1,20 @@
 # DFT-Informed Multi-Model Virtual Screening
 
-This reconstructed module supports candidate-card preparation, paired P0-P4
+This module supports candidate-card preparation, paired P0-P4
 Prompt/context variants, provider payloads, strict candidate-ID/SMILES
 validation, resumable model execution, usage reporting, and accepted-result
 aggregation for lithium-metal electrolyte additive screening.
 
-## Evidence and run status
+## Paper data
 
-- Source code, schemas, configs, and tests were rebuilt from exact Codex session
-  file content and chronological patches.
-- GitHub `main` and the only remote feature branch did not contain this module.
-- The P1-P4 five-model campaign and molecule-level expert review are complete;
-  see `STATUS.md` and `results/`.
-- The v004 candidate cards were rebuilt byte-for-byte: both CSV and JSONL
-  SHA256 values match the historical manifest. The generated-only 21,131-card
-  batch and deterministic 212-part split were also restored.
-- User-supplied P0-P3 delivery copies match the reconstructed scientific text.
-  The maintained copies add only four common output-reliability checks. P4 is
-  reconstructed from the exact historical builder, feedback config, schema,
-  and tests.
-
-## Paper closeout data
-
-The four-endpoint committee assessment, P5 screening, and the 13-molecule
-prospective DFT check are complete. Curated numerical records are in
-`results/committee/`, `results/third_round/`, `data/experimental/`, and
-`data/validation/`. Paper P5 retains the internal P6 prompt identifier in
-`prompts/li_metal_additive_v009_p6.json`. The exact JSON prompt is preserved.
-See `../docs/paper_reproduction.md`, `../docs/curation.md`, and
-`../docs/repo_closeout_audit.md` for coverage, offline checks and release status.
-No new screening or quantum-chemical calculations are needed for this export.
+The P1-P4 five-model campaign, molecule-level expert review, four-endpoint
+committee assessment, P5 screening and 13-molecule prospective DFT check are
+complete. Data are in `results/second_round/`, `results/committee/`,
+`results/third_round/`, `data/experimental/` and `data/validation/`.
+The candidate set contains 21,131 generated-molecule cards split into 212 parts.
+Paper P5 uses `prompts/li_metal_additive_v009_p6.json`; the filename retains the
+P6 identifier. See `../docs/paper_reproduction.md` for figure-to-data mappings
+and reproduction commands.
 
 ## P0-P4
 
@@ -61,15 +46,14 @@ missing scores normalize to `1` and missing decisions to `uncertain`. See
    Top200 receives the common commercial-evidence annotation and 90/10
    re-ranking before its Top20 enters the blinded expert-review union.
 2. Expert scores and confirmed procurement/synthesis feasibility determine the
-   experimentally prioritized subset. Experimental outcomes are retained as
-   candidate-specific evidence rather than generalized automatically.
+   experimentally prioritized subset. Experimental outcomes are recorded for
+   each tested candidate.
 3. The second round evaluates P1-P4 Prompt/context arms over the same frozen
    candidate cards. Every arm uses the same Top200 availability pass and Top20
    rule, so molecular-space and consensus comparisons follow one protocol.
 4. Blinded matched P1-P4 explanations are scored separately for evidence,
    specificity, mechanism, uncertainty, actionability, and novelty. P4 is the
-   prespecified leading arm taken forward to molecule review; comparative
-   insight quality remains an expert-review result rather than an assumed fact.
+   prespecified leading arm taken forward to molecule review.
 5. The P4 Top20 union receives the same six-dimension molecule review used in
    the first round. Expert priority plus confirmed purchase or synthesis
    feasibility selects compounds for the next experimental stage.
@@ -90,7 +74,7 @@ missing scores normalize to `1` and missing decisions to `uncertain`. See
 | Nomination/review analysis | `aggregate_full_run_nominees.py`, review helpers |
 | Focused regression suite | `tests/test_multimodel_payloads.py` |
 
-## Current verification
+## Offline validation
 
 ```bash
 python -m unittest LLM_Virtual_Screening.tests.test_multimodel_payloads
@@ -108,20 +92,16 @@ runs before any output is changed.
 
 Run `build_consensus_analysis.py` before `build_consensus_addon_figs.py`. The addon
 requires the current English report headings and fails before changing outputs
-if a required heading is missing or ambiguous. Keep historical reports separately
-when rebuilding; rerunning the addon does not duplicate its figure sections.
+if a required heading is missing or ambiguous.
 
-## Run and publication gate
+## Provider execution and data distribution
 
-Do not call a provider until all of the following are restored and approved:
+Provider requests require local credentials and a provider/model registry, and
+incur provider charges. Configure these inputs before using
+`scripts/run_prompt_sweep.py`.
 
-1. ignored local credentials with separate provider labels;
-2. approved provider/model registry and smoke test;
-3. explicit approval for paid calls.
-
-Keep raw responses, provider caches, secrets, and private blind-review maps out
-of ordinary Git. Preserve exact requests, selections, validations, repair
-receipts, and accepted manifests for every newly approved campaign.
-
-Only consolidated strict-valid selections, summaries, and provenance manifests
-belong under `results/second_round/`. Runtime artifacts remain ignored.
+`results/second_round/` contains strict-valid selections, summaries and
+provenance manifests. Runtime caches and credentials remain outside Git.
+Accepted raw model responses are distributed through
+[AI4QC/FLEX-Literature](https://huggingface.co/datasets/AI4QC/FLEX-Literature).
+The dataset is private and requires access.

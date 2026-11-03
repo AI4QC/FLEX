@@ -50,7 +50,12 @@ const diagnostics=path.join(repo,'.local/repo_closeout/source_data_qa');
 await fs.mkdir(diagnostics,{recursive:true});
 const qa=[];
 let previousQa=[];
-if(onlyBooks) previousQa=JSON.parse(await fs.readFile(path.join(output,'workbook_qa.json'),'utf8')).workbooks;
+const qaDir=path.join(repo,'.local/repo_closeout/source_data');
+await fs.mkdir(qaDir,{recursive:true});
+if(onlyBooks) {
+  try { previousQa=JSON.parse(await fs.readFile(path.join(qaDir,'workbook_qa.json'),'utf8')).workbooks; }
+  catch(e) { if(e.code!=='ENOENT') throw e; }
+}
 
 function letter(index) {
   let out='';
@@ -69,9 +74,9 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
     sh.getRange('A2').format.font={name:'Arial',size:14,bold:true,color:'#172B4D'};
     let row=4;
     if (panel.note) {
-      sh.getRange(`A${row}`).values=[['Limit']];
+      sh.getRange(`A${row}`).values=[[panel.note_label || 'Definition']];
       sh.getRange(`B${row}`).values=[[panel.note]];
-      sh.getRange(`B${row}`).format.font={name:'Arial',size:10,color:'#9C5700'};
+      sh.getRange(`B${row}`).format.font={name:'Arial',size:10,color:'#1F2937'};
       row+=2;
     }
     const ranges=[];
@@ -132,7 +137,7 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
       for(let c=0;c<cols.length;c++) {
         const maxLen=Math.max(cols[c].length,...rows.slice(0,1000).map(r=>typeof r[c]==='string'?r[c].length:0));
         widths[c]=Math.max(widths[c],Math.min(68,maxLen+2));
-        if(/normalized_metric|reconstructed_overall_score/.test(cols[c]))
+        if(/normalized_metric|overall_score/.test(cols[c]))
           sh.getRangeByIndexes(rg.headerRow,c,rg.rows,1).format.numberFormat='0.000000';
       }
     }
@@ -159,7 +164,7 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
         const actual=sh.getRangeByIndexes(rg.dataRow-1+i,0,1,rg.cols).values[0];
         for(let c=0;c<rg.cols;c++) {
           const val=expected[i][c];
-          if (val===null) continue; // F2e's deliberate blanks contain reconstruction formulas.
+          if (val===null) continue; // F2e's calculated columns are supplied by formulas.
           if(typeof val==='number') {
             if (Math.abs(actual[c]-val)>1e-12*Math.max(1,Math.abs(val))) throw new Error(`Numerical mismatch ${rg.section}, row ${i}, col ${c}`);
           } else if(actual[c]!==val) throw new Error(`Value mismatch ${rg.section}, row ${i}, col ${c}`);
@@ -185,9 +190,13 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
   qa.push({workbook:name,sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,panels:checks,errorScan:errors.ndjson});
   console.log(`Exported ${name}`);
 }
-const completeQa=Object.keys(spec.workbooks).map(name=>qa.find(x=>x.workbook===`SourceData_${name}.xlsx`) || previousQa.find(x=>x.workbook===`SourceData_${name}.xlsx`));
-await fs.writeFile(path.join(output,'workbook_qa.json'),JSON.stringify({authoring:'@oai/artifact-tool',authoring_version:artifactPackage.version,node_version:process.version,verification:'Authored-state source spot checks, formula scan and rendered view for every worksheet; independent saved-file validation is separate.',workbooks:completeQa},null,2));
+const completeQa=Object.keys(spec.workbooks).map(name=>qa.find(x=>x.workbook===`SourceData_${name}.xlsx`) || previousQa.find(x=>x.workbook===`SourceData_${name}.xlsx`)).filter(Boolean);
+await fs.writeFile(path.join(qaDir,'workbook_qa.json'),JSON.stringify({authoring:'@oai/artifact-tool',authoring_version:artifactPackage.version,node_version:process.version,verification:'Authored-state source spot checks, formula scan and rendered view for every worksheet; independent saved-file validation is separate.',workbooks:completeQa},null,2));
 const manifestPath=path.join(output,'manifest.json');
 const manifest=JSON.parse(await fs.readFile(manifestPath,'utf8'));
-manifest.workbooks=completeQa.map(q=>({path:`data/source_data/${q.workbook}`,sha256:q.sha256,bytes:q.bytes,worksheets:q.panels.length}));
+for(const q of qa) {
+  const record={path:`data/source_data/${q.workbook}`,sha256:q.sha256,bytes:q.bytes,worksheets:q.panels.length};
+  const index=manifest.workbooks.findIndex(x=>x.path===record.path);
+  if(index<0) manifest.workbooks.push(record); else manifest.workbooks[index]=record;
+}
 await fs.writeFile(manifestPath,JSON.stringify(manifest,null,2));

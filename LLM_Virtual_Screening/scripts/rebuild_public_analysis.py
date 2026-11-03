@@ -1,10 +1,4 @@
-"""Reassemble public summaries and S32/S35 plot inputs without remote services.
-
-Only published, frozen CSV inputs are read. No Gaussian/GROMACS/LLM run,
-descriptor recalculation, score imputation, or experimental reanalysis occurs.
-The S32/S35 assembly follows the accepted closeout_si.py numerical mapping;
-the original source hash and excluded native dependencies are in docs/curation.
-"""
+"""Assemble public summary tables and SI plot inputs from published CSV data."""
 from __future__ import annotations
 
 import argparse

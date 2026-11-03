@@ -56,8 +56,6 @@ ALLOWED: dict[str, str] = {
         "builds the bilingual review form; its Chinese half pairs with English "
         "in the committed artifact",
 
-    "LLM_Virtual_Screening/results/second_round/expert_review/README.md":
-        "parallel bilingual, for a panel that reads Chinese",
     "LLM_Virtual_Screening/results/second_round/expert_review/"
     "second_round_expert_review.html":
         "the review form the panel actually used; bilingual, and manifest-covered",
@@ -71,8 +69,6 @@ ALLOWED: dict[str, str] = {
     "LLM_Virtual_Screening/results/first_round/expert_review/"
     "comment_translations.csv":
         "holds the original wording beside the English gloss, by design",
-    "LLM_Virtual_Screening/results/first_round/expert_review/README.md":
-        "quotes the ambiguous original it declines to resolve",
 
     "Literature_Mining/insight_mining/results/electrolyte/processed/"
     "electrolyte_insight_records_cleaned.jsonl":

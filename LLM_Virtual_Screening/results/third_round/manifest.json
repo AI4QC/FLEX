@@ -4,8 +4,8 @@
   "files": [
     {
       "path": "accepted_campaign.csv",
-      "sha256": "7138589df76d686ca0908d8fe60c4eea88ee62646936a94956bcc3673a93d373",
-      "bytes": 614858
+      "sha256": "8be33f4e03f9fa82cf1cf2c53d0e7d0c0a322f3995c91d7424ba1c53a387af59",
+      "bytes": 600018
     },
     {
       "path": "anhydride_signature_candidates.csv",
@@ -21,11 +21,6 @@
       "path": "batch_sources.csv",
       "sha256": "dbcf14252c46f5880319e4e51ed62033508b5ca2462958c6c933194c97ba097d",
       "bytes": 50245
-    },
-    {
-      "path": "campaign_verification.json",
-      "sha256": "41f10f51d26a20f67b520c643a3a2439e0f896cc76e3f82b334fb91deff25603",
-      "bytes": 955
     },
     {
       "path": "composition/composition.csv",
@@ -49,8 +44,8 @@
     },
     {
       "path": "model_settings.json",
-      "sha256": "9f3dcad8770ad538c09681e38f8e1fa5f3efc555919ac66ae5a5a394438c86de",
-      "bytes": 2063
+      "sha256": "cee46721c06f6757f80214445b5aad8639d68bed091d9b3741b7e00cc5685854",
+      "bytes": 1973
     },
     {
       "path": "molecule_checks.csv",
@@ -69,13 +64,13 @@
     },
     {
       "path": "rationale_references.csv",
-      "sha256": "93bdd05096fc5e4fc5732c15a8499031be7895c0139383ef2dad4be32acb1526",
-      "bytes": 428245
+      "sha256": "702aadba95221ed5588ab491afcaf379c29c09a1e4c6b6591cf319f825907016",
+      "bytes": 448325
     },
     {
       "path": "README.md",
-      "sha256": "418ab6b34e2db06f82c9f20845ce433ab87aca17e16f83092e2e8f129bd97c2f",
-      "bytes": 2922
+      "sha256": "9988880bbee06267b26d17ffb2d5940cc6b2aafd98c23e3e4deecaf5029474d4",
+      "bytes": 2110
     },
     {
       "path": "tested_scores.csv",
