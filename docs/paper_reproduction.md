@@ -4,6 +4,7 @@ This guide maps the paper's figure subjects to numerical inputs and processing
 code. Paths below are relative to the repository root; `V` denotes
 `LLM_Virtual_Screening`. Figure artwork is retained by the authors. Numerical
 Source Data and the underlying workflow tables are distributed as follows.
+Short filenames in a table row refer to the same data package as its full paths.
 
 ## Data locations
 
@@ -55,8 +56,9 @@ Overall score: equal-weight mean of the five min–max-normalised direct metrics
 
 ## Supplementary figures
 
-The figure labels below identify the corresponding subjects. Repository file
-basenames are kept as data identifiers.
+The 34 supplementary figure labels below follow the final SI. Repository file
+basenames are retained as data identifiers. Figures S21-S29 contain the
+computational evidence, and Table S26 lists the A/B/C candidate DFT results.
 
 | Figure / subject | Inputs | Processing / definitions |
 |---|---|---|
@@ -80,21 +82,20 @@ basenames are kept as data identifiers.
 | S18, ranking sensitivity | `V/data/experimental/scores.csv`, `normalized.csv` and `sensitivity.csv` | Endpoint omission retains the main normalization; fixed/best-concentration comparisons recalculate normalization |
 | S19, committee categorical accuracy | `V/results/committee/blind/A2_cells.csv`, `A2_categorical.csv`, `A2_descriptor_baselines.csv` and `A2_scores.json` | Categorical predictions and measured endpoint classes |
 | S20, blind and measured endpoint ordering | `V/results/committee/blind/A2_ordinal.csv`; `V/results/third_round/F6_heatmap.csv` and `F6_evidence_pairs.csv` | Ties use average ranks; endpoint benefit directions are specified in the tables |
-| S21, free/complex orbital energies | `V/data/validation/dft_summary_tested.csv` and `dft/orbitals.csv`; DFT structures and logs in HF | Orbital energies in eV; `dft/actual_method_routes.csv` supplies calculation routes |
-| S22, neutral orbital isosurfaces | `V/data/validation/dft/orbitals.csv`; DFT records in HF; orbital artwork retained by the authors | Orbital energies and visual isosurfaces are distinct data types |
-| S23, Li coordination and association | `V/data/validation/dft_summary_tested.csv`, `dft/cp_binding.csv` and `dft/coordinate_index.csv`; structures in HF | Counterpoise association energies include fragment deformation |
-| S24, first-electron response / defluorination | `V/data/validation/dft/first_electron_bonds.csv` and `dft/net_defluorination.csv`; structures in HF | Optimised one-electron endpoints include coupled-cleavage products |
-| S25, final-frame solvation snapshots | `V/data/validation/md_summary.csv`, `md/systems.csv`, `md/forcefield_sources.csv` and `md/ion_parameters.csv`; MD records in HF | Snapshots illustrate the reported configurations; contact statistics use RDF/coordination tables |
-| S26, EC/EMC RDF | `V/data/validation/md/rdf_curves.csv` and `md_summary.csv`; MD analyses in HF | Distances are stored in nm and displayed in Angstrom using a factor of 10; g(r) and n(r) are dimensionless |
-| S27, DMC/additive RDF | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv` | Selected donor-site counts are atom-based coordination numbers |
-| S28, PF6 F/P RDF | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv` | F and P use their respective contact cutoffs and cumulative coordination definitions |
-| S29, enrichment and time blocks | `V/data/validation/md_summary.csv`; `md/time_blocks.csv`, `md/enrichment.csv`, `md/first_shell.csv` and `md/systems.csv` | One trajectory per composition; time blocks describe within-trajectory variation |
-| S30, computational/experimental associations | `V/results/third_round/F6_evidence_pairs.csv` and `F6_heatmap.csv`; `V/data/experimental/endpoints.csv` | Spearman correlations across nine measured additives with specified benefit directions |
-| S31, untested nomination composition / HOMO | `V/results/third_round/composition/composition.csv`, `molecule_checks.csv` and `rankings/rankings.csv` | Tested identities are excluded without replacement; primary and availability-independent lists are separate |
-| S32, model support for tested additives | `V/results/third_round/rankings/model_support.csv`; `V/data/validation/paper_source/S32_source.csv` | `V/scripts/rebuild_public_analysis.py`; paired scores are in `paper_source/score_heatmap_source.csv` |
-| S33, library orbital energies of tested additives | `V/results/third_round/F6_evidence_pairs.csv` | Library HOMO/LUMO values; validation orbital values are in the separate DFT summary |
-| S34, untested consensus / signature structures | `V/results/third_round/anhydride_signature_candidates.csv`, `rankings/rankings.csv`; `V/data/validation/dft_summary_prospective.csv` | Five P5 consensus candidates and three signature anhydrides; thresholds use full-precision library orbitals |
-| S35, prospective DFT redox map | `V/data/validation/dft_summary_prospective.csv`; `paper_source/S35_source.csv` and `paper_source/S35_membership_source.csv` | `V/scripts/rebuild_public_analysis.py`; fourteen prospective memberships represent thirteen molecules; rings mark reduction cleavage |
+| S21, free/complex orbital energies and isosurfaces | `V/data/validation/dft_summary_tested.csv` and `dft/orbitals.csv`; DFT structures/logs in HF; orbital artwork retained by the authors | B3LYP-D3(BJ)/6-311+G(d,p), SMD acetone; orbital energies in eV and isosurfaces at +/-0.04 atomic units; `dft/actual_method_routes.csv` supplies calculation routes |
+| S22, Li coordination and association | `V/data/validation/dft_summary_tested.csv`, `dft/cp_binding.csv` and `dft/coordinate_index.csv`; structures in HF | Counterpoise association energies include fragment deformation |
+| S23, first-electron response / defluorination | `V/data/validation/dft/first_electron_bonds.csv` and `dft/net_defluorination.csv`; structures in HF | Optimised one-electron endpoints include coupled-cleavage products |
+| S24, final-frame solvation snapshots | `V/data/validation/md_summary.csv`, `md/systems.csv`, `md/forcefield_sources.csv` and `md/ion_parameters.csv`; MD records in HF | Snapshots illustrate the reported configurations; contact statistics use RDF/coordination tables |
+| S25, EC/EMC/DMC solvent-oxygen RDF | `V/data/validation/md/rdf_curves.csv`; MD analyses in HF | Carbonyl O pairs for EC, EMC and DMC; left g(r), right cumulative selected-atom count n(r); distances in nm are displayed in Angstrom using a factor of 10 |
+| S26, additive coordination-atom RDF | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv` | Carbonyl O for seven additives, all O for B016 and N for R2-034; left g(r), right cumulative selected-atom count n(r) |
+| S27, PF6 F/P RDF | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv` | Separate F and P pairs; left g(r), right cumulative selected-atom count n(r) |
+| S28, enrichment and time blocks | `V/data/validation/md_summary.csv`; `md/time_blocks.csv`, `md/enrichment.csv`, `md/first_shell.csv` and `md/systems.csv` | One trajectory per composition; time blocks describe within-trajectory variation |
+| S29, computational/experimental associations | `V/results/third_round/F6_evidence_pairs.csv` and `F6_heatmap.csv`; `V/data/experimental/endpoints.csv` | Spearman correlations across nine measured additives with specified benefit directions |
+| S30, untested nomination composition / HOMO | `V/results/third_round/composition/composition.csv`, `molecule_checks.csv` and `rankings/rankings.csv` | Tested identities are excluded without replacement; primary and availability-independent lists are separate |
+| S31, model support for tested additives | `V/results/third_round/rankings/model_support.csv`; `V/data/validation/paper_source/S32_source.csv` | Number of models selecting each additive in the primary Top20: P4 open circles, P5 filled diamonds; raw scores are in Supplementary Data 4 and `V/data/validation/paper_source/score_heatmap_source.csv` |
+| S32, library orbital energies of tested additives | `V/results/third_round/F6_evidence_pairs.csv` | Library HOMO/LUMO values; validation orbital values are in the separate DFT summary |
+| S33, untested consensus / signature structures | `V/results/third_round/anhydride_signature_candidates.csv`, `rankings/rankings.csv`; `V/data/validation/dft_summary_prospective.csv` | Five P5 consensus candidates and three signature anhydrides; thresholds use full-precision library orbitals |
+| S34, A/B/C DFT redox map | `V/data/validation/dft_summary_prospective.csv`; `V/data/validation/paper_source/S35_source.csv` and `V/data/validation/paper_source/S35_membership_source.csv`; `V/results/third_round/F6_evidence_pairs.csv` | EC-relative redox values; tested-additive colours use CE class and areas use median R80; rings mark reduction bond cleavage. Fourteen A/B/C memberships represent thirteen molecules; candidate values are in Table S26 |
 
 ## Rebuild numerical analysis
 
@@ -110,6 +111,9 @@ seven tables: `model_support.csv`, `dft_summary_tested.csv`, `md_summary.csv`,
 `score_heatmap_source.csv`. These contain respectively 1,535 support records,
 nine tested DFT rows, 28 MD systems, nine tested-additive support rows,
 22 redox-map points, 14 prospective set memberships and 45 paired-score rows.
+`S32_source.csv` supplies Fig. S31. `S35_source.csv` and
+`S35_membership_source.csv` supply Fig. S34; `dft_summary_prospective.csv`
+supplies Table S26. The paired-score table accompanies Supplementary Data 4.
 The four plot-data tables are compared with the supplied references at absolute
 numeric tolerance 1e-12. Choose an output directory separate from the published
 input directories.

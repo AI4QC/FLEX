@@ -123,3 +123,17 @@ An explicitly requested missing or mismatched asset produces a nonzero exit
 status. Verification reports are written to ignored local output directories.
 The [paper reproduction map](paper_reproduction.md) identifies the underlying
 workflow tables and the seven-table numerical analysis command.
+
+## Supplementary figure data
+
+The [paper reproduction map](paper_reproduction.md#supplementary-figures) covers
+all 34 SI figures. The four Source Data workbooks above cover the main figures.
+Under `LLM_Virtual_Screening/data/validation/paper_source/`, `S32_source.csv`
+provides the model-support counts for Fig. S31; `score_heatmap_source.csv`
+contains the raw scores supplied in Supplementary Data 4; and `S35_source.csv`
+and `S35_membership_source.csv` provide redox coordinates and set memberships
+for Fig. S34. `LLM_Virtual_Screening/results/third_round/F6_evidence_pairs.csv`
+supplies the tested-additive CE classes and median R80 used in that figure.
+`LLM_Virtual_Screening/data/validation/dft_summary_prospective.csv` provides
+the candidate DFT values in Fig. S34 and Table S26. File basenames remain the
+data identifiers.
