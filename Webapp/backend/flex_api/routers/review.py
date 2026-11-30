@@ -32,11 +32,14 @@ from ..models import (
     ReviewRound,
     ReviewScore,
 )
+from ..release_names import published_candidate_name, published_review_name
 from ..schemas import (
     BlindReviewItem,
     DftLabelOut,
     ItemAggregate,
     ItemByReviewer,
+    PublishedItemAggregate,
+    PublishedReviewRoundOut,
     ReviewByReviewer,
     ReviewerScoreCell,
     ReviewerSummary,
@@ -180,14 +183,24 @@ def _blind_item(
     )
 
 
-@router.get("/rounds", response_model=list[ReviewRoundOut])
-def list_rounds(session: Session = Depends(get_session)) -> list[ReviewRound]:
+@router.get("/rounds", response_model=list[PublishedReviewRoundOut | ReviewRoundOut])
+def list_rounds(
+    published_names: bool = False, session: Session = Depends(get_session)
+) -> list[ReviewRoundOut]:
     """Open: the results page needs to name a round before anyone signs in.
 
     A round's name, target, and open/blinded flags carry no verdict and no
     molecule identity.
     """
-    return list(session.scalars(select(ReviewRound).order_by(ReviewRound.created_at)))
+    rounds: list[ReviewRoundOut] = []
+    for round_ in session.scalars(select(ReviewRound).order_by(ReviewRound.created_at)):
+        entry = ReviewRoundOut.model_validate(round_)
+        if published_names and not entry.blinded:
+            name = published_review_name(entry.name)
+            if name is not None:
+                entry = PublishedReviewRoundOut(**entry.model_dump(), published_name=name)
+        rounds.append(entry)
+    return rounds
 
 
 @router.get("/rounds/{name}/items", response_model=list[BlindReviewItem])
@@ -286,16 +299,21 @@ def round_results(name: str, session: Session = Depends(get_session)) -> ReviewR
         .where(ReviewItem.round_id == round_.id)
     ) or 0
 
-    aggregates: list[ItemAggregate] = []
+    aggregates: list[PublishedItemAggregate | ItemAggregate] = []
     for label in sorted(grouped):
         scores = grouped[label]
         withheld = round_.blinded and len(scores) < MIN_REVIEWERS_FOR_RELEASE
-        entry = ItemAggregate(
-            blind_label=label,
-            analysis_id=identity.get(label),
-            n_reviewers=len(scores),
-            withheld=withheld,
-        )
+        item_data = {
+            "blind_label": label,
+            "analysis_id": identity.get(label),
+            "n_reviewers": len(scores),
+            "withheld": withheld,
+        }
+        published_name = published_candidate_name(name, label) if not round_.blinded else None
+        if published_name is None:
+            entry = ItemAggregate(**item_data)
+        else:
+            entry = PublishedItemAggregate(**item_data, published_name=published_name)
         if not withheld:
             for field in SCORE_FIELDS:
                 values = [

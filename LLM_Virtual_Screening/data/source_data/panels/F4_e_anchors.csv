@@ -1,0 +1,5 @@
+endpoint,unit,minimum_concentration_median,maximum_concentration_median,better_direction,BE_value,normalised_BE_value
+delta_ce_pp,percentage points,-2.8799999999999955,12.090000000000003,higher,0.0,0.19238476953907788
+retention80_pct,percent,9.357258718572588,84.72655437720938,higher,11.255433134539572,0.02518498281533917
+float49_uA,µA,0.0,18.0,lower,5.0,0.7222222222222222
+polarisation_step4_mV,mV,30.3,67.5,lower,46.5,0.564516129032258

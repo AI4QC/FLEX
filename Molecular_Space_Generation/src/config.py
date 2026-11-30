@@ -24,7 +24,7 @@ class GenerationConfig:
     assets_dir: Path = GEN_DIR / "assets"
     docs_dir: Path = GEN_DIR / "docs"
     config_dir: Path = GEN_DIR / "configs"
-    default_model: str = "Pro/MiniMaxAI/MiniMax-M2.5"
+    default_model: str = "Pro/zai-org/GLM-5"
     progress: str = "auto"
     generator_backend: str = "template"
     selector_backend: str = "heuristic"

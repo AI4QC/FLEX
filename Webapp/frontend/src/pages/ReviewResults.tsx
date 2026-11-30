@@ -142,7 +142,7 @@ export default function ReviewResultsPage({
   const [byReviewerNote, setByReviewerNote] = useState<string | null>(null);
 
   useEffect(() => {
-    listRounds()
+    listRounds({ publishedNames: true })
       .then((next) => {
         setRounds(next);
         if (next.length) setSelected(next[0].name);
@@ -210,7 +210,7 @@ export default function ReviewResultsPage({
           >
             {rounds.map((round) => (
               <option key={round.name} value={round.name}>
-                {round.name}
+                {round.published_name ?? round.name}
               </option>
             ))}
           </select>
@@ -268,7 +268,7 @@ export default function ReviewResultsPage({
                         textDecoration: "underline",
                       }}
                     >
-                      {item.blind_label}
+                      {item.published_name ?? item.blind_label}
                     </button>
                   ) : (
                     item.blind_label

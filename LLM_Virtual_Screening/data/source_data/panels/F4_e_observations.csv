@@ -1,0 +1,109 @@
+additive_id,original_id,group,concentration_wt_pct,endpoint,unit,endpoint_value,normalised_value,outside_median_anchors,source_endpoint_csv_line
+P031,B031,Pilot,1,delta_ce_pp,percentage points,8.650000000000006,0.7702070808283235,False,15
+P031,B031,Pilot,3,delta_ce_pp,percentage points,12.090000000000003,1.0,False,17
+P031,B031,Pilot,5,delta_ce_pp,percentage points,13.47,1.0921843687374746,True,19
+P031,B031,Pilot,1,retention80_pct,percent,82.26130380502634,0.9672910493505383,False,79
+P031,B031,Pilot,3,retention80_pct,percent,85.52820512820513,1.010636304134068,True,82
+P031,B031,Pilot,5,retention80_pct,percent,84.72655437720938,1.0,False,85
+P031,B031,Pilot,1,float49_uA,µA,0.0,1.0,False,155
+P031,B031,Pilot,3,float49_uA,µA,6.0,0.6666666666666667,False,156
+P031,B031,Pilot,5,float49_uA,µA,0.0,1.0,False,157
+P031,B031,Pilot,1,polarisation_step4_mV,mV,42.1,0.6827956989247312,False,158
+P031,B031,Pilot,3,polarisation_step4_mV,mV,53.90000000000001,0.36559139784946204,False,159
+P031,B031,Pilot,5,polarisation_step4_mV,mV,47.4,0.5403225806451614,False,160
+P034,B034,Pilot,1,delta_ce_pp,percentage points,4.740000000000009,0.5090180360721447,False,3
+P034,B034,Pilot,3,delta_ce_pp,percentage points,5.570000000000007,0.5644622578490316,False,5
+P034,B034,Pilot,5,delta_ce_pp,percentage points,6.530000000000001,0.6285905143620573,False,7
+P034,B034,Pilot,1,retention80_pct,percent,52.05673042951597,0.5665366955840767,False,61
+P034,B034,Pilot,3,retention80_pct,percent,25.450565115568683,0.21352602882062247,False,64
+P034,B034,Pilot,5,retention80_pct,percent,26.14091070252748,0.22268553576474356,False,67
+P034,B034,Pilot,1,float49_uA,µA,15.0,0.16666666666666663,False,143
+P034,B034,Pilot,3,float49_uA,µA,24.0,-0.33333333333333326,True,144
+P034,B034,Pilot,5,float49_uA,µA,15.0,0.16666666666666663,False,145
+P034,B034,Pilot,1,polarisation_step4_mV,mV,37.8,0.7983870967741937,False,147
+P034,B034,Pilot,3,polarisation_step4_mV,mV,43.4,0.6478494623655915,False,148
+P034,B034,Pilot,5,polarisation_step4_mV,mV,40.9,0.7150537634408602,False,149
+P016,B016,Pilot,1,delta_ce_pp,percentage points,-0.5099999999999909,0.1583166332665334,False,9
+P016,B016,Pilot,3,delta_ce_pp,percentage points,0.1200000000000045,0.20040080160320642,False,11
+P016,B016,Pilot,5,delta_ce_pp,percentage points,-0.0499999999999971,0.1890447561790246,False,13
+P016,B016,Pilot,1,retention80_pct,percent,69.4100399373136,0.7967804487749567,False,70
+P016,B016,Pilot,3,retention80_pct,percent,5.848758349905665,-0.04655079151273552,True,73
+P016,B016,Pilot,5,retention80_pct,percent,13.214285714285714,0.05117504365680161,False,76
+P016,B016,Pilot,1,float49_uA,µA,27.0,-0.5,True,197
+P016,B016,Pilot,3,float49_uA,µA,18.0,0.0,False,150
+P016,B016,Pilot,5,float49_uA,µA,16.0,0.11111111111111116,False,151
+P016,B016,Pilot,1,polarisation_step4_mV,mV,67.5,0.0,False,152
+P016,B016,Pilot,3,polarisation_step4_mV,mV,59.5,0.21505376344086025,False,153
+P016,B016,Pilot,5,polarisation_step4_mV,mV,72.5,-0.13440860215053752,True,154
+F027,R2-027,Feedback,1,delta_ce_pp,percentage points,3.3200000000000074,0.4141616566466268,False,21
+F027,R2-027,Feedback,3,delta_ce_pp,percentage points,5.549999999999997,0.5631262525050096,False,23
+F027,R2-027,Feedback,5,delta_ce_pp,percentage points,4.439999999999998,0.48897795591182325,False,25
+F027,R2-027,Feedback,1,retention80_pct,percent,80.30705935477397,0.9413621291825227,False,88
+F027,R2-027,Feedback,3,retention80_pct,percent,78.85880757446381,0.9221467210026507,False,91
+F027,R2-027,Feedback,5,retention80_pct,percent,80.20059057122494,0.9399495011007735,False,94
+F027,R2-027,Feedback,1,float49_uA,µA,5.0,0.7222222222222222,False,161
+F027,R2-027,Feedback,3,float49_uA,µA,6.0,0.6666666666666667,False,162
+F027,R2-027,Feedback,5,float49_uA,µA,5.0,0.7222222222222222,False,163
+F027,R2-027,Feedback,1,polarisation_step4_mV,mV,40.59999999999999,0.7231182795698928,False,164
+F027,R2-027,Feedback,3,polarisation_step4_mV,mV,30.3,1.0,False,165
+F027,R2-027,Feedback,5,polarisation_step4_mV,mV,28.8,1.0403225806451613,True,166
+F012,R2-012,Feedback,1,delta_ce_pp,percentage points,3.5200000000000102,0.42752171008684076,False,45
+F012,R2-012,Feedback,3,delta_ce_pp,percentage points,7.930000000000007,0.722110888443554,False,47
+F012,R2-012,Feedback,5,delta_ce_pp,percentage points,11.240000000000007,0.9432197728790918,False,49
+F012,R2-012,Feedback,1,retention80_pct,percent,68.53461344113188,0.7851652878724757,False,124
+F012,R2-012,Feedback,3,retention80_pct,percent,76.29506210239322,0.8881309397794543,False,127
+F012,R2-012,Feedback,5,retention80_pct,percent,67.99616297268642,0.7780211257340339,False,130
+F012,R2-012,Feedback,1,float49_uA,µA,10.0,0.4444444444444444,False,196
+F012,R2-012,Feedback,3,float49_uA,µA,0.0,1.0,False,179
+F012,R2-012,Feedback,5,float49_uA,µA,9.0,0.5,False,180
+F012,R2-012,Feedback,1,polarisation_step4_mV,mV,38.4,0.7822580645161291,False,181
+F012,R2-012,Feedback,3,polarisation_step4_mV,mV,40.9,0.7150537634408602,False,182
+F012,R2-012,Feedback,5,polarisation_step4_mV,mV,36.2,0.8413978494623655,False,183
+F026,R2-026,Feedback,1,delta_ce_pp,percentage points,2.0400000000000063,0.3286573146292587,False,27
+F026,R2-026,Feedback,3,delta_ce_pp,percentage points,3.510000000000005,0.42685370741482975,False,29
+F026,R2-026,Feedback,5,delta_ce_pp,percentage points,3.0,0.3927855711422843,False,31
+F026,R2-026,Feedback,1,retention80_pct,percent,77.14474486684286,0.899404532786055,False,97
+F026,R2-026,Feedback,3,retention80_pct,percent,62.14723615544409,0.700417550350587,False,100
+F026,R2-026,Feedback,5,retention80_pct,percent,25.375959079283888,0.21253615574787013,False,103
+F026,R2-026,Feedback,1,float49_uA,µA,10.0,0.4444444444444444,False,190
+F026,R2-026,Feedback,3,float49_uA,µA,8.0,0.5555555555555556,False,191
+F026,R2-026,Feedback,5,float49_uA,µA,8.0,0.5555555555555556,False,192
+F026,R2-026,Feedback,1,polarisation_step4_mV,mV,38.1,0.7903225806451613,False,167
+F026,R2-026,Feedback,3,polarisation_step4_mV,mV,38.7,0.7741935483870968,False,168
+F026,R2-026,Feedback,5,polarisation_step4_mV,mV,35.0,0.8736559139784946,False,169
+F062,R2-062,Feedback,1,delta_ce_pp,percentage points,-0.2800000000000011,0.17368069472277853,False,51
+F062,R2-062,Feedback,3,delta_ce_pp,percentage points,-1.7299999999999898,0.07682030728122952,False,53
+F062,R2-062,Feedback,5,delta_ce_pp,percentage points,-3.530000000000001,-0.043420173680695104,True,55
+F062,R2-062,Feedback,1,retention80_pct,percent,2.0614901484070303,-0.09680027531648447,True,133
+F062,R2-062,Feedback,3,retention80_pct,percent,82.15337734890807,0.9658590808655589,False,136
+F062,R2-062,Feedback,5,retention80_pct,percent,80.47424035593305,0.9435802871167067,False,139
+F062,R2-062,Feedback,1,float49_uA,µA,6.0,0.6666666666666667,False,184
+F062,R2-062,Feedback,3,float49_uA,µA,7.0,0.6111111111111112,False,185
+F062,R2-062,Feedback,5,float49_uA,µA,7.0,0.6111111111111112,False,186
+F062,R2-062,Feedback,1,polarisation_step4_mV,mV,32.5,0.9408602150537635,False,187
+F062,R2-062,Feedback,3,polarisation_step4_mV,mV,45.5,0.5913978494623656,False,188
+F062,R2-062,Feedback,5,polarisation_step4_mV,mV,40.59999999999999,0.7231182795698928,False,189
+F064,R2-064,Feedback,1,delta_ce_pp,percentage points,-0.3900000000000005,0.166332665330661,False,39
+F064,R2-064,Feedback,3,delta_ce_pp,percentage points,-2.8799999999999955,0.0,False,41
+F064,R2-064,Feedback,5,delta_ce_pp,percentage points,-8.719999999999999,-0.39011356045424206,True,43
+F064,R2-064,Feedback,1,retention80_pct,percent,76.45085882711658,0.8901980511059153,False,115
+F064,R2-064,Feedback,3,retention80_pct,percent,60.1770359129995,0.6742769286925574,False,118
+F064,R2-064,Feedback,5,retention80_pct,percent,49.48951084471987,0.5324748198247015,False,121
+F064,R2-064,Feedback,1,float49_uA,µA,17.0,0.05555555555555558,False,173
+F064,R2-064,Feedback,3,float49_uA,µA,12.6,0.30000000000000004,False,174
+F064,R2-064,Feedback,5,float49_uA,µA,12.0,0.33333333333333337,False,175
+F064,R2-064,Feedback,1,polarisation_step4_mV,mV,44.3,0.6236559139784947,False,176
+F064,R2-064,Feedback,3,polarisation_step4_mV,mV,41.2,0.706989247311828,False,177
+F064,R2-064,Feedback,5,polarisation_step4_mV,mV,37.2,0.814516129032258,False,178
+F034,R2-034,Feedback,1,delta_ce_pp,percentage points,-7.349999999999994,-0.2985971943887775,True,33
+F034,R2-034,Feedback,3,delta_ce_pp,percentage points,-1.5499999999999972,0.0888443553774214,False,35
+F034,R2-034,Feedback,5,delta_ce_pp,percentage points,1.3200000000000074,0.2805611222444892,False,37
+F034,R2-034,Feedback,1,retention80_pct,percent,67.38655419482699,0.7699328349714337,False,106
+F034,R2-034,Feedback,3,retention80_pct,percent,9.357258718572588,0.0,False,109
+F034,R2-034,Feedback,5,retention80_pct,percent,5.59193696920086,-0.04995829822300123,True,112
+F034,R2-034,Feedback,1,float49_uA,µA,8.0,0.5555555555555556,False,193
+F034,R2-034,Feedback,3,float49_uA,µA,9.0,0.5,False,194
+F034,R2-034,Feedback,5,float49_uA,µA,9.0,0.5,False,195
+F034,R2-034,Feedback,1,polarisation_step4_mV,mV,81.8,-0.3844086021505375,True,170
+F034,R2-034,Feedback,3,polarisation_step4_mV,mV,48.59999999999999,0.5080645161290327,False,171
+F034,R2-034,Feedback,5,polarisation_step4_mV,mV,38.7,0.7741935483870968,False,172

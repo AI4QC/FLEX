@@ -3,9 +3,11 @@
 This package contains data for nine tested additives and the shared base
 electrolyte (BE). Each condition is represented by one selected cell.
 
-`identities.csv` links paper labels, candidate IDs, structure-derived display
-names and exact SMILES. R2-027 has CAS 699-30-9, consistent with the manuscript
-Methods. `endpoints.csv` contains long-form endpoints, including BE,
+`identities.csv` links original assay IDs, library candidate IDs, structure-derived
+names and exact SMILES. F027 (original ID `R2-027`) has CAS 699-30-9.
+Published names and original file identifiers are linked in
+[naming_map.csv](../../../data/naming_map.csv).
+`endpoints.csv` contains long-form endpoints, including BE,
 missing values and censoring. `conditions.csv` contains concentration-specific
 summaries. `scores.csv`, `normalized.csv` and `sensitivity.csv` contain the
 endpoint scoring, normalization and sensitivity analysis.
@@ -18,10 +20,14 @@ observations. `si_cycle_display.csv` defines the display-only tail omission;
 endpoints use the full selected records.
 
 `protocol.csv` gives assay conditions, units and endpoint definitions from the
-manuscript Methods. Polarization is the median absolute voltage in the per-cell
-step-4 interval [28.5, 30.0) h. Floating voltage uses a common reference;
-supplementary current traces use per-trace inferred windows. The exported
-traces preserve recorded observations without smoothing.
+manuscript Methods. The Li‖Cu Aurbach protocol used 0.30 mA cm⁻² (0.573 mA),
+with `Q_T` = 3.0 mAh cm⁻² (5.73 mAh) and `Q_C` = 0.60 mAh cm⁻² (1.146 mAh).
+Li‖Li polarisation is the median absolute voltage in the per-cell step-4
+interval [28.5, 30.0) h at 0.4 mA cm⁻² (0.764 mA). Floating voltage uses a
+common reference, with per-trace windows for supplementary current traces.
+The exported traces preserve recorded observations without smoothing. The
+historical field name `polar05_mV` in `conditions.csv` refers to this
+same step-4 endpoint.
 
 `provenance.json` records source identifiers, SHA-256 hashes, byte counts and
 export metadata. Author-retained intermediate sources use anonymous identifiers
@@ -30,12 +36,12 @@ originals as `raw_01` through `raw_05`, with file formats, byte counts and
 SHA-256 hashes. The raw originals are retained by the authors and available on
 reasonable request.
 
-The supplementary workbook `raw_05`, Sheet2, supplies the B016 1 wt% cycling
-record (269 capacity and 269 CE observations), B016 1 wt% floating trace
-(78,150 paired observations) and R2-012 1 wt% floating trace (74,697 paired
-observations). The workbook has no explicit cycle column; source rows 4-272
-correspond to cycles 2-270. The terminal 4.9 V hold uses the common voltage program and per-trace
-current steps.
+Sheet2 in the supplementary workbook `raw_05` supplies the P016 1 wt%
+cycling record (269 capacity and 269 CE observations), P016 1 wt% floating
+trace (78,150 paired observations) and F012 1 wt% floating trace (74,697
+paired observations). The original IDs are `B016` and `R2-012`, respectively.
+Source rows 4–272 correspond to cycles 2–270. The terminal 4.9 V hold uses
+the common voltage programme and per-trace current steps.
 
 The three compressed full-trace exports are distributed through
 [AI4QC/FLEX-Literature](https://huggingface.co/datasets/AI4QC/FLEX-Literature).

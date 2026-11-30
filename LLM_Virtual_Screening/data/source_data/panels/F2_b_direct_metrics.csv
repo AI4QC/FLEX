@@ -1,0 +1,16 @@
+metric,representation,raw_value,benefit_direction,weight,normalized_value
+family_nmi,ECFP,0.2839653596666546,higher,0.2,0.565174165184335
+family_nmi,GROVER,0.1971454540722355,higher,0.2,0.0
+family_nmi,SMILES Transformer,0.3507616505346167,higher,0.2,1.0
+display_trustworthiness_k15,ECFP,0.8695934800901776,higher,0.2,0.0
+display_trustworthiness_k15,GROVER,0.955121314457346,higher,0.2,0.8038736916018937
+display_trustworthiness_k15,SMILES Transformer,0.9759880981261722,higher,0.2,1.0
+clustered_fraction,ECFP,0.942822384428224,higher,0.2,0.0
+clustered_fraction,GROVER,0.9452554744525548,higher,0.2,0.24999999999999487
+clustered_fraction,SMILES Transformer,0.9525547445255474,higher,0.2,1.0
+silhouette,ECFP,0.054236818590371,higher,0.2,0.0
+silhouette,GROVER,0.1542086452245712,higher,0.2,1.0
+silhouette,SMILES Transformer,0.0919374376535415,higher,0.2,0.377112435897747
+largest_cluster_fraction,ECFP,0.2201946472019464,lower,0.2,0.0
+largest_cluster_fraction,GROVER,0.1861313868613138,lower,0.2,0.6086956521739131
+largest_cluster_fraction,SMILES Transformer,0.1642335766423357,lower,0.2,1.0

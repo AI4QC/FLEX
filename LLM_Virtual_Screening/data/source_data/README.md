@@ -1,23 +1,35 @@
-# Main-figure Source Data
+# FLEX Source Data
 
-`SourceData_Figure2.xlsx`, `SourceData_Figure3.xlsx`, `SourceData_Figure4.xlsx`
-and `SourceData_Figure6.xlsx` contain 24 panel worksheets. Schematic panels
-contain descriptive metadata.
+The four workbooks contain 19 worksheets for the panels in Figs. 2, 3, 4
+and 6. Schematic panels contain descriptive metadata. The source data for
+Supplementary Fig. 9 are provided as a separate CSV.
 
 `panels/` contains flat source tables with English headers. The XLSX builder
 reads these CSVs and `workbook_spec.json`. Source identifiers, SHA-256 hashes
-and definitions accompany the worksheet tables. Stored numeric values retain
-source precision; number formatting controls the display.
+and definitions accompany the worksheet tables. Number formatting controls
+how stored numeric values are displayed. Published names and original file
+identifiers are linked in [naming_map.csv](../../../data/naming_map.csv).
 
-Figure 2e contains 15 direct metric values across three representations.
-Overall score: equal-weight mean of the five min–max-normalised direct metrics (Fig. 2 legend).
-The worksheet includes normalization and overall-score formulas.
-Figure 3d averages equal-weight Expert1 and Expert2 evaluations over five
-matched blocks. Missing observations remain empty.
+Fig. 2b lists five direct metrics for each of the three representations.
+Each representation score is the equal-weight mean of its five
+min–max-normalised metrics, with largest-cluster fraction reversed.
+The worksheet gives the plotted UMAP coordinates and cluster labels for all
+three representations. The SMILES Transformer coordinates also supply the
+stage-0 inset in Fig. 2c.
 
-Source identifiers of the form `author_retained:<SHA256>` identify source
-files retained by the authors and available on request. The full SHA-256 and
-file size are recorded in `manifest.json` and `workbook_spec.json`.
+Fig. 3d reports expert testing priority for the two review pools.
+The 24 plotted means for Fig. S9 are in
+[S09_explanation_ratings.csv](supplementary/S09_explanation_ratings.csv),
+with exact means and individual ratings in Table S6. Fig. 4e contains the
+108 normalised concentration-specific observations, their scaling anchors
+and the composite scores. Source data for the interfacial characterisation
+and pouch-cell tests (Fig. 5) are provided with the paper in
+`SourceData_Figure5.zip`.
+
+Source identifiers of the form `author_retained:<SHA256>` link to file
+records in `manifest.json` and `workbook_spec.json`. These identify
+repository inputs where available and give SHA-256 and byte counts for
+author-retained inputs.
 
 See [the panel/source map and rebuild instructions](../../../docs/source_data.md)
 and [the experimental data guide](../experimental/README.md).

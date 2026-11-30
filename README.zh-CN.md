@@ -14,12 +14,7 @@
   <a href="README.md">English</a> &nbsp;·&nbsp; <strong>中文</strong>
 </p>
 
-**FLEX** —— 一条 LLM 辅助的、可溯源的氟代液态电解液发现流水线。
-
-流水线从文献分子与设计洞见出发，经分子空间定义与扩充，到多模型虚拟筛选。每个
-阶段的证据都保持可分离：产物携带来源路径和 SHA256 manifest，某一阶段的结论不会
-被悄悄挪用为另一阶段的结论。参见 `docs/workflow_claim_boundaries.md` 与
-`docs/repository_conventions.md`。
+FLEX 将文献约束的多模型分子筛选、专家评审与电化学实验连成闭环，用于发现氟代电解液添加剂。
 
 ## 网页服务
 
@@ -40,16 +35,12 @@
 分子获得至少两位不同评审人的评分后，即公开该分子的各项均值和决定票数，评分仍开放
 时也适用。个人评分及盲审编号与分子的对应关系仍受访问限制。
 
-录像是对本地实例录制的，不是对
-[flex.qcatlab.com](https://flex.qcatlab.com/)：线上数据库装着两轮真实的专家评分，
-那些尚未发表。镜头里的评审轮次是**合成的**，由
-`Webapp/backend/scripts/seed_demo.py --dev` 生成，而分子空间、标签和文献层是本项目
-自己的数据。`docs/demo.md` 逐帧走了一遍，并附上字幕文本。
+演示录像使用本地合成评分。读者无需登录即可在 [FLEX 网站](https://flex.qcatlab.com/) 浏览分子空间、文献知识，以及先导评审和反馈评审的专家汇总分数。补充数据和图源数据随论文提供，原始电化学文件可向通讯作者合理申请。
 
 ### 如何获得账号
 
 阅读不需要账号，写入需要 —— 给候选打分，以及作为管理员裁定谁能进来。账号只能被
-授予，不能自取；这里没有开放注册，因为这个服务装着未发表的研究数据。
+授予，不能自取；注册需经管理员批准。
 
 两条途径，都记录在 `Webapp/README.md`：
 
@@ -82,24 +73,18 @@ Pages 的 origin。`docs/deployment.md` 两种都覆盖了。
 ## 工作流
 
 ```text
-Literature molecules + design insights
-                |
-                +---------------------> Concept-property knowledge graph
-                v
-Molecular-space definition and generation
-                |
-                v
-External DFT property labels
-                |
-                v
-P0-P4 multi-model virtual screening
-                |
-                v
-        Blinded expert review
+文献分子 → 化学空间定义与扩展 → DFT 描述符
+  → Pilot prompt：五模型筛选 → 先导评审 → 先导实验
+  → Feedback prompt：实验结果与人工洞见 → 五模型筛选
+  → 反馈评审 → 多终点评估
+               ├─ 领先电解液 → 界面表征与软包测试
+               └─ 模型盲测 → 实验与计算证据审阅 → 设计路线与机理引导重筛
 ```
 
 知识图谱和评审界面是同一批证据之上的两个界面，不是额外的筛选阶段：`Webapp/` 从
 一个数据库里提供分子空间、图谱、分子记录和评审轮次。
+
+正式名称与原始文件编号的对应关系见 [naming_map.csv](data/naming_map.csv)。
 
 ## 仓库结构
 
@@ -135,7 +120,7 @@ FLEX/
 |-- LLM_Virtual_Screening/
 |   |-- scripts/                 # CLI: 卡片构建、payload、sweep、校验
 |   |-- tests/
-|   |-- prompts/                 # P0-P4 prompt 变体
+|   |-- prompts/                 # 筛选提示与消融版本
 |   |-- schemas/                 # 严格的输出契约
 |   |-- configs/                 # 供应商与模型注册表
 |   |-- data/dft_labels/processed/ # 面向 Webapp 的 DFT 标签导出
@@ -197,18 +182,11 @@ pip install Pillow
   性质，其中 65 个承载着 854 条边中的某一条。每条边都带论文数以及
   raises/lowers/unclear 的方向。性质按短语匹配，所以 `ionic conductivity` 是一个
   节点，而不是一个取不到的目标。它是派生物，在使用处构建而不入库。
-- 虚拟筛选：成对的 P0-P4 prompt、严格的候选校验、对供应商安全的执行、已接受结果的
-  聚合，以及对比评审产物。正式筛选集是具备完整 SP/ESP 标签的 21,131 个生成分子；
-  种子行不进入模型卡片。已冻结的第二轮在
-  `LLM_Virtual_Screening/results/second_round/` 下发布各模型的 Top20 排名、五模型
-  共识集、有界的首轮对比和评审源材料；完成的专家评审分析在
-  `LLM_Virtual_Screening/results/comparisons/` 下。
+- 虚拟筛选：五个模型筛选了具备完整 SP/ESP 标签的 21,131 个生成分子。Feedback prompt 及其消融版本使用先导实验的证据。
 
 ## 当前状态
 
-第二轮 P1-P4 筛选活动与分子层面的专家评审均已完成。模型排名与共识结果在
-`LLM_Virtual_Screening/results/second_round/` 下；首轮评分与跨轮评审分析索引在
-`LLM_Virtual_Screening/results/` 下。参见 `LLM_Virtual_Screening/STATUS.md`。
+先导评审覆盖 75 个候选，反馈评审覆盖 74 个候选。[论文复现指南](docs/paper_reproduction.md) 列出了两次评审、多终点实验、机理分析和重筛使用的数据。
 
 运行时 payload、原始响应、重试日志、API 凭据、本地模型资产以及大型外部计算表格，都
 有意排除在常规 Git 之外。
@@ -292,4 +270,4 @@ vendored 的第三方模型源码保留各自的许可。再分发某个产物�
 ## 论文数据与复现
 
 图与数据的对应关系见 [paper_reproduction.md](docs/paper_reproduction.md)，
-本分支整理结果见 [repo_closeout_audit.md](docs/repo_closeout_audit.md)。
+各图工作表与源数据见 [Source Data 索引](docs/source_data.md)。

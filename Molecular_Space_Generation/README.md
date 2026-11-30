@@ -85,7 +85,7 @@ python Molecular_Space_Generation/run_generation.py \
 
 The `template` backend keeps PubChem validation disabled by default so smoke tests do not depend on network access.
 
-Run a small MiniMax-M2.5 LLM pilot:
+Run a small GLM-5 LLM pilot:
 
 ```bash
 python Molecular_Space_Generation/run_generation.py \
@@ -95,7 +95,7 @@ python Molecular_Space_Generation/run_generation.py \
   --target-unique 200 \
   --generator-backend llm \
   --selector-backend heuristic \
-  --model Pro/MiniMaxAI/MiniMax-M2.5 \
+  --model Pro/zai-org/GLM-5 \
   --no-resume \
   --oversample-factor 2.5 \
   --adaptive-generation \
@@ -139,7 +139,7 @@ python Molecular_Space_Generation/run_generation.py \
   --target-unique 20000 \
   --generator-backend llm \
   --selector-backend heuristic \
-  --model Pro/MiniMaxAI/MiniMax-M2.5 \
+  --model Pro/zai-org/GLM-5 \
   --resume \
   --oversample-factor 2.5 \
   --adaptive-generation \
@@ -177,13 +177,13 @@ python Molecular_Space_Generation/run_generation.py \
   --target-unique 20000 \
   --generator-backend llm \
   --selector-backend heuristic \
-  --model Pro/MiniMaxAI/MiniMax-M2.5 \
+  --model Pro/zai-org/GLM-5 \
   --resume
 ```
 
 ## CLI Notes
 
-- Default LLM model: `Pro/MiniMaxAI/MiniMax-M2.5`
+- Default LLM model: `Pro/zai-org/GLM-5`
 - Supported backends:
   - `template` for smoke testing
   - `llm` for research generation

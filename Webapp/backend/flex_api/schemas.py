@@ -221,6 +221,10 @@ class ReviewRoundOut(ORMModel):
     is_open: bool
 
 
+class PublishedReviewRoundOut(ReviewRoundOut):
+    published_name: str
+
+
 class BlindReviewItem(BaseModel):
     """What a reviewer sees while the round is blinded.
 
@@ -292,6 +296,10 @@ class ItemAggregate(BaseModel):
     withheld: bool = False
 
 
+class PublishedItemAggregate(ItemAggregate):
+    published_name: str
+
+
 class ReviewerScoreCell(BaseModel):
     """One reviewer's verdict on one item, with attribution. Admin only."""
 
@@ -335,7 +343,7 @@ class ReviewResults(BaseModel):
     n_items: int
     n_reviewers_submitted: int
     min_reviewers_for_release: int
-    items: list[ItemAggregate]
+    items: list[PublishedItemAggregate | ItemAggregate]
 
 
 class ScoreOut(BaseModel):
