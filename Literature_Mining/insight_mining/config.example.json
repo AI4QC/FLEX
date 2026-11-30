@@ -1,0 +1,43 @@
+{
+  "input_dir": "path/to/raw_literature_corpus",
+  "output_dir": "output",
+  "file_patterns": [
+    "*.xml",
+    "*.pdf",
+    "*.md",
+    "*.txt",
+    "*.json"
+  ],
+  "recursive": true,
+  "max_chars_for_llm": 22000,
+  "min_text_chars": 800,
+  "max_workers": 5,
+  "prefilter_keywords": [
+    "machine learning",
+    "deep learning",
+    "random forest",
+    "xgboost",
+    "gaussian process",
+    "graph neural network",
+    "gnn",
+    "descriptor",
+    "fingerprint",
+    "mordred",
+    "ecfp",
+    "homo",
+    "lumo",
+    "regression",
+    "cross-validation",
+    "mae",
+    "rmse",
+    "r2"
+  ],
+  "llm": {
+    "base_url": "",
+    "model": "",
+    "api_key_env": "FLEX_LLM_API_KEY",
+    "temperature": 0.0,
+    "max_tokens": 1200,
+    "timeout_sec": 120
+  }
+}
