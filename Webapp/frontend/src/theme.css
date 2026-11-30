@@ -1,0 +1,153 @@
+/*
+ * FLEX design tokens.
+ *
+ * Dark green and white are the primary pair, taken from the logo so the app and
+ * the mark stay one system. Other hues are allowed but confined to the accent and
+ * status roles below; anything new belongs here rather than inline in a component.
+ */
+
+:root {
+  /* Primary: the logo tile colour and its steps. */
+  --flex-green-900: #06413a;
+  --flex-green-800: #0a564d;
+  --flex-green-700: #0d6e63; /* logo tile */
+  --flex-green-600: #2e8c81; /* logo space dots */
+  --flex-green-500: #4fb3a6;
+  --flex-green-300: #7fd8cd; /* logo atomic number */
+  --flex-green-100: #d6f2ee;
+  --flex-green-050: #eef9f7;
+
+  --flex-white: #ffffff;
+  --flex-ink-900: #0d1a18;
+  --flex-ink-700: #334744;
+  --flex-ink-600: #4a5f5c;
+  --flex-ink-400: #7d918e;
+  --flex-ink-200: #d7e0de;
+  --flex-ink-100: #eef2f1;
+
+  /* Accents, for cluster colouring and chart series. */
+  --flex-accent-amber: #d97706;
+  --flex-accent-violet: #6d5bd0;
+  --flex-accent-rose: #c2436a;
+
+  /* Status. */
+  --flex-ok: #17795e;
+  --flex-warn: #a35a06;
+  --flex-danger: #b3261e;
+
+  /* Semantic roles: components reference these, never the raw ramps. */
+  --surface: var(--flex-white);
+  --surface-sunken: var(--flex-green-050);
+  --surface-inverse: var(--flex-green-700);
+  --text: var(--flex-ink-900);
+  --text-muted: var(--flex-ink-600);
+  --text-on-inverse: var(--flex-white);
+  --border: var(--flex-ink-200);
+  --border-strong: var(--flex-green-600);
+  --brand: var(--flex-green-700);
+  --brand-hover: var(--flex-green-800);
+
+  --radius: 8px;
+  --radius-card: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+
+/*
+ * Dark values live in one place and are applied two ways: automatically when the
+ * OS asks for dark and no choice has been made, and explicitly when the user
+ * picks dark. `[data-theme="light"]` exists so an explicit light choice wins over
+ * an OS set to dark - without it the media query would override the user.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #0f1a18;
+    --surface-sunken: #16241f;
+    --surface-inverse: var(--flex-green-700);
+    --text: #e9f2f0;
+    --text-muted: #9fb3b0;
+    --border: #24382f;
+    --border-strong: var(--flex-green-500);
+    --brand: var(--flex-green-500);
+    --brand-hover: var(--flex-green-300);
+    /* Status colours are tuned for a white page; on the dark surface the originals
+     * measure 2.7-3.4:1, below the 4.5 needed for body text. These lift them to
+     * 7.3-9.4:1. They are used as fills too - decision bars, reviewer cells - and
+     * a lighter fill is right there as well. */
+    --flex-ok: #5fd0a9;
+    --flex-warn: #e8a54f;
+    --flex-danger: #f4877d;
+  }
+}
+
+:root[data-theme="dark"] {
+    --surface: #0f1a18;
+    --surface-sunken: #16241f;
+    --surface-inverse: var(--flex-green-700);
+    --text: #e9f2f0;
+    --text-muted: #9fb3b0;
+    --border: #24382f;
+    --border-strong: var(--flex-green-500);
+    --brand: var(--flex-green-500);
+    --brand-hover: var(--flex-green-300);
+    /* Status colours are tuned for a white page; on the dark surface the originals
+     * measure 2.7-3.4:1, below the 4.5 needed for body text. These lift them to
+     * 7.3-9.4:1. They are used as fills too - decision bars, reviewer cells - and
+     * a lighter fill is right there as well. */
+    --flex-ok: #5fd0a9;
+    --flex-warn: #e8a54f;
+    --flex-danger: #f4877d;
+  }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface);
+}
+
+code,
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.review-workspace {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.review-card {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(260px, 1.4fr);
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .review-workspace,
+  .review-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-item-nav {
+    max-height: 136px;
+    overflow-y: auto;
+  }
+
+  .review-card > details {
+    grid-column: 1;
+  }
+}
