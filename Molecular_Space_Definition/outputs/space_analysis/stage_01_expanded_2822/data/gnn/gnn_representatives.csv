@@ -1,0 +1,496 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+gnn,0,1,mol_2087,stage_01_expanded_2822 generated 001265,FC1(F)CCOC1(F)F,ether,carbonate,0,0.06681506335735321,0.988045871257782
+gnn,0,2,mol_2011,stage_01_expanded_2822 generated 001189,FC1COC(F)(F)C1,ether,acetal,0,0.07358421385288239,0.9875708818435669
+gnn,0,3,mol_1635,stage_01_expanded_2822 generated 000813,FC1(F)OCCOC1(F)F,ether,acetal,0,0.08652747422456741,0.9865346550941467
+gnn,1,1,mol_0661,4-trifluoromethylphenylboronic acid,OB(O)c1ccc(C(F)(F)F)cc1,other,additive,1,0.04967678338289261,0.9939761757850647
+gnn,1,2,mol_1517,stage_01_expanded_2822 generated 000695,OB(O)c1cccc(C(F)(F)F)c1,other,ether,0,0.05034583806991577,0.9939427971839905
+gnn,1,3,mol_0650,2-(trifluoromethyl)phenylboronic acid,OB(O)c1ccccc1C(F)(F)F,other,additive,1,0.055225856602191925,0.9936850070953369
+gnn,2,1,mol_1298,stage_01_expanded_2822 generated 000476,CO[Si](OC)(OC)c1c(F)cc(F)c(F)c1F,other,other,0,0.07399997860193253,0.9909900426864624
+gnn,2,2,mol_2122,stage_01_expanded_2822 generated 001300,CO[Si](OC)(OC)c1c(F)c(F)cc(F)c1F,other,other,0,0.07459796220064163,0.9909454584121704
+gnn,2,3,mol_2293,stage_01_expanded_2822 generated 001471,CO[Si](OC)(OC)c1c(F)cc(F)cc1F,other,ether,0,0.08335307240486145,0.9902540445327759
+gnn,3,1,mol_0614,trimethylsilyl trifluoroacetate,C[Si](C)(C)OC(=O)C(F)(F)F,other,solvent,1,0.12131674587726593,0.9799338579177856
+gnn,3,2,mol_0448,"N, O-bis(trimethylsilyl) trifluoroacetamide",C[Si](C)(C)NC(=O)C(F)(F)F,other,additive,2,0.12143386900424957,0.9799197912216187
+gnn,3,3,mol_1057,stage_01_expanded_2822 generated 000235,C[Si](C)(C)OC(=O)C(F)(F)C(F)(F)F,other,other,0,0.12452604621648788,0.9795393943786621
+gnn,4,1,mol_1971,stage_01_expanded_2822 generated 001149,O=C1CN(CC(F)(F)F)CN1,other,other,0,0.09875644743442535,0.9849109649658203
+gnn,4,2,mol_1810,stage_01_expanded_2822 generated 000988,O=C1OCCN1CC(F)(F)F,ether,other,0,0.09907244145870209,0.9848796129226685
+gnn,4,3,mol_1774,stage_01_expanded_2822 generated 000952,O=C1NCCN1CC(F)(F)F,other,other,0,0.10082926601171494,0.9847041368484497
+gnn,5,1,mol_1553,stage_01_expanded_2822 generated 000731,FC(F)C(F)(F)C(F)(F)Cl,other,other,0,0.05184778571128845,0.9933415651321411
+gnn,5,2,mol_1477,stage_01_expanded_2822 generated 000655,FC(F)C(F)(F)C(F)(F)C(F)(F)Cl,other,other,0,0.05745169520378113,0.9930354356765747
+gnn,5,3,mol_1510,stage_01_expanded_2822 generated 000688,FC(F)(F)C(F)(F)C(F)(F)Cl,other,other,0,0.06229034811258316,0.9927455186843872
+gnn,6,1,mol_2547,stage_01_expanded_2822 generated 001725,CCN(C)C(=O)C(F)(F)F,other,other,0,0.08468101918697357,0.9866079092025757
+gnn,6,2,mol_1521,stage_01_expanded_2822 generated 000699,CCC(=O)N(C)C(F)(F)F,other,ester,0,0.09797888249158859,0.9853933453559875
+gnn,6,3,mol_1724,stage_01_expanded_2822 generated 000902,CN(C)C(=O)CC(F)(F)F,other,ester,0,0.09805180877447128,0.9853862524032593
+gnn,7,1,mol_1050,stage_01_expanded_2822 generated 000228,CCOC(=O)OC(F)C(F)(F)F,carbonate,carbonate,0,0.051520708948373795,0.9940561056137085
+gnn,7,2,mol_2457,stage_01_expanded_2822 generated 001635,CCOC(=O)OC(F)C(F)F,carbonate,carbonate,0,0.052484869956970215,0.9940057992935181
+gnn,7,3,mol_0338,"ethyl-2,2,2-trifluoroethyl carbonate",CCOC(=O)OCC(F)(F)F,carbonate,additive;co-solvent;solvent,10,0.053500883281230927,0.9939522743225098
+gnn,8,1,mol_2520,stage_01_expanded_2822 generated 001698,O=C(OCC(F)(F)F)OC(F)F,carbonate,ester,0,0.05425693839788437,0.9926647543907166
+gnn,8,2,mol_2487,stage_01_expanded_2822 generated 001665,O=C(OCC(F)F)OC(F)(F)F,carbonate,other,0,0.05797730013728142,0.9924560189247131
+gnn,8,3,mol_0024,"1,1,1,3,3,3-Hexafluoro-2,2-diethoxypropane",O=C(OCC(F)(F)F)OC(F)(F)F,carbonate,solvent,1,0.061783019453287125,0.9922281503677368
+gnn,9,1,mol_2496,stage_01_expanded_2822 generated 001674,COC(=O)OC(F)C(F)F,carbonate,ester,0,0.05290444567799568,0.9931489825248718
+gnn,9,2,mol_1023,stage_01_expanded_2822 generated 000201,COC(=O)OCC(F)C(F)F,carbonate,ester,0,0.05525434762239456,0.9930218458175659
+gnn,9,3,mol_0601,Trifluoropropyl carbonate,COC(=O)OC(F)(F)CF,carbonate,solvent,1,0.05584890395402908,0.9929889440536499
+gnn,10,1,mol_0608,Trifluoropropylene carbonate,O=C1OCC(C(F)(F)F)O1,carbonate,additive;co-solvent;solvent,12,0.05750595033168793,0.9924376606941223
+gnn,10,2,mol_2394,stage_01_expanded_2822 generated 001572,O=C1OC[C@H](C(F)(F)F)O1,carbonate,ester,0,0.05750595033168793,0.9924376606941223
+gnn,10,3,mol_2233,stage_01_expanded_2822 generated 001411,O=C1OCC(F)(C(F)(F)F)O1,carbonate,ester,0,0.06130404770374298,0.9922119379043579
+gnn,11,1,mol_1641,stage_01_expanded_2822 generated 000819,CCO[Si](CC(F)(F)C(F)(F)F)(OCC)OCC,other,ether,0,0.03676006942987442,0.9959027767181396
+gnn,11,2,mol_0867,stage_01_expanded_2822 generated 000045,CCO[Si](CCC(F)(F)C(F)(F)C(F)(F)F)(OCC)OCC,other,other,0,0.04777529463171959,0.9954370856285095
+gnn,11,3,mol_1920,stage_01_expanded_2822 generated 001098,CCO[Si](OCC)(OCC)C(F)(F)C(F)(F)F,other,other,0,0.053175270557403564,0.9951645135879517
+gnn,12,1,mol_1088,stage_01_expanded_2822 generated 000266,O=C1OCC(F)C(F)O1,carbonate,ester,0,0.05856047198176384,0.9932835102081299
+gnn,12,2,mol_0309,difluoro ethylene carbonate,O=C1OCC(F)(F)O1,carbonate,solvent,1,0.0643954873085022,0.9929249286651611
+gnn,12,3,mol_1267,stage_01_expanded_2822 generated 000445,O=C1OCCC(F)(F)O1,carbonate,carbonate,0,0.07144717127084732,0.9924458265304565
+gnn,13,1,mol_2273,stage_01_expanded_2822 generated 001451,O=C1C=CC(C(F)(F)F)O1,ester,ester,0,0.08802047371864319,0.9870057702064514
+gnn,13,2,mol_2368,stage_01_expanded_2822 generated 001546,O=C1OC=CC1C(F)(F)F,ester,ether,0,0.10249621421098709,0.9856266379356384
+gnn,13,3,mol_2393,stage_01_expanded_2822 generated 001571,O=C1C=C(C(F)(F)F)CO1,ester,ester,0,0.1086040586233139,0.9849821925163269
+gnn,14,1,mol_1227,stage_01_expanded_2822 generated 000405,O=C1OCCC1C(F)(F)F,ester,ester,0,0.07401660084724426,0.9853712916374207
+gnn,14,2,mol_0799,trifluoropropylene carbonate,O=C1OCC1C(F)(F)F,ester,solvent,1,0.07500622421503067,0.9852977395057678
+gnn,14,3,mol_0823,stage_01_expanded_2822 generated 000001,O=C1OC[C@@H]1C(F)(F)F,ester,ester,0,0.07500622421503067,0.9852977395057678
+gnn,15,1,mol_2511,stage_01_expanded_2822 generated 001689,C[Si](C)(F)C(F)(F)F,other,other,0,0.10021354258060455,0.9669083952903748
+gnn,15,2,mol_1299,stage_01_expanded_2822 generated 000477,C[Si](F)(F)C(F)(F)F,other,other,0,0.11823494732379913,0.9649402499198914
+gnn,15,3,mol_1880,stage_01_expanded_2822 generated 001058,C[Si](F)(F)C(F)(F)C(F)(F)F,other,other,0,0.1408267468214035,0.9620139002799988
+gnn,16,1,mol_1580,stage_01_expanded_2822 generated 000758,C[Si](C)(C)C(F)(F)C(F)(F)F,other,other,0,0.07748331874608994,0.985510528087616
+gnn,16,2,mol_2609,stage_01_expanded_2822 generated 001787,C[Si](C)(C(F)F)C(F)(F)F,other,other,0,0.0889323502779007,0.9845580458641052
+gnn,16,3,mol_1878,stage_01_expanded_2822 generated 001056,C[Si](C)(C)CC(F)(F)C(F)(F)F,other,other,0,0.09966813772916794,0.9835454225540161
+gnn,17,1,mol_1737,stage_01_expanded_2822 generated 000915,C[Si](C)(C)OCC(F)(F)F,other,other,0,0.08182983100414276,0.9821493029594421
+gnn,17,2,mol_2646,stage_01_expanded_2822 generated 001824,C[Si](C)(C)OC(F)C(F)(F)F,other,other,0,0.08378420025110245,0.981987476348877
+gnn,17,3,mol_1747,stage_01_expanded_2822 generated 000925,C[Si](C)(OCC(F)F)OCC(F)F,other,other,0,0.09200076758861542,0.9812653660774231
+gnn,18,1,mol_2357,stage_01_expanded_2822 generated 001535,O=C1CCC1(F)F,other,ester,0,0.05638282746076584,0.9922661781311035
+gnn,18,2,mol_2000,stage_01_expanded_2822 generated 001178,O=C1CCC(F)(F)C1(F)F,other,carbonate,0,0.08302129805088043,0.9904095530509949
+gnn,18,3,mol_2386,stage_01_expanded_2822 generated 001564,O=C1CCC(F)(F)C1,other,carbonate,0,0.09041820466518402,0.9897682666778564
+gnn,19,1,mol_1362,stage_01_expanded_2822 generated 000540,CO[Si](OC)(OC)C(F)(F)C(F)(F)F,other,other,0,0.03624329715967178,0.9963122606277466
+gnn,19,2,mol_1773,stage_01_expanded_2822 generated 000951,CO[Si](CC(F)(F)C(F)(F)F)(OC)OC,other,other,0,0.05403504893183708,0.99550861120224
+gnn,19,3,mol_2274,stage_01_expanded_2822 generated 001452,CO[Si](OC)(OC)C(F)(F)C(F)F,other,other,0,0.05741625279188156,0.9953205585479736
+gnn,20,1,mol_0633,tris(trimethylsilyl) trifluoromethylsilane,CO[Si](C)(CC(F)(F)F)OC,other,additive,1,0.05003344640135765,0.9914143085479736
+gnn,20,2,mol_0316,"dimethoxy(methyl)(3,3,3-trifluoropropyl)silane",CO[Si](C)(CCC(F)(F)F)OC,other,additive,1,0.05224483832716942,0.9913012385368347
+gnn,20,3,mol_0654,"3,3,3-trifluoropropyl methyldimethoxysilane",CO[Si](C)(OC)OCCC(F)(F)F,other,solvent,1,0.07699750363826752,0.9897015690803528
+gnn,21,1,mol_1234,stage_01_expanded_2822 generated 000412,O=S(=O)(c1ccc(F)cc1)N(c1ccccc1)S(=O)(=O)c1ccc(F)cc1,sulfone,other,0,0.11652335524559021,0.9757053852081299
+gnn,21,2,mol_2049,stage_01_expanded_2822 generated 001227,O=S(=O)(c1ccccc1)N(F)S(=O)(=O)c1ccc(F)cc1,sulfone,other,0,0.13362398743629456,0.9735668301582336
+gnn,21,3,mol_1822,stage_01_expanded_2822 generated 001000,O=S(=O)(Nc1ccccc1)c1ccc(F)cc1,sulfone,other,0,0.1347321718931198,0.9734179973602295
+gnn,22,1,mol_1695,stage_01_expanded_2822 generated 000873,O=S(=O)(Nc1ccccc1)C(F)(F)F,sulfone,other,0,0.07446160912513733,0.9891794323921204
+gnn,22,2,mol_1780,stage_01_expanded_2822 generated 000958,O=S(=O)(Nc1cccc(F)c1)C(F)(F)F,sulfone,other,0,0.08672711253166199,0.9881908893585205
+gnn,22,3,mol_1836,stage_01_expanded_2822 generated 001014,O=S(=O)(Nc1ccc(F)cc1)C(F)(F)F,sulfone,other,0,0.08875007927417755,0.9880134463310242
+gnn,23,1,mol_0864,stage_01_expanded_2822 generated 000042,O=P1(OCC(F)(F)C(F)(F)F)OCCCO1,phosphate,phosphate,0,0.09492934495210648,0.9783632755279541
+gnn,23,2,mol_0649,"2-(2,2,3,3,3-Pentafluoropropoxy)-1,3,2-dioxaphospholane 2-oxide",O=P1(OCC(F)(F)C(F)(F)F)OCCO1,phosphate,additive,1,0.09681563079357147,0.9781823754310608
+gnn,23,3,mol_0868,stage_01_expanded_2822 generated 000046,O=P1(OC(C(F)(F)F)C(F)(F)F)OCCCO1,phosphate,other,0,0.09823661297559738,0.978043794631958
+gnn,24,1,mol_0123,"1,6-diiodoperfluorohexane",FC(F)(I)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)I,other,co-solvent,1,0.06106521561741829,0.9889803528785706
+gnn,24,2,mol_0844,stage_01_expanded_2822 generated 000022,FC(F)(I)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)I,other,other,0,0.06338156759738922,0.9888362288475037
+gnn,24,3,mol_2438,stage_01_expanded_2822 generated 001616,FC(F)(F)C(F)(F)C(F)(F)I,other,other,0,0.06739351898431778,0.9885738492012024
+gnn,25,1,mol_0550,trans-difluoroethylene carbonate,O=C1OC=C(F)C(F)O1,carbonate,solvent,1,0.14976845681667328,0.968861997127533
+gnn,25,2,mol_2443,stage_01_expanded_2822 generated 001621,O=C1C=C(F)CO1,ester,ester,0,0.15519726276397705,0.9680340886116028
+gnn,25,3,mol_0548,trans-Difluoroethylene carbonate,O=C1C=CC(F)O1,ester,additive,1,0.16777203977108002,0.9660035371780396
+gnn,26,1,mol_1293,stage_01_expanded_2822 generated 000471,O=C1CC(F)C(F)O1,ester,ester,0,0.06889628618955612,0.9884536266326904
+gnn,26,2,mol_1338,stage_01_expanded_2822 generated 000516,O=C1OCC(F)C1F,ester,ester,0,0.07385760545730591,0.9880992770195007
+gnn,26,3,mol_1666,stage_01_expanded_2822 generated 000844,O=C1OC(F)C1F,ester,ether,0,0.07549137622117996,0.9879773259162903
+gnn,27,1,mol_1919,stage_01_expanded_2822 generated 001097,CS(=O)(=O)Oc1ccc(C(F)(F)F)cc1F,sulfone,nitrile,0,0.09913434088230133,0.9859387278556824
+gnn,27,2,mol_1973,stage_01_expanded_2822 generated 001151,CS(=O)(=O)c1ccc(F)cc1C(F)(F)F,sulfone,nitrile,0,0.1001906469464302,0.9858335256576538
+gnn,27,3,mol_1022,stage_01_expanded_2822 generated 000200,O=S(=O)(Oc1ccc(F)cc1)C(F)(F)F,sulfone,other,0,0.10958240926265717,0.9848483204841614
+gnn,28,1,mol_1394,stage_01_expanded_2822 generated 000572,O=S(=O)(OCC(F)(F)F)c1ccccc1,sulfone,ether,0,0.08738608658313751,0.9903194308280945
+gnn,28,2,mol_1364,stage_01_expanded_2822 generated 000542,CS(=O)(=O)c1ccc(C(F)(F)F)cc1,sulfone,nitrile,0,0.0884789526462555,0.9902229309082031
+gnn,28,3,mol_1710,stage_01_expanded_2822 generated 000888,O=S(=O)(Cc1ccccc1)C(F)(F)F,sulfone,other,0,0.09537959843873978,0.9895889163017273
+gnn,29,1,mol_0846,stage_01_expanded_2822 generated 000024,FC(F)(F)COP1(F)=NP(F)(F)=NP(F)(F)=NP(F)(F)=N1,other,phosphite,0,0.10944990068674088,0.979386031627655
+gnn,29,2,mol_2018,stage_01_expanded_2822 generated 001196,CCOP1(F)=NP(F)(F)=NP(F)(F)=NP(F)(F)=NP(F)(F)=N1,other,other,0,0.11069820076227188,0.979248583316803
+gnn,29,3,mol_0322,Ethoxy(pentafluoro)cyclotriphosphazene,CCOP1(F)=NP(F)(F)=NP(F)(F)=N1,other,additive;co-solvent;diluent;solvent,19,0.11422989517450333,0.978851318359375
+gnn,30,1,mol_0007,(Ethoxy)-pentafluorocyclotriphosphazene,CCOC1N[PH](F)(F)[PH](F)(F)[PH]1(F)F,ether,co-solvent,1,0.14322669804096222,0.9681313037872314
+gnn,30,2,mol_0006,(ethoxy) pentafluorocyclotriphosphazene,OCCN1N[PH](F)(F)[PH](F)(F)[PH]1(F)F,other,solvent,1,0.15184961259365082,0.966858983039856
+gnn,30,3,mol_0008,(Ethoxy)pentafluorocyclotriphosphazene,COC1N(OC)[PH](F)(F)[PH](F)(F)[PH]1(F)F,ether,additive,1,0.1730191856622696,0.9634201526641846
+gnn,31,1,mol_1322,stage_01_expanded_2822 generated 000500,O=C(NCC(F)(F)F)c1ccc(F)cc1,other,other,0,0.11697085201740265,0.9804670810699463
+gnn,31,2,mol_2149,stage_01_expanded_2822 generated 001327,CNC(=O)c1ccc(F)c(C(F)(F)F)c1,other,other,0,0.11823952943086624,0.9803176522254944
+gnn,31,3,mol_1491,stage_01_expanded_2822 generated 000669,NNC(=O)c1ccc(C(F)(F)F)c(F)c1,other,other,0,0.13546356558799744,0.9781329035758972
+gnn,32,1,mol_1531,stage_01_expanded_2822 generated 000709,N#Cc1ccc(F)c(F)c1,nitrile,ether,0,0.09885082393884659,0.9745547771453857
+gnn,32,2,mol_0790,perfluorophenyl nitrile,N#Cc1cccc(F)c1F,nitrile,additive,1,0.09964131563901901,0.9744762778282166
+gnn,32,3,mol_2244,stage_01_expanded_2822 generated 001422,N#Cc1c(F)cccc1F,nitrile,ether,0,0.10080718994140625,0.9743594527244568
+gnn,33,1,mol_1648,stage_01_expanded_2822 generated 000826,Fc1ccc(Br)cc1F,other,other,0,0.04852721095085144,0.9937102198600769
+gnn,33,2,mol_2196,stage_01_expanded_2822 generated 001374,Fc1ccc(Br)c(F)c1,other,other,0,0.052967678755521774,0.9934849143028259
+gnn,33,3,mol_1447,stage_01_expanded_2822 generated 000625,Fc1cc(Br)c(Br)cc1F,other,ether,0,0.05805253982543945,0.9932026267051697
+gnn,34,1,mol_1210,stage_01_expanded_2822 generated 000388,CC(=O)OC(F)C(F)F,ester,other,0,0.05339441075921059,0.9927946925163269
+gnn,34,2,mol_0165,"2,2-Difluoroethyl acetate",CC(=O)OCC(F)F,ester,solvent,3,0.0629877820611,0.9922364354133606
+gnn,34,3,mol_0147,"2,2,2-Trifluoroethyl acetate",CC(=O)OCC(F)(F)F,ester,additive;co-solvent;solvent,11,0.06391675770282745,0.992177426815033
+gnn,35,1,mol_1767,stage_01_expanded_2822 generated 000945,COc1ccc(C(F)(F)F)c(F)c1,ether,ether,0,0.07213146239519119,0.990492582321167
+gnn,35,2,mol_1766,stage_01_expanded_2822 generated 000944,COc1ccc(F)c(C(F)(F)F)c1,ether,other,0,0.07307786494493484,0.9904239773750305
+gnn,35,3,mol_1858,stage_01_expanded_2822 generated 001036,COc1ccc(F)cc1C(F)(F)F,ether,other,0,0.07342027872800827,0.9903987646102905
+gnn,36,1,mol_1260,stage_01_expanded_2822 generated 000438,FC(C(F)(F)F)C(F)(F)C(F)(F)F,other,other,0,0.024173719808459282,0.9979128241539001
+gnn,36,2,mol_2576,stage_01_expanded_2822 generated 001754,FC(C(F)(F)F)C(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.024383261799812317,0.997907817363739
+gnn,36,3,mol_0211,"2H,3H-Decafluoropentane",FC(C(F)C(F)(F)C(F)(F)F)C(F)(F)F,other,additive;cofactor;diluent,3,0.029540210962295532,0.9977688193321228
+gnn,37,1,mol_1182,stage_01_expanded_2822 generated 000360,C=CCOC(=O)CC(F)(F)F,ester,ester,0,0.05965718999505043,0.991662859916687
+gnn,37,2,mol_0891,stage_01_expanded_2822 generated 000069,C=CCOC(=O)CCC(F)(F)F,ester,carbonate,0,0.06849066913127899,0.9910967946052551
+gnn,37,3,mol_0247,4-Trifluoropropyl acrylate,C=CCOC(=O)CCCC(F)(F)F,ester,additive,1,0.09330826252698898,0.9890891313552856
+gnn,38,1,mol_0972,stage_01_expanded_2822 generated 000150,C=CC(=O)OCC(F)(F)C(F)(F)F,ester,ester,0,0.06187370419502258,0.9875986576080322
+gnn,38,2,mol_0163,"2,2,3,4,4,4-hexafluorobutyl acrylate",C=CC(=O)OCC(F)(F)C(F)C(F)(F)F,ester,co-solvent;solvent,2,0.06876704841852188,0.9871485233306885
+gnn,38,3,mol_1090,stage_01_expanded_2822 generated 000268,C=CC(=O)OCC(F)(F)C(F)(F)C(F)(F)F,ester,ester,0,0.07443017512559891,0.9867426753044128
+gnn,39,1,mol_2024,stage_01_expanded_2822 generated 001202,O=P(O)(O)c1ccc(C(F)(F)F)cc1,phosphate,other,0,0.15826618671417236,0.9659454822540283
+gnn,39,2,mol_1902,stage_01_expanded_2822 generated 001080,O=P(O)(O)Oc1ccc(F)c(F)c1,phosphate,other,0,0.1684730350971222,0.9642779231071472
+gnn,39,3,mol_0516,Perfluoropropyl diphenyl phosphate,O=P(Oc1ccccc1)(Oc1ccccc1)OC(F)(F)C(F)(F)C(F)F,phosphate,additive,1,0.17620162665843964,0.9629461169242859
+gnn,40,1,mol_0021,"1,1,1,2,2-Pentafluoroethane",FC(F)C(F)(F)F,other,co-solvent;solvent,3,0.06808337569236755,0.9891132116317749
+gnn,40,2,mol_1404,stage_01_expanded_2822 generated 000582,FC(F)C(F)(F)C(F)F,other,other,0,0.06867572665214539,0.9890727996826172
+gnn,40,3,mol_0395,Heptafluoropropane,FC(F)C(F)(F)C(F)(F)F,other,solvent,1,0.06890080124139786,0.9890573620796204
+gnn,41,1,mol_0480,Octafluoropropane,FC(F)(F)C(F)(F)C(F)(F)F,other,additive;solvent,2,0.038358721882104874,0.9948081374168396
+gnn,41,2,mol_0476,Octafluorobutane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,solvent,1,0.039545655250549316,0.9947617053985596
+gnn,41,3,mol_0512,Perfluoropentane,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,solvent,1,0.047171398997306824,0.9944312572479248
+gnn,42,1,mol_1335,stage_01_expanded_2822 generated 000513,N#Cc1ccc(OCC(O)c2ccc(C(F)(F)F)cc2)cc1,nitrile,ether,0,0.09016392379999161,0.985817551612854
+gnn,42,2,mol_1306,stage_01_expanded_2822 generated 000484,N#Cc1ccc(OCC(F)(F)F)cc1,nitrile,other,0,0.09245898574590683,0.9856080412864685
+gnn,42,3,mol_1687,stage_01_expanded_2822 generated 000865,N#Cc1ccc(OCCOC(F)(F)F)cc1,nitrile,other,0,0.12520793080329895,0.9820436835289001
+gnn,43,1,mol_1039,stage_01_expanded_2822 generated 000217,CCOC(=O)C(F)(F)Cl,ester,ester,0,0.07277748733758926,0.9897618889808655
+gnn,43,2,mol_2086,stage_01_expanded_2822 generated 001264,CCOC(=O)C(F)(F)C(F)(F)Cl,ester,other,0,0.0877334251999855,0.9885616302490234
+gnn,43,3,mol_2114,stage_01_expanded_2822 generated 001292,COC(=O)C(F)(F)C(F)(F)Cl,ester,carbonate,0,0.11760514229536057,0.9854949116706848
+gnn,44,1,mol_1399,stage_01_expanded_2822 generated 000577,CCOC(=O)C(F)=C(F)F,ester,ester,0,0.13588669896125793,0.9676376581192017
+gnn,44,2,mol_2247,stage_01_expanded_2822 generated 001425,CCOC(=O)C=C(F)F,ester,other,0,0.16051633656024933,0.963987410068512
+gnn,44,3,mol_1824,stage_01_expanded_2822 generated 001002,CCCOC(=O)C(F)=C(F)F,ester,other,0,0.1638713926076889,0.963443398475647
+gnn,45,1,mol_0826,stage_01_expanded_2822 generated 000004,CCOP(=O)(OCC)OCC(F)(F)F,phosphate,other,0,0.09126436710357666,0.9818356037139893
+gnn,45,2,mol_1110,stage_01_expanded_2822 generated 000288,CCOP(=O)(OCC(F)F)OCC(F)F,phosphate,phosphate,0,0.09308633953332901,0.9816674590110779
+gnn,45,3,mol_0679,"propyl bis(2,2,2-trifluoroethyl) phosphate",CCCOP(=O)(OCC(F)(F)F)OCC(F)(F)F,phosphate,solvent,1,0.09531480818986893,0.9814577102661133
+gnn,46,1,mol_1089,stage_01_expanded_2822 generated 000267,FC1(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,0.04399055987596512,0.9976273775100708
+gnn,46,2,mol_1104,stage_01_expanded_2822 generated 000282,FC1(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,0.04399056360125542,0.9976273775100708
+gnn,46,3,mol_1079,stage_01_expanded_2822 generated 000257,FC1(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,0.043990589678287506,0.9976274967193604
+gnn,47,1,mol_2023,stage_01_expanded_2822 generated 001201,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)Br,other,other,0,0.05474131926894188,0.9925262331962585
+gnn,47,2,mol_2264,stage_01_expanded_2822 generated 001442,FC(Br)C(F)(F)C(F)(F)F,other,other,0,0.05623801797628403,0.9924431443214417
+gnn,47,3,mol_2014,stage_01_expanded_2822 generated 001192,FC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)Br,other,other,0,0.05889389291405678,0.9922901391983032
+gnn,48,1,mol_2726,stage_01_expanded_2822 generated 001904,O=C(O)c1cccc(C(F)(F)F)c1,other,carbonate,0,0.08179095387458801,0.9898982048034668
+gnn,48,2,mol_1263,stage_01_expanded_2822 generated 000441,O=C(O)c1ccc(C(F)(F)F)cc1,other,other,0,0.08293268084526062,0.9898042678833008
+gnn,48,3,mol_1261,stage_01_expanded_2822 generated 000439,O=C(O)c1ccc(OCC(F)(F)F)cc1,ether,other,0,0.0864611566066742,0.989505410194397
+gnn,49,1,mol_0889,stage_01_expanded_2822 generated 000067,FC(F)(F)c1ccc(-c2ccc(C(F)(F)F)cc2)cc1,other,ether,0,0.06764542311429977,0.9860014319419861
+gnn,49,2,mol_0596,Trifluoromethylphenyl methanol,FC(F)(F)c1ccccc1,other,additive;co-solvent;other;solvent,15,0.06934109330177307,0.985885500907898
+gnn,49,3,mol_1109,stage_01_expanded_2822 generated 000287,FCc1ccc(C(F)(F)F)cc1,other,nitrile,0,0.10047247260808945,0.9832422137260437
+gnn,50,1,mol_0863,stage_01_expanded_2822 generated 000041,Fc1ccc(-c2ccc(C(F)(F)F)cc2)cc1,other,other,0,0.06720148772001266,0.9898380041122437
+gnn,50,2,mol_1509,stage_01_expanded_2822 generated 000687,Fc1ccc(C(F)(F)F)cc1-c1ccccc1,other,other,0,0.06777941435575485,0.9897989630699158
+gnn,50,3,mol_1317,stage_01_expanded_2822 generated 000495,Fc1ccc(-c2cc(C(F)(F)F)ccc2F)cc1,other,other,0,0.07401878386735916,0.9893566370010376
+gnn,51,1,mol_0119,"1,4-bis(4-amino-2-trifluoromethylphenoxy)benzene",Nc1ccc(Oc2ccc(Oc3ccc(N)cc3C(F)(F)F)cc2)c(C(F)(F)F)c1,ether,co-solvent,1,0.07390046864748001,0.9866631031036377
+gnn,51,2,mol_0229,"4,4'-bis(4-amino-2-trifluoromethylphenoxy)biphenyl",Nc1ccc(Oc2ccc(-c3ccc(Oc4ccc(N)cc4C(F)(F)F)cc3)cc2)c(C(F)(F)F)c1,ether,co-solvent,1,0.08829926699399948,0.9854955673217773
+gnn,51,3,mol_2126,stage_01_expanded_2822 generated 001304,Nc1ccc(Oc2ccc(C(F)(F)F)cc2)cc1,ether,other,0,0.09294508397579193,0.9850744009017944
+gnn,52,1,mol_0657,"3,7-bis(trifluoromethyl)-N-ethylphenothiazine",CCN1c2ccc(C(F)(F)F)c(c2)Sc2cc(C(F)(F)F)ccc21,other,additive,1,0.13283447921276093,0.9695402383804321
+gnn,52,2,mol_0219,"3,7-bis(trifluoromethyl)-N-ethylphenothiazine",CCN1c2ccc(C(F)(F)F)cc2Sc2cc(C(F)(F)F)ccc21,other,additive,1,0.13321350514888763,0.9694898724555969
+gnn,52,3,mol_2067,stage_01_expanded_2822 generated 001245,CCN1c2ccccc2Sc2ccc(C(F)(F)F)cc21,other,other,0,0.15999513864517212,0.9655635356903076
+gnn,53,1,mol_1529,stage_01_expanded_2822 generated 000707,Fc1ccnc(C(F)(F)F)c1F,other,other,0,0.10679402947425842,0.9793731570243835
+gnn,53,2,mol_1803,stage_01_expanded_2822 generated 000981,Fc1cccnc1C(F)(F)F,other,ether,0,0.10741285979747772,0.9793067574501038
+gnn,53,3,mol_1555,stage_01_expanded_2822 generated 000733,Fc1ccc(C(F)(F)F)cn1,other,other,0,0.11603313684463501,0.9783439040184021
+gnn,54,1,mol_1133,stage_01_expanded_2822 generated 000311,FC(F)(F)CC(F)(F)C(F)(F)F,other,nitrile,0,0.040273670107126236,0.9949533343315125
+gnn,54,2,mol_0523,Perfluorotetraethylsilane,FC(F)(F)CC(F)(F)C(F)(F)C(F)(F)F,other,co-solvent,1,0.046480584889650345,0.9946840405464172
+gnn,54,3,mol_1459,stage_01_expanded_2822 generated 000637,FC(F)CC(F)(F)C(F)(F)F,other,other,0,0.04845171421766281,0.9945905804634094
+gnn,55,1,mol_1416,stage_01_expanded_2822 generated 000594,N#Cc1cccc(C(F)(F)F)c1,nitrile,nitrile,0,0.07569976896047592,0.9884747862815857
+gnn,55,2,mol_0236,4-(Trifluoromethyl)benzonitrile,N#Cc1ccc(C(F)(F)F)cc1,nitrile,additive,1,0.07674859464168549,0.9883947372436523
+gnn,55,3,mol_1863,stage_01_expanded_2822 generated 001041,N#Cc1ccccc1C(F)(F)F,nitrile,ether,0,0.07978017628192902,0.9881575107574463
+gnn,56,1,mol_1671,stage_01_expanded_2822 generated 000849,N#Cc1ccc(C(F)(F)F)c(F)c1,nitrile,nitrile,0,0.05585528165102005,0.9916508197784424
+gnn,56,2,mol_1672,stage_01_expanded_2822 generated 000850,N#Cc1ccc(F)c(C(F)(F)F)c1,nitrile,nitrile,0,0.056302279233932495,0.9916256666183472
+gnn,56,3,mol_1658,stage_01_expanded_2822 generated 000836,N#Cc1cc(C(F)(F)F)ccc1F,nitrile,nitrile,0,0.05816221609711647,0.9915192127227783
+gnn,57,1,mol_0974,stage_01_expanded_2822 generated 000152,CNC(=O)c1ccc(F)c(F)c1,other,ether,0,0.06978900730609894,0.9836877584457397
+gnn,57,2,mol_0953,stage_01_expanded_2822 generated 000131,CNC(=O)c1cccc(F)c1F,other,other,0,0.07186824828386307,0.9835407137870789
+gnn,57,3,mol_1236,stage_01_expanded_2822 generated 000414,CNC(=O)c1ccc(F)cc1F,other,other,0,0.07366185635328293,0.9834100604057312
+gnn,58,1,mol_1713,stage_01_expanded_2822 generated 000891,OB(O)c1cc(F)ccc1F,other,other,0,0.05304292216897011,0.9919034838676453
+gnn,58,2,mol_1627,stage_01_expanded_2822 generated 000805,OB(O)c1cc(F)c(F)cc1F,other,other,0,0.053161490708589554,0.9918968081474304
+gnn,58,3,mol_0217,"3,4,5-trifluorophenylboronic acid",OB(O)c1cc(F)c(F)c(F)c1,other,co-solvent,1,0.053733937442302704,0.9918665885925293
+gnn,59,1,mol_0975,stage_01_expanded_2822 generated 000153,O=P(OCC(F)(F)F)(OCC(F)(F)F)OC(F)(F)C(F)(F)F,phosphate,other,0,0.037047378718853,0.9942781925201416
+gnn,59,2,mol_0861,stage_01_expanded_2822 generated 000039,O=P(OCC(F)(F)F)(OCC(F)(F)F)OCC(F)(F)C(F)(F)F,phosphate,other,0,0.04380842670798302,0.9940049052238464
+gnn,59,3,mol_0622,"tris(2,2,2-trifluoroethyl) phosphate",O=P(OCC(F)(F)F)(OCC(F)(F)F)OCC(F)(F)F,phosphate,additive;co-solvent;diluent;solvent,30,0.046601977199316025,0.9938786625862122
+gnn,60,1,mol_0776,hexafluoroacetylacetone,O=C(CC(=O)C(F)(F)F)C(F)(F)F,other,additive;solvent,3,0.0940546989440918,0.9812074303627014
+gnn,60,2,mol_1165,stage_01_expanded_2822 generated 000343,O=C(CC(=O)C(F)(F)F)C(F)F,other,other,0,0.09786771982908249,0.980841338634491
+gnn,60,3,mol_2042,stage_01_expanded_2822 generated 001220,CC(=O)C(F)(F)F,other,other,0,0.11616059392690659,0.9788838624954224
+gnn,61,1,mol_2406,stage_01_expanded_2822 generated 001584,O=C(C(F)C(F)(F)F)C(F)(F)F,other,other,0,0.04289843514561653,0.9929289221763611
+gnn,61,2,mol_1745,stage_01_expanded_2822 generated 000923,O=C(C(F)C(F)F)C(F)(F)F,other,other,0,0.04761089012026787,0.9927157163619995
+gnn,61,3,mol_2692,stage_01_expanded_2822 generated 001870,O=C(C(F)F)C(F)(F)C(F)(F)F,other,ether,0,0.05100949853658676,0.9925479292869568
+gnn,62,1,mol_1108,stage_01_expanded_2822 generated 000286,Fc1ccc(OCC(F)(F)F)cc1,ether,other,0,0.05630796402692795,0.9955248832702637
+gnn,62,2,mol_1190,stage_01_expanded_2822 generated 000368,Fc1cccc(OCC(F)(F)F)c1,ether,other,0,0.057408407330513,0.9954622983932495
+gnn,62,3,mol_1826,stage_01_expanded_2822 generated 001004,Fc1ccc(OCC(F)(F)F)c(F)c1,ether,ether,0,0.060500096529722214,0.9952801465988159
+gnn,63,1,mol_1351,stage_01_expanded_2822 generated 000529,Fc1cccc(OC(F)F)c1,ether,ether,0,0.04323597997426987,0.9952602982521057
+gnn,63,2,mol_2263,stage_01_expanded_2822 generated 001441,Fc1cccc(OC(F)F)c1F,ether,ether,0,0.050033342093229294,0.994943380355835
+gnn,63,3,mol_2199,stage_01_expanded_2822 generated 001377,Fc1cccc(OC(F)(F)F)c1,ether,other,0,0.06317716836929321,0.9941993951797485
+gnn,64,1,mol_0078,"1,1-bis(4-hydroxyphenyl)-1-phenyl-2,2,2-trifluoroethane",Oc1ccc(C(c2ccccc2)(c2ccc(O)cc2)C(F)(F)F)cc1,other,solvent,1,0.07042891532182693,0.9925999641418457
+gnn,64,2,mol_0915,stage_01_expanded_2822 generated 000093,Oc1ccc(C(c2ccc(O)cc2)(c2ccc(O)cc2)C(F)(F)F)cc1,other,other,0,0.07103411853313446,0.9925572872161865
+gnn,64,3,mol_1258,stage_01_expanded_2822 generated 000436,Oc1ccc(C(c2ccc(O)cc2)C(F)F)cc1,other,other,0,0.08037868142127991,0.9918498396873474
+gnn,65,1,mol_1207,stage_01_expanded_2822 generated 000385,CC(=O)Oc1cccc(C(F)(F)F)c1,ester,ether,0,0.09568697959184647,0.984333872795105
+gnn,65,2,mol_2136,stage_01_expanded_2822 generated 001314,CC(=O)Oc1ccc(C(F)(F)F)cc1,ester,other,0,0.09656606614589691,0.984249472618103
+gnn,65,3,mol_0194,2-(trifluoromethyl)phenylacetic acid,O=C(O)Cc1ccccc1C(F)(F)F,other,additive,1,0.10198820382356644,0.9837112426757812
+gnn,66,1,mol_2082,stage_01_expanded_2822 generated 001260,O=C(O)c1cc(F)c(C(F)(F)F)cc1F,other,other,0,0.07196267694234848,0.9905645847320557
+gnn,66,2,mol_1308,stage_01_expanded_2822 generated 000486,O=C(O)c1cc(F)c(F)cc1C(F)(F)F,other,other,0,0.07207552343606949,0.9905562400817871
+gnn,66,3,mol_1887,stage_01_expanded_2822 generated 001065,O=C(O)c1ccc(C(F)(F)F)c(F)c1,other,other,0,0.08387812227010727,0.9896361231803894
+gnn,67,1,mol_1304,stage_01_expanded_2822 generated 000482,FC(F)(F)Oc1cc(Cl)ccc1Cl,ether,other,0,0.08774735778570175,0.9892098903656006
+gnn,67,2,mol_1305,stage_01_expanded_2822 generated 000483,FC(F)(F)Oc1ccc(Cl)cc1Cl,ether,other,0,0.08790077269077301,0.9891964197158813
+gnn,67,3,mol_1037,stage_01_expanded_2822 generated 000215,Fc1cc(Cl)c(Cl)cc1OC(F)(F)F,ether,other,0,0.09199480712413788,0.988828182220459
+gnn,68,1,mol_0017,"1,1,1,2,2,3,3-Heptafluorobutane",CC(F)(F)C(F)(F)C(F)(F)F,other,solvent,1,0.02076447382569313,0.9986224174499512
+gnn,68,2,mol_0506,Perfluoromethylpentane,CC(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,additive;co-solvent,2,0.021192871034145355,0.998613178730011
+gnn,68,3,mol_0825,stage_01_expanded_2822 generated 000003,CC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.027478057891130447,0.998460590839386
+gnn,69,1,mol_1228,stage_01_expanded_2822 generated 000406,CC(=O)Oc1c(F)cccc1F,ester,other,0,0.05826384201645851,0.9887490272521973
+gnn,69,2,mol_0961,stage_01_expanded_2822 generated 000139,CC(=O)Oc1cccc(F)c1F,ester,other,0,0.058294475078582764,0.9887472987174988
+gnn,69,3,mol_1226,stage_01_expanded_2822 generated 000404,CC(=O)Oc1ccc(F)c(F)c1,ester,other,0,0.058322835713624954,0.9887455701828003
+gnn,70,1,mol_0201,2-Fluoroanisole,COc1ccccc1F,ether,solvent,1,0.08382182568311691,0.9854682087898254
+gnn,70,2,mol_0223,3-Fluoroanisole,COc1cccc(F)c1,ether,solvent,1,0.08393795043230057,0.9854581952095032
+gnn,70,3,mol_0239,4-Fluoroanisole,COc1ccc(F)cc1,ether,solvent,1,0.08651650696992874,0.9852384924888611
+gnn,71,1,mol_0747,"2,4,6-Trifluoropyridine",Fc1ccnc(F)c1F,other,other,1,0.048552047461271286,0.993635892868042
+gnn,71,2,mol_1916,stage_01_expanded_2822 generated 001094,Fc1cnc(F)c(F)c1,other,other,0,0.05075454339385033,0.9935265779495239
+gnn,71,3,mol_1861,stage_01_expanded_2822 generated 001039,Fc1cc(F)c(F)c(F)n1,other,other,0,0.07727400958538055,0.9918290376663208
+gnn,72,1,mol_1081,stage_01_expanded_2822 generated 000259,Fc1cccc(-c2ncccc2F)c1,other,ether,0,0.06436895579099655,0.9910643100738525
+gnn,72,2,mol_1359,stage_01_expanded_2822 generated 000537,Fc1ccc(-c2nc(-c3ccc(F)cc3)nc(-c3ccc(F)cc3)n2)cc1,other,other,0,0.0655483528971672,0.9909877181053162
+gnn,72,3,mol_1292,stage_01_expanded_2822 generated 000470,Fc1ccc(-c2cccnc2)cc1,other,other,0,0.06590574979782104,0.9909640550613403
+gnn,73,1,mol_0242,4-fluorophenol,Oc1ccc(F)cc1,other,additive,1,0.07075206935405731,0.9840729832649231
+gnn,73,2,mol_1597,stage_01_expanded_2822 generated 000775,Fc1ccc(Oc2ccccc2F)cc1,ether,other,0,0.07075359672307968,0.984072744846344
+gnn,73,3,mol_1176,stage_01_expanded_2822 generated 000354,Fc1ccc(Oc2ccc(F)cc2)cc1,ether,other,0,0.07141028344631195,0.9840260744094849
+gnn,74,1,mol_0438,methyl difluoroacetate,COC(=O)C(F)F,ester,additive;co-solvent;solvent;solvent/co-solvent,9,0.07666271924972534,0.9876942038536072
+gnn,74,2,mol_0895,stage_01_expanded_2822 generated 000073,COC(=O)C(F)(F)C(F)(F)C(=O)OC,ester,carbonate,0,0.07829229533672333,0.9875680208206177
+gnn,74,3,mol_0986,stage_01_expanded_2822 generated 000164,COC(=O)C(C)(F)F,ester,ester,0,0.08216972649097443,0.9872568845748901
+gnn,75,1,mol_0518,perfluoropropyl methyl ester,COC(=O)C(F)(F)C(F)(F)F,ester,co-solvent;solvent,2,0.04364868998527527,0.9957764148712158
+gnn,75,2,mol_2655,stage_01_expanded_2822 generated 001833,COC(=O)C(F)(C(F)F)C(F)(F)F,ester,carbonate,0,0.05168464779853821,0.9953936338424683
+gnn,75,3,mol_1470,stage_01_expanded_2822 generated 000648,COC(=O)C(F)(F)CC(F)(F)F,ester,carbonate,0,0.053803395479917526,0.9952815175056458
+gnn,76,1,mol_2778,stage_01_expanded_2822 generated 001956,O=C(OCC(F)F)C(F)F,ester,other,0,0.055424414575099945,0.9931710958480835
+gnn,76,2,mol_1429,stage_01_expanded_2822 generated 000607,O=C(CF)OCC(F)F,ester,other,0,0.07327980548143387,0.9920219779014587
+gnn,76,3,mol_2231,stage_01_expanded_2822 generated 001409,O=C(OCCF)C(F)F,ester,other,0,0.0798405259847641,0.9915196299552917
+gnn,77,1,mol_2780,stage_01_expanded_2822 generated 001958,O=C(OC(F)F)C(F)F,ester,other,0,0.035442836582660675,0.9949676990509033
+gnn,77,2,mol_2034,stage_01_expanded_2822 generated 001212,O=C(OCF)C(F)(F)F,ester,carbonate,0,0.06043929606676102,0.9937695860862732
+gnn,77,3,mol_2695,stage_01_expanded_2822 generated 001873,O=C(OC(F)(F)F)C(F)F,ester,other,0,0.06810580939054489,0.9932767152786255
+gnn,78,1,mol_0775,heptafluorobutyric acid,O=C(O)C(F)(F)C(F)(F)C(F)(F)F,other,additive,2,0.04490002989768982,0.992430567741394
+gnn,78,2,mol_0473,nonafluorobutanesulfonate,O=C(O)C(F)(F)C(F)(F)C(F)F,other,additive,1,0.04955849424004555,0.9922107458114624
+gnn,78,3,mol_0489,pentafluoropropionic anhydride,O=C(OC(=O)C(F)(F)C(F)(F)F)C(F)(F)C(F)(F)F,ester,additive,1,0.05775817483663559,0.9917708039283752
+gnn,79,1,mol_2235,stage_01_expanded_2822 generated 001413,COP(=O)(OC)OCC(F)(F)F,phosphate,ester,0,0.05375874787569046,0.9956514239311218
+gnn,79,2,mol_0909,stage_01_expanded_2822 generated 000087,COP(=O)(OCC(F)F)OCC(F)(F)F,phosphate,phosphate,0,0.05814152956008911,0.9954063892364502
+gnn,79,3,mol_0854,stage_01_expanded_2822 generated 000032,COP(=O)(OCC(F)F)OCC(F)F,phosphate,other,0,0.061174001544713974,0.9952253699302673
+gnn,80,1,mol_0815,"tris(2,2,2-trifluoroethyl) phosphate",O=P(O)(OCC(F)(F)F)OCC(F)(F)F,phosphate,additive;co-solvent;diluent;solvent,8,0.061196405440568924,0.9921779632568359
+gnn,80,2,mol_2068,stage_01_expanded_2822 generated 001246,O=P(O)(OCC(F)(F)F)OC(F)(F)C(F)(F)F,phosphate,other,0,0.06356994807720184,0.9920297265052795
+gnn,80,3,mol_0922,stage_01_expanded_2822 generated 000100,O=P(O)(OCC(F)F)OCC(F)(F)F,phosphate,other,0,0.0669596940279007,0.9918085336685181
+gnn,81,1,mol_1442,stage_01_expanded_2822 generated 000620,FC1(F)OCC(C(F)(F)F)O1,acetal,other,0,0.059165213257074356,0.9941141605377197
+gnn,81,2,mol_1877,stage_01_expanded_2822 generated 001055,FC1OC(C(F)(F)F)OC1F,acetal,other,0,0.06454970687627792,0.993781328201294
+gnn,81,3,mol_1763,stage_01_expanded_2822 generated 000941,FC1COC(C(F)(F)F)O1,acetal,ester,0,0.07288511842489243,0.9932081699371338
+gnn,82,1,mol_2400,stage_01_expanded_2822 generated 001578,FC(F)(F)C1(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,0.05534219369292259,0.9936907887458801
+gnn,82,2,mol_0832,stage_01_expanded_2822 generated 000010,FC(F)(F)C1(F)C(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,0.05920824036002159,0.9934694766998291
+gnn,82,3,mol_0870,stage_01_expanded_2822 generated 000048,FC(F)(F)C1(F)C(F)(F)C(F)(F)C(F)(F)C1(F)C(F)(F)F,other,nitrile,0,0.06408482789993286,0.9931687712669373
+gnn,83,1,mol_0552,"tri(2,2,2-trifluoroethyl) borate",FCC(F)(F)OB(OC(F)(F)CF)C(F)C(F)F,other,additive,1,0.14918285608291626,0.9672778248786926
+gnn,83,2,mol_0626,Tris(2H-hexafluoroisopropyl) borate,FC(F)(F)C(OB(OC(C(F)(F)F)C(F)(F)F)OC(C(F)(F)F)C(F)(F)F)C(F)(F)F,other,additive,3,0.17972779273986816,0.9622547030448914
+gnn,83,3,mol_0554,tri(heptafluoroisopropyl)borate,FC(F)(F)C(F)(F)COB(OCC(F)(F)C(F)(F)F)OCC(F)(F)C(F)(F)F,other,additive,1,0.1858152151107788,0.9611421823501587
+gnn,84,1,mol_2681,stage_01_expanded_2822 generated 001859,N#CCCOCC(F)(F)F,nitrile,other,0,0.08581281453371048,0.9802645444869995
+gnn,84,2,mol_2209,stage_01_expanded_2822 generated 001387,N#CCOCC(F)(F)F,nitrile,ether,0,0.08963700383901596,0.9799292683601379
+gnn,84,3,mol_1396,stage_01_expanded_2822 generated 000574,N#CCOCC(F)F,nitrile,other,0,0.0901917889714241,0.9798794388771057
+gnn,85,1,mol_1959,stage_01_expanded_2822 generated 001137,FC(F)(F)P(C(F)(F)F)C(F)(F)C(F)(F)F,other,other,0,0.07993783056735992,0.9868922829627991
+gnn,85,2,mol_1892,stage_01_expanded_2822 generated 001070,FC(F)C(F)(F)P(C(F)(F)F)C(F)(F)F,other,other,0,0.08177530020475388,0.9867437481880188
+gnn,85,3,mol_1402,stage_01_expanded_2822 generated 000580,FC(F)(F)PC(F)(F)C(F)(F)F,other,nitrile,0,0.08183199167251587,0.9867391586303711
+gnn,86,1,mol_1924,stage_01_expanded_2822 generated 001102,Oc1ccc(C(F)(F)F)c(F)c1,other,ether,0,0.07136395573616028,0.9912479519844055
+gnn,86,2,mol_1896,stage_01_expanded_2822 generated 001074,Oc1cc(F)ccc1C(F)(F)F,other,other,0,0.07320588082075119,0.9911144971847534
+gnn,86,3,mol_0948,stage_01_expanded_2822 generated 000126,Oc1ccc(C(F)(F)F)cc1,other,ether,0,0.08950755000114441,0.9897885322570801
+gnn,87,1,mol_1533,stage_01_expanded_2822 generated 000711,FC(F)Oc1cccc(C(F)(F)F)c1,ether,ether,0,0.07591546326875687,0.986868679523468
+gnn,87,2,mol_1538,stage_01_expanded_2822 generated 000716,FC(F)COc1ccc(C(F)(F)F)cc1,ether,acetal,0,0.07736078649759293,0.9867579340934753
+gnn,87,3,mol_1329,stage_01_expanded_2822 generated 000507,FC(F)Oc1ccc(C(F)(F)F)cc1,ether,ether,0,0.07843652367591858,0.9866740107536316
+gnn,88,1,mol_2073,stage_01_expanded_2822 generated 001251,O=C(O)c1cccc(F)c1,other,acetal,0,0.054675642400979996,0.9902997612953186
+gnn,88,2,mol_1723,stage_01_expanded_2822 generated 000901,O=C(O)c1ccc(-c2ccc(F)cc2)c(F)c1,other,other,0,0.05624382197856903,0.9902123808860779
+gnn,88,3,mol_0210,26c,O=C(O)c1ccc(-c2c(F)cccc2F)cc1,other,other,1,0.05866724252700806,0.9900732636451721
+gnn,89,1,mol_1321,stage_01_expanded_2822 generated 000499,O=Cc1ccc(F)c(F)c1F,other,other,0,0.0497601218521595,0.9917335510253906
+gnn,89,2,mol_1720,stage_01_expanded_2822 generated 000898,O=C(Oc1c(F)c(F)c(F)c(F)c1F)c1ccc(F)cc1,ester,ether,0,0.0773439034819603,0.9899805784225464
+gnn,89,3,mol_1409,stage_01_expanded_2822 generated 000587,O=Cc1cc(F)c(F)c(F)c1F,other,nitrile,0,0.07920456677675247,0.9898348450660706
+gnn,90,1,mol_1746,stage_01_expanded_2822 generated 000924,FC(F)(F)C1COC(C(F)(F)F)O1,acetal,other,0,0.05329311639070511,0.9957227110862732
+gnn,90,2,mol_0164,"2,2-Bis(trifluoromethyl)-1,3-dioxolane",FC(F)(F)C1(C(F)(F)F)OCCO1,acetal,co-solvent;diluent;solvent,2,0.06599161773920059,0.9949653148651123
+gnn,90,3,mol_2521,stage_01_expanded_2822 generated 001699,FC(F)(F)C(F)(F)C1OCCO1,acetal,ester,0,0.07071316242218018,0.9946427345275879
+gnn,91,1,mol_2784,stage_01_expanded_2822 generated 001962,OCC(F)(F)N1CCCC1,other,other,0,0.15691284835338593,0.970716655254364
+gnn,91,2,mol_2272,stage_01_expanded_2822 generated 001450,FC(F)(F)C1NCCC1(F)F,other,ether,0,0.16020166873931885,0.9701951146125793
+gnn,91,3,mol_2698,stage_01_expanded_2822 generated 001876,FC(F)(F)C(F)(F)CN1CCOCC1,ether,ether,0,0.16351531445980072,0.9696587920188904
+gnn,92,1,mol_2568,stage_01_expanded_2822 generated 001746,C=C(F)C(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.047709908336400986,0.9933063983917236
+gnn,92,2,mol_1445,stage_01_expanded_2822 generated 000623,C=C(F)C(F)(F)C(F)(F)F,other,other,0,0.05471477657556534,0.9929476976394653
+gnn,92,3,mol_1391,stage_01_expanded_2822 generated 000569,C=C(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F,other,nitrile,0,0.05979767069220543,0.9926565885543823
+gnn,93,1,mol_1918,stage_01_expanded_2822 generated 001096,O=S1(=O)CC(F)C(F)O1,sulfone,ester,0,0.06161433085799217,0.989238977432251
+gnn,93,2,mol_2007,stage_01_expanded_2822 generated 001185,O=S1(=O)CC(F)(F)CO1,sulfone,ester,0,0.07125373184680939,0.9885985851287842
+gnn,93,3,mol_2414,stage_01_expanded_2822 generated 001592,O=S1(=O)OCC(F)C1F,sulfone,ether,0,0.07264071702957153,0.9884986877441406
+gnn,94,1,mol_0208,2-fluorosulfonyldifluoroacetic acid,O=C(O)C(F)(F)S(=O)(=O)F,sulfone,additive,1,0.15643413364887238,0.9594666957855225
+gnn,94,2,mol_2809,stage_01_expanded_2822 generated 001987,CCOC(=O)C(F)(F)S(=O)(=O)F,sulfone,other,0,0.15686842799186707,0.9593987464904785
+gnn,94,3,mol_0434,"methyl 2,2-difluoro-2-fluorosulfonylacetate",COC(=O)C(F)(F)S(=O)(=O)F,sulfone,additive;co-solvent,4,0.15756963193416595,0.9592884182929993
+gnn,95,1,mol_1268,stage_01_expanded_2822 generated 000446,CS(=O)(=O)OCCC(F)(F)F,sulfone,carbonate,0,0.06754541397094727,0.9922134876251221
+gnn,95,2,mol_0150,"2,2,2-Trifluoroethyl methanesulfonate",CS(=O)(=O)OCC(F)(F)F,sulfone,co-solvent;solvent,3,0.0760159119963646,0.9916051626205444
+gnn,95,3,mol_1196,stage_01_expanded_2822 generated 000374,CCS(=O)(=O)OCC(F)(F)F,sulfone,ester,0,0.07611530274152756,0.9915977120399475
+gnn,96,1,mol_2129,stage_01_expanded_2822 generated 001307,O=S(=O)(F)C(F)(F)C(F)(F)F,sulfone,other,0,0.07322190701961517,0.9900455474853516
+gnn,96,2,mol_2699,stage_01_expanded_2822 generated 001877,O=S(=O)(F)C(F)(F)C(O)(F)F,sulfone,ether,0,0.07518923282623291,0.9898996353149414
+gnn,96,3,mol_2725,stage_01_expanded_2822 generated 001903,O=S(=O)(F)C(F)(F)C(F)(F)C(F)F,sulfone,ether,0,0.0764286071062088,0.9898056387901306
+gnn,97,1,mol_1035,stage_01_expanded_2822 generated 000213,FC(F)C(F)(F)OCOCC(F)(F)F,acetal,acetal,0,0.038944169878959656,0.9980084896087646
+gnn,97,2,mol_0812,"tris(2,2,2-trifluoroethyl) orthoformate",FC(OC(OCC(F)(F)F)OC(F)C(F)(F)F)C(F)(F)F,acetal,solvent,1,0.039667438715696335,0.9979802370071411
+gnn,97,3,mol_2533,stage_01_expanded_2822 generated 001711,FC(F)(F)COCOC(C(F)(F)F)C(F)(F)F,acetal,acetal,0,0.041605766862630844,0.9979013800621033
+gnn,98,1,mol_0069,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropylether",FC(F)C(F)OC(F)(F)C(F)(F)C(F)(F)F,ether,solvent,1,0.03204059973359108,0.9973940253257751
+gnn,98,2,mol_2595,stage_01_expanded_2822 generated 001773,FC(OC(F)(F)C(F)F)C(F)(F)F,ether,ether,0,0.03546576946973801,0.9972786903381348
+gnn,98,3,mol_0963,stage_01_expanded_2822 generated 000141,FC(F)C(F)OC(F)(F)C(F)(F)F,ether,ether,0,0.0365447923541069,0.9972399473190308
+gnn,99,1,mol_1573,stage_01_expanded_2822 generated 000751,Fc1cc(C(F)(F)F)ccc1C(F)(F)F,other,other,0,0.05618833377957344,0.9940495491027832
+gnn,99,2,mol_1576,stage_01_expanded_2822 generated 000754,Fc1ccc(C(F)(F)F)cc1C(F)(F)F,other,other,0,0.05694766342639923,0.9940063953399658
+gnn,99,3,mol_2100,stage_01_expanded_2822 generated 001278,Fc1cccc(C(F)(F)C(F)(F)F)c1,other,nitrile,0,0.06010518595576286,0.9938215017318726
+gnn,100,1,mol_1569,stage_01_expanded_2822 generated 000747,Fc1ccc(F)c(C(F)(F)F)c1,other,other,0,0.03563888743519783,0.9944751858711243
+gnn,100,2,mol_1571,stage_01_expanded_2822 generated 000749,Fc1ccc(C(F)(F)F)c(F)c1,other,other,0,0.03729337453842163,0.9944146871566772
+gnn,100,3,mol_1417,stage_01_expanded_2822 generated 000595,Fc1ccc(C(F)(F)F)cc1F,other,other,0,0.03904138505458832,0.9943480491638184
+gnn,101,1,mol_1652,stage_01_expanded_2822 generated 000830,Fc1ccc(-c2ccc(F)cc2-c2ccccc2)cc1,other,other,0,0.037502892315387726,0.9925088286399841
+gnn,101,2,mol_2046,stage_01_expanded_2822 generated 001224,Fc1ccc(-c2ccc(-c3ccc(F)cc3)cc2)cc1,other,other,0,0.044296491891145706,0.9922308325767517
+gnn,101,3,mol_1795,stage_01_expanded_2822 generated 000973,Fc1ccc2ccccc2c1,other,ether,0,0.056729868054389954,0.9916028380393982
+gnn,102,1,mol_1040,stage_01_expanded_2822 generated 000218,FC1CC(F)(F)C1(F)F,other,other,0,0.024778204038739204,0.9958410263061523
+gnn,102,2,mol_0050,"1,1,2,2,3,3,4-heptafluorocyclopentane",FC1CC(F)(F)C(F)(F)C1(F)F,other,diluent,1,0.0356680303812027,0.9955118894577026
+gnn,102,3,mol_2038,stage_01_expanded_2822 generated 001216,FC1CC(F)(F)C(F)(F)C(F)(F)C1(F)F,other,other,0,0.046818166971206665,0.9950519800186157
+gnn,103,1,mol_2676,stage_01_expanded_2822 generated 001854,FC1CCCC(F)(F)C1,other,other,0,0.10374994575977325,0.9773473739624023
+gnn,103,2,mol_1970,stage_01_expanded_2822 generated 001148,FC1CCCCC1(F)F,other,ester,0,0.11202690750360489,0.9764543771743774
+gnn,103,3,mol_2005,stage_01_expanded_2822 generated 001183,FC1CCCC1(F)F,other,ester,0,0.11297567933797836,0.9763478636741638
+gnn,104,1,mol_1799,stage_01_expanded_2822 generated 000977,CC(C#N)C(F)(F)C(F)(F)F,nitrile,other,0,0.06130571663379669,0.9922422766685486
+gnn,104,2,mol_0877,stage_01_expanded_2822 generated 000055,CC(C)(C#N)C(F)(F)C(F)(F)F,nitrile,other,0,0.06991523504257202,0.991677463054657
+gnn,104,3,mol_1153,stage_01_expanded_2822 generated 000331,CC(C)(C#N)C(F)(F)F,nitrile,other,0,0.07661266624927521,0.9911868572235107
+gnn,105,1,mol_0413,Hexafluorobutyronitrile,N#CC(F)(F)C(F)F,nitrile,co-solvent,1,0.056764617562294006,0.9892525672912598
+gnn,105,2,mol_1894,stage_01_expanded_2822 generated 001072,N#CC(F)C(F)(F)F,nitrile,nitrile,0,0.05983525887131691,0.9890735745429993
+gnn,105,3,mol_1800,stage_01_expanded_2822 generated 000978,N#CC(F)C(F)(F)C(F)(F)F,nitrile,nitrile,0,0.06836388260126114,0.9885270595550537
+gnn,106,1,mol_2294,stage_01_expanded_2822 generated 001472,FC(F)(F)N(C(F)(F)C(F)(F)F)C(F)(F)C(F)(F)F,other,other,0,0.033423203974962234,0.9969340562820435
+gnn,106,2,mol_2171,stage_01_expanded_2822 generated 001349,FC(F)(F)N(C(F)(F)F)C(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.03740084916353226,0.9967931509017944
+gnn,106,3,mol_1512,stage_01_expanded_2822 generated 000690,FC(F)(F)N(C(F)(F)C(F)(F)F)C(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.03877779841423035,0.9967405200004578
+gnn,107,1,mol_1505,stage_01_expanded_2822 generated 000683,NC(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.09387209266424179,0.9867547750473022
+gnn,107,2,mol_2306,stage_01_expanded_2822 generated 001484,NC(F)(F)C(F)(F)F,other,other,0,0.10281839966773987,0.9858748912811279
+gnn,107,3,mol_2602,stage_01_expanded_2822 generated 001780,FC(F)(F)CNCC(F)(F)F,other,other,0,0.10735809057950974,0.9853977560997009
+gnn,108,1,mol_1606,stage_01_expanded_2822 generated 000784,O=S(=O)(C(F)F)N1CCCC1,sulfone,other,0,0.11593038588762283,0.9751326441764832
+gnn,108,2,mol_0675,N-pyrrolidine-trifluoromethanesulfonamide,O=S(=O)(N1CCCC1)C(F)(F)F,sulfone,solvent,1,0.12000186741352081,0.9746525287628174
+gnn,108,3,mol_2805,stage_01_expanded_2822 generated 001983,O=S(=O)(N1CCCCC1)C(F)(F)F,sulfone,other,0,0.126157745718956,0.9738947749137878
+gnn,109,1,mol_2705,stage_01_expanded_2822 generated 001883,FCOC(F)(C(F)F)C(F)(F)F,ether,ether,0,0.03367016464471817,0.9977000951766968
+gnn,109,2,mol_2560,stage_01_expanded_2822 generated 001738,FCOC(F)C(F)(F)C(F)(F)F,ether,ether,0,0.040538955479860306,0.9974453449249268
+gnn,109,3,mol_2621,stage_01_expanded_2822 generated 001799,FCOC(F)(C(F)(F)F)C(F)(F)F,ether,ether,0,0.041723743081092834,0.9973964095115662
+gnn,110,1,mol_0199,"2-chloro-1,1,2-trifluoroethyl methyl ether",COC(F)(F)C(F)Cl,ether,solvent,1,0.057999856770038605,0.9921540021896362
+gnn,110,2,mol_2133,stage_01_expanded_2822 generated 001311,COC(F)(F)C(F)(F)Cl,ether,other,0,0.07799895107746124,0.9907941222190857
+gnn,110,3,mol_1385,stage_01_expanded_2822 generated 000563,COCC(F)(F)Cl,ether,other,0,0.09947537630796432,0.988888144493103
+gnn,111,1,mol_0167,"2,2-Difluoroethyl ether",CCOC(F)F,ether,solvent,3,0.07282628118991852,0.9925086498260498
+gnn,111,2,mol_2574,stage_01_expanded_2822 generated 001752,CCOCCOC(F)(F)F,ether,other,0,0.07455772906541824,0.9923811554908752
+gnn,111,3,mol_1131,stage_01_expanded_2822 generated 000309,CCCOC(F)(F)F,ether,ether,0,0.07545716315507889,0.992313802242279
+gnn,112,1,mol_1285,stage_01_expanded_2822 generated 000463,OC(C(F)(F)F)C(F)(F)C(F)F,other,other,0,0.04225309193134308,0.9974464774131775
+gnn,112,2,mol_1269,stage_01_expanded_2822 generated 000447,FC(F)C(F)OC(C(F)(F)F)C(F)(F)F,ether,acetal,0,0.04568830132484436,0.9972955584526062
+gnn,112,3,mol_1740,stage_01_expanded_2822 generated 000918,OC(C(F)F)C(F)(F)C(F)(F)F,other,other,0,0.04728233814239502,0.9972215890884399
+gnn,113,1,mol_1930,stage_01_expanded_2822 generated 001108,CCC(F)CCF,other,ether,0,0.061786651611328125,0.9909602403640747
+gnn,113,2,mol_1776,stage_01_expanded_2822 generated 000954,CC(CF)CCF,other,acetal,0,0.06638763099908829,0.9906654357910156
+gnn,113,3,mol_1906,stage_01_expanded_2822 generated 001084,CC(F)CCF,other,ether,0,0.0668024867773056,0.9906378984451294
+gnn,114,1,mol_2345,stage_01_expanded_2822 generated 001523,CCC(F)C(F)(F)F,other,other,0,0.06505123525857925,0.9932307004928589
+gnn,114,2,mol_0049,"1,1,1-trifluoropropane",CCC(F)(F)F,other,co-solvent,1,0.07098603993654251,0.9928269386291504
+gnn,114,3,mol_1544,stage_01_expanded_2822 generated 000722,CCC(F)(F)C(F)(F)F,other,nitrile,0,0.07105981558561325,0.9928219318389893
+gnn,115,1,mol_0115,"1,3-dioxolane with trifluoromethyl substitution",CC1OCOC1C(F)(F)F,acetal,solvent,1,0.07560678571462631,0.992595911026001
+gnn,115,2,mol_1519,stage_01_expanded_2822 generated 000697,FC(F)(F)C1CCOCO1,acetal,other,0,0.07569557428359985,0.9925892353057861
+gnn,115,3,mol_1888,stage_01_expanded_2822 generated 001066,FC(F)(F)C1COCO1,acetal,other,0,0.07723602652549744,0.9924715161323547
+gnn,116,1,mol_0920,stage_01_expanded_2822 generated 000098,FC(F)(F)C1CCO1,ether,acetal,0,0.06343518942594528,0.9929071664810181
+gnn,116,2,mol_1203,stage_01_expanded_2822 generated 000381,FC(F)(F)C1CCOC1,ether,acetal,0,0.06589904427528381,0.992747962474823
+gnn,116,3,mol_0154,"2,2,2-trifluoroethyl tetrahydrofuran",FC(F)(F)C1CCCO1,ether,co-solvent,1,0.07335434854030609,0.9922286868095398
+gnn,117,1,mol_0581,Trifluoroethylene,FC=C(F)F,other,additive;co-solvent;solvent,4,0.15364575386047363,0.9663277864456177
+gnn,117,2,mol_0302,di-fluoro ethylene carbonate,FC=CF,other,solvent,1,0.16400277614593506,0.9646828174591064
+gnn,117,3,mol_0410,Hexafluorobutadiene,FC(F)=C(F)C(F)=C(F)F,other,co-solvent,1,0.16816286742687225,0.9639918208122253
+gnn,118,1,mol_1250,stage_01_expanded_2822 generated 000428,FC(F)=C(F)C(F)(F)C(F)(F)F,other,other,0,0.061503808945417404,0.9846774339675903
+gnn,118,2,mol_0892,stage_01_expanded_2822 generated 000070,FC(F)=C(F)C(F)(F)C(F)(F)C(F)(F)F,other,other,0,0.07789382338523865,0.9835352897644043
+gnn,118,3,mol_1001,stage_01_expanded_2822 generated 000179,FC(F)=C(F)C(F)(F)C(F)(F)C(F)(F)C(F)=C(F)F,other,other,0,0.08596456050872803,0.9828740358352661
+gnn,119,1,mol_2118,stage_01_expanded_2822 generated 001296,FC(F)(F)COP(OCC(F)(F)F)OC(F)(F)C(F)(F)F,phosphite,other,0,0.09631069004535675,0.9752459526062012
+gnn,119,2,mol_0623,"Tris(2,2,2-trifluoroethyl) phosphite",FC(F)(F)COP(OCC(F)(F)F)OCC(F)(F)F,phosphite,additive;solvent,11,0.10081645101308823,0.9748018980026245
+gnn,119,3,mol_0804,"Tris (2,2,2-trifluoroethyl) phosphite",FC(F)(F)COP(OCC(F)(F)F)OP(OCC(F)(F)F)OCC(F)(F)F,other,additive;solvent,2,0.11084230244159698,0.973740816116333
+gnn,120,1,mol_0454,"N,N-dimethyltrifluoromethane-sulfonamide",CN(C)[SH](=O)(F)C(F)(F)F,sulfoxide,solvent,2,0.252180278301239,0.9108412861824036
+gnn,120,2,mol_0349,Fluorinated ethyl methyl sulfone,C[SH](C)(=O)C(F)(F)F,sulfoxide,solvent,1,0.2529006004333496,0.9106593728065491
+gnn,120,3,mol_1933,stage_01_expanded_2822 generated 001111,FC(F)(F)C(F)(F)S(F)(F)F,other,other,0,0.2583479583263397,0.9092669486999512
+gnn,121,1,mol_2562,stage_01_expanded_2822 generated 001740,NS(=O)(=O)CC(F)(F)F,sulfone,other,0,0.09310354292392731,0.9850455522537231
+gnn,121,2,mol_1550,stage_01_expanded_2822 generated 000728,NS(=O)(=O)C(F)(F)C(F)F,sulfone,carbonate,0,0.0978458821773529,0.984592854976654
+gnn,121,3,mol_0796,Trifluoromethanesulfonamide,NS(=O)(=O)C(F)(F)F,sulfone,other,1,0.10310248285531998,0.984064519405365
+gnn,122,1,mol_2367,stage_01_expanded_2822 generated 001545,CNS(=O)(=O)C(F)(F)F,sulfone,other,0,0.10787699371576309,0.9777539372444153
+gnn,122,2,mol_0455,"N,N-dimethyltrifluoromethanesulfonamide",CN(C)S(=O)(=O)C(F)(F)F,sulfone,additive;solvent,4,0.11304865777492523,0.9771828055381775
+gnn,122,3,mol_1604,stage_01_expanded_2822 generated 000782,CN(C)S(=O)(=O)CC(F)(F)F,sulfone,carbonate,0,0.12166240811347961,0.9761718511581421
+gnn,123,1,mol_1670,stage_01_expanded_2822 generated 000848,FCOCOC(F)F,acetal,other,0,0.05395623669028282,0.9924659132957458
+gnn,123,2,mol_0103,"1,2-Difluoroethyl ether",COC(F)F,ether,solvent,1,0.05925155058503151,0.9921661615371704
+gnn,123,3,mol_1772,stage_01_expanded_2822 generated 000950,OCOC(F)F,ether,ether,0,0.06678596138954163,0.9916910529136658
+gnn,124,1,mol_1245,stage_01_expanded_2822 generated 000423,FC(F)OCCOC(F)C(F)(F)F,ether,ether,0,0.047061990946531296,0.9961569905281067
+gnn,124,2,mol_1087,stage_01_expanded_2822 generated 000265,FC(F)OCCOC(F)(F)F,ether,acetal,0,0.04916766285896301,0.9960556030273438
+gnn,124,3,mol_1388,stage_01_expanded_2822 generated 000566,FC(F)OC(F)COC(F)(F)F,ether,ether,0,0.06045156344771385,0.9954370260238647
+gnn,125,1,mol_1067,stage_01_expanded_2822 generated 000245,FC(OC(F)(F)F)C(F)(F)COC(F)(F)C(F)F,ether,acetal,0,0.03571326658129692,0.9976488351821899
+gnn,125,2,mol_0604,Trifluoropropyl glycol ether,FC(F)C(F)(F)COC(F)(F)COC(F)(F)F,ether,co-solvent,1,0.03639945760369301,0.9976240992546082
+gnn,125,3,mol_0955,stage_01_expanded_2822 generated 000133,FC(F)(F)COC(F)(F)C(F)(F)COC(F)(F)F,ether,ether,0,0.03802436590194702,0.9975636601448059
+gnn,126,1,mol_2251,stage_01_expanded_2822 generated 001429,FC(F)(F)OC(F)(F)C(F)(OC(F)(F)C(F)(F)F)C(F)(F)F,ether,ether,0,0.031656213104724884,0.9982039928436279
+gnn,126,2,mol_2055,stage_01_expanded_2822 generated 001233,FC(F)(F)OC(F)(C(F)(F)F)C(F)(F)C(F)(F)F,ether,other,0,0.03172638639807701,0.9982015490531921
+gnn,126,3,mol_1066,stage_01_expanded_2822 generated 000244,FC(F)(F)OC(F)(F)C(F)(F)OC(F)(F)C(F)(F)C(F)(F)F,ether,ether,0,0.03270294517278671,0.9981703162193298
+gnn,127,1,mol_0694,"1,1,2,2-tetrafluoro-3-(1,1,2,2-tetrafluoroethoxy)propane",FC(F)C(OCC(F)(F)F)C(F)(F)F,ether,co-solvent;solvent,2,0.02008466050028801,0.9988599419593811
+gnn,127,2,mol_2610,stage_01_expanded_2822 generated 001788,FC(F)COC(C(F)(F)F)C(F)(F)F,ether,ether,0,0.02477634884417057,0.9987547397613525
+gnn,127,3,mol_0711,"1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",FC(F)COC(C(F)F)C(F)(F)F,ether,co-solvent;diluent;solvent,3,0.02973705157637596,0.9986193776130676
+gnn,128,1,mol_2817,stage_01_expanded_2822 generated 001995,O=S(=O)(CC(F)(F)F)C(F)(F)F,sulfone,other,0,0.06561911106109619,0.990171492099762
+gnn,128,2,mol_2476,stage_01_expanded_2822 generated 001654,O=S(=O)(CC(F)(F)F)C(F)(F)C(F)(F)F,sulfone,ether,0,0.08110828697681427,0.9890351891517639
+gnn,128,3,mol_1552,stage_01_expanded_2822 generated 000730,O=[SH](=O)C(F)(F)C(F)(F)F,other,other,0,0.10106940567493439,0.9872170090675354
+gnn,129,1,mol_2570,stage_01_expanded_2822 generated 001748,CCS(=O)(=O)C(F)(F)C(F)F,sulfone,ester,0,0.06299439817667007,0.9917548298835754
+gnn,129,2,mol_1401,stage_01_expanded_2822 generated 000579,CCS(=O)(=O)CC(F)(F)F,sulfone,carbonate,0,0.06553883105516434,0.9915909767150879
+gnn,129,3,mol_0589,Trifluoromethyl ethyl sulfone,CCS(=O)(=O)C(F)(F)F,sulfone,solvent,1,0.06865546852350235,0.9913818836212158
+gnn,130,1,mol_2727,stage_01_expanded_2822 generated 001905,COC(F)COC(F)F,ether,ether,0,0.07529542595148087,0.9866909980773926
+gnn,130,2,mol_2751,stage_01_expanded_2822 generated 001929,COCC(F)OC(F)F,ether,ether,0,0.0766683965921402,0.9865865707397461
+gnn,130,3,mol_2712,stage_01_expanded_2822 generated 001890,COCCOC(F)(F)F,ether,ether,0,0.09729790687561035,0.9847922325134277
+gnn,131,1,mol_2153,stage_01_expanded_2822 generated 001331,FC(F)OC(F)(F)OC(F)F,acetal,ether,0,0.036192066967487335,0.9954253435134888
+gnn,131,2,mol_2201,stage_01_expanded_2822 generated 001379,FC(F)OC(F)(F)OC(F)(F)F,acetal,ether,0,0.0514368861913681,0.9947575330734253
+gnn,131,3,mol_0580,Trifluoroethyl trifluoroethyl ether,FC(F)OC(F)(F)F,ether,co-solvent;solvent,2,0.05843208357691765,0.9943732023239136
+gnn,132,1,mol_2411,stage_01_expanded_2822 generated 001589,CC(F)(F)OCC(F)(F)OC(F)(F)F,ether,ether,0,0.048942793160676956,0.9967870712280273
+gnn,132,2,mol_2492,stage_01_expanded_2822 generated 001670,CC(F)(F)OC(F)(F)C(F)(F)OC(F)(F)F,ether,ether,0,0.04925530403852463,0.9967716932296753
+gnn,132,3,mol_0060,"1,1,2,2-Tetrafluoroethyl-2',2',2'-trifluoroethyl ether",CC(F)(F)OC(F)(F)F,ether,solvent,1,0.052522286772727966,0.9966054558753967
+gnn,133,1,mol_2464,stage_01_expanded_2822 generated 001642,FC(F)C(F)(F)OCCC(F)(F)F,ether,ether,0,0.03518010303378105,0.996997594833374
+gnn,133,2,mol_0718,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",FC(OCCC(F)(F)F)C(F)(F)F,ether,co-solvent;diluent;solvent,6,0.03791661933064461,0.9968973398208618
+gnn,133,3,mol_0725,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",FC(F)(F)CCOC(F)(F)C(F)(F)F,ether,additive;co-solvent;diluent;solvent,8,0.04128487780690193,0.9967642426490784
+gnn,134,1,mol_1006,stage_01_expanded_2822 generated 000184,FC(COCC(F)(F)C(F)(F)F)C(F)(F)F,ether,ether,0,0.026973852887749672,0.9989929795265198
+gnn,134,2,mol_2537,stage_01_expanded_2822 generated 001715,FC(F)COCC(F)(F)C(F)(F)F,ether,ether,0,0.028351493179798126,0.998954713344574
+gnn,134,3,mol_2451,stage_01_expanded_2822 generated 001629,FC(F)C(F)(F)COCC(F)(F)C(F)(F)F,ether,ether,0,0.03021378628909588,0.998900294303894
+gnn,135,1,mol_1787,stage_01_expanded_2822 generated 000965,OCC(F)(F)C(F)C(F)F,other,ether,0,0.04436349496245384,0.996491014957428
+gnn,135,2,mol_1734,stage_01_expanded_2822 generated 000912,OCC(F)(F)C(F)F,other,other,0,0.04588798061013222,0.9964221715927124
+gnn,135,3,mol_1311,stage_01_expanded_2822 generated 000489,OCC(F)(F)C(F)(F)C(F)F,other,other,0,0.047574449330568314,0.9963433146476746
+gnn,136,1,mol_0486,pentafluorobenzene,Fc1cc(F)c(F)c(F)c1F,other,additive;co-solvent,2,0.06102372705936432,0.990420937538147
+gnn,136,2,mol_0782,octafluoronaphthalene,Fc1c(F)c(F)c2c(F)c(F)c(F)c(F)c2c1F,other,other,1,0.06625739485025406,0.9900880455970764
+gnn,136,3,mol_0300,Decafluorobiphenyl,Fc1c(F)c(F)c(-c2c(F)c(F)c(F)c(F)c2F)c(F)c1F,other,co-solvent,1,0.06839096546173096,0.9899441599845886
+gnn,137,1,mol_0095,"1,2,4-Trifluorobenzene",Fc1ccc(F)c(F)c1,other,co-solvent,1,0.06622011959552765,0.9910393953323364
+gnn,137,2,mol_1656,stage_01_expanded_2822 generated 000834,Fc1ccc(F)c(-c2c(F)c(F)c(F)c(F)c2F)c1,other,other,0,0.0698976069688797,0.9907891750335693
+gnn,137,3,mol_1435,stage_01_expanded_2822 generated 000613,Fc1ccc(-c2c(F)c(F)c(F)c(F)c2F)cc1,other,other,0,0.07086438685655594,0.9907214045524597
+gnn,138,1,mol_0989,stage_01_expanded_2822 generated 000167,CCCOC(=O)C(F)(F)C(F)(F)F,ester,carbonate,0,0.047908563166856766,0.9956126809120178
+gnn,138,2,mol_0990,stage_01_expanded_2822 generated 000168,CCOC(=O)CC(F)(F)C(F)(F)F,ester,other,0,0.049844589084386826,0.995517909526825
+gnn,138,3,mol_0988,stage_01_expanded_2822 generated 000166,CCC(=O)OCC(F)(F)C(F)(F)F,ester,carbonate,0,0.05408674478530884,0.9952976107597351
+gnn,139,1,mol_1101,stage_01_expanded_2822 generated 000279,CCCC(=O)OCCC(F)(F)F,ester,ester,0,0.033694956451654434,0.9972056746482849
+gnn,139,2,mol_0968,stage_01_expanded_2822 generated 000146,CCCOC(=O)CCC(F)(F)F,ester,sulfone,0,0.03469028323888779,0.9971717596054077
+gnn,139,3,mol_0899,stage_01_expanded_2822 generated 000077,CCOC(=O)CCCC(F)(F)F,ester,carbonate,0,0.03652867674827576,0.9971061944961548
+gnn,140,1,mol_2656,stage_01_expanded_2822 generated 001834,FC(F)OC(F)C(F)(F)C(F)(F)F,ether,acetal,0,0.033374443650245667,0.9984325766563416
+gnn,140,2,mol_2403,stage_01_expanded_2822 generated 001581,FC(F)OC(F)(F)C(F)(F)C(F)F,ether,ether,0,0.035643111914396286,0.9983539581298828
+gnn,140,3,mol_2714,stage_01_expanded_2822 generated 001892,FC(F)OC(F)C(F)(F)C(F)F,ether,ether,0,0.03777497634291649,0.9982758164405823
+gnn,141,1,mol_1032,stage_01_expanded_2822 generated 000210,FC(F)C(F)(F)OC(F)(F)C(F)OC(F)(F)F,ether,ether,0,0.028086742386221886,0.9972853660583496
+gnn,141,2,mol_1024,stage_01_expanded_2822 generated 000202,FC(F)C(F)(F)OC(F)C(F)(F)OC(F)(F)F,ether,ether,0,0.028732845559716225,0.9972667694091797
+gnn,141,3,mol_1312,stage_01_expanded_2822 generated 000490,FC(F)C(F)OC(F)(F)C(F)(F)OC(F)(F)F,ether,ether,0,0.029537858441472054,0.9972429871559143
+gnn,142,1,mol_2071,stage_01_expanded_2822 generated 001249,CCCOC(F)(F)C(F)(F)F,ether,ester,0,0.03844763711094856,0.9975549578666687
+gnn,142,2,mol_2471,stage_01_expanded_2822 generated 001649,CCCOC(F)C(F)(F)F,ether,ether,0,0.04397617280483246,0.9973272085189819
+gnn,142,3,mol_1346,stage_01_expanded_2822 generated 000524,CCCOC(F)C(F)C(F)(F)F,ether,ether,0,0.044982410967350006,0.9972823262214661
+gnn,143,1,mol_0954,stage_01_expanded_2822 generated 000132,FCCOCC(F)F,ether,other,0,0.04334278777241707,0.995802104473114
+gnn,143,2,mol_0731,"1,2-bis(2,2-difluoroethoxy)ethane",FC(F)COCCOCC(F)F,ether,solvent,1,0.04646620526909828,0.9956618547439575
+gnn,143,3,mol_0921,stage_01_expanded_2822 generated 000099,FCCOCCOCC(F)F,ether,other,0,0.05042775720357895,0.995469868183136
+gnn,144,1,mol_2343,stage_01_expanded_2822 generated 001521,FC(F)C(F)(F)OCCOCC(F)(F)F,ether,ether,0,0.034758202731609344,0.997879147529602
+gnn,144,2,mol_2550,stage_01_expanded_2822 generated 001728,FC(F)C(F)OCCOCC(F)(F)F,ether,ether,0,0.03506575897336006,0.9978683590888977
+gnn,144,3,mol_2017,stage_01_expanded_2822 generated 001195,FC(F)(F)COCCOCC(F)(F)F,ether,ether,0,0.035774897783994675,0.9978432059288025
+gnn,145,1,mol_0600,trifluoropropyl carbonate,CCOC(=O)C(C)(F)F,ester,solvent,1,0.04846729338169098,0.9931104183197021
+gnn,145,2,mol_2095,stage_01_expanded_2822 generated 001273,CCCOC(=O)C(C)(F)F,ester,ester,0,0.06447778642177582,0.9922062158584595
+gnn,145,3,mol_0882,stage_01_expanded_2822 generated 000060,CCOC(=O)C(F)(F)C(F)(F)C(=O)OCC,ester,ester,0,0.07980949431657791,0.9911001920700073
+gnn,146,1,mol_0845,stage_01_expanded_2822 generated 000023,CCCCCOC(=O)C(F)(F)F,ester,ester,0,0.035191573202610016,0.997017502784729
+gnn,146,2,mol_0459,n-Butyl trifluoroacetate,CCCCOC(=O)C(F)(F)F,ester,co-solvent,1,0.03577718511223793,0.9969967007637024
+gnn,146,3,mol_0465,n-Hexyl trifluoroacetate,CCCCCCOC(=O)C(F)(F)F,ester,co-solvent,1,0.050903674215078354,0.9963411092758179
+gnn,147,1,mol_0033,"1,1,1,3,3,3-hexafluoroisopropylmethyl ether",COC(F)C(F)(F)C(F)(F)F,ether,additive,1,0.03405338153243065,0.9963446259498596
+gnn,147,2,mol_1382,stage_01_expanded_2822 generated 000560,COC(F)(F)C(F)(F)C(F)F,ether,ether,0,0.034091394394636154,0.9963433742523193
+gnn,147,3,mol_0016,"1,1,1,2,2,3,3-heptafluoro-3-methoxypropane",COC(F)(F)C(F)(F)C(F)(F)F,ether,co-solvent;reactant;solvent,10,0.03818764165043831,0.9961954355239868
+gnn,148,1,mol_2503,stage_01_expanded_2822 generated 001681,COC(C(F)(F)F)C(F)(F)C(F)(F)F,ether,acetal,0,0.026342058554291725,0.9981550574302673
+gnn,148,2,mol_1078,stage_01_expanded_2822 generated 000256,COC(C(F)(F)F)C(F)(F)C(F)F,ether,ether,0,0.02708863653242588,0.9981350302696228
+gnn,148,3,mol_0186,"2-(1H,1H,2H,2H-perfluorohexyloxy)ethyl methyl ether",COC(COCC(F)(F)C(F)(F)C(F)(F)C(F)(F)C(F)(F)F)C(F)(F)F,ether,additive,1,0.04713929444551468,0.9973909854888916
+gnn,149,1,mol_1778,stage_01_expanded_2822 generated 000956,CC(F)(F)OC(F)C(F)(F)F,ether,acetal,0,0.037800468504428864,0.9968381524085999
+gnn,149,2,mol_1566,stage_01_expanded_2822 generated 000744,CC(F)(F)OC(F)C(F)F,ether,acetal,0,0.038991302251815796,0.9967923760414124
+gnn,149,3,mol_1034,stage_01_expanded_2822 generated 000212,CC(F)(F)OC(F)(F)C(F)F,ether,acetal,0,0.04472754895687103,0.9965521693229675
+gnn,150,1,mol_2477,stage_01_expanded_2822 generated 001655,CC(F)(F)C(F)(F)C(F)(F)OC(F)(F)C(F)F,ether,ether,0,0.029077211394906044,0.9985181093215942
+gnn,150,2,mol_0407,Hexafluoro-2-propoxyethyl ether,CC(F)(F)C(F)(F)OC(F)(F)C(F)F,ether,co-solvent;solvent,2,0.0315014086663723,0.9984447956085205
+gnn,150,3,mol_0064,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropylether",CC(F)(F)C(F)(F)OC(F)(F)C(F)(F)C(F)(F)F,ether,co-solvent,1,0.03486054018139839,0.998333215713501
+gnn,151,1,mol_0056,"1,1,2,2-Tetrafluoroethyl 2,2,2-trifluoroethyl ether",FC(F)C(F)(F)OCC(F)(F)F,ether,co-solvent;diluent;solvent,30,0.030165711417794228,0.9979557991027832
+gnn,151,2,mol_0535,"Tetrafluoro-1-(2,2,2-trifluoroethoxy)ethane",FC(F)COC(F)(F)C(F)(F)F,ether,solvent,1,0.03619173541665077,0.9977559447288513
+gnn,151,3,mol_2549,stage_01_expanded_2822 generated 001727,FC(OC(F)(F)C(F)(F)F)C(F)(F)OCC(F)(F)F,ether,ether,0,0.036510732024908066,0.9977442622184753
+gnn,152,1,mol_0068,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropylether",FC(F)C(F)(F)OCC(F)(F)C(F)(F)F,ether,co-solvent;solvent,2,0.026944894343614578,0.998534619808197
+gnn,152,2,mol_2542,stage_01_expanded_2822 generated 001720,FC(F)C(F)OCC(F)(F)C(F)(F)F,ether,ether,0,0.027765560895204544,0.9985122680664062
+gnn,152,3,mol_1096,stage_01_expanded_2822 generated 000274,FC(F)C(F)(F)COC(F)(F)C(F)(F)F,ether,acetal,0,0.02788551338016987,0.9985088109970093
+gnn,153,1,mol_1038,stage_01_expanded_2822 generated 000216,COC(CO)CF,ether,other,0,0.05349628999829292,0.9957188367843628
+gnn,153,2,mol_0447,monoﬂuoride bis(2-ﬂuoroethyl) ethers,COC(CF)OC(C)CF,acetal,solvent,1,0.06120836362242699,0.9952765703201294
+gnn,153,3,mol_0268,bis(2-fluoroethoxy)methane,COCC(F)OCCCF,ether,solvent,1,0.06424643844366074,0.9950859546661377
+gnn,154,1,mol_1171,stage_01_expanded_2822 generated 000349,CC(C)OCC(F)(F)F,ether,acetal,0,0.055734146386384964,0.9959143400192261
+gnn,154,2,mol_1200,stage_01_expanded_2822 generated 000378,CCCOC(C)C(F)(F)F,ether,ether,0,0.056504055857658386,0.9958711266517639
+gnn,154,3,mol_1479,stage_01_expanded_2822 generated 000657,CCOC(C)(C)C(F)(F)F,ether,ether,0,0.05704697221517563,0.9958400726318359
+gnn,155,1,mol_2510,stage_01_expanded_2822 generated 001688,CC(C)OC(F)(F)C(F)(F)F,ether,ester,0,0.045593712478876114,0.9969295263290405
+gnn,155,2,mol_2301,stage_01_expanded_2822 generated 001479,CC(C)OC(F)(F)C(F)C(F)(F)F,ether,ether,0,0.046391651034355164,0.9968926906585693
+gnn,155,3,mol_0497,Perfluorobutyl tert-butyl ether,CC(C)OC(F)(F)C(F)(F)C(F)(F)F,ether,co-solvent,1,0.04754183068871498,0.9968387484550476
+gnn,156,1,mol_0404,"Hexafluoro-2-propanol ether (or 1,1,1,3,3,3-hexafluoro-2-methoxypropane)",COC(C)(F)C(F)(F)F,ether,co-solvent,1,0.04909036308526993,0.9964531064033508
+gnn,156,2,mol_1209,stage_01_expanded_2822 generated 000387,COCCC(F)(F)C(F)(F)F,ether,other,0,0.054371051490306854,0.9961801171302795
+gnn,156,3,mol_1489,stage_01_expanded_2822 generated 000667,COC(C)C(F)(F)C(F)(F)F,ether,ether,0,0.056494347751140594,0.9960625171661377
+gnn,157,1,mol_1561,stage_01_expanded_2822 generated 000739,COCCCC(F)F,ether,acetal,0,0.049498192965984344,0.9903865456581116
+gnn,157,2,mol_1498,stage_01_expanded_2822 generated 000676,COCCCCCC(F)F,ether,acetal,0,0.07001843303442001,0.9891603589057922
+gnn,157,3,mol_2793,stage_01_expanded_2822 generated 001971,COC(C)C(F)F,ether,ether,0,0.07057816535234451,0.9891210794448853
+gnn,158,1,mol_2448,stage_01_expanded_2822 generated 001626,FCCOCCCOCCF,ether,other,0,0.056348204612731934,0.9953089952468872
+gnn,158,2,mol_2160,stage_01_expanded_2822 generated 001338,OCCCF,other,other,0,0.05705074593424797,0.9952693581581116
+gnn,158,3,mol_0996,stage_01_expanded_2822 generated 000174,FCCCCOCCF,ether,other,0,0.06271053105592728,0.9949305653572083
+gnn,159,1,mol_1297,stage_01_expanded_2822 generated 000475,COC(F)(F)C(O)F,ether,ether,0,0.037771888077259064,0.9969171285629272
+gnn,159,2,mol_1287,stage_01_expanded_2822 generated 000465,COC(F)C(F)(F)OC,ether,other,0,0.05064016953110695,0.9963480830192566
+gnn,159,3,mol_0052,"1,1,2,2-Tetrafluoro-1,2-dimethoxyethane",COC(F)(F)C(F)(F)OC,ether,additive;co-solvent,2,0.05530029162764549,0.9961015582084656
+gnn,160,1,mol_2590,stage_01_expanded_2822 generated 001768,CCOCCOC(F)C(F)F,ether,acetal,0,0.053793441504240036,0.9952341914176941
+gnn,160,2,mol_1127,stage_01_expanded_2822 generated 000305,CCOCC(F)F,ether,ether,0,0.05465385690331459,0.9951872229576111
+gnn,160,3,mol_2091,stage_01_expanded_2822 generated 001269,CCOCC(F)(F)OCCF,ether,ether,0,0.05836879834532738,0.9949774146080017
+gnn,161,1,mol_2120,stage_01_expanded_2822 generated 001298,COCCOCC(F)(F)C(F)(F)C(F)(F)F,ether,ether,0,0.03855086490511894,0.9977661967277527
+gnn,161,2,mol_1497,stage_01_expanded_2822 generated 000675,COCC(F)C(F)(F)F,ether,ether,0,0.04108716920018196,0.9976651668548584
+gnn,161,3,mol_1650,stage_01_expanded_2822 generated 000828,COCC(F)C(F)C(F)(F)F,ether,other,0,0.0453333742916584,0.997481644153595
+gnn,162,1,mol_1138,stage_01_expanded_2822 generated 000316,COCC(OC)C(F)(F)C(F)F,ether,ether,0,0.054669275879859924,0.9958089590072632
+gnn,162,2,mol_0730,"1,1-difluoroethyl methyl ether",COCC(F)F,ether,solvent,1,0.05692373588681221,0.9956830739974976
+gnn,162,3,mol_2314,stage_01_expanded_2822 generated 001492,COCCOC(F)(F)C(F)F,ether,ether,0,0.058304548263549805,0.9956037402153015
+gnn,163,1,mol_0866,stage_01_expanded_2822 generated 000044,CCOC(F)(F)C(F)(F)C(F)(F)F,ether,ether,0,0.023992391303181648,0.9984320402145386
+gnn,163,2,mol_0128,"1-ethoxy-1,1,2,2,3,3,4,4,4-nonafluorobutane",CCOC(F)(F)C(F)(F)C(F)(F)C(F)(F)F,ether,co-solvent;solvent,3,0.028822241351008415,0.9983043670654297
+gnn,163,3,mol_2080,stage_01_expanded_2822 generated 001258,CCOC(F)C(F)(F)C(F)(F)F,ether,ether,0,0.03700070083141327,0.9980354309082031
+gnn,164,1,mol_1098,stage_01_expanded_2822 generated 000276,CCOC(F)C(F)(F)C(F)F,ether,ether,0,0.034890905022621155,0.9981139302253723
+gnn,164,2,mol_1218,stage_01_expanded_2822 generated 000396,CCOCC(F)(F)C(F)(F)C(F)F,ether,ether,0,0.03892555832862854,0.9979650974273682
+gnn,164,3,mol_1014,stage_01_expanded_2822 generated 000192,CCOCC(F)(F)C(F)C(F)F,ether,ether,0,0.040064580738544464,0.9979199171066284

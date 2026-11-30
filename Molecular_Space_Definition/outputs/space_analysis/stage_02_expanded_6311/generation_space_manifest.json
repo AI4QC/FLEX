@@ -1,0 +1,11 @@
+{
+  "raw_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis_runs\\stage_02_expanded_6311_capped_st_raw",
+  "output_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_02_expanded_6311",
+  "layout": "generation_space_v1",
+  "data_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_02_expanded_6311\\data",
+  "method_dirs": {
+    "smiles_transformer": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_02_expanded_6311\\data\\st"
+  },
+  "canonicalized_from": "stage_02_expanded_6311_capped_st",
+  "notes": "Canonical stage2 space uses capped SMILES Transformer-only reanalysis after overfragmented HDBSCAN output was archived."
+}

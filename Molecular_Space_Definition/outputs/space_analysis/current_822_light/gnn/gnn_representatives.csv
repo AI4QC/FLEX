@@ -1,0 +1,31 @@
+﻿method,cluster_label,representative_rank,analysis_id,name,smiles_canonical,electrolyte_family,roles,doi_count,distance_to_cluster_centroid,mean_within_cluster_similarity
+gnn,0,1,mol_0179,"2,3-difluoroethoxybenzene",CCOc1cccc(F)c1F,ether,co-solvent,1,0.11599966883659363,0.9646201133728027
+gnn,0,2,mol_0236,4-(Trifluoromethyl)benzonitrile,N#Cc1ccc(C(F)(F)F)cc1,nitrile,additive,1,0.12203580141067505,0.963901698589325
+gnn,0,3,mol_0650,2-(trifluoromethyl)phenylboronic acid,OB(O)c1ccccc1C(F)(F)F,other,additive,1,0.1263783872127533,0.9633623361587524
+gnn,1,1,mol_0248,"5-Methyl-4-((trifluoromethoxy)methyl)-1,3-dioxol-2-one",CC1OC(=O)CC1OC(F)(F)F,ester,additive,1,0.1109902486205101,0.9660444259643555
+gnn,1,2,mol_0280,Bis(trifluoromethyl) carbonate,O=C1COC(C(F)(F)F)O1,ester,solvent,1,0.11792750656604767,0.9652504920959473
+gnn,1,3,mol_0608,Trifluoropropylene carbonate,O=C1OCC(C(F)(F)F)O1,carbonate,additive;co-solvent;solvent,12,0.12097825855016708,0.964885950088501
+gnn,2,1,mol_0495,perfluorobutyl ethyl ester,CCOC(=O)C(F)(F)C(F)(F)C(F)(F)F,ester,co-solvent;solvent,3,0.05737890303134918,0.9932504296302795
+gnn,2,2,mol_0517,perfluoropropyl ethyl ester,CCOC(=O)C(F)(F)C(F)(F)F,ester,solvent,2,0.06920840591192245,0.9925015568733215
+gnn,2,3,mol_0499,Perfluorobutyric acid methyl ester,COC(=O)C(F)(F)C(F)(F)C(F)(F)F,ester,co-solvent;solvent,2,0.07155884057283401,0.9923361539840698
+gnn,3,1,mol_0730,"1,1-difluoroethyl methyl ether",COCC(F)F,ether,solvent,1,0.11851321905851364,0.9705924391746521
+gnn,3,2,mol_0565,Trifluoroethyl glycol,FCOCC(F)F,ether,co-solvent,1,0.12065980583429337,0.9703356623649597
+gnn,3,3,mol_0087,"1,1-difluoro-2-ethoxyethane",CCOC(F)CF,ether,solvent,1,0.12825940549373627,0.9693899154663086
+gnn,4,1,mol_0153,"2,2,2-trifluoroethyl propionate",CCC(=O)OCC(F)(F)F,ester,solvent,1,0.0936119556427002,0.9760305285453796
+gnn,4,2,mol_0536,Tetrafluoro-diethyl carbonate,CC(F)(F)OC(=O)OCC(F)F,carbonate,solvent,1,0.09386561810970306,0.976006805896759
+gnn,4,3,mol_0246,4-Trifluoropropyl acetate,CCOC(=O)CC(F)(F)F,ester,additive;solvent,3,0.10308495163917542,0.9750990271568298
+gnn,5,1,mol_0460,n-C2F5CF(OCH3)CF(CF3)2,CC(F)(F)OC(F)(F)C(F)(F)C(F)(F)C(F)F,ether,solvent,1,0.06661610305309296,0.9890865087509155
+gnn,5,2,mol_0064,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropylether",CC(F)(F)C(F)(F)OC(F)(F)C(F)(F)C(F)(F)F,ether,co-solvent,1,0.0698852464556694,0.9888633489608765
+gnn,5,3,mol_0401,"Hexafluoro-2-ethyl-1,1,1,3,3,3-hexafluoro-2-propyl ether",FC(F)C(F)(F)C(F)(F)OC(F)(F)C(F)(F)C(F)(F)F,ether,solvent,1,0.07806093245744705,0.9882585406303406
+gnn,6,1,mol_0663,"Bis(2,2,2-trifluoroethyl) ethyl phosphate",CCOP(=O)(OCC(F)(F)F)OCC(F)(F)F,phosphate,solvent,1,0.08293144404888153,0.9840571284294128
+gnn,6,2,mol_0778,"methyl bis(2,2,2-trifluoroethyl) phosphate",COP(=O)(OCC(F)(F)F)OCC(F)(F)F,phosphate,additive;solvent,4,0.08422986418008804,0.9839485883712769
+gnn,6,3,mol_0815,"tris(2,2,2-trifluoroethyl) phosphate",O=P(O)(OCC(F)(F)F)OCC(F)(F)F,phosphate,additive;co-solvent;diluent;solvent,8,0.0895724669098854,0.9834844470024109
+gnn,7,1,mol_0713,"1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",FCC(OC(F)C(F)F)C(F)(F)F,ether,antisolvent;co-solvent;diluent;solvent,18,0.08777441829442978,0.9851914644241333
+gnn,7,2,mol_0708,"1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",FC(F)C(F)OCC(F)C(F)(F)F,ether,co-solvent;diluent;solvent,19,0.09039931744337082,0.9849575161933899
+gnn,7,3,mol_0707,"1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",FC(F)C(F)OC(C(F)F)C(F)(F)F,ether,co-solvent;diluent;solvent,3,0.09376408159732819,0.984647810459137
+gnn,8,1,mol_0718,"1,1,2,2-tetrafluoroethyl-2,2,3,3-tetrafluoropropyl ether",FC(OCCC(F)(F)F)C(F)(F)F,ether,co-solvent;diluent;solvent,6,0.08054274320602417,0.9876963496208191
+gnn,8,2,mol_0056,"1,1,2,2-Tetrafluoroethyl 2,2,2-trifluoroethyl ether",FC(F)C(F)(F)OCC(F)(F)F,ether,co-solvent;diluent;solvent,30,0.08732316642999649,0.9871271848678589
+gnn,8,3,mol_0700,"1,1,2,2-tetrafluoroethyl 2,2,3,3-tetrafluoropropyl ether",FC(COCC(F)(F)F)C(F)(F)F,ether,co-solvent;diluent;solvent,19,0.08946365118026733,0.986937940120697
+gnn,9,1,mol_0753,"bis(2,2,2-trifluoroethyl) ether",FC(F)(F)COCOC(F)(F)F,acetal,co-solvent;cosolvent;diluent;other;solvent,73,0.09416735917329788,0.9828885197639465
+gnn,9,2,mol_0756,"bis(2,2,2-trifluoroethyl) ether",FC(F)(F)COCCOC(F)(F)F,ether,co-solvent;diluent;solvent,10,0.09443461149930954,0.9828633069992065
+gnn,9,3,mol_0569,Trifluoroethyl methyl ether,COCC(F)(F)F,ether,co-solvent;solvent,2,0.09629286825656891,0.9826859831809998

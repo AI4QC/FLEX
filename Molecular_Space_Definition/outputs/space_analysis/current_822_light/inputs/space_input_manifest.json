@@ -1,0 +1,9 @@
+{
+  "source_package": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\LLM_Small\\LLM_RAG_V3_sandbox\\outputs\\llmrag3_new_20260510_downstream_package\\llmrag3_new_20260510",
+  "records": 822,
+  "unique_smiles": 822,
+  "duplicate_smiles": 0,
+  "empty_role_records": 0,
+  "output_jsonl": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\LLM_Small\\outputs\\molecular_space_822_llmrag3_new_20260510_inputs\\final_library_822_space_input.jsonl",
+  "output_csv": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\LLM_Small\\outputs\\molecular_space_822_llmrag3_new_20260510_inputs\\final_library_822_space_input.csv"
+}

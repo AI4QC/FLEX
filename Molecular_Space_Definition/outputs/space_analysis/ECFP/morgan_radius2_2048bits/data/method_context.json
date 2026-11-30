@@ -1,0 +1,37 @@
+{
+  "source_run": "pretrained_grover_main",
+  "representation_category": "ECFP",
+  "method": "ecfp",
+  "method_summary": {
+    "name": "ecfp",
+    "feature_dim": 2048,
+    "n_molecules": 680,
+    "reduction_method": "umap",
+    "cluster_method": "hdbscan_refined",
+    "artifact_prefix": "ecfp/ecfp",
+    "n_clusters": 5,
+    "n_noise": 4,
+    "notes": "cluster_space:umap_10d;cluster_metric:euclidean;min_cluster_size:12;min_samples:3;reassigned_border_points:0;candidate_score:0.617;family_purity:0.438;role_purity:0.516"
+  },
+  "method_quality": {
+    "method": "ecfp",
+    "feature_dim": "2048",
+    "n_clusters": "5",
+    "clustered_fraction": "0.9941176470588236",
+    "noise_fraction": "0.00588235294117645",
+    "core_clustered_fraction": "0.9941176470588236",
+    "border_reassigned_fraction": "0.0",
+    "largest_cluster_fraction": "0.7337278106508875",
+    "silhouette_non_noise": "0.058364417242626074",
+    "weighted_family_purity": "0.4378698224852071",
+    "weighted_primary_role_purity": "0.5162721893491125",
+    "family_nmi": "0.10063981172236476",
+    "primary_role_nmi": "0.0765082008417611",
+    "mean_within_cluster_similarity": "0.18914046585559846",
+    "mean_nearest_cluster_similarity": "0.10467140227556229",
+    "cluster_similarity_gap": "0.08446906358003617",
+    "mean_local_density_score": "0.4321818869411765",
+    "notes": "cluster_space:umap_10d;cluster_metric:euclidean;min_cluster_size:12;min_samples:3;reassigned_border_points:0;candidate_score:0.617;family_purity:0.438;role_purity:0.516",
+    "heuristic_overall_score": "0.3477995332144258"
+  }
+}
