@@ -1,0 +1,91 @@
+# Run the suites that already exist.
+#
+# They did not run anywhere. Two hundred tests sat in the repository and nothing
+# checked a pull request against them, so the only thing standing between a
+# regression and main was whoever remembered to run pytest locally.
+#
+# Every suite here passes on a fresh clone. The three generation tests that need
+# the SMILES Transformer feature matrix skip themselves when it is absent, with
+# the download command in the skip reason - a missing large asset is not a broken
+# suite and should not read as one.
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.5.1+cpu"
+          # Generation chains to Molecular_Space_Definition, which carries numpy,
+          # pandas and the chemistry stack the pipeline suites import.
+          pip install -r Molecular_Space_Generation/requirements.txt
+          pip install -r Webapp/backend/requirements.txt
+          pip install pytest
+          # Install the repository itself. Scripts import by full path
+          # (Knowledge_Graph.src.consensus), which only resolves once the
+          # package is registered with the interpreter - see pyproject.toml.
+          pip install -e .
+
+      # Named one by one rather than discovered, so a suite that stops being
+      # collected fails loudly instead of quietly passing as zero tests.
+      - name: Webapp, knowledge graph, corpus slice
+        run: |
+          python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
+            Literature_Mining/molecule_extraction/tests -q
+
+      - name: Virtual screening
+        run: python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
+
+      - name: Molecular space generation
+        run: python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
+
+      - name: Manifest checksums
+        # The guard exists because these had drifted for as long as the repository
+        # had existed, with nothing reading them.
+        run: python LLM_Virtual_Screening/scripts/verify_manifests.py
+
+      - name: Knowledge graph rebuilds byte-identical
+        # Every number quoted from the graph rests on the build being reproducible.
+        run: python Knowledge_Graph/scripts/check_deterministic.py
+
+      - name: English only
+        run: python scripts/check_english_only.py
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Webapp/frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: Webapp/frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "FLEX"
+message: "If you use this software or its data, please cite it as below."
+type: software
+abstract: >-
+  FLEX links literature-grounded molecular screening by large language models, expert review and electrochemical experiments in a closed loop for fluorinated electrolyte additive discovery.
+authors:
+  - given-names: Haoxiang
+    family-names: Yin
+    affiliation: "The Collaborative Innovation Center for Eco-Friendly and Fire-Safety Polymeric Materials (MoE), National Engineering Laboratory of Eco-Friendly Polymeric Materials (Sichuan), State Key Laboratory of Advanced Polymer Materials, College of Chemistry, Sichuan University, Chengdu, 610064, China; Department of Chemistry, Hong Kong University of Science and Technology, Kowloon, Hong Kong, China"
+  - given-names: Lixue
+    family-names: Cheng
+    email: lixuecheng@ust.hk
+    affiliation: "Department of Chemistry, Hong Kong University of Science and Technology, Kowloon, Hong Kong, China"
+repository-code: "https://github.com/AI4QC/FLEX"
+url: "https://flex.qcatlab.com/"
+license: MIT
+version: "0.1.0"
+keywords:
+  - electrolyte design
+  - fluorinated molecules
+  - large language models
+  - virtual screening
+  - knowledge graph
+  - reproducible research
