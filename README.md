@@ -14,14 +14,7 @@
   <strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">中文</a>
 </p>
 
-**FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
-discovery.
-
-The pipeline runs from literature-derived molecules and design insights, through
-molecular-space definition and expansion, to multi-model virtual screening. Every
-stage keeps its evidence separable: outputs carry source paths and SHA256
-manifests, and a claim made at one stage is never silently promoted to another.
-See `docs/workflow_claim_boundaries.md` and `docs/repository_conventions.md`.
+FLEX links literature-grounded molecular screening by large language models, expert review and electrochemical experiments in a closed loop for fluorinated electrolyte additive discovery.
 
 ## The web service
 
@@ -46,18 +39,13 @@ molecule's means and decision counts are published once at least two distinct
 reviewers have scored that molecule, even while scoring remains open. Individual
 reviews and the blind-to-molecule mapping remain restricted.
 
-The recording is made against a local instance, not against
-[flex.qcatlab.com](https://flex.qcatlab.com/): the live database holds the real
-expert scores from both rounds, and those are unpublished. The review round on
-camera is **synthetic**, seeded by `Webapp/backend/scripts/seed_demo.py --dev`,
-while the space, labels and literature layers are the project's own data.
-`docs/demo.md` walks through it frame by frame and reproduces the captions.
+The walkthrough uses synthetic review scores from a local demonstration. On the [FLEX platform](https://flex.qcatlab.com/), readers can browse the molecular space, literature knowledge and aggregate expert scores for the Pilot review and Feedback review without signing in. The Supplementary Data and Source Data accompany the paper. Raw electrochemical files are available from the corresponding authors on reasonable request.
 
 ### Getting an account
 
 Reading needs no account. Writing does - scoring candidates, and for an admin,
 ruling on who else gets in. Accounts are granted, never taken; there is no open
-sign-up, because this service holds unpublished research data.
+sign-up.
 
 Two routes, both documented in `Webapp/README.md`:
 
@@ -93,25 +81,20 @@ baked into the build, and `FLEX_CORS_ORIGINS` naming the Pages origin exactly.
 ## Workflow
 
 ```text
-Literature molecules + design insights
-                |
-                +---------------------> Concept-property knowledge graph
-                v
-Molecular-space definition and generation
-                |
-                v
-External DFT property labels
-                |
-                v
-P0-P4 multi-model virtual screening
-                |
-                v
-        Blinded expert review
+Literature-derived molecules → chemical-space definition and expansion → DFT descriptors
+  → Pilot prompt: five-model screening → Pilot review → pilot experiments
+  → Feedback prompt: experimental outcomes and human insights → five-model screening
+  → Feedback review → multi-endpoint tests
+                         ├─ Lead electrolytes → interfacial characterisation and pouch-cell testing
+                         └─ Blind model predictions → review of experimental and computational evidence
+                                                    → design routes and mechanism-guided rescreening
 ```
 
 The knowledge graph and the review interface are surfaces over the same evidence,
 not extra screening stages: `Webapp/` serves the space, the graph, the molecule
 records and the review rounds from one database.
+
+Published names and original identifiers are linked in [naming_map.csv](data/naming_map.csv).
 
 ## Repository layout
 
@@ -148,7 +131,7 @@ FLEX/
 |-- LLM_Virtual_Screening/
 |   |-- scripts/                 # CLI: card building, payloads, sweep, validation
 |   |-- tests/
-|   |-- prompts/                 # P0-P4 prompt variants
+|   |-- prompts/                 # screening prompts and ablations
 |   |-- schemas/                 # strict output contracts
 |   |-- configs/                 # provider and model registries
 |   |-- data/dft_labels/processed/ # Webapp-facing DFT label export
@@ -221,22 +204,11 @@ pip install Pillow
   raises/lowers/unclear direction. Properties are matched as
   phrases, so `ionic conductivity` is a node rather than an unreachable target.
   Derived, so it is built where it is used rather than committed.
-- Virtual screening: paired P0-P4 prompts, strict candidate validation,
-  provider-safe execution, accepted-result aggregation, and comparative review
-  outputs. The formal screening set is the 21,131 generated molecules with
-  complete SP/ESP labels; seed rows are excluded from model cards. The frozen
-  second round publishes per-model Top20 rankings, five-model consensus sets, a
-  bounded first-round comparison, and review source materials under
-  `LLM_Virtual_Screening/results/second_round/`; completed expert-review
-  analysis is under `LLM_Virtual_Screening/results/comparisons/`.
+- Virtual screening: five models screened 21,131 generated molecules with complete SP/ESP labels. The Feedback prompt and its ablations use evidence from the pilot tests.
 
 ## Current status
 
-The second-round P1-P4 screening campaign and molecule-level expert review are
-complete. Model rankings and consensus results are under
-`LLM_Virtual_Screening/results/second_round/`; first-round scores and cross-round
-review analysis are indexed under `LLM_Virtual_Screening/results/`. See
-`LLM_Virtual_Screening/STATUS.md`.
+The Pilot review covered 75 candidates and the Feedback review covered 74. The [paper reproduction guide](docs/paper_reproduction.md) links those reviews, the multi-endpoint experiments, the mechanism analysis and the subsequent rescreen to their numerical inputs.
 
 Runtime payloads, raw responses, retry logs, API credentials, local model assets,
 and large external computation tables are intentionally excluded from ordinary
@@ -325,4 +297,4 @@ licence. Read the manifests next to an artifact before redistributing it.
 
 ## Paper data and reproduction
 
-See [paper reproduction](docs/paper_reproduction.md) for figure-to-data mapping.
+See the [paper reproduction guide](docs/paper_reproduction.md) for figure-to-data mapping and the [Source Data index](docs/source_data.md) for panel worksheets and tables.

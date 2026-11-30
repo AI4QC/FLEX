@@ -2,7 +2,7 @@
   "generator_backend": "llm",
   "selector_backend": "heuristic",
   "strategy_mode": "cluster",
-  "model": "Pro/MiniMaxAI/MiniMax-M2.5",
+  "model": "Pro/zai-org/GLM-5",
   "llm_provider": "siliconflow",
   "llm_base_url": "",
   "llm_api_key_env": "",

@@ -6,7 +6,9 @@
 - Candidate cards: 21,131 generated, complete-SP/ESP molecules
 - Split: 212 fixed parts (211 x 100 plus one x 31)
 - Shuffle seed: `20260615`
-- Prompt arms: P0-P4; the active second-round comparison uses P1-P4
+- Feedback comparison: FP-Positive case only, FP-Cases only, FP-No hypotheses,
+  and Feedback prompt. The paired control is the Matched no-feedback prompt.
+  The Pilot prompt is the historical baseline.
 - Common sampling: `temperature=0.5`, `top_p=1`
 - Acceptance authority: strict local candidate-ID, copied-SMILES, schema, and
   candidate-count validation
@@ -22,11 +24,14 @@ python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 ```
 
-The P1-P4 campaign and the later five-model P5 campaign are complete. P5
-accepted all 1,060 model/batch combinations; raw responses remain outside Git.
-Public committee, third-round, experimental and validation tables carry source
-hashes and per-package manifests. The paper-to-file map is in
-[paper_reproduction.md](paper_reproduction.md). The new offline export command
+Screening across the four feedback conditions and the later five-model
+Mechanism-guided prompt campaign are complete. The Mechanism-guided prompt
+campaign accepted all 1,060 model/batch combinations. Raw responses remain
+outside Git. Committee, Mechanism-guided screening, experimental and validation
+tables carry source hashes and per-package manifests. The paper-to-file map is in
+[paper_reproduction.md](paper_reproduction.md). The
+[naming map](../data/naming_map.csv) links published names to the original
+identifiers used in frozen manifests. The offline export command
 is `python LLM_Virtual_Screening/scripts/rebuild_public_analysis.py --help`.
 It does not call a model or launch a calculation.
 

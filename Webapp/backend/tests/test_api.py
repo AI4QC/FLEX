@@ -6,6 +6,7 @@ to read each other's scores.
 
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
 
 from .conftest import login
@@ -125,6 +126,65 @@ def test_first_round_items_include_frozen_pubchem_identity(
     assert b001["pubchem_cid"] == "67421548"
     assert b001["cas"] == "1233243-95-2"
     assert b001["pubchem_match_scope"] == "exact_structure"
+
+
+@pytest.mark.parametrize(
+    ("slug", "round_name", "labels", "smiles", "candidate_names"),
+    [
+        (
+            "first-round-p0",
+            "Pilot review",
+            ("B001", "B002"),
+            ("COC(=O)c1ccc(C#N)c(C(F)(F)F)c1", "O=C1CCC(F)O1"),
+            ("P001", "P002"),
+        ),
+        (
+            "second-round-p4",
+            "Feedback review",
+            ("R2_001", "R2_002"),
+            ("N#Cc1cccc(OC(F)(F)F)c1F", "O=C1C=C(C(F)(F)F)C(=O)O1"),
+            ("F001", "P031"),
+        ),
+    ],
+)
+def test_published_names_are_available_only_in_unblinded_public_results(
+    client: TestClient, fixture_data, session, slug, round_name, labels, smiles, candidate_names
+) -> None:
+    from Webapp.backend.flex_api.models import ReviewItem, ReviewRound
+
+    round_ = session.query(ReviewRound).filter_by(name="round-a").one()
+    round_.name = slug
+    items = session.query(ReviewItem).filter_by(round_id=round_.id).order_by(ReviewItem.id)
+    for item, label, structure in zip(items, labels, smiles, strict=True):
+        item.blind_label = label
+        item.molecule.smiles_canonical = structure
+    session.commit()
+
+    list_url = "/api/review/rounds"
+    results_url = f"{list_url}/{slug}/results"
+    names_url = f"{list_url}?published_names=true"
+    listed = client.get(names_url).json()[0]
+    assert listed["name"] == slug
+    assert "published_name" not in listed
+    blinded = client.get(results_url).json()
+    assert tuple(item["blind_label"] for item in blinded["items"]) == labels
+    assert all("published_name" not in item and item["analysis_id"] is None for item in blinded["items"])
+
+    reviewer = login(client, "reviewer1", "pw-reviewer1")
+    items_url = f"{list_url}/{slug}/items"
+    scoring_items = client.get(items_url, headers=reviewer).json()
+    assert all("published_name" not in item for item in scoring_items)
+
+    admin = login(client, "boss", "pw-boss")
+    assert client.post(f"{list_url}/{slug}/unblind", headers=admin).status_code == 200
+    assert client.get(items_url, headers=reviewer).json() == scoring_items
+
+    assert "published_name" not in client.get(list_url).json()[0]
+    assert client.get(names_url).json()[0]["published_name"] == round_name
+    published = client.get(results_url).json()
+    assert published["round"] == slug
+    assert tuple(item["published_name"] for item in published["items"]) == candidate_names
+    assert tuple(item["analysis_id"] for item in published["items"]) == ("mol_0001", "mol_9999")
 
 
 def test_blinded_structure_is_addressed_by_label_not_analysis_id(

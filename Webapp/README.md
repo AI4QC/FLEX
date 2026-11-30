@@ -5,8 +5,9 @@ expert review. FastAPI + SQLite on the back, React + TypeScript on the front.
 
 ## Read this before deploying
 
-**This service serves unpublished research data.** Private blind-review maps
-remain outside ordinary Git as required by `LLM_Virtual_Screening/README.md`.
+Aggregate review results are public subject to the release rules below.
+Private blind-review maps remain outside ordinary Git as required by
+`LLM_Virtual_Screening/README.md`.
 
 `uvicorn` binds to `127.0.0.1` unless told otherwise, and the CORS allowlist holds
 a single localhost origin. Exposing this beyond localhost means passing
@@ -128,8 +129,7 @@ FLEX_INVITE_CODE=some-shared-secret uvicorn Webapp.backend.flex_api.main:app
 Registering records a **request**, not an account: it arrives `pending` and cannot
 sign in until an admin approves it under the Accounts tab. Without
 `FLEX_INVITE_CODE` the endpoint returns 403 and the link never appears, so a
-deployment that never read these settings does not end up with an open sign-up form
-in front of unpublished data.
+default deployment has no public sign-up form.
 
 The invite code is one shared string handed out off-line. It cannot be revoked for
 one person without rotating it for everyone - the trade for not carrying a table of
@@ -144,16 +144,18 @@ applicant is not notified; they find out by signing in.
 python Webapp/backend/scripts/ingest_review_round.py
 ```
 
-That builds `second-round-p4` from the 74 candidates in
-`LLM_Virtual_Screening/results/second_round/expert_review/`, keeping the blind
-labels `R2_001`-`R2_074` exactly as they appear on the XLSX and HTML forms already
-in reviewers' hands - regenerating them would leave the interface and the paperwork
-disagreeing.
+This imports Feedback review (internal key `second-round-p4`) with the 74
+candidates in `LLM_Virtual_Screening/results/second_round/expert_review/`.
+The import retains source blind labels `R2_001`–`R2_074` from the XLSX and HTML
+forms. The [naming map](../data/naming_map.csv) links the original labels to
+published candidate names. When the review is unblinded, Review Results uses
+published names and retains Pilot identifiers for candidates reviewed in both
+pools.
 
-A blind label finds its molecule two ways. The second round's reviewer file carries
+A blind label finds its molecule two ways. The Feedback review file carries
 SMILES, so it joins against the internal pool that carries `analysis_id`; the
 protocol blinds origin, model, Prompt and LLM scores, not the structure, which a
-chemist needs in order to score anything. The first round's score files carry only
+chemist needs in order to score anything. The Pilot review score files carry only
 labels and scores, so when its blind map is published, pass it with `--map` - any
 CSV with `blind_id` and `analysis_id`. Nothing reconstructs a map that was not
 supplied.
@@ -161,16 +163,17 @@ supplied.
 Re-running is safe and does nothing: rebuilding the items would orphan every score
 already entered, so a round that exists is left alone.
 
-To replace an obsolete second-round pool after creating a consistent SQLite
+To replace an obsolete Feedback review pool after creating a consistent SQLite
 backup, use:
 
 ```bash
 python Webapp/backend/scripts/ingest_review_round.py --replace
 ```
 
-Replacement is restricted to `second-round-p4`. It removes that round's old
-items and scores in one transaction, imports the published 74-item pool, and
-returns the round to open and blinded. It cannot alter `first-round-p0`.
+Replacement is restricted to Feedback review (`second-round-p4`). It removes
+that review's old items and scores in one transaction, imports the 74-item
+pool, and returns it to open and blinded. Pilot review uses the historical
+internal key `first-round-p0`. The Pilot review pool came from the Pilot prompt.
 
 ### Having more than one admin
 
@@ -236,7 +239,7 @@ does not hand over live sessions.
 
 The frontend keeps the token in memory only. `localStorage` would leave a
 reviewer's session readable by any script that runs on the page, and these
-sessions can reach unpublished data.
+sessions can reach access-controlled review data.
 
 ## DFT data import
 
@@ -261,18 +264,19 @@ hues are allowed but confined to the accent and status roles in
 `--surface`, `--text`) rather than raw ramps, and every token has a dark-mode
 value.
 
-## Not built yet
+## Screening and DFT data
 
-The space explorer, literature knowledge view, and blinded review UI sit on this
-layer. The P0-P4/model-consensus screening dashboard is not built yet because the
-second-round campaign remains in progress. DFT labels are available through the
-processed external-computation export and `ingest_dft.py`; they remain
-computational descriptors, not measured electrochemical performance.
+The [screening result files](../LLM_Virtual_Screening/results/README.md) contain
+prompt comparisons and consensus rankings. DFT labels are available through
+the processed external-computation export and `ingest_dft.py`. They are
+computational descriptors. The experimental tables report measured
+performance.
 
 ## Anonymous reviewer IDs and existing databases
 
-Published review files use `reviewer1` through `reviewer5` consistently across
-rounds. These file identifiers do not migrate or rename existing login accounts.
+Published review files use `reviewer1` through `reviewer5` in both Pilot review
+and Feedback review. These file identifiers do not migrate or rename existing
+login accounts.
 The score API selects the reviewer from the authenticated account and updates
 by `(item_id, reviewer_id)`; it does not import the CSV reviewer column. The
 round loader imports review items, not historical scores. Any future import

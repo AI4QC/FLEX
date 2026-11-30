@@ -114,6 +114,11 @@
       "source_id": "author_retained:f275ed061be17783fc2d6c9c550ca9e2cec6d954e0292c199dd3c0209556deee",
       "sha256": "f275ed061be17783fc2d6c9c550ca9e2cec6d954e0292c199dd3c0209556deee",
       "bytes": 12449
+    },
+    {
+      "source_id": "author_retained:b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8",
+      "sha256": "b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8",
+      "bytes": 26243
     }
   ],
   "exports": [
@@ -181,7 +186,7 @@
       "path": "data/experimental/polarization_steps.csv",
       "rows": 168,
       "columns": 20,
-      "sha256": "a7f85e4e6882255c97edc2c7cd2f315a183a5196105d16df8d55d443806faeb4"
+      "sha256": "487004f923c2b4641a740c60df869e708a646bda9681e37a4cdabb83d43212e2"
     },
     {
       "path": "data/experimental/traces/floating_voltage_reference.csv",
@@ -193,7 +198,7 @@
       "path": "data/experimental/protocol.csv",
       "rows": 37,
       "columns": 7,
-      "sha256": "0ebfe892a5965a0eb466e39dd6ec43b73fd049a41c6415eabf3bd5edba2a12e6"
+      "sha256": "d31f7ba26fda18c53b3b5d12d7691bb89e5bc75451dcf8efa9ecf841c642a405"
     }
   ],
   "selection_authority": "Selected trace indices and endpoints.csv.",

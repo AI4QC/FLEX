@@ -37,3 +37,6 @@ include = [
     "Molecular_Space_Generation*",
     "Webapp*",
 ]
+
+[tool.setuptools.data-files]
+"share/flex" = ["data/naming_map.csv"]

@@ -1,4 +1,4 @@
-/** Author four publication Source Data workbooks with the bundled Artifact Tool.
+/** Author the four FLEX workflow Source Data workbooks with the bundled Artifact Tool.
  * Usage: node build_paper_source_data.mjs REPOSITORY TASK_RUNTIME_DIRECTORY
  * TASK_RUNTIME_DIRECTORY contains a node_modules junction to the bundled
  * dependencies. The public panel CSVs and workbook_spec.json are sufficient;
@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 
 const [repo, runtime, onlyBooks] = process.argv.slice(2);
 if (!repo || !runtime) throw new Error('Expected repository and task-runtime directory');
-const requireRuntime = createRequire(path.join(runtime,'package.json'));
+const requireRuntime = createRequire(path.resolve(runtime,'package.json'));
 const { Workbook, SpreadsheetFile } = await import(pathToFileURL(requireRuntime.resolve('@oai/artifact-tool')).href);
 const artifactPackage=JSON.parse(await fs.readFile(path.join(runtime,'node_modules/@oai/artifact-tool/package.json'),'utf8'));
 const output = path.join(repo,'LLM_Virtual_Screening/data/source_data');
@@ -42,7 +42,23 @@ for(const panels of Object.values(spec.workbooks)) for(const panel of panels) fo
   const rows=csvRows(await fs.readFile(path.join(output,sec.csv),'utf8'));
   const header=rows.shift();
   if(JSON.stringify(header)!==JSON.stringify(sec.columns)) throw new Error(`Column mismatch: ${sec.name}`);
-  records[sec.name]=rows.map(row=>row.map((v,i)=>v===''?null:sec.types[i]==='number'?Number(v):sec.types[i]==='boolean'?v.toLowerCase()==='true':v));
+  records[sec.name]=rows.map((row,index)=>{
+    if(row.length!==header.length) throw new Error(`Wrong row width in ${sec.name} at CSV line ${index+2}`);
+    return row.map((value,column)=>{
+      if(value==='') return null;
+      if(sec.types[column]==='boolean') {
+        const lower=value.toLowerCase();
+        if(lower!=='true' && lower!=='false') throw new Error(`Invalid Boolean in ${sec.name} at CSV line ${index+2}`);
+        return lower==='true';
+      }
+      if(sec.types[column]==='number') {
+        const numeric=Number(value);
+        if(!Number.isFinite(numeric)) throw new Error(`Invalid number in ${sec.name} at CSV line ${index+2}`);
+        return numeric;
+      }
+      return value;
+    });
+  });
 }
 const previews = path.join(runtime,'previews');
 await fs.mkdir(previews,{recursive:true});
@@ -121,7 +137,12 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
         const values=data.slice(0,100).map(r=>r[c]);
         const numeric=values.some(v=>typeof v==='number') && !values.some(v=>typeof v==='string');
         sh.getRangeByIndexes(dataRow-1,c,Math.max(1,data.length),1).format.horizontalAlignment=numeric?'right':'left';
-        if(numeric) sh.getRangeByIndexes(dataRow-1,c,Math.max(1,data.length),1).format.numberFormat=values.filter(v=>v!==null).every(Number.isInteger)?'0':'0.000000';
+        if(numeric) {
+          const observed=values.filter(v=>v!==null);
+          const display=observed.every(Number.isInteger) ? '0'
+            : (observed.some(v=>Math.abs(v)>0&&Math.abs(v)<5e-7) ? '0.000000E+00' : '0.000000');
+          sh.getRangeByIndexes(dataRow-1,c,Math.max(1,data.length),1).format.numberFormat=display;
+        }
       }
       ranges.push({section:sec.name,headerRow,dataRow,endRow:end,cols,rows:data.length,range:`A${dataRow}:${letter(cols-1)}${end}`});
       row=end+3;
@@ -144,7 +165,7 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
     for(let c=0;c<width;c++) sh.getRangeByIndexes(0,c,Math.max(1,row),1).format.columnWidth=widths[c];
     for(const rg of ranges) {
       const cols=panel.sections.find(s=>s.name===rg.section).columns;
-      for(let c=0;c<cols.length;c++) if(/SMILES|smiles|note|definition|description|chemical_name/.test(cols[c])) {
+      for(let c=0;c<cols.length;c++) if(/SMILES|smiles|note|definition|description|chemical_name|availability/.test(cols[c])) {
         sh.getRangeByIndexes(rg.headerRow,c,rg.rows,1).format.wrapText=true;
         sh.getRangeByIndexes(rg.headerRow,c,rg.rows,1).format.autofitRows();
       }
@@ -164,9 +185,10 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
         const actual=sh.getRangeByIndexes(rg.dataRow-1+i,0,1,rg.cols).values[0];
         for(let c=0;c<rg.cols;c++) {
           const val=expected[i][c];
-          if (val===null) continue; // F2e's calculated columns are supplied by formulas.
           if(typeof val==='number') {
-            if (Math.abs(actual[c]-val)>1e-12*Math.max(1,Math.abs(val))) throw new Error(`Numerical mismatch ${rg.section}, row ${i}, col ${c}`);
+            if (typeof actual[c]!=='number' || Math.abs(actual[c]-val)>1e-12*Math.max(1,Math.abs(val))) {
+              throw new Error(`Numerical mismatch ${rg.section}, row ${i}, col ${c}`);
+            }
           } else if(actual[c]!==val) throw new Error(`Value mismatch ${rg.section}, row ${i}, col ${c}`);
         }
       }
@@ -180,6 +202,9 @@ for (const [bookName,panels] of Object.entries(spec.workbooks)) {
     await fs.writeFile(path.join(previews,`${check.sheet}.png`),new Uint8Array(await preview.arrayBuffer()));
   }
   const errors=await wb.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!|#SPILL!|#CALC!',options:{useRegex:true,maxResults:100},maxChars:2500,summary:'final formula error scan'});
+  if(errors.ndjson.split('\n').filter(Boolean).some(line=>JSON.parse(line).kind==='match')) {
+    throw new Error(`Cell error in ${bookName}: ${errors.ndjson}`);
+  }
   const name=`SourceData_${bookName}.xlsx`;
   const result=await SpreadsheetFile.exportXlsx(wb);
   await result.save(path.join(output,name));
@@ -194,9 +219,11 @@ const completeQa=Object.keys(spec.workbooks).map(name=>qa.find(x=>x.workbook===`
 await fs.writeFile(path.join(qaDir,'workbook_qa.json'),JSON.stringify({authoring:'@oai/artifact-tool',authoring_version:artifactPackage.version,node_version:process.version,verification:'Authored-state source spot checks, formula scan and rendered view for every worksheet; independent saved-file validation is separate.',workbooks:completeQa},null,2));
 const manifestPath=path.join(output,'manifest.json');
 const manifest=JSON.parse(await fs.readFile(manifestPath,'utf8'));
+const releaseBooks = new Set(Object.keys(spec.workbooks).map(name => 'data/source_data/SourceData_' + name + '.xlsx'));
+manifest.workbooks = manifest.workbooks.filter(record => releaseBooks.has(record.path));
 for(const q of qa) {
   const record={path:`data/source_data/${q.workbook}`,sha256:q.sha256,bytes:q.bytes,worksheets:q.panels.length};
   const index=manifest.workbooks.findIndex(x=>x.path===record.path);
   if(index<0) manifest.workbooks.push(record); else manifest.workbooks[index]=record;
 }
-await fs.writeFile(manifestPath,JSON.stringify(manifest,null,2));
+await fs.writeFile(manifestPath,JSON.stringify(manifest,null,2)+'\n');

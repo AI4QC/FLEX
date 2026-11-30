@@ -12,10 +12,13 @@ import argparse
 import csv
 import hashlib
 import json
+import math
+import re
 from pathlib import Path, PurePosixPath
 import numpy as np
 import pandas as pd
 import openpyxl
+from prepare_paper_source_data import load_names
 
 
 TRACE_FILENAMES=('floating.csv.gz','li_cu.csv.gz','li_li.csv.gz')
@@ -105,6 +108,166 @@ def workbook_layout(spec, manifest):
     return {'workbooks':books}
 
 
+def table_values(path, section):
+    """Decode flat exports using the public schema without inferring identifier types."""
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.reader(handle)
+        assert next(reader) == section["columns"], path
+        for row in reader:
+            assert len(row) == len(section["types"]), (path, reader.line_num)
+            values = []
+            for field, kind in zip(row, section["types"], strict=True):
+                if not field:
+                    value = None
+                elif kind == "number":
+                    value = float(field)
+                    assert math.isfinite(value), (path, reader.line_num, field)
+                elif kind == "boolean":
+                    assert field in ("True", "False"), (path, reader.line_num, field)
+                    value = field == "True"
+                else:
+                    assert kind == "string", (path, reader.line_num, kind)
+                    value = field
+                values.append(value)
+            yield values
+
+
+def check_naming(frame, naming, section):
+    columns = [
+        ("original_prompt", "prompt", "prompt"),
+        ("original_review", "review", "review"),
+    ]
+    if "original_id" in frame:
+        published = next(column for column in ("candidate", "additive", "additive_id", "molecule", "sample", "published_name")
+                         if column in frame)
+        columns.append(("original_id", published, "candidate"))
+    for original, published, entity_type in columns:
+        if original in frame:
+            expected = frame[original].map(lambda value: naming(entity_type, value))
+            assert expected.equals(frame[published]), (section, published)
+
+
+def validate_release(out, spec, manifest, naming, archive):
+    """Check the current figure layout and independently recompute key plotted quantities."""
+    expected = {
+        "Figure2": ["Fig2a", "Fig2b", "Fig2c"],
+        "Figure3": ["Fig3a", "Fig3b", "Fig3c", "Fig3d", "Fig3e", "Fig3f"],
+        "Figure4": ["Fig4a", "Fig4b", "Fig4c", "Fig4d", "Fig4e"],
+        "Figure6": ["Fig6a", "Fig6b", "Fig6c", "Fig6d", "Fig6e"],
+    }
+    assert {book: [panel["sheet"] for panel in panels] for book, panels in spec["workbooks"].items()} == expected
+    assert {f"SourceData_{name}.xlsx" for name in expected} == {
+        PurePosixPath(row["path"]).name for row in manifest["workbooks"]
+    }
+    assert {path.name for path in out.glob("SourceData_Figure*.xlsx")} == {
+        f"SourceData_{book}.xlsx" for book in expected
+    }
+    sections = {section["name"]: section for panels in spec["workbooks"].values()
+                for panel in panels for section in panel["sections"]}
+    panel_paths = {section["csv"] for section in sections.values()}
+    assert panel_paths == {str(path.relative_to(out).as_posix()) for path in (out / "panels").glob("*.csv")}
+    assert panel_paths == {record["path"].removeprefix("data/source_data/") for record in manifest["exports"]
+                           if record["path"].startswith("data/source_data/panels/")}
+
+    def table(name):
+        section = sections[name]
+        return pd.DataFrame(table_values(out / section["csv"], section), columns=section["columns"])
+
+    for name, section in sections.items():
+        if {"original_id", "original_prompt", "original_review"} & set(section["columns"]):
+            check_naming(table(name), naming, name)
+    ratings = pd.read_csv(out / "supplementary/S09_explanation_ratings.csv", keep_default_na=False)
+    assert len(ratings) == 24 and ratings.n_blocks.eq(5).all()
+    assert ratings.prompt.equals(ratings.original_id.map(lambda value: naming("prompt", value)))
+
+    metrics = table("F2_b_direct_metrics")
+    ranges = metrics.groupby("metric").raw_value.agg(["min", "max"])
+    metrics = metrics.join(ranges, on="metric")
+    norm = (metrics.raw_value - metrics["min"]) / (metrics["max"] - metrics["min"])
+    norm = norm.where(metrics.benefit_direction == "higher", 1 - norm)
+    assert len(metrics) == 15
+    np.testing.assert_allclose(norm, metrics.normalized_value, rtol=0, atol=1e-14)
+    bars = table("F2_b_representation_scores").set_index("representation")
+    score = norm.mul(metrics.weight).groupby(metrics.representation).sum().reindex(bars.index)
+    np.testing.assert_allclose(score, bars.overall_score, rtol=0, atol=1e-14)
+    assert bars.displayed_score.tolist() == [0.113, 0.533, 0.875]
+    st = table("F2_b_smiles_transformer_projection").set_index("analysis_id").sort_index()
+    for tag, source in (("ecfp", "ecfp"), ("grover", "gnn")):
+        projection = table(f"F2_b_{tag}_projection").set_index("analysis_id").sort_index()
+        assert len(projection) == projection.index.nunique() == 822
+        assert projection.columns.equals(st.columns) and projection.SMILES.equals(st.SMILES)
+        assert np.isfinite(projection[["UMAP_1", "UMAP_2"]].to_numpy()).all()
+        saved = pd.read_csv(archive / source / f"{source}_projection.csv", float_precision="round_trip")
+        saved = saved.rename(columns={"x": "UMAP_1", "y": "UMAP_2", "smiles_canonical": "SMILES"})
+        saved = saved.set_index("analysis_id").sort_index()
+        fields = ["SMILES", "UMAP_1", "UMAP_2", "cluster_label", "cluster_confidence"]
+        pd.testing.assert_frame_equal(projection[fields], saved[fields], check_exact=True, check_dtype=False)
+    inset = table("F2_c_stage0_inset").set_index("analysis_id").sort_index()
+    coords = ["UMAP_1", "UMAP_2", "cluster_label"]
+    assert len(st) == len(inset) == 822 and st[coords].equals(inset[coords])
+    assert len(table("F2_c_expanded_space")) == 24327
+
+    priority = table("F3_d_priority")
+    counts = priority.groupby("review", sort=False)
+    assert counts.size().tolist() == [75, 74]
+    np.testing.assert_allclose(
+        counts.mean_overall_priority.mean(), [2.9813333333333336, 3.116216216216216], rtol=0, atol=1e-14,
+    )
+    pilot, feedback = table("F3_e_review_pool"), table("F3_f_review_pool")
+    assert len(set(pilot.candidate_id) & set(feedback.candidate_id)) == 24
+    assert pilot.top20_by_practical_score.sum() == feedback.top20_by_practical_score.sum() == 20
+
+    cycling = table("F4_c_cycling")
+    assert len(cycling) == 1522 and cycling.cycle.between(1, 150).all()
+    assert cycling.loc[cycling.additive_id != "BE", "concentration_wt_pct"].eq(3).all()
+    points = table("F4_e_observations")
+    anchors = table("F4_e_anchors").set_index("endpoint")
+    medians = points.groupby(["endpoint", "additive_id"], sort=False).endpoint_value.median()
+    baseline = anchors.assign(additive_id="BE").set_index("additive_id", append=True).BE_value
+    anchor_values = pd.concat([medians, baseline])
+    mins = anchor_values.groupby(level=0).min().reindex(anchors.index)
+    maxes = anchor_values.groupby(level=0).max().reindex(anchors.index)
+    np.testing.assert_allclose(mins, anchors.minimum_concentration_median, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(maxes, anchors.maximum_concentration_median, rtol=0, atol=1e-12)
+    p4e = points.join(anchors.drop(columns="unit"), on="endpoint")
+    low, high = p4e.minimum_concentration_median, p4e.maximum_concentration_median
+    norm = (p4e.endpoint_value - low) / (high - low)
+    norm = norm.where(p4e.better_direction == "higher", 1 - norm)
+    np.testing.assert_allclose(norm, p4e.normalised_value, rtol=0, atol=1e-12)
+    assert (len(points), (norm < 0).sum(), (norm > 1).sum()) == (108, 10, 3)
+    scores = table("F4_e_scores").set_index("additive_id")
+    recomputed = p4e.assign(normalised_value=norm).groupby(
+        ["additive_id", "endpoint"]
+    ).normalised_value.median().groupby(level=0).mean().reindex(scores.index)
+    np.testing.assert_allclose(recomputed, scores.equal_weight_score, rtol=0, atol=1e-12)
+    groups = table("F4_e_group_medians").set_index("group")
+    np.testing.assert_allclose(scores.groupby("group").equal_weight_score.median().reindex(groups.index),
+                               groups.median_equal_weight_score, rtol=0, atol=1e-12)
+    np.testing.assert_allclose(groups.median_equal_weight_score, [0.41721705593032554, 0.599213905346566],
+                               rtol=0, atol=1e-12)
+
+    assert len(table("F6_b_DFT_reduction")) == len(table("F6_b_MD_shell_counts")) == 9
+    assert abs(table("F6_b_EC_reference").E_red_Li_complex_V.iloc[0] - 0.5914238662737836) < 1e-14
+    assert len(table("F6_c_correlations")) == 28
+    motifs = table("F6_d_motif_counts")
+    assert motifs[["untested_nominations", "alpha_F_carbonyl_count", "cyclic_anhydride_count"]].to_numpy().tolist() == [
+        [67, 14, 5], [60, 29, 5],
+    ]
+    design = table("F6_e_redox_map")
+    delta = design[["delta_ce_1wt_pp", "delta_ce_3wt_pp", "delta_ce_5wt_pp"]]
+    expected_hits = delta.gt(design.delta_ce_threshold_pp, axis=0).sum(axis=1)
+    assert (expected_hits == design.concentrations_above_threshold).all()
+    assert design.set_index("molecule").loc["F034", "concentrations_above_threshold"] == 1
+    assert set(table("F6_e_spin_density").molecule) == {"F012", "P031"}
+    return {"status": "verified", "panels": sum(map(len, expected.values())), "panel_tables": len(sections)}
+
+
+def same_value(actual, expected):
+    if isinstance(expected, float):
+        return type(actual) in (float, int) and abs(actual - expected) <= 5e-14 * max(1, abs(expected))
+    return type(actual) is type(expected) and actual == expected
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--repository',type=Path,required=True)
@@ -117,6 +280,21 @@ def main():
     spec=json.loads((out/'workbook_spec.json').read_text(encoding='utf-8'))
     manifest=json.loads((out/'manifest.json').read_text(encoding='utf-8'))
     qa=workbook_layout(spec,manifest)
+    mapping = spec['naming_map']
+    assert mapping == manifest['naming_map'] and mapping['path'] == 'data/naming_map.csv'
+    naming_path = repo / mapping['path']
+    assert naming_path.stat().st_size == mapping['bytes']
+    assert hashlib.sha256(naming_path.read_bytes()).hexdigest() == mapping['sha256']
+    sources = {source['source_id']: source for source in manifest['source_files']}
+    assert len(sources) == len(manifest['source_files'])
+    for identifier, source in spec['sources'].items():
+        assert source == sources[identifier] and identifier == f"author_retained:{source['sha256']}"
+        if source.get('repository_path'):
+            retained = repo / source['repository_path']
+            assert retained.stat().st_size == source['bytes'], retained
+            assert hashlib.sha256(retained.read_bytes()).hexdigest() == source['sha256'], retained
+    archive = repo / "Molecular_Space_Definition/outputs/space_analysis/current_822/data"
+    release_checks = validate_release(out, spec, manifest, load_names(naming_path), archive)
     report_dir=repo/'.local/repo_closeout/source_data'
     report_dir.mkdir(parents=True,exist_ok=True)
     report_path=report_dir/'verification.json'
@@ -131,46 +309,44 @@ def main():
             raise ValueError('External gzip assets must not remain in the Git exports list')
         p=base/record['path']
         assert digest(p)==record['sha256'],record['path']
+        assert p.stat().st_size==record['bytes'],record['path']
     for book in qa['workbooks']:
         p=out/book['workbook'];assert digest(p)==book['sha256']
         wb=openpyxl.load_workbook(p,read_only=True,data_only=False)
-        wv=openpyxl.load_workbook(p,read_only=True,data_only=True)
-        expected_sheets=[p['sheet'] for p in spec['workbooks'][book['workbook'].removeprefix('SourceData_').removesuffix('.xlsx')]]
-        assert wb.sheetnames==expected_sheets
-        for panel in book['panels']:
-            ps=next(x for x in spec['workbooks'][book['workbook'].removeprefix('SourceData_').removesuffix('.xlsx')] if x['sheet']==panel['sheet'])
-            for rg in panel['sections']:
-                sec=next(x for x in ps['sections'] if x['name']==rg['section'])
-                df=pd.read_csv(out/sec['csv'],float_precision='round_trip',dtype={c:'string' for c,t in zip(sec['columns'],sec['types']) if t=='string'})
-                assert len(df)==rg['rows']
-                ws=wb[panel['sheet']]
-                assert [c.value for c in next(ws.iter_rows(min_row=rg['headerRow'],max_row=rg['headerRow'],max_col=rg['cols']))]==sec['columns']
-                formulas={(f['row'],f['col']) for f in sec['formulas']}
-                for i,(actual,expected) in enumerate(zip(ws.iter_rows(min_row=rg['dataRow'],max_row=rg['endRow'],max_col=rg['cols'],values_only=True),df.itertuples(index=False,name=None))):
-                    for j,(v,e) in enumerate(zip(actual,expected)):
-                        if (i,j) in formulas:
-                            assert isinstance(v,str) and v.startswith('='),(sec['name'],i,j)
-                            continue
-                        if pd.isna(e):assert v is None,(sec['name'],i,j,v)
-                        elif isinstance(e,(int,float,np.number)) and not isinstance(e,(bool,np.bool_)):
-                            d=abs(float(v)-float(e));numeric+=1;maxdiff=max(maxdiff,d)
-                            assert d<=5e-14*max(1,abs(float(e))),(sec['name'],i,j,v,e)
-                        else:assert v==e,(sec['name'],i,j,v,e)
-                        count+=1
-                checks.append({'panel':panel['sheet'],'section':sec['name'],'rows':len(df),'columns':len(df.columns),'saved_values_verified':True})
-        if 'Fig2e' in wv:
-            rg=next(p for p in book['panels'] if p['sheet']=='Fig2e')['sections'][0]
-            df=pd.read_csv(out/'panels/F2_e_direct_metrics.csv',float_precision='round_trip')
-            norm=df.groupby('metric').value.transform(lambda s:(s-s.min())/(s.max()-s.min()))
-            norm[df.metric=='largest_cluster_fraction']=1-norm[df.metric=='largest_cluster_fraction']
-            expected=pd.DataFrame({'method':df.method,'norm':norm}).groupby('method').norm.mean()
-            for i,row in df.iterrows():
-                cv=wv['Fig2e'].cell(rg['dataRow']+i,5).value
-                assert abs(cv-norm.iloc[i])<1e-13
-                if i<3:
-                    cv=wv['Fig2e'].cell(rg['dataRow']+i,6).value
-                    assert abs(cv-expected[row.method])<1e-13
-        wb.close();wv.close()
+        book_spec = spec['workbooks'][book['workbook'].removeprefix('SourceData_').removesuffix('.xlsx')]
+        assert wb.sheetnames == [panel['sheet'] for panel in book_spec]
+        for panel, declared in zip(book['panels'], book_spec, strict=True):
+            ws = wb[panel['sheet']]
+            for rg, sec in zip(panel['sections'], declared['sections'], strict=True):
+                path = out / sec['csv']
+                header, = ws.iter_rows(min_row=rg['headerRow'], max_row=rg['headerRow'],
+                                       max_col=rg['cols'], values_only=True)
+                assert list(header) == sec['columns'], path
+                saved_rows = ws.iter_rows(min_row=rg['dataRow'], max_row=rg['endRow'],
+                                          max_col=rg['cols'], values_only=True)
+                formulas = {(f['row'], f['col']): f['formula'] for f in sec['formulas']}
+                if formulas:
+                    value_book = openpyxl.load_workbook(p, read_only=True, data_only=True)
+                    caches = value_book[panel['sheet']].iter_rows(min_row=rg['dataRow'], max_row=rg['endRow'],
+                                                                  max_col=rg['cols'], values_only=True)
+                else:
+                    caches = (None for _ in range(rg['rows']))
+                for i, (saved, expected, cached) in enumerate(zip(saved_rows, table_values(path, sec), caches, strict=True)):
+                    for j, (value, target) in enumerate(zip(saved, expected, strict=True)):
+                        if (i, j) in formulas:
+                            formula = re.sub(r'\{r(\d+)\}', lambda m: str(rg['dataRow'] + int(m[1])), formulas[i, j])
+                            assert value == formula, (sec['name'], i, j, value, formula)
+                            value = cached[j]
+                        assert same_value(value, target), (sec['name'], i, j, value, target)
+                        if isinstance(target, float):
+                            numeric += 1
+                            maxdiff = max(maxdiff, abs(value - target))
+                        count += 1
+                if formulas:
+                    value_book.close()
+                checks.append({'panel': panel['sheet'], 'section': sec['name'], 'rows': rg['rows'],
+                               'columns': rg['cols'], 'saved_values_verified': True})
+        wb.close()
     trace_hashes={x['path']:x['sha256'] for x in manifest['exports']+manifest['external_exports'] if x['path'].startswith('data/experimental/traces/') or x['path'] in ['data/experimental/endpoints.csv','data/experimental/representative_cells.csv']}
     trace_report=[];endpoint_report={}
     original_check={'status':'not_checked','reason':'--figures was not supplied'}
@@ -215,6 +391,7 @@ def main():
         original_check={'status':'unavailable','reason':'The requested gzip assets are missing or failed integrity checks; original NPZ comparison was not performed'}
     report={'saved_source_cells_verified':count,'numeric_cells_verified':numeric,'maximum_saved_numeric_absolute_difference':maxdiff,
             'git_export_validation':{'status':'verified','flat_exports':len(manifest['exports']),'workbooks':len(qa['workbooks'])},
+            'submitted_panel_validation': release_checks,
             'external_asset_manifest':{'status':'verified','path':'data/experimental/hf_manifest.csv','assets':len(external_rows)},
             'external_traces':external_check,'original_trace_comparison':original_check,
             'panel_tables':checks,'selected_trace_cells':trace_report,'endpoint_checks':endpoint_report,

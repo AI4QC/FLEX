@@ -28,7 +28,7 @@ the provider billing strings in `run_prompt_sweep.classify_provider_error` and t
 two tests that guard them, which match what Chinese LLM providers put in an error
 body; and the reviewer-facing review artifacts under
 `LLM_Virtual_Screening/results/second_round/expert_review/`, which are bilingual
-because the panel reads Chinese. One reviewer's own comments in the first round
+because the panel reads Chinese. One reviewer's own comments in Pilot review
 stay as written, with English beside them in `comment_translations.csv`.
 
 `scripts/check_english_only.py` enforces this, and its allowlist is the full
@@ -210,7 +210,7 @@ the verifier with `--all` after any such edit.
 ### A new manifest is not covered until someone adds it
 
 `VERIFIED` is deliberately hand-written, and the cost of that shows up the first
-time a manifest lands outside it. The second-round results manifests arrived with
+time a manifest lands outside it. The feedback-guided results manifests arrived with
 ten entries whose digests match their files' **CRLF** form while the committed
 files are LF - the same defect the verifier was written to catch - and the suite
 stayed green, because nothing had declared them.

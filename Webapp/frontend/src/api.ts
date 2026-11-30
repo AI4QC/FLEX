@@ -70,6 +70,8 @@ export interface DftLabel {
 
 export interface ReviewRound {
   name: string;
+  /** Requested by the public results page and released only after unblinding. */
+  published_name?: string;
   target_id: string | null;
   blinded: boolean;
   is_open: boolean;
@@ -100,6 +102,7 @@ export interface BlindReviewItem {
 
 export interface ItemAggregate {
   blind_label: string;
+  published_name?: string;
   /** Present only once the round is unblinded. */
   analysis_id: string | null;
   n_reviewers: number;
@@ -341,8 +344,8 @@ export function getMoleculeDft(analysisId: string): Promise<DftLabel> {
   return request<DftLabel>(`/api/molecules/${encodeURIComponent(analysisId)}/dft`);
 }
 
-export function listRounds(): Promise<ReviewRound[]> {
-  return request<ReviewRound[]>("/api/review/rounds");
+export function listRounds({ publishedNames = false } = {}): Promise<ReviewRound[]> {
+  return request<ReviewRound[]>(`/api/review/rounds${publishedNames ? "?published_names=true" : ""}`);
 }
 
 export function listRoundItems(round: string): Promise<BlindReviewItem[]> {

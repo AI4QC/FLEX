@@ -1,2 +1,5 @@
-content_type,description,numerical_measurements
-Schematic,Nine additives and four assays. Molecular and cell illustrations are schematic.,Not applicable
+assay,measurement,curve_type
+Li‖Cu,Coulombic efficiency,Schematic
+Li‖NCM811,Capacity retention,Schematic
+Stepped voltage,Floating current,Schematic
+Li‖Li,Polarisation,Schematic

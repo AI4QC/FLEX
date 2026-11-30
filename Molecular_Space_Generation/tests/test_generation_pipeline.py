@@ -667,7 +667,7 @@ class GenerationPipelineTests(unittest.TestCase):
         args = parser.parse_args(
             [
                 "--model",
-                "Pro/MiniMaxAI/MiniMax-M2.5",
+                "Pro/zai-org/GLM-5",
                 "--output-dir",
                 "tmp_generation_stage",
                 "--llm-provider",
@@ -773,7 +773,7 @@ class GenerationPipelineTests(unittest.TestCase):
                 "full",
             ]
         )
-        self.assertEqual(args.model, "Pro/MiniMaxAI/MiniMax-M2.5")
+        self.assertEqual(args.model, "Pro/zai-org/GLM-5")
         self.assertEqual(args.output_dir, "tmp_generation_stage")
         self.assertEqual(args.llm_provider, "scnet")
         self.assertEqual(args.llm_base_url, "https://api.scnet.cn/api/llm/v1")
