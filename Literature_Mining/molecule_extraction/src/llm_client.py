@@ -1,11 +1,10 @@
 import json
 import logging
+import os
 import re
 from typing import Any, Dict, List, Optional
 
 from openai import OpenAI
-
-from .config import SILICONFLOW_BASE_URL, get_siliconflow_api_key, load_api_keys
 
 
 logger = logging.getLogger(__name__)
@@ -93,17 +92,20 @@ def _extract_text_from_choice(choice: Any) -> str:
     return ""
 
 
-def create_siliconflow_client() -> OpenAI:
-    """
-    Create an OpenAI-compatible client for the SiliconFlow endpoint.
-    """
-    api_keys = load_api_keys()
-    api_key = get_siliconflow_api_key(api_keys)
-    client = OpenAI(api_key=api_key, base_url=SILICONFLOW_BASE_URL)
-    return client
+def create_chat_client(
+    *, base_url: str | None = None, api_key: str | None = None
+) -> OpenAI:
+    """Create a client for the configured OpenAI-compatible chat API."""
+    base_url = (base_url or os.environ.get("FLEX_LLM_BASE_URL", "")).strip()
+    api_key = (api_key or os.environ.get("FLEX_LLM_API_KEY", "")).strip()
+    if not base_url:
+        raise RuntimeError("Set FLEX_LLM_BASE_URL to the chat API base URL.")
+    if not api_key:
+        raise RuntimeError("Set FLEX_LLM_API_KEY to the chat API key.")
+    return OpenAI(api_key=api_key, base_url=base_url)
 
 
-def call_siliconflow_text(
+def call_chat_text(
     client: OpenAI,
     model: str,
     system_prompt: str,
@@ -114,7 +116,7 @@ def call_siliconflow_text(
     extra_body: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
-    Call a SiliconFlow chat model in text-only mode and return the response content.
+    Call a chat model in text-only mode and return the response content.
     """
     resp = client.chat.completions.create(
         model=model,
@@ -130,7 +132,7 @@ def call_siliconflow_text(
     return _extract_text_from_choice(resp.choices[0])
 
 
-def call_siliconflow_image(
+def call_chat_image(
     client: OpenAI,
     model: str,
     system_prompt: str,
@@ -142,10 +144,10 @@ def call_siliconflow_image(
     extra_body: Optional[Dict[str, Any]] = None,
 ) -> str:
     """
-    Call a SiliconFlow chat model in multimodal text+image mode.
+    Call a chat model in multimodal text+image mode.
 
     The `image_url` can be an HTTP(S) URL or a `data:` URL containing
-    base64-encoded image data, depending on the SiliconFlow model's
+    base64-encoded image data, depending on the selected model's
     capabilities.
     """
     messages: List[Dict[str, Any]] = [

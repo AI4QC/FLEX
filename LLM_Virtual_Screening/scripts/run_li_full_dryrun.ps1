@@ -4,10 +4,12 @@ param(
     [int]$RandomSeed = 20260615,
     [int]$ChunkSize = 100,
     [int]$Workers = 4,
-    [string]$ProviderName = "SplitProvider",
-    [string]$RegistryJson = "LLM_Virtual_Screening\configs\model_registry_multikey_split.json",
-    [string]$ApiKeyEnv = "UNUSED_SPLIT_API_KEY",
-    [string]$BaseUrl = "https://unused.invalid",
+    [string]$ProviderName = "UserEndpoints",
+    [string]$RegistryJson = "LLM_Virtual_Screening\configs\model_registry.json",
+    [string]$RoutesJson = "",
+    [string]$StageDftCsv = "LLM_Virtual_Screening\data\dft_labels\dft_ml_library_stage01_10_final_20260613\dft_ml_library_stage01_10_final_20260613\dft_ml_library_stage01_10_final_20260613.csv",
+    [string]$ApiKeyEnv = "FLEX_API_KEY",
+    [string]$BaseUrl = "https://endpoint.example.invalid",
     [string]$Endpoint = "/unused",
     [switch]$AllowUnverifiedModels
 )
@@ -21,6 +23,10 @@ Set-Location $RepoRoot
 
 if (-not (Get-Command $Py -ErrorAction SilentlyContinue)) {
     throw "Python not found: $Py"
+}
+
+if (-not (Test-Path -LiteralPath $StageDftCsv -PathType Leaf)) {
+    throw "The original DFT snapshot is required for this wrapper. Pass its path with -StageDftCsv. To use an existing candidate batch, run build_prompt_payload.py directly."
 }
 
 function Invoke-Step {
@@ -46,7 +52,7 @@ Write-Host "  api calls: disabled"
 
 Invoke-Step "Build full candidate pool from stage01-10 DFT labels" @(
     "LLM_Virtual_Screening\scripts\build_candidate_pool.py",
-    "--stage-dft-csv", "LLM_Virtual_Screening\data\dft_labels\stage01_10_dft_ml_ready_20260613.csv",
+    "--stage-dft-csv", $StageDftCsv,
     "--version", "v004"
 )
 
@@ -99,7 +105,7 @@ if ($AllowUnverifiedModels) {
 }
 Invoke-Step "Build per-model $ProviderName payload copies" $ModelPayloadArgs
 
-Invoke-Step "$ProviderName runner dry-run only" @(
+$RunArgs = @(
     "LLM_Virtual_Screening\scripts\run_prompt_sweep.py",
     "--request-dir", $ModelPayloadDir,
     "--request-glob", "*/*.request.json",
@@ -117,6 +123,11 @@ Invoke-Step "$ProviderName runner dry-run only" @(
     "--list-limit", "25",
     "--dry-run"
 )
+
+if ($RoutesJson) {
+    $RunArgs += @("--routes-json", $RoutesJson)
+}
+Invoke-Step "$ProviderName runner dry-run only" $RunArgs
 
 Write-Host ""
 Write-Host "Dry-run complete. No API request was sent."

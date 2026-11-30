@@ -750,7 +750,7 @@ def write_report(
             "## Interpretation",
             "",
             "- The final dataset is complete enough for molecule-level aggregation because all 1060 model-batch outputs passed strict validation.",
-            "- Runtime/provider problems should be discussed as operational retry cost and wall-time risk, not as model chemistry or schema-following quality.",
+            "- Runtime/provider problems should be discussed as retries and elapsed time, not as model chemistry or schema-following quality.",
             "- Output-stability evidence is concentrated in JSON completeness/formatting plus strict copying/compliance issues recorded during tail retries.",
             "- The next analysis step should aggregate validated selections by molecule ID, model consensus, LLM score/rank statistics, risk flags, and diversity before any procurement weighting.",
             "",

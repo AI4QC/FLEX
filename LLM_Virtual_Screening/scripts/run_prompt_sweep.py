@@ -1,4 +1,4 @@
-"""Run prepared DeepSeek/OpenAI-compatible request payloads.
+"""Run prepared virtual-screening requests with user-configured API endpoints.
 
 This script reads API keys from environment variables only. It does not read or
 write credential files, and it never prints keys.
@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,9 +28,40 @@ DEFAULT_REPORT_DIR = ROOT / "LLM_Virtual_Screening/reports/prompt_runs"
 DEFAULT_VALIDATION_DIR = ROOT / "LLM_Virtual_Screening/reports/validation"
 DEFAULT_BATCH = ROOT / "LLM_Virtual_Screening/data/prompt_batches/li50.jsonl"
 DEFAULT_BATCH_DIR = ROOT / "LLM_Virtual_Screening/data/prompt_batches"
-DEFAULT_BASE_URL = "https://api.deepseek.com"
+DEFAULT_BASE_URL = ""
 DEFAULT_ENDPOINT = "/chat/completions"
 DEFAULT_API_SHAPE = "openai_chat_completions"
+API_SHAPES = {
+    "anthropic_messages",
+    "gemini_generate_content",
+    "gemini_stream_generate_content",
+    "openai_chat_completions",
+    "openai_responses",
+}
+ROUTE_FIELDS = {
+    "anthropic_auth_style",
+    "anthropic_content_blocks",
+    "anthropic_send_version",
+    "anthropic_version",
+    "api_key_env",
+    "api_key_env_aliases",
+    "api_shape",
+    "base_url",
+    "copy_max_tokens_to_max_completion_tokens",
+    "endpoint",
+    "extra_request_fields",
+    "gemini_response_mime_type",
+    "gemini_send_key_query",
+    "gemini_thinking_budget",
+    "gemini_thinking_level",
+    "ignore_environment_proxy",
+    "model_id",
+    "notes",
+    "omit_request_fields",
+    "preserve_request_fields",
+    "stream",
+    "user_agent",
+}
 DEFAULT_ANTHROPIC_VERSION = "2023-06-01"
 REASONING_STREAM_KEYS = {"reasoning", "reasoning_content", "reasoning_details", "reasoning_text"}
 
@@ -225,9 +257,38 @@ def resolve_api_key_from_env(config: dict[str, Any]) -> tuple[str, str]:
     raise RuntimeError(f"{api_key_env_requirement(config)} is not set")
 
 
+def load_routes(path: Path) -> dict[str, dict[str, Any]]:
+    routes = load_json(path).get("routes")
+    if not isinstance(routes, dict) or not routes:
+        raise ValueError("routes JSON must contain a non-empty routes object keyed by model tag")
+    for tag, route in routes.items():
+        if not isinstance(route, dict) or set(route).difference(ROUTE_FIELDS):
+            raise ValueError(f"route for {tag} contains unsupported fields")
+        for field in ("base_url", "endpoint", "api_key_env", "api_shape"):
+            if not optional_string(route.get(field)):
+                raise ValueError(f"route for {tag} requires {field}")
+        if route["api_shape"] not in API_SHAPES:
+            raise ValueError(f"route for {tag} has unsupported api_shape")
+        if "model_id" in route and not optional_string(route["model_id"]):
+            raise ValueError(f"route for {tag} requires a non-empty model_id when provided")
+    return routes
+
+
 def api_config_from_payload(payload: dict[str, Any], args: argparse.Namespace) -> dict[str, Any]:
     metadata = metadata_from_payload(payload)
-    model = str(payload.get("model", "")).strip()
+    routes = getattr(args, "routes", None)
+    route = {}
+    if routes is not None:
+        tag = model_tag_from_payload(payload)
+        if tag not in routes:
+            raise ValueError(f"no route configured for model tag {tag!r}")
+        route = routes[tag]
+        metadata = {
+            **route,
+            "provider_base_url": route["base_url"],
+            "provider_endpoint": route["endpoint"],
+        }
+    model = str(route.get("model_id") or payload.get("model", "")).strip()
     base_url = str(metadata.get("provider_base_url") or args.base_url).strip()
     endpoint = str(metadata.get("provider_endpoint") or args.endpoint).strip()
     api_key_env = str(metadata.get("api_key_env") or args.api_key_env).strip()
@@ -235,15 +296,28 @@ def api_config_from_payload(payload: dict[str, Any], args: argparse.Namespace) -
     stream_override = optional_bool(metadata.get("stream"))
     gemini_send_key_query = optional_bool(metadata.get("gemini_send_key_query"))
     if not base_url:
-        raise ValueError("API base URL is empty")
+        raise ValueError("Configure an API base URL with --routes-json or --base-url")
     if not endpoint:
         raise ValueError("API endpoint is empty")
     if not api_key_env:
-        raise ValueError("API key environment variable name is empty")
+        raise ValueError("Configure an API key environment variable with --routes-json or --api-key-env")
     endpoint = render_endpoint(endpoint, model)
-    url = base_url.rstrip("/") + "/" + endpoint.strip("/")
+    if routes is not None and (urlsplit(base_url).query or urlsplit(base_url).fragment):
+        raise ValueError("API base URL must not include a query string or fragment")
+    url = base_url.rstrip("/") + "/" + endpoint.lstrip("/")
+    parsed_url = urlsplit(url)
+    if (
+        parsed_url.scheme not in {"http", "https"}
+        or not parsed_url.hostname
+        or parsed_url.username
+        or parsed_url.password
+    ):
+        raise ValueError("API URL must be an HTTP(S) URL without embedded credentials")
+    if not getattr(args, "dry_run", False) and parsed_url.hostname.endswith(".example.invalid"):
+        raise ValueError("Replace the example API base URL with your endpoint before calling a model")
     return {
         "api_key_env": api_key_env,
+        "model_id": model,
         "api_key_env_aliases": optional_string_list(metadata.get("api_key_env_aliases")),
         "api_shape": api_shape,
         "base_url": base_url,
@@ -1124,6 +1198,15 @@ def post_anthropic_messages(
     return normalize_anthropic_response(raw, str(payload.get("model", "")))
 
 
+def payload_for_route(payload: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+    routed = dict(payload)
+    if config.get("model_id"):
+        routed["model"] = config["model_id"]
+    for field in config.get("omit_request_fields") or []:
+        routed.pop(field, None)
+    return routed
+
+
 def post_model_request(
     payload: dict[str, Any],
     api_key: str,
@@ -1131,6 +1214,7 @@ def post_model_request(
     timeout_sec: int,
     stream: bool,
 ) -> dict[str, Any]:
+    payload = payload_for_route(payload, config)
     api_shape = config["api_shape"]
     if api_shape == "gemini_generate_content":
         return post_gemini_generate_content(payload, api_key, config, timeout_sec)
@@ -1243,7 +1327,14 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def success_manifest_is_valid(path: Path, *, allow_skipped: bool = False) -> bool:
+def api_config_sha256(config: dict[str, Any], stream: bool) -> str:
+    record = json.dumps({"config": config, "stream": stream}, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(record.encode("utf-8")).hexdigest()
+
+
+def success_manifest_is_valid(
+    path: Path, *, allow_skipped: bool = False, config_hash: str | None = None
+) -> bool:
     try:
         data = json.loads(filesystem_path(path).read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError, OSError):
@@ -1251,6 +1342,8 @@ def success_manifest_is_valid(path: Path, *, allow_skipped: bool = False) -> boo
     if not isinstance(data, dict):
         return False
     if data.get("ok") is not True:
+        return False
+    if config_hash is not None and data.get("api_config_sha256") != config_hash:
         return False
     validation_status = str(data.get("validation_status", "")).strip().lower()
     allowed_statuses = {"passed", "skipped"} if allow_skipped else {"passed"}
@@ -1295,8 +1388,8 @@ def success_manifest_is_valid(path: Path, *, allow_skipped: bool = False) -> boo
     return not expected_validation_hash or file_sha256(validation_path) == expected_validation_hash
 
 
-def stale_success_manifest_exists(path: Path) -> bool:
-    return filesystem_path(path).is_file() and not success_manifest_is_valid(path)
+def stale_success_manifest_exists(path: Path, *, config_hash: str | None = None) -> bool:
+    return filesystem_path(path).is_file() and not success_manifest_is_valid(path, config_hash=config_hash)
 
 
 def write_success_manifest(
@@ -1308,6 +1401,8 @@ def write_success_manifest(
     raw_path: Path,
     validation_dir: Path,
     validation_status: str,
+    *,
+    config_hash: str | None = None,
 ) -> None:
     validation_path = validation_dir / f"{selection_path.stem}.validation.json"
     artifacts = {
@@ -1335,6 +1430,8 @@ def write_success_manifest(
         },
         "completed_at_utc": datetime.now(timezone.utc).isoformat(),
     }
+    if config_hash is not None:
+        data["api_config_sha256"] = config_hash
     write_json_safely(path, data)
 
 
@@ -1424,10 +1521,8 @@ def classify_provider_error(message: str) -> str:
             "insufficient_quota", "quota exceeded", "payment required",
             "arrearage", "overdue-payment", "account is in good standing",
             "billing", "credit exhausted", "credits exhausted",
-            # Chinese by design: these are the strings the Chinese providers put
-            # in the error body, not text of ours. Translating them classifies a
-            # spent quota as an unknown failure and the sweep keeps retrying.
-            "余额不足", "欠费",
+            # Chinese provider error strings for insufficient balance and overdue payment.
+            "\u4f59\u989d\u4e0d\u8db3", "\u6b20\u8d39",
         )
     ):
         return "billing_or_quota"
@@ -1580,11 +1675,13 @@ def run_one_request(
     mkdir_safely(report_dir)
     mkdir_safely(validation_dir)
     success_path = success_manifest_path(report_dir, request_path, repeat_index)
-    if not getattr(args, "rerun_successful", False) and success_manifest_is_valid(success_path):
+    stream = args.stream if config.get("stream") is None else bool(config["stream"])
+    config_hash = api_config_sha256(config, stream) if getattr(args, "routes", None) is not None else None
+    if not getattr(args, "rerun_successful", False) and success_manifest_is_valid(success_path, config_hash=config_hash):
         with print_lock:
             print(f"Skipping [{tag}] {request_path.name} repeat {repeat_index}/{args.repeats}; success={success_path}")
         return 0, None, tag
-    if not getattr(args, "rerun_successful", False) and stale_success_manifest_exists(success_path):
+    if not getattr(args, "rerun_successful", False) and stale_success_manifest_exists(success_path, config_hash=config_hash):
         return (
             1,
             f"{request_path.name}: refusing to overwrite stale or invalid success manifest: {success_path}",
@@ -1625,7 +1722,6 @@ def run_one_request(
         else:
             launch_lock, next_launch_time = global_launch_state
         wait_for_launch_slot(args.delay_sec, launch_lock, next_launch_time)
-        stream = args.stream if config.get("stream") is None else bool(config["stream"])
         response = post_model_request(payload, api_key, config, args.timeout_sec, stream)
         write_json_safely(raw_path, response)
         selection = extract_content_json(response)
@@ -1674,6 +1770,7 @@ def run_one_request(
             raw_path,
             validation_dir,
             "passed",
+            config_hash=config_hash,
         )
         return 0, None, tag
     except Exception as exc:  # noqa: BLE001 - batch runner should keep going.
@@ -1701,7 +1798,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
     parser.add_argument("--validation-dir", type=Path, default=DEFAULT_VALIDATION_DIR)
     parser.add_argument("--candidate-batch-jsonl", type=Path, default=DEFAULT_BATCH)
-    parser.add_argument("--api-key-env", default="DEEPSEEK_API_KEY")
+    parser.add_argument("--routes-json", type=Path, help="Local endpoint and credential environment variable configuration by model tag.")
+    parser.add_argument("--api-key-env", default="")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL)
     parser.add_argument("--endpoint", default=DEFAULT_ENDPOINT)
     parser.add_argument("--api-shape", default=DEFAULT_API_SHAPE)
@@ -1760,6 +1858,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    args.routes = load_routes(args.routes_json) if args.routes_json else None
     if args.workers < 1:
         raise ValueError("--workers must be at least 1")
     if args.workers_per_model < 0:
@@ -1771,7 +1870,7 @@ def main() -> None:
         validate_payloads_safe_for_api(paths, args.allow_unverified_models)
 
     configs = collect_api_configs(paths, args)
-    missing_configs = [config for config in configs if api_key_env_source(config) is None]
+    missing_configs = [] if args.dry_run else [config for config in configs if api_key_env_source(config) is None]
     if missing_configs and not args.dry_run:
         missing_envs = sorted({api_key_env_requirement(config) for config in missing_configs})
         example_envs = sorted({api_key_env_candidates(config)[0] for config in missing_configs})
@@ -1780,8 +1879,8 @@ def main() -> None:
 
     print("API targets:")
     for config in configs:
-        key_source = api_key_env_source(config)
-        key_status = f"set via {key_source}" if key_source else "missing"
+        key_source = None if args.dry_run else api_key_env_source(config)
+        key_status = "unchecked" if args.dry_run else f"set via {key_source}" if key_source else "missing"
         alias_label = ""
         aliases = optional_string_list(config.get("api_key_env_aliases"))
         if aliases:

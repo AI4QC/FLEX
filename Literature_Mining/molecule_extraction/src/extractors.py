@@ -3,9 +3,9 @@ import logging
 import mimetypes
 from typing import Any, Dict, Iterable, List
 
-from .llm_siliconflow import (
-    call_siliconflow_image,
-    call_siliconflow_text,
+from .llm_client import (
+    call_chat_image,
+    call_chat_text,
     safe_parse_json_array,
 )
 
@@ -227,7 +227,7 @@ def extract_molecules_from_chunks(
                     b64 = base64.b64encode(f_img.read()).decode("ascii")
                 data_url = f"data:{mime};base64,{b64}"
 
-                content = call_siliconflow_image(
+                content = call_chat_image(
                     client=client,
                     model=model,
                     system_prompt=TEXT_SYSTEM_PROMPT,
@@ -244,7 +244,7 @@ def extract_molecules_from_chunks(
                     ch.get("chunk_id"),
                     metadata["image_url"],
                 )
-                content = call_siliconflow_image(
+                content = call_chat_image(
                     client=client,
                     model=model,
                     system_prompt=TEXT_SYSTEM_PROMPT,
@@ -257,7 +257,7 @@ def extract_molecules_from_chunks(
                         "Figure chunk %s has no attached image; using caption text only",
                         ch.get("chunk_id"),
                     )
-                content = call_siliconflow_text(
+                content = call_chat_text(
                     client=client,
                     model=model,
                     system_prompt=TEXT_SYSTEM_PROMPT,

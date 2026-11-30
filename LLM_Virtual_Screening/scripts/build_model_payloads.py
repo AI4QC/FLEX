@@ -1,8 +1,7 @@
 """Build per-model request payload copies from neutral base payloads.
 
-This script does not call any external API. It only copies prepared
-OpenAI-compatible request JSON files and overrides the `model` field according
-to a local registry.
+Apply model IDs, sampling settings, and output constraints from a local
+registry. Configure endpoints separately when running the requests.
 """
 
 from __future__ import annotations
@@ -16,9 +15,30 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_REGISTRY = ROOT / "LLM_Virtual_Screening/configs/model_registry_multikey_split.json"
+DEFAULT_REGISTRY = ROOT / "LLM_Virtual_Screening/configs/model_registry.json"
 DEFAULT_REQUEST_DIR = ROOT / "LLM_Virtual_Screening/data/prompt_payloads"
 DEFAULT_OUTPUT_DIR = ROOT / "LLM_Virtual_Screening/data/prompt_payloads/model_runs"
+
+FINAL_OUTPUT_GUARDRAILS = {
+    "concise_json": (
+        "Transport reliability: complete one valid JSON object before elaborating. Keep every "
+        "rationale or risk to one concise sentence, evidence_used to at most 3 short items, "
+        "missing_evidence to at most 2 short items, rejected_or_deprioritized_patterns to at most 3 "
+        "short items, and P4 innovation_hypotheses to at most 2 items. Preserve all schema-required "
+        "keys, candidate ranking rules, scores and scientific criteria, and close every JSON array "
+        "and object."
+    ),
+    "candidate_identity": (
+        "Final output validation before responding: use only candidate_id values printed in the "
+        "current Candidate cards above and treat each candidate_id plus smiles as one indivisible "
+        "copied pair. Never invent, alter, canonicalize, suffix, sequence, echo, replace, or add "
+        "placeholder IDs. Return 12 to 20 distinct candidates with consecutive ranks and exact schema "
+        "keys and enum values. Common failure audit: every candidate must use the required key "
+        "main_mechanism, never primary_mechanism; the number of unique candidate_id values must equal "
+        "the candidate array length; every smiles must be the verbatim value paired with that same "
+        "ID. If uncertain, omit that candidate and choose another current-card candidate."
+    ),
+}
 
 
 def filesystem_path(path: Path) -> Path:
@@ -161,11 +181,15 @@ def bind_schema_to_candidate_batch(schema: dict[str, Any], metadata: dict[str, A
 def build_payload(base_payload: dict[str, Any], base_request: Path, provider: dict[str, Any], model: dict[str, Any]) -> dict[str, Any]:
     payload = dict(base_payload)
     payload["model"] = model["model_id"]
+    if "sampling" in model:
+        for field in ("temperature", "top_p"):
+            payload.pop(field, None)
+        payload.update(model["sampling"])
     provider_name = model_provider_value(provider, model, "provider", provider.get("name"))
     base_url = model_provider_value(provider, model, "base_url")
     endpoint = model_provider_value(provider, model, "endpoint")
     api_key_env = model_provider_value(provider, model, "api_key_env")
-    api_shape = model_provider_value(provider, model, "api_shape", "openai_chat_completions")
+    api_shape = model_provider_value(provider, model, "api_shape")
     stream = model_provider_value(provider, model, "stream")
     optional_metadata_keys = [
         "anthropic_auth_style",
@@ -189,6 +213,9 @@ def build_payload(base_payload: dict[str, Any], base_request: Path, provider: di
     if not isinstance(metadata, dict):
         metadata = {}
     metadata = dict(metadata)
+    if "sampling" in model:
+        metadata.pop("temperature", None)
+        metadata.update(model["sampling"])
     metadata.update(
         {
             "provider": provider_name,
@@ -203,6 +230,9 @@ def build_payload(base_payload: dict[str, Any], base_request: Path, provider: di
             "base_request_json": str(base_request),
         }
     )
+    for key in ("provider_base_url", "provider_endpoint", "api_key_env", "api_shape"):
+        if metadata[key] is None:
+            del metadata[key]
     if model.get("strict_json_schema"):
         schema_value = metadata.get("expected_output_schema")
         if not isinstance(schema_value, str) or not schema_value.strip():
@@ -221,6 +251,8 @@ def build_payload(base_payload: dict[str, Any], base_request: Path, provider: di
         }
         metadata["structured_output_mode"] = "json_schema_strict"
     final_guardrail = model.get("final_output_guardrail")
+    if model.get("final_output_guardrail_id"):
+        final_guardrail = FINAL_OUTPUT_GUARDRAILS[model["final_output_guardrail_id"]]
     if final_guardrail:
         messages = [dict(message) for message in payload.get("messages", [])]
         if not messages or messages[-1].get("role") != "user":
@@ -327,11 +359,7 @@ def main() -> None:
         provider_target = f" {provider.get('base_url')}{provider.get('endpoint')}"
     elif provider.get("api_shape") == "mixed":
         provider_target = " mixed model-level routes"
-    print(f"Provider: {provider.get('name')}{provider_target}")
-    if provider.get("api_key_env"):
-        print(f"API key env: {provider.get('api_key_env')}")
-    else:
-        print("API key env: model-level")
+    print(f"Registry: {args.registry_json}{provider_target}")
     print(f"Models: {', '.join(str(model['tag']) for model in models)}")
     print(f"Base request count: {len(requests)}")
 

@@ -2,10 +2,9 @@
 Minimal end-to-end example: download a small multi-publisher TDM test set and run
 the LLM extraction pipeline.
 
-WARNING: this is an example, not a test. It performs real publisher TDM downloads
-and real, billed LLM calls. It needs valid institutional access and a funded
-SILICONFLOW_API_KEY. Nothing under `tests/` behaves this way; see
-`docs/repository_conventions.md`.
+This example makes publisher TDM downloads and live model calls. Configure
+publisher access and set FLEX_LLM_BASE_URL, FLEX_LLM_MODEL, and FLEX_LLM_API_KEY
+before running it. The offline tests are described in `docs/repository_conventions.md`.
 
 Usage (from repository root):
 

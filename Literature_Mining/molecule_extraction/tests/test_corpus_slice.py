@@ -134,7 +134,7 @@ class TestChoose:
         report = choose(inventory, records, limit=1)
         assert report.doc_ids == ("small",)
 
-    def test_size_buckets_are_covered_even_when_that_costs_bytes(self):
+    def test_size_buckets_are_covered_even_when_that_exceeds_the_byte_limit(self):
         """The extremes are deliberate targets: timeout paths only show up there.
 
         So a large file is admitted when it is the only owner of its bucket, and

@@ -27,29 +27,30 @@ Rows with all published descriptors are `complete`; calculations awaiting a
 usable result are `pending` with null descriptor fields. Source-export hashes
 preserve provenance without making AutoDFT a repository dependency.
 
-`Literature_Mining/rag_records/` is the structured molecule, property, evidence,
-and DOI handoff. Publisher PDF/XML full text is excluded. The separate Insight
-JSONL is a document-level graph/search projection and remains independently
-traceable.
+The [RAG records](../Literature_Mining/rag_records/README.md) contain structured
+molecule, property, evidence and DOI records. The separate Insight JSONL is a
+document-level graph and search projection with its own source bindings.
+Publisher PDF/XML full text is excluded.
 
 Large feature matrices, local model assets, raw provider responses, credentials,
 and retry workspaces remain outside ordinary Git. Publication results must carry
 source hashes sufficient to map them back to their frozen inputs.
 
-## Paper closeout exports
+## Published analysis exports
 
-The curated packages under `LLM_Virtual_Screening/results/committee`,
-`results/third_round`, `data/experimental`, and `data/validation` preserve the
-accepted numerical results and explicit missingness. The ABC DFT table has
-14 group entries for 13 distinct molecules; VS_C01909 belongs to A and B.
+The [committee results](../LLM_Virtual_Screening/results/committee/README.md),
+[Mechanism-guided screening](../LLM_Virtual_Screening/results/third_round/README.md),
+[experimental data](../LLM_Virtual_Screening/data/experimental/README.md) and
+[validation tables](../LLM_Virtual_Screening/data/validation/README.md) preserve
+the accepted numerical results and mark missing values. The A/B/C DFT table has
+14 group entries for 13 distinct molecules. VS_C01909 belongs to A and B.
 Coupled-cleavage endpoints retain their reported potentials and bond labels.
-Human review identifiers are reviewer1 through reviewer5; the identity key is
-local only. Raw proprietary experimental files remain in the canonical local archive
-declared in `data/experimental/provenance.json` and `raw_manifest.csv`. The
-ignored worktree `raw/` copies are not authoritative. Three dense selected
-trace archives are uploaded private HF assets; Git keeps their SHA256 inventory in
-`data/experimental/hf_manifest.csv` alongside the endpoint and cycling tables.
-See `docs/curation_sources.csv` and package manifests for source bindings.
-The accepted-only HF inventory is `docs/hf_release_manifest.csv`.
-See `docs/hf_release_plan.md` for the private dataset URL, immutable revision,
-archive hashes and download verification. No DOI was created.
+Human review identifiers run from `reviewer1` through `reviewer5`.
+
+The authors retain the raw experimental files listed in the
+[raw inventory](../LLM_Virtual_Screening/data/experimental/raw_manifest.csv).
+The [experimental trace inventory](../LLM_Virtual_Screening/data/experimental/hf_manifest.csv)
+records immutable download URLs and SHA-256 hashes for three selected
+full-trace exports. The [Hugging Face release inventory](hf_release_manifest.csv)
+records the other remote objects and archive members. See the [paper reproduction
+map](paper_reproduction.md) for access and figure-to-file references.

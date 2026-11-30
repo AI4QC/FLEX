@@ -15,10 +15,10 @@
 
 | Group | Scientific context | What actually ran here | Unified delivery version |
 |---|---|---|---|
-| P0 | no experimental feedback | frozen v006 | `prompts/li_metal_additive_v007_p0_delivery.jsonl` |
-| P1 | positive B031 only | original + 8 batches recovered with hardening | `prompts/li_metal_additive_v007_p1_delivery.jsonl` |
-| P2 | B031 positive, B016 negative, B034 mixed | original + retry / one controlled copy repair | `prompts/li_metal_additive_v007_p2_delivery.jsonl` |
-| P3 | P2 + manual cross-case insight | already hardened | `prompts/li_metal_additive_v007_p3_delivery.jsonl` |
+| P0 | no experimental feedback | frozen v006 | [P0](../../../prompts/upload/li_metal_additive_v007_p0_delivery.jsonl) |
+| P1 | positive B031 only | original + 8 batches recovered with output guardrails | [P1](../../../prompts/upload/li_metal_additive_v007_p1_delivery.jsonl) |
+| P2 | B031 positive, B016 negative, B034 mixed | original + retry / one controlled copy repair | [P2](../../../prompts/upload/li_metal_additive_v007_p2_delivery.jsonl) |
+| P3 | P2 + manual cross-case insight | with output guardrails | [P3](../../../prompts/upload/li_metal_additive_v007_p3_delivery.jsonl) |
 
 All four delivery versions add the same non-scientific output guardrails: select
 only IDs from the current batch; copy ID and SMILES as a pair from the same card;
@@ -57,21 +57,6 @@ faithfully**. P3 must not be treated as scientifically better merely because its
 output is more stable; P3's cross-case insight should act as a weak prior, with
 an explicit rule that it *must not override candidate-specific negative
 evidence*.
-
-## Outputs and cost accounting
-
-- `summary.json`: protocol, stability, selection and token totals.
-- `experimental_anchor_evolution.csv`: score, rationale and risk changes for the
-  three molecules.
-- `top20_shared107.csv`: the four groups' Top20 with the LLM rationale and risk.
-- `selection_summary_shared107.csv`, `pairwise_overlap.csv`: set changes.
-- `report.html`: the same content in a browsable form.
-
-P1 used roughly 5,500,399 tokens in total and P3 roughly 5,261,046, with zero
-reasoning tokens in both. P2's streamed response files did not retain the
-interface `usage` metadata, so its token count is unavailable; the zero in the
-report means "not recorded", not zero consumption. The cost is driven mainly by
-100 candidate cards per batch plus 12-20 structured selection rationales.
 
 ## Boundary of the conclusion
 

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import logging
+import os
 import re
 import threading
 import time
@@ -24,17 +25,13 @@ from Molecular_Space_Definition.src.common.chemistry_utils import (
     classify_electrolyte_family,
 )
 
-from Literature_Mining.molecule_extraction.src.config import (
-    SILICONFLOW_BASE_URL,
-    get_siliconflow_api_key,
-    load_api_keys,
-)
-from Literature_Mining.molecule_extraction.src.llm_siliconflow import (
-    call_siliconflow_text,
+from Literature_Mining.molecule_extraction.src.llm_client import (
+    call_chat_text,
+    create_chat_client as create_configured_chat_client,
     safe_parse_json_array,
 )
 
-from .config import GenerationConfig
+from .config import DEFAULT_LLM_PROVIDER, GenerationConfig
 from .io_utils import append_jsonl, mkdir_path, path_exists, read_jsonl, resolve_io_path, write_json, write_jsonl
 from .progress import ProgressBar
 from .prompt_builder import build_generation_prompt
@@ -45,53 +42,20 @@ logger = logging.getLogger(__name__)
 
 
 def create_chat_client(
-    provider: str = "siliconflow",
+    provider: str = DEFAULT_LLM_PROVIDER,
     base_url: Optional[str] = None,
     api_key_env: Optional[str] = None,
 ) -> OpenAI:
-    provider_key = str(provider or "siliconflow").strip().lower()
-    if api_key_env:
-        import os
+    provider_key = str(provider or DEFAULT_LLM_PROVIDER).strip().lower()
+    if not api_key_env and provider_key != DEFAULT_LLM_PROVIDER:
+        api_key_env = f"{provider_key.upper()}_API_KEY"
+    if not api_key_env:
+        return create_configured_chat_client(base_url=base_url)
 
-        api_key = os.environ.get(api_key_env, "")
-        if not api_key:
-            raise RuntimeError(f"LLM API key not found in environment variable {api_key_env}.")
-    elif provider_key == "siliconflow":
-        api_key = get_siliconflow_api_key(load_api_keys())
-    else:
-        import os
-
-        env_name = f"{provider_key.upper()}_API_KEY"
-        api_key = os.environ.get(env_name, "")
-        if not api_key:
-            raise RuntimeError(f"LLM API key not found. Set {env_name} or pass llm_api_key_env.")
-
-    endpoint = base_url or (SILICONFLOW_BASE_URL if provider_key == "siliconflow" else None)
-    if not endpoint:
-        raise RuntimeError(f"LLM base URL is required for provider '{provider_key}'.")
-    return OpenAI(api_key=api_key, base_url=endpoint)
-
-
-def call_chat_text(
-    client: OpenAI,
-    model: str,
-    system_prompt: str,
-    user_prompt: str,
-    temperature: float = 0.1,
-    max_tokens: int = 2048,
-    timeout: Optional[float] = None,
-    extra_body: Optional[Dict[str, Any]] = None,
-) -> str:
-    return call_siliconflow_text(
-        client=client,
-        model=model,
-        system_prompt=system_prompt,
-        user_prompt=user_prompt,
-        temperature=temperature,
-        max_tokens=max_tokens,
-        timeout=timeout,
-        extra_body=extra_body,
-    )
+    api_key = os.environ.get(api_key_env)
+    if not api_key:
+        raise RuntimeError(f"LLM API key not found in environment variable {api_key_env}.")
+    return create_configured_chat_client(base_url=base_url, api_key=api_key)
 
 
 @dataclass
@@ -836,7 +800,7 @@ def _llm_generate_for_strategy(
     prompt_feedback: Optional[Dict[str, Any]] = None,
 ) -> List[Dict[str, Any]]:
     client = create_chat_client(
-        provider=getattr(config, "llm_provider", "siliconflow"),
+        provider=getattr(config, "llm_provider", DEFAULT_LLM_PROVIDER),
         base_url=getattr(config, "llm_base_url", "") or None,
         api_key_env=getattr(config, "llm_api_key_env", "") or None,
     )

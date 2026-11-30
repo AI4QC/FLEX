@@ -1,4 +1,4 @@
-"""Apply the approved missing-score policy to teacher CSV/HTML exports."""
+"""Apply the approved missing-score policy to expert CSV/HTML exports."""
 
 from __future__ import annotations
 

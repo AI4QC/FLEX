@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict
@@ -14,6 +15,11 @@ CURRENT_SPACE_DIR = DEF_DIR / "outputs" / "space_analysis" / "current_822"
 LEGACY_SPACE_DIR = DEF_DIR / "outputs" / "space_analysis" / "selected_best_methods"
 DEFAULT_SPACE_DIR = CURRENT_SPACE_DIR if CURRENT_SPACE_DIR.exists() else LEGACY_SPACE_DIR
 DEFAULT_SEED_CSV = DEFAULT_SPACE_DIR / "data" / "analysis_dataset.csv"
+DEFAULT_LLM_PROVIDER = "openai_compatible"
+
+
+def configured_llm_model() -> str:
+    return os.environ.get("FLEX_LLM_MODEL") or "GLM-5"
 
 
 @dataclass
@@ -24,7 +30,7 @@ class GenerationConfig:
     assets_dir: Path = GEN_DIR / "assets"
     docs_dir: Path = GEN_DIR / "docs"
     config_dir: Path = GEN_DIR / "configs"
-    default_model: str = "Pro/zai-org/GLM-5"
+    default_model: str = field(default_factory=configured_llm_model)
     progress: str = "auto"
     generator_backend: str = "template"
     selector_backend: str = "heuristic"
@@ -51,7 +57,7 @@ class GenerationConfig:
     max_candidates_per_prompt: int = 12
     prompt_seed_batch_size: int = 12
     llm_temperature: float = 0.25
-    llm_provider: str = "siliconflow"
+    llm_provider: str = DEFAULT_LLM_PROVIDER
     llm_base_url: str = ""
     llm_api_key_env: str = ""
     llm_max_tokens: int = 3000

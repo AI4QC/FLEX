@@ -46,10 +46,10 @@ class TestLongestMatchWins:
         assert found == {"electrochemical stability"}
 
     def test_word_edges_are_respected(self):
-        """`cost` must not be found inside `costly`."""
-        v = vocab(cost=5)
-        assert find_properties("a costly synthesis route", v) == set()
-        assert find_properties("this lowers cost", v) == {"cost"}
+        """`mass` must not be found inside `massive`."""
+        v = vocab(mass=5)
+        assert find_properties("a massive polymer chain", v) == set()
+        assert find_properties("this lowers mass", v) == {"mass"}
 
     def test_sei_conductivity_beats_bare_conductivity(self):
         v = vocab(sei_ionic_conductivity=3, ionic_conductivity=9)

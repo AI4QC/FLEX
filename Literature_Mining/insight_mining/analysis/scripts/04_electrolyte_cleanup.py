@@ -11,6 +11,7 @@ Run from project root:
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, Iterable, List
@@ -19,6 +20,9 @@ from typing import Dict, Iterable, List
 RAW_PATH = Path("results/electrolyte/raw/electrolyte_insight_records_raw.jsonl")
 CLEANED_JSONL_PATH = Path("results/electrolyte/processed/electrolyte_insight_records_cleaned.jsonl")
 SUMMARY_PATH = Path("results/electrolyte/processed/electrolyte_summary.json")
+LEGACY_READ_TIMEOUT = re.compile(
+    r"HTTPS?ConnectionPool\([^)]*\): Read timed out\. \(read timeout=(\d+(?:\.\d+)?)\)"
+)
 
 
 def load_jsonl(path: Path) -> List[Dict]:
@@ -110,9 +114,18 @@ def build_summary(raw_records: List[Dict], cleaned_records: List[Dict]) -> Dict:
 
 
 def write_jsonl(path: Path, records: Iterable[Dict]) -> None:
-    with path.open("w", encoding="utf-8") as f:
+    with path.open("w", encoding="utf-8", newline="\n") as f:
         for record in records:
-            f.write(json.dumps(record, ensure_ascii=False) + "\n")
+            # Drop the connection details from archived requests diagnostics.
+            error = str(record.get("error", ""))
+            if match := LEGACY_READ_TIMEOUT.fullmatch(error):
+                message = f"LLM read timed out after {match[1]} seconds."
+                record = {**record, "error": message}
+                if record.get("reason") == f"llm_error: {error}":
+                    record["reason"] = f"llm_error: {message}"
+            # Preserve the source comma in decoded evidence.
+            line = json.dumps(record, ensure_ascii=False).replace("\uff0c", r"\uff0c")
+            f.write(line + "\n")
 
 
 def main() -> None:

@@ -70,7 +70,7 @@ def main() -> int:
         "--max-bytes",
         type=int,
         default=DEFAULT_MAX_BYTES,
-        help="Byte budget for the density filler. The cover ignores it.",
+        help="Byte limit for the density filler. The cover ignores it.",
     )
     parser.add_argument("--records", type=Path, default=RECORDS)
     parser.add_argument("--staging", type=Path, default=STAGING)
@@ -152,7 +152,8 @@ def main() -> int:
             + ".json"
         ]
         # The original only for the format representatives; see src/corpus_slice.py
-        # on why carrying all of them cost 148 MB and bought nothing.
+        # for why copies beyond the twelve representatives add 148 MB without
+        # exercising more publisher formats.
         if doc_id in originals:
             wanted.append(entry.relative_path)
         for relative in wanted:

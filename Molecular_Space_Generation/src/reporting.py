@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from .config import GenerationConfig
+from .config import DEFAULT_LLM_PROVIDER, GenerationConfig
 from .io_utils import write_csv, write_json, write_markdown
 
 
@@ -150,7 +150,7 @@ def build_reports(
             "selector_backend": config.selector_backend,
             "strategy_mode": getattr(config, "strategy_mode", "legacy_abc"),
             "model": config.default_model,
-            "llm_provider": getattr(config, "llm_provider", "siliconflow"),
+            "llm_provider": getattr(config, "llm_provider", DEFAULT_LLM_PROVIDER),
             "llm_base_url": getattr(config, "llm_base_url", ""),
             "llm_api_key_env": getattr(config, "llm_api_key_env", ""),
             "resume": config.resume,

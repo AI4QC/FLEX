@@ -10,8 +10,8 @@ process serves the compiled frontend and `/api/*` from the same origin.
 
 The tunnel and backend run as automatically started Windows services. Runtime
 configuration, the SQLite database, logs, backups and frontend build output are
-kept outside the Git working tree. The former Tailscale Funnel route is closed.
-Back up SQLite consistently before every database mutation.
+kept outside the Git working tree. Back up SQLite consistently before every
+database mutation.
 
 The split frontend/API deployment below remains a supported alternative.
 
@@ -57,8 +57,8 @@ Pages' own 404.
 
 ## API
 
-Run it anywhere that can hold a process and a file: Fly.io, Railway, a lab machine
-behind a reverse proxy.
+Run the API on a host that can keep the process running and persist the SQLite
+file.
 
 ```bash
 FLEX_CORS_ORIGINS=https://<org>.github.io \

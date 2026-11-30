@@ -19,7 +19,7 @@ except Exception:  # pragma: no cover - optional dependency
 from .chunking import build_text_chunks
 from .config import load_api_keys
 from .extractors import extract_molecules_from_chunks
-from .llm_siliconflow import create_siliconflow_client
+from .llm_client import create_chat_client
 from .parsers import (
     load_parsed_document,
     parse_elsevier_xml,
@@ -283,15 +283,13 @@ def run_pipeline(
     max_chunks_per_paper: cap on number of chunks processed per paper
     request_interval: delay between TDM requests (seconds)
     """
+    model = os.environ.get("FLEX_LLM_MODEL", "").strip()
+    if not model:
+        raise RuntimeError("Set FLEX_LLM_MODEL to the desired chat model name.")
+    client = create_chat_client()
+
     api_keys = load_api_keys()
     downloader = PublisherTDMDownloader(api_keys=api_keys, request_interval=request_interval)
-
-    client = create_siliconflow_client()
-    model = os.environ.get("SILICONFLOW_MODEL", "")
-    if not model:
-        raise RuntimeError(
-            "Set SILICONFLOW_MODEL to the desired SiliconFlow model name."
-        )
 
     os.makedirs(os.path.dirname(molecules_output_path), exist_ok=True)
     os.makedirs(os.path.dirname(properties_output_path), exist_ok=True)

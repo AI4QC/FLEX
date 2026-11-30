@@ -15,10 +15,5 @@ An identity, score, or claim at one stage does not automatically transfer to
 another. LLM selection, DFT evidence, expert score, or availability cannot be
 described as electrochemical performance.
 
-## Reconstruction boundary
-
-Restored Git files are original tracked evidence. User-supplied files retain
-their supplied identity. Codex-session patches are exact reconstruction
-evidence. Conversation-only reconstructions must be labelled and reviewed.
-Missing raw responses, selections, score tables, and accepted composites remain
-missing until an exact file is recovered or a newly approved campaign is run.
+Report missing raw responses, selections, score tables, or accepted composites
+as missing. Results from a new campaign describe that campaign.

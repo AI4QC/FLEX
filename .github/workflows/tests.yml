@@ -68,9 +68,6 @@ jobs:
         run: python Knowledge_Graph/scripts/check_deterministic.py
 
       - name: English only
-        # A translation sweep decays without this. It also fails when an
-        # allowlisted file stops containing Chinese, so the list of deliberate
-        # exceptions cannot quietly stop describing the repository.
         run: python scripts/check_english_only.py
 
   frontend:

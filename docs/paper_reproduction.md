@@ -63,7 +63,7 @@ The numbering follows the final Supplementary Information (SI). The shorthand
 | Figure | Inputs and processing |
 |---|---|
 | S1a–f · Corpus, molecular composition and method mentions | `Literature_Mining/molecule_extraction/results/doi_stats/doi_dist_years.csv` and `doi_dist_journals.csv` report candidate DOI counts. `Literature_Mining/insight_mining/results/electrolyte/processed/electrolyte_summary.json` and `Literature_Mining/insight_mining/results/ml/processed/ml_summary.json` provide descriptor and ML-method mentions. `Molecular_Space_Definition/outputs/space_analysis/current_822/data/dataset_summary.json` and `Literature_Mining/molecule_extraction/results/clean_data_result/fluorinated_electrolytes_clean.csv` provide the structural families and roles. The union carrying any role outside the five named categories contains 78 molecules. |
-| S2 · Representation metrics | `Molecular_Space_Definition/outputs/space_analysis/current_822/data/quality_assessment/method_quality_summary.csv` and the Fig. 2b worksheet contain the original-scale metrics. See Table S1 for settings. |
+| S2 · Representation metrics | The Fig. 2b worksheet gives all five metrics on their original scales. `Molecular_Space_Definition/outputs/space_analysis/current_822/data/quality_assessment/method_quality_summary.csv` provides the four clustering metrics. For the two-dimensional UMAP projections used for trustworthiness (Supplementary Table S1), values at k = 15 are averaged over three seeds. |
 | S3a,b · Growth and occupancy of the expanded space | `Molecular_Space_Definition/outputs/space_analysis/current_822/data/method_summary.json` and the staged-generation manifests provide counts. `Molecular_Space_Generation/outputs/staged_generation_20k_current822/figures/stage_10_fixed_reference_evolution/fixed_reference_stage_points.csv` supplies fixed final coordinates and entry stages. See `Molecular_Space_Generation/src/plot_fixed_reference_stage_evolution.py` and Table S2. |
 | S4 · Pilot shortlist | `V/results/comparisons/expert_review/data/scores.csv` and `V/results/first_round/expert_review/`. Structures use copied SMILES and library IDs. Table S5 gives the practical-score weights. |
 | S5 · Li‖Cu voltage profiles | `V/data/experimental/representative_cells.csv`, `protocol.csv` and `hf_manifest.csv`. The HF trace `li_cu.csv.gz` contains the selected cells. The Aurbach current is 0.573 mA (0.30 mA cm⁻²). |
@@ -103,7 +103,7 @@ The numbering follows the final Supplementary Information (SI). The shorthand
 
 | Table | Subject and data location |
 |---|---|
-| S1 | Representation and clustering settings in the SI and `Molecular_Space_Definition/outputs/space_analysis/current_822/data/method_summary.json` |
+| S1 | Settings for ten-dimensional UMAP, HDBSCAN clustering and the two-dimensional UMAP projections used for trustworthiness (Supplementary Table S1). `Molecular_Space_Definition/outputs/space_analysis/current_822/data/method_summary.json` records the archived clustering runs. |
 | S2 | Stage additions in the SI and `Molecular_Space_Generation/outputs/staged_generation_20k_current822/space_inputs/` |
 | S3 | Feedback-screen model and sampling settings in the SI, with `V/results/second_round/manifest.json` |
 | S4 | Feedback prompt and ablations, as linked in the paper terms above |

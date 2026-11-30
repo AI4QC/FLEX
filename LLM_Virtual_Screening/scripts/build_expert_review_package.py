@@ -1,4 +1,4 @@
-"""Build an anonymized teacher-review package for the LLM screening workflow."""
+"""Build an anonymized expert-review package for the LLM screening workflow."""
 
 from __future__ import annotations
 
@@ -39,14 +39,21 @@ def repo_root_from_script() -> Path:
 
 
 def read_score_exports(score_dir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    files = sorted(score_dir.glob("*_scores-*.csv"))
+    public_files = [
+        (path.stem, path)
+        for number in range(1, 6)
+        if (path := score_dir / f"reviewer{number}.csv").is_file()
+    ]
+    files = public_files or [
+        (f"reviewer_{idx:02d}", path)
+        for idx, path in enumerate(sorted(score_dir.glob("*_scores-*.csv")), start=1)
+    ]
     if not files:
         raise FileNotFoundError(f"No score CSV files found under {score_dir}")
 
     long_frames: list[pd.DataFrame] = []
     qc_rows = []
-    for idx, path in enumerate(files, start=1):
-        reviewer_id = f"reviewer_{idx:02d}"
+    for reviewer_id, path in files:
         df = pd.read_csv(path)
         missing_cols = sorted(set(["blind_id", *SCORE_COLUMNS, "decision", "comments"]) - set(df.columns))
         if missing_cols:
@@ -342,7 +349,7 @@ def copy_blank_html(source_html: Path, target_html: Path) -> None:
     html = source_html.read_text(encoding="utf-8")
     html = re.sub(
         r'const storageKey = "blind_review_scores::([^"]+)";',
-        'const storageKey = "teacher_blank_review_scores::\\1::blank_20260702";',
+        'const storageKey = "expert_blank_review_scores::\\1::blank_20260702";',
         html,
         count=1,
     )
@@ -471,7 +478,7 @@ def write_markdown(
         "## Files in this packet",
         "",
         "- `review_markdown.md`: this report.",
-        "- `blank_review_packet_zh.html`: the empty Chinese-language scoring form, for a new reviewer to fill in and export as CSV.",
+        "- `blank_review_packet.html` provides an English scoring form for new reviewers with CSV export.",
         "- `tables/score_qc.csv`: completeness and format QC for the scoring files.",
         "- `tables/reviewer_summary.csv`: per-dimension means and decision totals, by anonymous reviewer.",
         "- `tables/molecule_score_summary.csv`: aggregated scores for the 75 blind IDs.",
@@ -496,12 +503,12 @@ def write_markdown(
     (output_dir / "review_markdown.md").write_text("\n".join(lines), encoding="utf-8")
 
     readme = [
-        "# Teacher Review Package",
+        "# Expert Review Package",
         "",
         "Open `review_markdown.md` first. The package is intentionally blinded:",
         "model identities, raw candidate IDs, LLM internal scoring fields, and reviewer expertise levels are not included.",
         "",
-        "Use `blank_review_packet_zh.html` only for new scoring. Existing filled HTML files are not copied here.",
+        "Use `blank_review_packet.html` to enter new scores.",
     ]
     (output_dir / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
@@ -613,7 +620,7 @@ def write_markdown_clean(
         "## Files In This Package",
         "",
         "- `review_markdown.md`: this route and score-summary report.",
-        "- `blank_review_packet_zh.html`: blank Chinese scoring HTML for additional reviewers.",
+        "- `blank_review_packet.html` provides the English scoring form for additional reviewers.",
         "- `tables/score_qc.csv`: score-export completeness and format QC.",
         "- `tables/reviewer_summary.csv`: anonymous reviewer-level score and decision summary.",
         "- `tables/molecule_score_summary.csv`: aggregated score table for all 75 blind IDs.",
@@ -638,17 +645,17 @@ def write_markdown_clean(
     (output_dir / "review_markdown.md").write_text("\n".join(lines), encoding="utf-8")
 
     readme = [
-        "# Teacher Review Package",
+        "# Expert Review Package",
         "",
         "Open `review_markdown.md` first. The package is intentionally blinded:",
         "model identities, raw candidate IDs, LLM internal scoring fields, and reviewer expertise levels are not included.",
         "",
-        "Use `blank_review_packet_zh.html` only for new scoring. Existing filled HTML files are not copied here.",
+        "Use `blank_review_packet.html` to enter new scores.",
     ]
     (output_dir / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
 
-def audit_teacher_package(output_dir: Path) -> pd.DataFrame:
+def audit_expert_package(output_dir: Path) -> pd.DataFrame:
     rows = []
     for path in sorted(output_dir.rglob("*")):
         if path.suffix.lower() not in {".md", ".csv", ".html", ".json"}:
@@ -684,10 +691,10 @@ def build_package(args: argparse.Namespace) -> None:
 
     copied_figures = copy_existing_figures(repo, assets)
     plot_score_figures(tables, assets)
-    copy_blank_html(args.review_dir / "blind_packet_visual_zh.html", output_dir / "blank_review_packet_zh.html")
+    copy_blank_html(args.review_dir / "blind_packet_visual.html", output_dir / "blank_review_packet.html")
     write_markdown_clean(output_dir, copied_figures, tables, qc_df, solvent_df, manifest)
 
-    audit_df = audit_teacher_package(output_dir)
+    audit_df = audit_expert_package(output_dir)
     audit_df.to_csv(tables_dir / "leakage_audit.csv", index=False, encoding="utf-8-sig")
     leaked = audit_df[audit_df["forbidden_hits"].astype(str).str.len() > 0]
     summary = {
@@ -702,14 +709,17 @@ def build_package(args: argparse.Namespace) -> None:
     }
     (output_dir / "manifest.json").write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8")
     if not leaked.empty:
-        raise RuntimeError(f"Teacher package leakage audit failed: {leaked.to_dict(orient='records')}")
+        raise RuntimeError(f"Expert package leakage audit failed: {leaked.to_dict(orient='records')}")
 
 
 def main() -> None:
     repo = repo_root_from_script()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=repo)
-    parser.add_argument("--score-dir", type=Path, default=repo / "LLM_Virtual_Screening" / "scores")
+    parser.add_argument(
+        "--score-dir", type=Path,
+        default=repo / "LLM_Virtual_Screening/results/first_round/expert_review/scores",
+    )
     parser.add_argument(
         "--review-dir",
         type=Path,
@@ -718,7 +728,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=repo / "LLM_Virtual_Screening" / "reports" / "teacher_review" / "route_20260702",
+        default=repo / "LLM_Virtual_Screening" / "reports" / "expert_review" / "route_20260702",
     )
     args = parser.parse_args()
     build_package(args)

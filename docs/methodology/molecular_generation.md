@@ -1,6 +1,12 @@
-# Generation plan, driven by the molecular-space analysis
+# Preliminary generation design
 
-## 1. Where the project stands
+This design note describes the early 680-molecule analysis and its three
+initial strategy categories. The completed protocol expanded the 822-molecule
+seed library over ten stages. See the
+[generation guide](../../Molecular_Space_Generation/README.md) for the
+published counts, output manifests and current commands.
+
+## 1. Design basis
 
 - Literature molecule mining is complete, and produced the cleaned seed library
   the space analysis runs on.
@@ -10,9 +16,6 @@
   - `SMILES Transformer` is the primary space.
   - `GROVER` is the graph-space cross-check.
   - `ECFP / Morgan` is the conservative structural baseline.
-- The old `Molecular_Space_Expansion/scripts/expansion/` is no longer kept;
-  generation has moved to the new parallel module
-  `Molecular_Space_Generation/`.
 
 ## 2. Goal of the generation stage
 
@@ -204,39 +207,3 @@ Note:
 - The `template` backend only proves the workflow runs end to end.
 - A research-grade library of `20000+` deduplicated candidates requires the `llm`
   backend.
-
-## 9. Suggested order of work
-
-1. Use the `template` backend to get the local tests and a small run working.
-2. Check `cluster_rulebook.json` and `electrolyte_smiles_rulebook.md` against
-   what the supervisor expects.
-3. Run large-scale oversampled generation on a real LLM backend.
-4. Run the selector to get the final library for the three strategies.
-5. Inspect a sample of candidates by hand for quality.
-6. Pass the final library to the DFT / MD / active-learning stages.
-
-## 10. Reference commands
-
-Small-scale workflow check:
-
-```bash
-python Molecular_Space_Generation/run_generation.py \
-  --stage all \
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods \
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv \
-  --target-unique 100 \
-  --generator-backend template \
-  --selector-backend heuristic
-```
-
-Research-grade generation:
-
-```bash
-python Molecular_Space_Generation/run_generation.py \
-  --stage all \
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/selected_best_methods \
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/selected_best_methods/data/analysis_dataset.csv \
-  --target-unique 20000 \
-  --generator-backend llm \
-  --selector-backend heuristic
-```

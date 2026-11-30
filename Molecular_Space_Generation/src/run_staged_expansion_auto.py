@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional
 
+from .config import DEFAULT_LLM_PROVIDER, configured_llm_model
 from .io_utils import path_exists, read_csv, recorded_path, resolve_io_path, write_json
 from .orchestrate_staged_expansion import (
     _selected_csvs_for_stage,
@@ -268,8 +269,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--next-target-unique", type=int, default=2000)
     parser.add_argument("--min-selected", type=int, default=2000)
     parser.add_argument("--original-jsonl", required=True)
-    parser.add_argument("--model", default="Pro/zai-org/GLM-5")
-    parser.add_argument("--llm-provider", default="siliconflow")
+    parser.add_argument("--model", default=configured_llm_model())
+    parser.add_argument("--llm-provider", default=DEFAULT_LLM_PROVIDER)
     parser.add_argument("--llm-workers", type=int, default=6)
     parser.add_argument("--pubchem-timeout-sec", type=float, default=15.0)
     parser.add_argument("--pubchem-max-retries", type=int, default=3)

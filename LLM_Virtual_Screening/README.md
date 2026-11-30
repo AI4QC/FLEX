@@ -5,28 +5,20 @@ and the Matched no-feedback prompt, provider payloads, strict candidate-ID/SMILE
 validation, resumable model execution, usage reporting, and accepted-result
 aggregation for lithium-metal electrolyte additive screening.
 
-## Evidence and run status
+## Completed campaigns and results
 
-- Source code, schemas, configs, and tests were rebuilt from exact Codex session
-  file content and chronological patches.
-- The five-model campaign across the four feedback conditions and the Feedback
-  review are complete. See `STATUS.md` and `results/`.
-- The v004 candidate cards were rebuilt byte-for-byte: both CSV and JSONL
-  SHA256 values match the historical manifest. The generated-only 21,131-card
-  batch and deterministic 212-part split were also restored.
-- The delivered Matched no-feedback prompt and first three feedback conditions
-  match the reconstructed scientific text. The maintained copies add four
-  common output-reliability checks. The Feedback prompt was reconstructed from
-  the historical builder, feedback config, schema, and tests.
+- [Pilot review](results/first_round/expert_review/README.md)
+- [Feedback-guided screening and Feedback review](results/second_round/README.md)
+- [Pilot and Feedback review comparison](results/comparisons/expert_review/README.md)
+- [Mechanism-guided screening](results/third_round/README.md) and its
+  [frozen prompt](prompts/li_metal_additive_v009_p6.json)
+- [Four-endpoint committee assessment](results/committee/README.md),
+  [experimental records](data/experimental/README.md), and
+  [computational validation, including the 13-molecule prospective DFT check](data/validation/README.md)
 
-## Paper closeout data
-
-The four-endpoint committee assessment, Mechanism-guided prompt screening, and
-13-molecule prospective DFT check are complete. Curated numerical records are in
-`results/committee/`, `results/third_round/`, `data/experimental/`, and
-`data/validation/`. The frozen Mechanism-guided prompt is
-`prompts/li_metal_additive_v009_p6.json`.
-See `../docs/paper_reproduction.md` for the figure-to-data mapping.
+The frozen screening batch comprises 21,131 generated candidate cards with
+complete SP/ESP labels in 212 fixed parts. The [paper reproduction guide](../docs/paper_reproduction.md)
+maps the accepted results to figures and tables.
 
 ## Matched control and feedback conditions
 
@@ -38,9 +30,10 @@ See `../docs/paper_reproduction.md` for the figure-to-data mapping.
 | FP-No hypotheses | FP-Cases only plus human-reviewed transferable insights |
 | Feedback prompt | FP-No hypotheses plus 0–3 grounded innovation hypotheses |
 
-All variants retain the same target, card fields, scoring contract,
-`temperature=0.5`, and strict output checks. Provider model IDs are injected by
-the model registry, not hardcoded in the Prompt.
+All variants use the same target, card fields, scoring contract, and strict
+output checks. The protocol sets `temperature=0.5` where the model supports
+setting it. Model identities and model-specific settings are recorded in the
+[model registry](configs/model_registry.json).
 
 ## Pilot screening and review
 
@@ -80,22 +73,65 @@ missing scores normalize to `1` and missing decisions to `uncertain`. See the
 | Generated-only model cards | `scripts/build_candidate_batch.py` |
 | Deterministic 212-part split | `scripts/split_prompt_batch.py` |
 | Matched no-feedback and feedback prompt construction | `scripts/build_experimental_feedback_prompt.py` |
-| Provider payloads | `scripts/build_model_payloads.py` |
+| Prepared requests and model payloads | `scripts/build_prompt_payload.py`, `scripts/build_model_payloads.py` |
 | Resumable execution | `scripts/run_prompt_sweep.py` |
 | Strict validation | `scripts/validate_llm_selection.py` |
 | Copy-only repair | `scripts/repair_smiles_copy_selection.py` |
-| Usage/cost coverage | `scripts/summarize_llm_usage.py` |
-| Nomination/review analysis | `aggregate_full_run_nominees.py`, review helpers |
+| Token usage | `scripts/summarize_llm_usage.py` |
+| Nomination/review analysis | `scripts/aggregate_full_run_nominees.py`, review helpers |
 | Focused regression suite | `tests/test_multimodel_payloads.py` |
+
+## Build payloads and run screening
+
+Run the commands from the repository root after installing the repository and
+its dependencies. Use the batch JSONL available through the [frozen input
+inventory](../docs/hf_release_manifest.csv) or generate a new batch with
+`scripts/build_candidate_batch.py` and `scripts/split_prompt_batch.py`.
+This example uses one fixed part and the Feedback prompt.
+
+```bash
+python LLM_Virtual_Screening/scripts/build_prompt_payload.py \
+  --prompt-jsonl LLM_Virtual_Screening/prompts/li_metal_additive_v007_p4.jsonl \
+  --candidate-batch-jsonl /path/to/batch.jsonl \
+  --output-dir /path/to/requests --output-name feedback.request.json
+python LLM_Virtual_Screening/scripts/build_model_payloads.py \
+  --request-json /path/to/requests/feedback.request.json \
+  --output-dir /path/to/payloads --models gpt
+```
+
+These two commands run offline. For live screening, copy the
+[route template](configs/provider_routes.example.json) to a local file, set
+the endpoint for each selected model, and supply credentials through the named
+environment variables. Use `model_id` in a route when the endpoint uses a different
+identifier. A configuration-only smoke test verifies the request setup locally.
+
+```bash
+python LLM_Virtual_Screening/scripts/run_provider_smoke_tests.py \
+  --routes-json /path/to/model-routes.json --models gpt --dry-run
+```
+
+Pass the generated per-model request path to the runner. The runner uses the
+same batch for strict local validation.
+
+```bash
+python LLM_Virtual_Screening/scripts/run_prompt_sweep.py \
+  --routes-json /path/to/model-routes.json \
+  --request-json /path/to/payloads/gpt/feedback_gpt.request.json \
+  --candidate-batch-jsonl /path/to/batch.jsonl
+```
+
+The route template omits `temperature` and `top_p` for the official Claude
+Messages API, which does not accept the historical settings for Claude Opus 4.8.
+Its MiniMax Chat route omits `response_format` and uses the runner's strict
+local validation. Routes that support the candidate-bound JSON schema can
+retain `response_format`. The published model settings and accepted results
+describe the historical runs.
 
 ## Current verification
 
 ```bash
 python -m unittest LLM_Virtual_Screening.tests.test_multimodel_payloads
 ```
-
-The focused offline suite currently contains 79 tests and makes no paid
-provider calls.
 
 ## Reading archived records
 
@@ -111,6 +147,9 @@ FP-No hypotheses, respectively.
 
 ## Regenerating reports
 
+[Build the anonymized expert review package](scripts/build_expert_review_package.py) from the review scores.
+To apply the missing-score policy in place, run [the export normalizer](scripts/normalize_expert_score_exports.py) on a copy of the paired CSV and HTML score exports.
+
 Report generators produce English. For `analyze_p4_top20_space.py`, use a fresh
 `--output-dir` to preserve an existing README, or explicitly pass
 `--overwrite-readme` to replace it with the generated English report. The check
@@ -121,17 +160,8 @@ requires the current English report headings and fails before changing outputs
 if a required heading is missing or ambiguous. Keep historical reports separately
 when rebuilding; rerunning the addon does not duplicate its figure sections.
 
-## Run and publication gate
+## Result provenance
 
-Do not call a provider until all of the following are restored and approved:
-
-1. ignored local credentials with separate provider labels;
-2. approved provider/model registry and smoke test;
-3. explicit approval for paid calls.
-
-Keep raw responses, provider caches, secrets, and private blind-review maps out
-of ordinary Git. Preserve exact requests, selections, validations, repair
-receipts, and accepted manifests for every newly approved campaign.
-
-Only consolidated strict-valid selections, summaries, and provenance manifests
-belong under `results/second_round/`. Runtime artifacts remain ignored.
+The published result directories contain the consolidated selections,
+summaries, and provenance manifests. Runtime requests, raw model responses,
+retry logs, credentials, and private blind-review maps remain local.

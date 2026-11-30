@@ -7,6 +7,7 @@ from typing import List
 
 import pandas as pd
 
+from .config import DEFAULT_LLM_PROVIDER, configured_llm_model
 from .io_utils import record_path, resolve_io_path
 
 
@@ -30,7 +31,7 @@ def build_staged_plan(
     original_seed_csv: Path,
     space_dir: Path,
     model: str,
-    llm_provider: str = "siliconflow",
+    llm_provider: str = DEFAULT_LLM_PROVIDER,
     llm_base_url: str = "",
     llm_api_key_env: str = "",
 ) -> pd.DataFrame:
@@ -177,8 +178,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root-output-dir", required=True)
     parser.add_argument("--original-seed-csv", required=True)
     parser.add_argument("--space-dir", required=True)
-    parser.add_argument("--model", default="Pro/zai-org/GLM-5")
-    parser.add_argument("--llm-provider", default="siliconflow")
+    parser.add_argument("--model", default=configured_llm_model())
+    parser.add_argument("--llm-provider", default=DEFAULT_LLM_PROVIDER)
     parser.add_argument("--llm-base-url", default="")
     parser.add_argument("--llm-api-key-env", default="")
     return parser

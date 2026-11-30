@@ -3,11 +3,10 @@ Multi-word property terms, and matching them inside free text.
 
 Property terms used to be performance targets that are a single word, for the
 reason the build recorded at the time: a multi-word target cannot be matched
-reliably inside free text without a phrase matcher. The cost of that gate was
-larger than it looked. The graph answered what changes viscosity, named by 486
-papers, and could not answer what changes ionic conductivity, named by 2,419 - the
-corpus's most common performance target. 11 single-word terms clear the 20-paper
-floor; 87 multi-word terms clear it too and were never looked at.
+reliably inside free text without a phrase matcher. The graph could answer what
+changes viscosity, named by 486 papers. Ionic conductivity, the corpus's most
+common performance target at 2,419 papers, was excluded. The 20-paper threshold
+is met by 11 single-word terms and 87 multi-word terms.
 
 This module is that phrase matcher. It also decides which surface phrases denote
 one property, because the corpus spells several of them more than one way.

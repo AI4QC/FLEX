@@ -10,10 +10,6 @@
   &nbsp;·&nbsp; live, and readable without an account
 </p>
 
-<p align="center">
-  <strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">中文</a>
-</p>
-
 FLEX links literature-grounded molecular screening by large language models, expert review and electrochemical experiments in a closed loop for fluorinated electrolyte additive discovery.
 
 ## The web service
@@ -106,11 +102,11 @@ primary entry point. `docs/repository_conventions.md` is normative.
 ```text
 FLEX/
 |-- Literature_Mining/
-|   |-- rag_records/             # structured DOI/molecule/property RAG handoff
+|   |-- rag_records/             # structured DOI, molecule and property records
 |   |-- molecule_extraction/     # literature molecules and cleaned seed library
 |   |   |-- src/                 # DOI discovery, TDM download, parsing, extraction
 |   |   |-- scripts/             # CLI: doi_discovery, run_pipeline, ...
-|   |   |-- examples/            # end-to-end demo (makes real, billed calls)
+|   |   |-- examples/            # end-to-end demo with network calls
 |   |   `-- results/
 |   `-- insight_mining/          # electrolyte and ML-method insight extraction
 |       |-- src/
@@ -152,10 +148,6 @@ FLEX/
 AutoDFT and AutoMD implementations are maintained separately. This repository
 records their exported property tables only as external, hash-traceable inputs
 when required by the screening workflow.
-
-Existing Chinese supplementary reports are indexed in
-[`docs/zh-CN/`](docs/zh-CN/README.md). The maintained documentation and generated
-reports use English.
 
 ## Running anything
 
@@ -216,12 +208,10 @@ Git.
 
 ## Validation
 
-Every push and pull request runs all of it: `.github/workflows/tests.yml` covers the
-four suites, the manifest checksums, and a check that the knowledge graph rebuilds
-byte-identical. Before that workflow existed the tests were here and nothing ran
-them, so the only thing between a regression and `main` was whoever remembered.
-
-Every suite is offline and calls no provider, so they are always safe to run.
+The [test workflow](.github/workflows/tests.yml) runs on pushes to `main` and
+pull requests. It runs the offline suites, verifies manifest checksums, checks
+documentation language, and verifies that the knowledge graph rebuilds
+byte-identically.
 
 The pipeline modules use `unittest`:
 
@@ -236,8 +226,8 @@ python -m unittest discover -s LLM_Virtual_Screening/tests -p "test_*.py"
 The screening suite includes the manifest integrity check, which re-hashes every
 file a declared manifest names and fails if a recorded checksum has stopped
 describing it. Tracked files are checked against Git's canonical bytes when the
-worktree differs only because of platform line-ending conversion. For the full
-report across all 48 manifests in the repository:
+worktree differs only because of platform line-ending conversion. To check
+additional local manifests:
 
 ```bash
 python LLM_Virtual_Screening/scripts/verify_manifests.py --all
@@ -250,12 +240,6 @@ scatter's arithmetic, the cloud's force layout, and where the API is:
 cd Webapp/frontend && npm test
 ```
 
-Expected: `25 passed`. Not a coverage target. These are the functions that have
-actually produced defects - a hit radius that swallowed neighbours, a hub dragged
-into the middle of its own crowd, a node flung clear because two of them shared a
-name - and where the next one would look like a rendering problem rather than a
-wrong number.
-
 The web service and the knowledge graph use `pytest`, and run together:
 
 ```bash
@@ -263,25 +247,19 @@ python -m pytest Webapp/backend/tests Knowledge_Graph/tests \
   Literature_Mining/molecule_extraction/tests -q
 ```
 
-Expected: `118 passed` (71 backend, 29 knowledge graph, 18 corpus slice).
-`pytest.ini` sets importlib import mode because both modules name their suite directory `tests`; under the
-default mode only the first one imports and collection fails, while either suite
-passes when run alone.
+`pytest.ini` uses importlib mode so suites with the same `tests` directory
+name can be collected together.
 
-Expected on a fresh clone: the screening suite reports `Ran 97 tests ... OK`, and
-the generation suite `Ran 57 tests ... OK (skipped=3)`. Those three embed candidates
-by cycling through the real seed feature matrix - a large reproducibility asset kept
-out of Git - so they skip themselves with the download in the reason. A missing asset
-is not a broken suite and should not read as one. Fetch it to run them:
+Three generation tests require the local SMILES Transformer seed feature
+matrix at `Molecular_Space_Definition/outputs/space_analysis/current_822/data/st/smiles_transformer_features.npy`.
+They skip when it is absent. The
+[model asset downloader](Molecular_Space_Definition/models/README.md) supplies
+the checkpoint and vocabulary used to compute the features.
 
-```bash
-python Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer
-```
-
-Nothing under `tests/` costs money or touches the network. `examples/` is the
-opposite: `Literature_Mining/molecule_extraction/examples/run_pipeline_example.py`
-performs real publisher downloads and billed LLM calls. Paid screening runs are
-additionally gated by the checklist in `LLM_Virtual_Screening/README.md`.
+The example pipeline downloads publisher records and calls the configured model
+endpoint. See the [molecule extraction guide](Literature_Mining/molecule_extraction/README.md)
+for endpoint setup and the [virtual screening guide](LLM_Virtual_Screening/README.md)
+for offline payload generation and live screening.
 
 ## Licence
 

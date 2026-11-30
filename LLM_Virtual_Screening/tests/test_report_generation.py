@@ -69,7 +69,7 @@ class ReportGenerationTests(TestCase):
     def test_addon_rejects_legacy_report_before_loading_or_writing_assets(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
-            folder = root / "LLM_Virtual_Screening/reports/teacher_review/consensus_20260703"
+            folder = root / "LLM_Virtual_Screening/reports/expert_review/consensus_20260703"
             folder.mkdir(parents=True)
             (folder / "report.md").write_text("# Legacy report\n", encoding="utf-8")
             with patch.object(addon, "repo_root_from_script", return_value=root), \

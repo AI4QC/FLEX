@@ -1,17 +1,9 @@
-"""The check that makes the recorded checksums mean something.
-
-Before this existed, a sweep of every manifest found 10 entries passing and 79
-failing. Nothing was corrupt - nothing had ever re-read them, so drift accumulated
-silently for as long as the repository had existed. A checksum nobody verifies is
-decoration: it costs maintenance and pays back false assurance.
-
-If this test fails, a recorded checksum has stopped describing its file. That is
-a question before it is a fix: either the file changed on purpose and the manifest
-needs recomputing, or it changed by accident and the manifest is the alarm.
-"""
+"""Regression tests for the published file checksums."""
 
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
 from pathlib import Path
 from subprocess import CompletedProcess
@@ -21,8 +13,13 @@ from LLM_Virtual_Screening.scripts.verify_manifests import (
     ABSENT,
     LINE_ENDINGS,
     MISMATCH,
+    OK,
+    PAPER_SOURCE_DATA_MANIFEST,
     VERIFIED,
+    _as_crlf,
+    _digest,
     _verification_bytes,
+    verify,
     verify_all,
 )
 
@@ -41,23 +38,11 @@ class ManifestIntegrityTests(unittest.TestCase):
         )
 
     def test_line_ending_drift_is_reported_as_its_own_kind(self) -> None:
-        """Hashing on Windows and committing as LF accounted for 65 of the 79
-        failures. Naming it separately is what turned that from seventy-nine
-        unexplained defects into one explained cause."""
-        from LLM_Virtual_Screening.scripts.verify_manifests import _as_crlf, _digest
-
         body = b"line one\nline two\n"
         self.assertNotEqual(_digest(body), _digest(_as_crlf(body)))
         self.assertEqual(_as_crlf(_as_crlf(body)), _as_crlf(body))
 
     def test_no_declared_checksum_names_a_file_the_repository_lacks(self) -> None:
-        """Every recorded digest must be checkable by anyone who clones.
-
-        Six entries used to name external exports and large intermediate tables
-        that are not distributed here. They were skipped rather than failed, which
-        put six permanent lines in a report whose whole value is that a line in it
-        means something. The digests were dropped instead - the entries keep their
-        path and say why - so anything left that cannot be found is a mistake."""
         statuses = {result.status for result in verify_all()}
         self.assertNotIn(ABSENT, statuses)
         self.assertNotIn(MISMATCH, statuses)
@@ -67,6 +52,36 @@ class ManifestIntegrityTests(unittest.TestCase):
         """Guards the failure mode where this passes because it checks nothing."""
         self.assertTrue(VERIFIED)
         verify_all()  # raises FileNotFoundError if a declared manifest went missing
+
+    def test_source_data_manifest_checks_local_exports_separately(self) -> None:
+        local_bytes = b"export value\n"
+        payload = {
+            "exports": [{"path": "export.csv", "sha256": _digest(local_bytes)}],
+            "external_exports": [
+                {
+                    "path": "trace.csv.gz",
+                    "sha256": _digest(b"trace bytes"),
+                    "distribution": "huggingface",
+                    "asset_manifest": "data/experimental/hf_manifest.csv",
+                },
+            ],
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            manifest = root / PAPER_SOURCE_DATA_MANIFEST
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text(json.dumps(payload), encoding="utf-8")
+            (manifest.parent / "export.csv").write_bytes(local_bytes)
+            ordinary_manifest = manifest.with_name("ordinary_manifest.json")
+            ordinary_manifest.write_text(json.dumps(payload), encoding="utf-8")
+            with (
+                patch("LLM_Virtual_Screening.scripts.verify_manifests.ROOT", root),
+                patch("LLM_Virtual_Screening.scripts.verify_manifests._verification_bytes", Path.read_bytes),
+            ):
+                self.assertEqual(
+                    [("export.csv", OK)], [(result.entry, result.status) for result in verify(manifest)]
+                )
+                self.assertEqual([OK, ABSENT], [result.status for result in verify(ordinary_manifest)])
 
     def test_real_worktree_edit_is_not_hidden_by_git_canonical_bytes(self) -> None:
         path = Mock()

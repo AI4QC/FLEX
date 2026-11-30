@@ -39,17 +39,17 @@
       "rows": 75,
       "file": {
         "path": "scores/reviewer5.csv",
-        "sha256": "f7e24e6278a09a2ef64c77aa7e720fbdd23052a75b9e6d161f3dc0e95f7534e4"
+        "sha256": "c801686caf1549519568dc1c4946b7072fe56c31e9ac67812af7a132aac4c4b6"
       }
     }
   ],
   "webapp": {
     "path": "webapp/first_round_scores.csv",
     "rows": 375,
-    "sha256": "24ce7f3719582452c1643f246444ad7251c24609d14297e814e7ba8f40bb733e"
+    "sha256": "b09017d7467e215cd60b7ca46cb5a67d8613f3c2cbfd42a2585d9d6d7903dec8"
   },
   "comment_translations": {
     "path": "comment_translations.csv",
-    "sha256": "d74f8c0b9ca17b97f260f48d723b02b9589b1855f3c5d1d9f24757447a822d59"
+    "sha256": "67a21772fdd2f214373f9968dbdcede27f7f6314cc159bee9b04fba4390736de"
   }
 }

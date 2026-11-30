@@ -59,9 +59,8 @@ distributional, and the list has to be written out.
   `length`, `thickness`, `composition`, `matrix`, `surface`, `bond`, `boundary`,
   `pair` and others. Each names something real only once qualified — `content` is
   fluorine content, `length` is alkyl-chain length — so a bare node says only that
-  a paper mentioned a quantity. A node that looks meaningful and is not costs more
-  than a missing one. The phrase each should return as is recorded beside the list
-  in `src/vocabulary.py`.
+  a paper mentioned a quantity. `src/vocabulary.py` records the qualified phrases
+  used to represent these variables.
 - *`salt` is whitelisted* past the too-common ceiling. It appears in 556 statements
   against a ceiling of 512, and that frequency reflects how central salt is to an
   electrolyte rather than a failure to discriminate. Whitelisting by name rather

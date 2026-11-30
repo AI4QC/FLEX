@@ -1,5 +1,10 @@
 # Preliminary plan for molecular-space analysis
 
+This note records the initial design, when the literature set contained 718
+molecules. The [space analysis guide](../../Molecular_Space_Definition/README.md)
+describes the completed 822-molecule analysis and the published representation
+outputs.
+
 ## 1. Objective
 Before expanding the molecule set, characterise and compare the chemical space of
 the electrolyte molecules already collected from the literature: establish their
@@ -16,7 +21,7 @@ This stage is not about generating new molecules. It is about answering:
 
 ## 2. Data and scope
 - Source: `Literature_Mining/molecule_extraction/results/clean_data_result/fluorinated_electrolytes_clean.jsonl`
-- Current size: 718 molecules extracted from the literature.
+- Initial size: 718 molecules extracted from the literature.
 - Primary subject of the first pass: neutral, single-component organic molecules.
 - Note: salts, charged species and a small number of special-role molecules are
   only labelled in the first pass, not included in the main space analysis, to

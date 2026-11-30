@@ -801,8 +801,8 @@
   "workbooks": [
     {
       "path": "data/source_data/SourceData_Figure2.xlsx",
-      "sha256": "6930a4488e53594da49e886ce10673b2f4f816552359966d4e45c24bd028a9c4",
-      "bytes": 1355369,
+      "sha256": "8e2fe3c63930de4d4e8f91a16feab003f275295664be50471e433cb5d126329c",
+      "bytes": 1355396,
       "worksheets": 3
     },
     {

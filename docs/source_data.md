@@ -48,7 +48,10 @@ coordinates are relative to EC.
 For Fig. 2b, the overall score is the equal-weight mean of five min–max-normalised
 metrics. Largest-cluster fraction is reversed before averaging. Each of the
 three representations contributes one value per metric. Fig. S2 shows values
-on their original scales, and Table S1 gives the clustering settings.
+on their original scales.
+For the two-dimensional UMAP projections used for trustworthiness (Supplementary Table S1),
+values at k = 15 are averaged over three seeds. Table S1 also gives the
+ten-dimensional UMAP and HDBSCAN clustering settings.
 The ECFP and GROVER panels use the archived current_822 coordinates. The
 SMILES Transformer coordinates also supply the stage-0 inset in Fig. 2c.
 

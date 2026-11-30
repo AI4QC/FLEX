@@ -1,7 +1,11 @@
 from __future__ import annotations
 
 import csv
+import json
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -34,16 +38,29 @@ class SecondRoundReviewPacketTests(unittest.TestCase):
         self.assertEqual(set(first), values)
 
     def test_review_html_keeps_molecule_and_insight_guidance_separate(self) -> None:
-        html = (
-            Path(__file__).resolve().parents[1]
-            / "results/second_round/expert_review/second_round_expert_review.html"
-        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            output = Path(temp) / "review.html"
+            subprocess.run(
+                [sys.executable, "-m",
+                 "LLM_Virtual_Screening.scripts.build_second_round_review_html",
+                 "--output", str(output)],
+                cwd=Path(__file__).resolve().parents[2],
+                check=True,
+                capture_output=True,
+            )
+            html = output.read_text(encoding="utf-8")
+        self.assertIn('<html lang="en">', html)
+        self.assertNotRegex(html, r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]")
         self.assertIn('id="moleculeRubric"', html)
         self.assertIn('id="insightRubric"', html)
         self.assertIn("Score the molecule itself", html)
         self.assertIn("Score the quality of each written explanation", html)
         self.assertIn("EC/DMC/EMC Reference Solvents", html)
         self.assertIn('id="referenceRows"', html)
+        review_data = html.split('id="reviewData" type="application/json">', 1)[1]
+        payload = json.loads(review_data.split("</script>", 1)[0])
+        self.assertEqual(len(payload["molecules"]), 74)
+        self.assertEqual(len(payload["insights"]), 40)
 
     def test_public_review_tables_are_blank_and_hide_provenance(self) -> None:
         review_dir = (

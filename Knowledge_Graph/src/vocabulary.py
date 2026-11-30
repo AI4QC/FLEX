@@ -53,7 +53,7 @@ STOPWORDS = frozenset(
 # something measurable, but the measurement lives in the modifier, so a bare node
 # says only that the paper mentioned a quantity. Held out of the vocabulary on a
 # domain reviewer's call rather than kept as placeholders for a phrase pass: a node
-# that looks meaningful and is not costs more than a missing one.
+# would invite readers to interpret it without its qualifying term.
 #
 # The phrase pass that earns them back should produce, in the reviewer's terms:
 #   content -> fluorine content            ratio     -> salt-to-solvent ratio

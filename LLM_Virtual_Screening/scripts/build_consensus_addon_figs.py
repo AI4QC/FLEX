@@ -1,4 +1,4 @@
-"""Build add-on figures for the teacher-review consensus report."""
+"""Build add-on figures for the expert-review consensus report."""
 
 from __future__ import annotations
 
@@ -86,13 +86,13 @@ def draw_top20_ge3_structures(rows: pd.DataFrame, out_png: Path) -> None:
 
 
 def load_data(root: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    report_dir = root / "LLM_Virtual_Screening" / "reports" / "teacher_review" / "consensus_20260703"
+    report_dir = root / "LLM_Virtual_Screening" / "reports" / "expert_review" / "consensus_20260703"
     top20 = pd.read_csv(report_dir / "tables" / "top20_ge3.csv")
     top10 = pd.read_csv(
         root
         / "LLM_Virtual_Screening"
         / "reports"
-        / "teacher_review"
+        / "expert_review"
         / "route_focus_20260703"
         / "tables"
         / "top10.csv"
@@ -338,7 +338,7 @@ def update_report(report_path: Path) -> None:
 
 def main() -> None:
     root = repo_root_from_script()
-    report_dir = root / "LLM_Virtual_Screening" / "reports" / "teacher_review" / "consensus_20260703"
+    report_dir = root / "LLM_Virtual_Screening" / "reports" / "expert_review" / "consensus_20260703"
     assets_dir = report_dir / "assets"
     table_dir = report_dir / "tables"
     report_path = report_dir / "report.md"

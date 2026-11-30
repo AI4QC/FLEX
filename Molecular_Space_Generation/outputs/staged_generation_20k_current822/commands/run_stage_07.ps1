@@ -1,12 +1,13 @@
-python Molecular_Space_Generation\run_generation.py `
+$repoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "../../../..")).Path
+
+python "$repoRoot\Molecular_Space_Generation\run_generation.py" `
   --stage all `
-  --space-dir "H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Definition\outputs\space_analysis\stage_06_expanded_15338" `
-  --seed-csv "H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Definition\outputs\space_analysis\stage_06_expanded_15338\data\analysis_dataset.csv" `
-  --output-dir "H:\Work\RA_Work\Electrolyte_ML_Project-feature-chemical-space-expansion\Electrolyte_ML_Project-feature-chemical-space-expansion\Molecular_Space_Generation\outputs\staged_generation_20k_current822\stage_07_target_2000_frontier_open_v2" `
+  --space-dir "$repoRoot\Molecular_Space_Definition\outputs\space_analysis\stage_06_expanded_15338" `
+  --seed-csv "$repoRoot\Molecular_Space_Definition\outputs\space_analysis\stage_06_expanded_15338\data\analysis_dataset.csv" `
+  --output-dir "$repoRoot\Molecular_Space_Generation\outputs\staged_generation_20k_current822\stage_07_target_2000_frontier_open_v2" `
   --target-unique 2000 `
   --generator-backend llm `
-  --llm-provider siliconflow `
-  --model "Pro/zai-org/GLM-5" `
+  --model "GLM-5" `
   --strategy-mode cluster `
   --adaptive-generation `
   --adaptive-quota-mode dynamic `

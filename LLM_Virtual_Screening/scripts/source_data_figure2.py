@@ -196,10 +196,10 @@ def prepare_figure2(fig, canon, manuscript, base, panel, section, read):
                 "F2_b_direct_metrics",
                 metrics,
                 [metric_path],
-                "Five full-precision metrics per representation. The trustworthiness input is "
-                "the historical mean over three seeds for each selected display parameter pair. "
-                "NMI and the silhouette score use clustered molecules. The silhouette score uses "
-                "the original representation space.",
+                "Five full-precision metrics per representation. For the two-dimensional UMAP "
+                "projections used for trustworthiness (Supplementary Table S1), values at k = 15 "
+                "are averaged over three seeds. NMI and silhouette use clustered molecules. "
+                "Silhouette uses the original representation space.",
             ),
             section(
                 "F2_b_representation_scores",

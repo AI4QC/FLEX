@@ -3,13 +3,13 @@ B001,3,5,5,4,5,5,keep,
 B002,4,5,4,4,2,3,uncertain,
 B003,5,3,3,3,2,3,reject,
 B004,3,5,4,3,4,4,keep,
-B005,5,2,4,3,5,3,uncertain,这更像一个溶剂
+B005,5,2,4,3,5,3,uncertain,Reads more like a solvent than an additive
 B006,3,5,5,3,4,3,keep,
-B007,5,2,3,2,5,3,reject,这更像一个溶剂
+B007,5,2,3,2,5,3,reject,Reads more like a solvent than an additive
 B008,3,5,4,3,1,2,reject,
 B009,3,5,5,3,2,3,uncertain,
 B010,4,4,4,3,5,4,keep,
-B011,3,3,4,3,4,3,uncertain,这更像一个溶剂（稀释剂）
+B011,3,3,4,3,4,3,uncertain,"Reads more like a solvent, specifically a diluent"
 B012,3,5,4,3,4,4,keep,
 B013,4,5,5,4,4,5,keep,
 B014,3,4,4,4,4,4,keep,
@@ -21,44 +21,44 @@ B019,5,5,5,4,5,5,keep,
 B020,3,5,4,3,5,4,keep,
 B021,3,4,4,3,5,4,keep,
 B022,4,4,3,4,2,3,uncertain,
-B023,3,3,3,3,5,3,keep,反应活性可能太强了
-B024,3,5,5,4,2,3,uncertain,买不到很可惜
-B025,4,2,2,3,2,2,reject,这更像一个溶剂
-B026,5,3,4,3,5,3,keep,这更像一个溶剂（稀释剂）
+B023,3,3,3,3,5,3,keep,Reactivity may be too high
+B024,3,5,5,4,2,3,uncertain,A shame it cannot be purchased
+B025,4,2,2,3,2,2,reject,Reads more like a solvent than an additive
+B026,5,3,4,3,5,3,keep,"Reads more like a solvent, specifically a diluent"
 B027,3,3,4,2,5,3,keep,
-B028,3,3,4,3,5,3,uncertain,不适配碳酸酯，但是可能适配其他溶剂
-B029,4,4,5,2,2,4,uncertain,买不到很可惜
-B030,3,3,3,3,2,3,uncertain,这更像一个溶剂
+B028,3,3,4,3,5,3,uncertain,"Not compatible with carbonates, but may suit other solvents"
+B029,4,4,5,2,2,4,uncertain,A shame it cannot be purchased
+B030,3,3,3,3,2,3,uncertain,Reads more like a solvent than an additive
 B031,3,4,4,3,5,4,keep,
 B032,1,1,1,3,1,1,reject,
-B033,4,3,4,4,2,3,reject,这更像一个溶剂
+B033,4,3,4,4,2,3,reject,Reads more like a solvent than an additive
 B034,3,4,5,4,5,5,keep,
 B035,1,1,1,3,1,1,reject,
 B036,1,1,1,3,2,1,reject,
 B037,1,1,1,2,2,1,reject,
-B038,4,5,5,4,2,5,uncertain,买不到很可惜
-B039,5,3,3,3,5,3,uncertain,添加剂不同同时作用正负极
+B038,4,5,5,4,2,5,uncertain,A shame it cannot be purchased
+B039,5,3,3,3,5,3,uncertain,The additive cannot act on both the positive and negative electrodes simultaneously.
 B040,4,5,5,3,5,5,keep,
 B041,4,3,3,3,4,3,reject,
 B042,3,5,5,3,5,5,keep,
-B043,3,3,2,3,3,3,reject,这更像一个溶剂
+B043,3,3,2,3,3,3,reject,Reads more like a solvent than an additive
 B044,1,1,1,3,5,1,reject,
 B045,3,5,4,4,1,1,reject,
 B046,5,3,2,4,2,2,reject,
-B047,3,3,3,3,5,3,reject,这更像一个溶剂
+B047,3,3,3,3,5,3,reject,Reads more like a solvent than an additive
 B048,3,4,4,3,5,4,keep,
 B049,4,4,5,2,1,3,reject,
 B050,3,4,4,1,1,3,reject,
-B051,4,3,4,3,5,3,uncertain,这更像一个溶剂
+B051,4,3,4,3,5,3,uncertain,Reads more like a solvent than an additive
 B052,3,4,5,3,5,4,keep,
-B053,3,4,4,3,2,4,uncertain,合成难度大
+B053,3,4,4,3,2,4,uncertain,Difficult to synthesise
 B054,5,4,4,4,4,4,keep,
 B055,3,4,4,4,5,4,keep,
 B056,1,1,1,3,5,1,reject,
 B057,5,4,3,3,5,3,uncertain,
 B058,3,4,4,4,4,4,keep,
 B059,2,3,3,3,2,3,reject,
-B060,4,3,4,3,5,3,uncertain,这更像一个溶剂
+B060,4,3,4,3,5,3,uncertain,Reads more like a solvent than an additive
 B061,3,5,5,2,5,5,keep,
 B062,1,1,1,2,2,1,reject,
 B063,5,1,4,4,2,2,reject,

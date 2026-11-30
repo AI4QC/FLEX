@@ -30,15 +30,14 @@ So the slice is a greedy set cover. It covers, in order:
 5. the size extremes per file type, since the largest PDF is 10 MB and timeout
    and memory paths only show up there.
 
-Whatever budget is left goes to documents carrying the most extracted
-statements **per byte**. That is the density argument with the download cost
-attached: a representative sample of this corpus is mostly papers with two or
-three extracted statements, so a slice made of those cannot exercise an
-extraction audit; but ranking on statements alone picks 10 MB review PDFs and
-turns a slice meant to be pulled in seconds into 300 MB. Statements per byte
-buys the most exercised code paths per unit of wait.
+The remaining space goes to documents carrying the most extracted statements
+**per byte**. A representative sample is mostly papers with two or three extracted
+statements, which is too few for an extraction audit. Ranking on statements alone
+picks 10 MB review PDFs and raises the download to 300 MB. Ranking on statements
+per byte favors papers with enough extracted statements for an audit that can be
+downloaded quickly.
 
-The cover itself is not subject to the byte budget. A rare publisher has to be
+The byte limit applies only to the filler. A rare publisher has to be
 in the slice whatever its file weighs, because the point of the slice is that
 the rare path is present.
 
@@ -50,10 +49,10 @@ change, an extraction audit, a coverage check. Only a consumer that re-parses a
 publisher format needs the original.
 
 So the slice carries the **parsed JSON for every chosen document**, which is
-cheap enough to be unconditional, and the **original for one representative per
-`(publisher, file_type)` pair**, which is what a format-level consumer needs.
-Carrying the original for all of them cost 148 MB in an earlier version and
-bought nothing that the twelve representatives do not already cover.
+small enough to include for all choices, and the **original for one representative
+per `(publisher, file_type)` pair** for format-level checks. Including more original
+files added 148 MB in an earlier version. The twelve representatives cover every
+publisher and file type combination.
 
 ## What this module does not do
 
@@ -267,7 +266,7 @@ def choose(
         # what the cover is for, and two documents that cover the same paths are
         # interchangeable except for how long they take to download. Breaking
         # ties toward more extracted statements instead is what made an earlier
-        # version's cover 174 MB on its own, leaving the filler no budget.
+        # version's cover 174 MB on its own, leaving no space for the filler.
         best = min(
             candidates,
             key=lambda doc: (
@@ -285,13 +284,12 @@ def choose(
     filler: list[str] = []
     if len(chosen) < limit:
         # Density per byte, not representativeness and not raw density. See the
-        # module docstring on why ranking on statements alone blows the budget.
+        # module docstring on why ranking on statements alone makes the downloads larger.
         def value_per_byte(doc: str) -> float:
             feature = records.get(doc)
             if feature is None or feature.n_insights == 0:
                 return 0.0
-            # The filler only ever costs a parsed document, so its size is the
-            # parsed size rather than the original's.
+            # The filler includes only parsed documents. Use the parsed size.
             return float(feature.n_insights)
 
         pool = sorted(

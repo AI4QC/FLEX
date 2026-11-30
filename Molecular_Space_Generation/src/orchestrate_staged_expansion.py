@@ -11,6 +11,7 @@ from typing import Dict, List
 
 
 from .build_expanded_space_input import build_expanded_space_input
+from .config import DEFAULT_LLM_PROVIDER, configured_llm_model
 from .io_utils import mkdir_path, path_exists, read_csv, record_path, resolve_io_path, write_json
 from .publish_generation_space import publish_generation_space
 
@@ -414,8 +415,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--next-target-unique", type=int, default=2000)
     parser.add_argument("--min-selected", type=int, default=2000)
     parser.add_argument("--original-jsonl", required=True)
-    parser.add_argument("--model", default="Pro/zai-org/GLM-5")
-    parser.add_argument("--llm-provider", default="siliconflow")
+    parser.add_argument("--model", default=configured_llm_model())
+    parser.add_argument("--llm-provider", default=DEFAULT_LLM_PROVIDER)
     parser.add_argument("--llm-workers", type=int, default=6)
     parser.add_argument("--pubchem-timeout-sec", type=float, default=15.0)
     parser.add_argument("--pubchem-max-retries", type=int, default=3)

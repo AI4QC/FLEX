@@ -19,15 +19,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "74d83d0ed814803930813e747a968701d7479e612667ef5949f83d673d06cf49"
+      "sha256": "e0684e125aa25e10eb06d65d0b6198b3e270e5cb9cc4b658b1caec01ca180037"
     },
     {
       "path": "second_round_review_sample.xlsx",
-      "sha256": "3c8fd7b138add37730be774b3a3f140095c541e9421071fb80f14250ce174392"
-    },
-    {
-      "path": "second_round_expert_review.html",
-      "sha256": "41575469eab19e344b5b29b0b5a019df186e7c2ca29b1fb93341732756e2b8ad"
+      "sha256": "bee97c29130107a83d78f9a2559b448ae6bb42eb8574138a4b14e29e5e29d100"
     }
   ]
 }

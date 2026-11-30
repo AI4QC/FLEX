@@ -77,19 +77,21 @@ pip install requests pandas matplotlib seaborn PyMuPDF
 pip install -e .   # registers the module names; imports fail without it
 ```
 
-Set the API key:
-
-```bash
-export SILICONFLOW_API_KEY="your_key"
-```
+Copy the [example configuration](config.example.json) to a local file and set
+its corpus and output paths. Set `llm.base_url` and `llm.model` to your
+OpenAI-compatible Chat Completions endpoint and model identifier, or set the
+corresponding `FLEX_LLM_BASE_URL` and `FLEX_LLM_MODEL` environment variables.
+The credential goes in `FLEX_LLM_API_KEY` by default. Set `llm.api_key_env` to
+use a different variable. Configure `llm.enable_thinking` only for an endpoint
+that accepts the option.
 
 Run every command from the repository root.
 
 Run the main scans:
 
 ```bash
-python Literature_Mining/insight_mining/run_ml_paper_scan.py --config config.local.json
-python Literature_Mining/insight_mining/run_electrolyte_insight.py --config config.local.json
+python Literature_Mining/insight_mining/run_ml_paper_scan.py --config /path/to/config.local.json
+python Literature_Mining/insight_mining/run_electrolyte_insight.py --config /path/to/config.local.json
 ```
 
 Rebuild processed summaries and figures:

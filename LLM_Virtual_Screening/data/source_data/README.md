@@ -13,6 +13,8 @@ identifiers are linked in [naming_map.csv](../../../data/naming_map.csv).
 Fig. 2b lists five direct metrics for each of the three representations.
 Each representation score is the equal-weight mean of its five
 min–max-normalised metrics, with largest-cluster fraction reversed.
+For the two-dimensional UMAP projections used for trustworthiness (Supplementary Table S1),
+values at k = 15 are averaged over three seeds.
 The worksheet gives the plotted UMAP coordinates and cluster labels for all
 three representations. The SMILES Transformer coordinates also supply the
 stage-0 inset in Fig. 2c.

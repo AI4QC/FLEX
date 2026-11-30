@@ -50,18 +50,18 @@ pip install -r Molecular_Space_Generation/requirements.txt
 pip install -e .   # registers the module names; imports fail without it
 ```
 
-Configure SiliconFlow credentials:
+The `llm` backend uses an OpenAI-compatible chat endpoint. Set
+`FLEX_LLM_BASE_URL` to its API base URL and `FLEX_LLM_API_KEY` to its
+credential in your local environment. Set `FLEX_LLM_MODEL` or pass `--model`
+with the model identifier accepted by that endpoint. The default model
+identifier is `GLM-5`. Use `--llm-base-url` or `--llm-api-key-env` to
+override the base URL or the name of the credential variable for a run.
 
-```text
-Literature_Mining/molecule_extraction/API.txt
-siliconflow:YOUR_SILICONFLOW_API_KEY
-```
-
-Or use an environment variable:
-
-```bash
-export SILICONFLOW_API_KEY="YOUR_SILICONFLOW_API_KEY"
-```
+The full seed-space mapping requires the local SMILES Transformer checkpoint,
+vocabulary and a seed feature matrix aligned to the seed dataset. The
+[model asset downloader](../Molecular_Space_Definition/models/README.md)
+supplies the checkpoint and vocabulary. The default space reads the matrix
+from `current_822/data/st/smiles_transformer_features.npy`.
 
 ## Recommended Run Order
 
@@ -71,31 +71,36 @@ Run unit tests first:
 python -m unittest Molecular_Space_Generation.tests.test_generation_pipeline
 ```
 
-Run a local smoke test:
+Build the generation context from the checked-in seed files:
 
 ```bash
 python Molecular_Space_Generation/run_generation.py \
-  --stage all \
+  --stage context \
   --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
   --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
+  --output-dir Molecular_Space_Generation/outputs/template_smoke \
   --target-unique 100 \
   --generator-backend template \
   --selector-backend heuristic
 ```
 
-The `template` backend keeps PubChem validation disabled by default so smoke tests do not depend on network access.
+Run from the repository root. The pipeline writes the rulebook and plan under
+the module's `docs/` and `configs/`. Use a separate checkout to preserve those
+files while running new experiments. With the complete local seed assets,
+`--stage all` runs the template pipeline through selection and reporting.
+The template backend keeps PubChem validation disabled by default.
 
-Run a small GLM-5 LLM pilot:
+Run a small generation experiment using the configured endpoint:
 
 ```bash
 python Molecular_Space_Generation/run_generation.py \
   --stage all \
   --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
   --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
+  --output-dir Molecular_Space_Generation/outputs/generation_experiment \
   --target-unique 200 \
   --generator-backend llm \
   --selector-backend heuristic \
-  --model Pro/zai-org/GLM-5 \
   --no-resume \
   --oversample-factor 2.5 \
   --adaptive-generation \
@@ -129,29 +134,9 @@ Canonical stage selected counts:
 
 Final total: 23,505 generated PubChem-validated molecules plus the 822-molecule seed library, giving the 24,327-molecule final space.
 
-Run a new research job only when starting a new experiment:
-
-```bash
-python Molecular_Space_Generation/run_generation.py \
-  --stage all \
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
-  --target-unique 20000 \
-  --generator-backend llm \
-  --selector-backend heuristic \
-  --model Pro/zai-org/GLM-5 \
-  --resume \
-  --oversample-factor 2.5 \
-  --adaptive-generation \
-  --llm-workers 4 \
-  --max-llm-rounds 20 \
-  --llm-max-retries 3 \
-  --llm-rate-limit-sec 1.0
-```
-
 The speed controls are:
 
-- `--oversample-factor`: raw LLM proposals per final target. Lower values reduce first-pass API calls; `2.5` is a practical 200-run comparison value after the previous `4.5` run.
+- `--oversample-factor` controls the initial number of raw LLM proposals per target.
 - `--adaptive-generation`: if selection is short, later rounds generate only shortage-driven refill candidates instead of expanding every strategy again.
 - `--llm-workers`: parallel LLM batch workers. Start with `4`; reduce to `2` if the provider rate-limits or timeouts increase.
 - `--llm-rate-limit-sec`: minimum spacing between API request starts across workers.
@@ -167,23 +152,10 @@ Useful PubChem controls:
 
 Use `--pubchem-validation off` only for diagnostic compatibility runs.
 
-Resume a stopped LLM run:
-
-```bash
-python Molecular_Space_Generation/run_generation.py \
-  --stage all \
-  --space-dir Molecular_Space_Definition/outputs/space_analysis/current_822 \
-  --seed-csv Molecular_Space_Definition/outputs/space_analysis/current_822/data/analysis_dataset.csv \
-  --target-unique 20000 \
-  --generator-backend llm \
-  --selector-backend heuristic \
-  --model Pro/zai-org/GLM-5 \
-  --resume
-```
+To resume a run, keep its arguments and output directory and use `--resume`.
 
 ## CLI Notes
 
-- Default LLM model: `Pro/zai-org/GLM-5`
 - Supported backends:
   - `template` for smoke testing
   - `llm` for research generation
@@ -205,16 +177,16 @@ python Molecular_Space_Generation/run_generation.py \
 
 ## Outputs
 
-The module writes generated artifacts under `outputs/`. The cleaned repository snapshot keeps final selected molecules, reports, manifests, and canonical stage handoff inputs. Raw LLM outputs, filtered intermediates, PubChem caches, checkpoints, and LLM logs are local-only runtime artifacts.
+The published run contains the selected molecules, reports, manifests, and
+cumulative space inputs. The published metadata preserves model identities
+and scientific settings. The authors retain the original transport records.
 
-Authoritative final review outputs:
-
-- `outputs/staged_generation_20k_current822/RESULTS_HANDOFF.md`
-- `outputs/staged_generation_20k_current822/staged_auto_run_manifest.json`
+- [Stage configuration and counts](outputs/staged_generation_20k_current822/staged_auto_run_manifest.json)
 - `outputs/staged_generation_20k_current822/stage_*/final/candidates_selected_20k.csv`
 - `outputs/staged_generation_20k_current822/stage_*/reports/`
-- `outputs/staged_generation_20k_current822/space_inputs/stage_10_expanded_24327.csv`
-- `outputs/staged_generation_20k_current822/space_inputs/stage_10_expanded_24327.jsonl`
+- Final cumulative library in [CSV](outputs/staged_generation_20k_current822/space_inputs/stage_10_expanded_24327.csv)
+  and [JSONL](outputs/staged_generation_20k_current822/space_inputs/stage_10_expanded_24327.jsonl)
+- [Stage 10 coverage summary](outputs/staged_generation_20k_current822/stage_10_target_2000/reports/space_coverage_summary.csv)
 
 Local-only debugging and resumable-run artifacts:
 
@@ -223,17 +195,6 @@ Local-only debugging and resumable-run artifacts:
 - `llm_logs/`
 - `checkpoints/`
 - `pubchem/`
-
-Keep raw LLM logs, checkpoints, and caches local unless they are explicitly needed for reproducibility.
-
-## How To Inspect A Run
-
-- Final selected library:
-  `outputs/staged_generation_20k_current822/stage_10_target_2000/final/candidates_selected_20k.csv`
-- Coverage summary:
-  `outputs/staged_generation_20k_current822/stage_10_target_2000/reports/space_coverage_summary.csv`
-- Run configuration and counts:
-  `outputs/staged_generation_20k_current822/staged_auto_run_manifest.json`
 
 ## LLM4OPT Position
 

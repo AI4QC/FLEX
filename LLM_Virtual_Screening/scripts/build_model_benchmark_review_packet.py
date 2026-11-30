@@ -788,7 +788,6 @@ def write_visual_html(
     packet_id: str,
     image_timeout_sec: int = 20,
     image_fetcher: Any | None = None,
-    language: str = "en",
     solvent_benchmarks: list[dict[str, str]] | None = None,
     image_cache_by_blind: dict[str, str] | None = None,
 ) -> dict[str, Any]:
@@ -817,7 +816,7 @@ def write_visual_html(
     def esc(value: Any) -> str:
         return html_lib.escape(str(value if value is not None else ""))
 
-    text = visual_html_text(language)
+    text = visual_html_text()
     benchmark_section = solvent_benchmark_html(solvent_benchmarks or [], text, esc)
     score_anchor_section = score_anchor_html(text, esc)
     cards: list[str] = []
@@ -1354,63 +1353,7 @@ def score_input_html(blind_id: str, field: str, label: str) -> str:
     )
 
 
-def visual_html_text(language: str) -> dict[str, Any]:
-    if language == "zh":
-        return {
-            "lang": "zh-CN",
-            "title": "盲审评分包",
-            "objective": "目标：筛选适合长寿命锂金属电池的低剂量电解液添加剂，优先考虑界面成膜潜力、电化学稳定性、安全性和后续实验可行性。",
-            "hidden_note": "分子内部编号、模型来源、LLM 分数、排序和数据来源信息均已隐藏。PubChem 2D 结构图仅用于辅助直观判断。",
-            "export_csv": "导出评分 CSV",
-            "export_html": "导出已填写 HTML",
-            "clear_scores": "清空本页填写",
-            "clear_confirm": "确定清空本页已保存的评分吗？",
-            "save_note": "填写会自动暂存在本浏览器中；CSV 是后续统计的主交付格式，HTML 快照可作为可读备份。",
-            "rubric_title": "评分说明",
-            "rubric": [
-                ("Structure 结构合理性", "结构是否稳定、简洁、无明显高反应性或不合理官能团；可参考常用溶剂的 HOMO/LUMO/gap 和偶极矩量级。"),
-                ("Additive 添加剂适配性", "是否像低剂量添加剂，而不是主要溶剂或明显无关分子。"),
-                ("Interface 界面潜力", "是否可能参与有益 SEI/CEI 形成或改善 Li 金属界面；关注电子性质、极性和可能的优先还原/成膜能力。"),
-                ("Safety 安全/副反应风险", "是否避免明显毒性、腐蚀性、过强反应性或处理风险。"),
-                ("Synthesis/Purchase 购买/合成可行性", "请帮助核查真实购买难度：国内外供应商、CAS、库存、纯度、价格、交期、危化/进口限制；不要只根据自动化可得性分数判断。"),
-                ("Overall 综合优先级", "综合科学价值、实验可行性和进入下一轮采购/实验的优先级。"),
-            ],
-            "score_anchor_title": "1-5 分锚点",
-            "score_anchor_note": "每个评分项都用同一套 1-5 分逻辑；若信息不足，请给保守分并在评论中说明。",
-            "score_anchors": [
-                ("5", "非常适合；证据充分，明显优先。购买项表示可直接、很容易购买。"),
-                ("4", "较好；有少量不确定性。购买项表示有渠道，但可能需要询价、订制或流程稍复杂。"),
-                ("3", "中等；有潜力但疑问明显，需要进一步确认。购买项表示可能可买但渠道、交期或成本不确定。"),
-                ("2", "偏弱；主要证据不足或存在较大风险。购买项表示很难买，可能需要合成或特殊渠道。"),
-                ("1", "不推荐；明显不合适或风险不可接受。购买项表示基本不可购买/不可行。"),
-            ],
-            "benchmark_title": "EC/DMC/EMC 溶剂基准",
-            "benchmark_note": "这些基准用同一 AutoDFT 方法计算，用于给候选分子的 HOMO、LUMO、gap、偶极矩和 ESP 提供量级参照。EC 已用 fresh opt+freq 结果替换；EC、DMC、EMC 均已完成 opt/SP/ESP，且当前均无虚频。",
-            "benchmark_solvent": "溶剂",
-            "benchmark_dipole": "偶极矩",
-            "benchmark_imag": "虚频数",
-            "benchmark_esp_range": "ESP 最小/最大",
-            "benchmark_esp_var": "ESP 方差",
-            "benchmark_volume": "体积",
-            "not_found": "未找到",
-            "no_image": "无 PubChem 图片",
-            "structure_alt": "2D 结构图",
-            "formula": "分子式",
-            "mw_heavy": "分子量 / 重原子数",
-            "dipole_volume": "偶极矩 / 体积",
-            "score_aria": "评分",
-            "structure": "Structure",
-            "additive": "Additive",
-            "interface": "Interface",
-            "safety": "Safety",
-            "synthesis": "Synthesis",
-            "overall": "Overall",
-            "decision": "Decision",
-            "keep": "保留",
-            "uncertain": "不确定",
-            "reject": "淘汰",
-            "comments": "评论",
-        }
+def visual_html_text() -> dict[str, Any]:
     return {
         "lang": "en",
         "title": "Blind Review Packet",
@@ -1539,7 +1482,6 @@ def write_readme(path: Path, manifest: dict[str, Any], model_counts: dict[str, i
             [
                 "- `blind_packet_draft.csv` and `blind_packet_draft.md`: expert-facing blinded packet.",
                 "- `blind_packet_visual.html`: editable English expert packet with embedded 2D structure images, when generated.",
-                "- `blind_packet_visual_zh.html`: editable Chinese expert packet with embedded 2D structure images, when generated.",
                 "- Visual HTML forms save entries in the browser's local storage and can export a score CSV.",
                 "  CSV is the durable analysis handoff; filled HTML snapshot export is a readable backup.",
                 "  Browser-local autosave depends on the same browser and the same local file path.",
@@ -1684,7 +1626,6 @@ def main() -> int:
     if args.mode == "review":
         if args.visual_html:
             manifest["outputs"]["blind_packet_visual_html"] = portable_path(args.output_dir / "blind_packet_visual.html")
-            manifest["outputs"]["blind_packet_visual_html_zh"] = portable_path(args.output_dir / "blind_packet_visual_zh.html")
         if solvent_benchmarks:
             manifest["outputs"]["solvent_benchmarks"] = portable_path(args.solvent_benchmark_csv)
         manifest["outputs"].update(
@@ -1711,25 +1652,10 @@ def main() -> int:
                 availability_by_candidate,
                 args.output_dir.name,
                 image_timeout_sec=args.image_timeout_sec,
-                language="en",
                 solvent_benchmarks=solvent_benchmarks,
                 image_cache_by_blind=image_cache_by_blind,
             )
-            visual_summary_zh = write_visual_html(
-                args.output_dir / "blind_packet_visual_zh.html",
-                blind_rows,
-                private_rows,
-                availability_by_candidate,
-                args.output_dir.name,
-                image_timeout_sec=args.image_timeout_sec,
-                language="zh",
-                solvent_benchmarks=solvent_benchmarks,
-                image_cache_by_blind=image_cache_by_blind,
-            )
-            manifest["visual_html"] = {
-                "en": visual_summary_en,
-                "zh": visual_summary_zh,
-            }
+            manifest["visual_html"] = {"en": visual_summary_en}
     write_readme(args.output_dir / "README.md", manifest, model_counts)
     manifest["output_sha256"] = {
         name: file_sha256(ROOT / path)

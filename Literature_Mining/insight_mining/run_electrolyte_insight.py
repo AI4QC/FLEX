@@ -111,15 +111,7 @@ def run_electrolyte_scan(config_path: Path):
     output_dir = Path(cfg["output_dir"])
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    llm_cfg = LLMConfig(
-        base_url=cfg["llm"]["base_url"],
-        model=cfg["llm"]["model"],
-        api_key_env=cfg["llm"].get("api_key_env", "SILICONFLOW_API_KEY"),
-        temperature=float(cfg["llm"].get("temperature", 0.0)),
-        max_tokens=int(cfg["llm"].get("max_tokens", 1200)),
-        timeout_sec=int(cfg["llm"].get("timeout_sec", 120)),
-        enable_thinking=bool(cfg["llm"].get("enable_thinking", False)),
-    )
+    llm_cfg = LLMConfig.from_mapping(cfg["llm"])
     max_chars = int(cfg.get("max_chars_for_llm", 22000))
     min_chars = int(cfg.get("min_text_chars", 200))
     max_workers = int(cfg.get("max_workers", 5))

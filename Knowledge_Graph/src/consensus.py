@@ -8,15 +8,14 @@ clause - and this module reuses them.
 
 `graph.build_edges` and `graph.direction_of` stay as they are, no longer on the
 CLI path. They are what `tests/test_vocabulary_and_graph.py` exercises, and that
-suite is the regression guard for the two traps direction reading cost us in the
-first place. Rewriting them in place would have merged those guards into the new
-ones and made a later failure ambiguous about which reading broke.
+suite guards against the two original direction-reading errors. Separate tests
+help identify which interpretation failed.
 
 Three things change once a property can be a phrase.
 
 **Matching gets word edges and longest-first precedence.** The single-word builder
 asks `p in text`, which is right for a fixed list of single words and wrong for
-phrases: `cost` matches `costly`, and `electrochemical stability` matches inside
+phrases: `mass` matches `massive`, and `electrochemical stability` matches inside
 `electrochemical stability window`. `properties.find_properties` claims spans
 longest-first, so a statement about the window is not also counted as a statement
 about plain stability.

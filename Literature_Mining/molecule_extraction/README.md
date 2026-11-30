@@ -7,7 +7,7 @@ RAG-based mining pipeline for fluorinated liquid electrolytes in Li/Na battery l
 - Discover liquid-electrolyte DOIs from curated chemistry and materials journal whitelists.
 - Download full text and figures through Crossref, OpenAlex, and publisher TDM routes.
 - Parse XML/PDF content into unified text, table, and figure records.
-- Use SiliconFlow text or multimodal chat models to extract fluorinated electrolyte molecules and reported properties.
+- Use text or multimodal chat models to extract fluorinated electrolyte molecules and reported properties.
 - Clean extracted names and SMILES strings with OPSIN, PubChem, CIR, and RDKit.
 - Produce seed molecules, discarded-molecule logs, DOI statistics, and distribution figures for downstream workflows.
 
@@ -20,7 +20,7 @@ Literature_Mining/molecule_extraction/
 |   |-- publisher_tdm.py         # Publisher download utilities
 |   |-- parsers.py               # XML/PDF normalization
 |   |-- chunking.py              # Text/table/figure chunking
-|   |-- llm_siliconflow.py       # SiliconFlow wrappers
+|   |-- llm_client.py            # OpenAI-compatible model client
 |   |-- extractors.py            # Extraction prompts and parsers
 |   |-- doi_discovery.py         # OpenAlex DOI discovery
 |   `-- pipeline_core.py         # End-to-end pipeline
@@ -30,29 +30,28 @@ Literature_Mining/molecule_extraction/
 |   |-- doi_stats/
 |   |-- journals/
 |   `-- clean_data_result/
-|-- examples/                    # runnable demos; may incur real API cost
+|-- examples/                    # runnable demonstrations with network calls
 |-- requirements.txt
 `-- README.md
 ```
 
-## API Keys
+## Credentials and endpoint
 
-Create `Literature_Mining/molecule_extraction/API.txt` locally:
+For publisher routes that require access, create
+`Literature_Mining/molecule_extraction/API.txt` locally with the applicable keys.
+Git ignores this file.
 
 ```text
 elsevier:YOUR_ELSEVIER_KEY
 spring nature:YOUR_SPRINGER_NATURE_KEY
 wiley:YOUR_WILEY_KEY
-siliconflow:YOUR_SILICONFLOW_API_KEY
 ```
 
-`API.txt` is ignored by Git and should not be committed. You can also provide `SILICONFLOW_API_KEY` through the environment.
-
-Configure the model if needed:
-
-```bash
-export SILICONFLOW_MODEL="deepseek-ai/DeepSeek-V4-Flash"
-```
+For model extraction, set `FLEX_LLM_BASE_URL` to the base URL of your
+OpenAI-compatible Chat Completions endpoint. Set `FLEX_LLM_MODEL` to the
+endpoint's model identifier and `FLEX_LLM_API_KEY` to its credential in your
+local environment. Choose a model that accepts image inputs when processing
+figures.
 
 Set your own contact address before running any TDM download:
 
@@ -119,7 +118,6 @@ python Literature_Mining/molecule_extraction/results/clean_data_result/scripts/d
 ## Notes
 
 - TDM downloads should be run from an environment with valid institutional access when publisher content is not fully open.
-- Figure extraction is caption-filtered to control multimodal API cost.
+- Figure extraction uses captions to select figures for multimodal analysis.
 - The cleaned molecule set is the primary input to molecular-space definition and downstream screening.
-- Raw LLM extraction outputs are local/archive artifacts and are intentionally
-  excluded from the reviewable repository baseline.
+- Raw LLM extraction outputs remain local. The cleaned seed library is included.

@@ -40,9 +40,8 @@ type NumericField = (typeof NUMERIC_FIELDS)[number];
  * on the form they filled in.
  *
  * Renaming the columns would touch the schema, the first-round rows already
- * loaded, and the by-reviewer endpoint, to fix a label. Renaming the labels costs
- * nothing and makes the stored data mean what it says. Labels follow the review
- * form; columns stay put. Do not "correct" these back. */
+ * loaded, and the by-reviewer endpoint. The displayed labels follow the review
+ * form, and the existing columns continue to support the stored review data. */
 const FIELD_LABELS: Record<NumericField, string> = {
   plausibility: "Structure reasonableness",
   oxidative_stability: "Additive suitability",

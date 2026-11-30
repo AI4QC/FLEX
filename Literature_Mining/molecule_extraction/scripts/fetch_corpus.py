@@ -41,7 +41,7 @@ the credentials. 16 is the default for that reason.
 
 A 14,170-file transfer will be interrupted, so retrying is built in rather than
 left to whoever is watching. Each attempt skips what is already on disk, so a
-retry costs a directory scan and resumes.
+retry scans the destination directory and resumes.
 """
 
 from __future__ import annotations

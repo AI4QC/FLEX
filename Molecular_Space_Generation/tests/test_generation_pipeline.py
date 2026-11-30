@@ -35,6 +35,7 @@ from Molecular_Space_Generation.src.generator import (
     _rotate_rows,
     _template_generate_for_strategy,
     _normalize_source_seed_ids,
+    create_chat_client,
     generate_candidates,
 )
 from Molecular_Space_Generation.src.build_iteration_seed_space import build_iteration_seed_space
@@ -81,18 +82,14 @@ def _normalize_rows(values: np.ndarray) -> np.ndarray:
     return values / norms
 
 
-# Three tests below embed candidates by cycling through the real seed feature
-# matrix. It is a large reproducibility asset kept out of Git - see
-# `Molecular_Space_Definition/scripts/download_model_assets.py` - so on a fresh
-# clone they used to fail with FileNotFoundError, which reads as a broken suite
-# rather than a missing download. Skipped with the reason attached instead.
+# These tests cycle through the real seed feature matrix. The matrix belongs to
+# the current_822 space analysis and is stored separately from the repository.
 SEED_FEATURES = (
     make_default_config().space_dir / "data" / "st" / "smiles_transformer_features.npy"
 )
 needs_seed_features = unittest.skipUnless(
     SEED_FEATURES.is_file(),
-    f"needs {SEED_FEATURES.name}; fetch it with "
-    "Molecular_Space_Definition/scripts/download_model_assets.py --assets smiles_transformer",
+    f"needs the aligned current_822/data/st/{SEED_FEATURES.name} from the space analysis",
 )
 
 
@@ -662,20 +659,43 @@ class GenerationPipelineTests(unittest.TestCase):
         self.assertTrue((self.config.output_dir / "reports" / "frontier_open_space_summary.csv").exists())
         self.assertTrue((self.config.output_dir / "reports" / "frontier_open_cluster_examples.csv").exists())
 
+    def test_configured_chat_client_requires_an_endpoint(self) -> None:
+        with mock.patch.dict("os.environ", {"FLEX_LLM_API_KEY": "example-key", "FLEX_LLM_BASE_URL": ""}):
+            with self.assertRaisesRegex(RuntimeError, "FLEX_LLM_BASE_URL"):
+                create_chat_client()
+
+    def test_configured_chat_client_accepts_shared_and_explicit_settings(self) -> None:
+        with mock.patch.dict(
+            "os.environ",
+            {
+                "FLEX_LLM_BASE_URL": "https://api.example.test/v1",
+                "FLEX_LLM_API_KEY": "example-key",
+                "FLEX_LLM_MODEL": "example-model",
+                "CUSTOM_API_KEY": "custom-key",
+            },
+        ):
+            with create_chat_client() as client:
+                self.assertEqual(str(client.base_url), "https://api.example.test/v1/")
+                self.assertEqual(client.api_key, "example-key")
+            with create_chat_client(provider="custom", base_url="https://alt.example.test/v1") as client:
+                self.assertEqual(str(client.base_url), "https://alt.example.test/v1/")
+                self.assertEqual(client.api_key, "custom-key")
+            self.assertEqual(GenerationConfig().default_model, "example-model")
+
     def test_cli_overrides_new_parameters(self) -> None:
         parser = build_arg_parser()
         args = parser.parse_args(
             [
                 "--model",
-                "Pro/zai-org/GLM-5",
+                "GLM-5",
                 "--output-dir",
                 "tmp_generation_stage",
                 "--llm-provider",
-                "scnet",
+                "custom",
                 "--llm-base-url",
-                "https://api.scnet.cn/api/llm/v1",
+                "https://api.example.test/v1",
                 "--llm-api-key-env",
-                "SCNET_API_KEY",
+                "CUSTOM_API_KEY",
                 "--strategy-mode",
                 "cluster",
                 "--progress",
@@ -773,11 +793,11 @@ class GenerationPipelineTests(unittest.TestCase):
                 "full",
             ]
         )
-        self.assertEqual(args.model, "Pro/zai-org/GLM-5")
+        self.assertEqual(args.model, "GLM-5")
         self.assertEqual(args.output_dir, "tmp_generation_stage")
-        self.assertEqual(args.llm_provider, "scnet")
-        self.assertEqual(args.llm_base_url, "https://api.scnet.cn/api/llm/v1")
-        self.assertEqual(args.llm_api_key_env, "SCNET_API_KEY")
+        self.assertEqual(args.llm_provider, "custom")
+        self.assertEqual(args.llm_base_url, "https://api.example.test/v1")
+        self.assertEqual(args.llm_api_key_env, "CUSTOM_API_KEY")
         self.assertEqual(args.strategy_mode, "cluster")
         self.assertEqual(args.progress, "on")
         self.assertEqual(args.llm_max_retries, 4)
@@ -850,13 +870,13 @@ class GenerationPipelineTests(unittest.TestCase):
                 original_seed_csv=Path("seed.csv"),
                 space_dir=Path("space"),
                 model="model-x",
-                llm_provider="scnet",
-                llm_base_url="https://api.scnet.cn/api/llm/v1",
-                llm_api_key_env="SCNET_API_KEY",
+                llm_provider="custom",
+                llm_base_url="https://api.example.test/v1",
+                llm_api_key_env="CUSTOM_API_KEY",
             )
         self.assertEqual(plan["target_unique_new_this_stage"].tolist(), [2000, 4000, 5000])
         self.assertIn("--output-dir", plan.loc[0, "run_command"])
-        self.assertIn("--llm-provider scnet", plan.loc[0, "run_command"])
+        self.assertIn("--llm-provider custom", plan.loc[0, "run_command"])
         self.assertIn("--selected-csv", plan.loc[1, "build_next_seed_command"])
 
     def test_build_iteration_seed_space_merges_selected_pubchem_found(self) -> None:

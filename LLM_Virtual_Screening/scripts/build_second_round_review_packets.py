@@ -198,9 +198,6 @@ def main() -> None:
     workbook_path = public_dir / "second_round_review_sample.xlsx"
     if workbook_path.is_file():
         artifacts.append({"path": workbook_path.name, "sha256": sha256(workbook_path)})
-    html_path = public_dir / "second_round_expert_review.html"
-    if html_path.is_file():
-        artifacts.append({"path": html_path.name, "sha256": sha256(html_path)})
     public_manifest = {
         "schema_version": "second_round_expert_review_v1",
         "seed": args.seed,

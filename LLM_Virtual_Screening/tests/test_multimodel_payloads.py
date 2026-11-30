@@ -146,15 +146,12 @@ class MultiModelPayloadTests(TestCase):
             ]
             for index, response in enumerate(responses):
                 (root / f"r{index}.raw_response.json").write_text(json.dumps(response), encoding="utf-8")
-            rows = usage.summarize(
-                [root],
-                {"qwen": {"input_per_million": 2.0, "output_per_million": 4.0}},
-            )
+            rows = usage.summarize([root])
             by_model = {row["model"]: row for row in rows}
             self.assertEqual(by_model["qwen"]["raw_responses"], 2)
             self.assertEqual(by_model["qwen"]["responses_with_usage"], 1)
-            self.assertEqual(by_model["qwen"]["known_cost"], 0.00028)
-            self.assertFalse(by_model["qwen"]["cost_complete"])
+            self.assertEqual(by_model["qwen"]["total_tokens"], 120)
+            self.assertEqual(by_model["qwen"]["usage_coverage"], 0.5)
             self.assertEqual(by_model["mini"]["total_tokens"], 60)
             self.assertEqual(by_model["gemini"]["total_tokens"], 35)
     def test_progress_line_reports_done_failures_and_eta(self) -> None:
@@ -326,121 +323,59 @@ class MultiModelPayloadTests(TestCase):
             str(Path("gpt/p002.request.json")),
         ])
 
-    def test_split_provider_registries_define_expected_model_families(self) -> None:
-        expected = {
-            "model_registry_aicodemirror.json": {
-                "provider": "aicodemirror",
-                "base_url": "https://api.aicodemirror.com/api/codex/backend-api/codex/v1",
-                "endpoint": "/chat/completions",
-                "api_key_env": "AICODEMIRROR_GPT_API_KEY",
-                "tags": ["gpt"],
-                "model_ids": ["gpt-5.5"],
+    def test_model_registry_preserves_study_sampling_and_request_ids(self) -> None:
+        registry = json.loads((ROOT / "LLM_Virtual_Screening/configs/model_registry.json").read_text(encoding="utf-8"))
+        by_tag = {entry["tag"]: entry for entry in registry["models"]}
+        self.assertEqual(
+            {tag: model["model_id"] for tag, model in by_tag.items()},
+            {
+                "claude": "claude-opus-4-8",
+                "gemini": "gemini-3.1-pro-preview",
+                "gpt": "gpt-5.5",
+                "minimax": "MiniMax-M3",
+                "qwen": "qwen3.7-max",
             },
-            "model_registry_aicodemirror_gemini.json": {
-                "provider": "aicodemirror_gemini",
-                "base_url": "https://api.aicodemirror.com/api/gemini",
-                "endpoint": "/v1beta/models/{model}:generateContent",
-                "api_key_env": "GEMINI_API_KEY",
-                "api_shape": "gemini_generate_content",
-                "tags": ["gemini"],
-                "model_ids": ["gemini-3.1-pro-preview"],
-            },
-            "model_registry_dashscope.json": {
-                "provider": "dashscope",
-                "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-                "endpoint": "/chat/completions",
-                "api_key_env": None,
-                "tags": ["qwen"],
-                "model_ids": ["qwen3.7-max"],
-            },
-            "model_registry_micuapi_split.json": {
-                "provider": "micuapi",
-                "base_url": "https://api-slb.micuapi.ai/v1",
-                "endpoint": "/chat/completions",
-                "api_key_env": None,
-                "tags": ["claude"],
-                "model_ids": ["claude-opus-4-8"],
-            },
-            "model_registry_multikey_split.json": {
-                "provider": "split_multikey",
-                "base_url": None,
-                "endpoint": None,
-                "api_key_env": None,
-                "tags": ["claude", "gpt", "gemini", "qwen", "minimax"],
-                "model_ids": [
-                    "claude-opus-4-8",
-                    "gpt-5.5",
-                    "gemini-3.1-pro-preview",
-                    "qwen3.7-max",
-                    "minimax-m3",
-                ],
-            },
+        )
+        self.assertEqual(by_tag["minimax"]["historical_request_ids"], ["minimax-m3"])
+        self.assertEqual(by_tag["qwen"]["historical_request_ids"], ["qwen3.7-max-2026-05-20", "qwen3.7-max"])
+        self.assertEqual(by_tag["gpt"]["sampling"], {})
+        for tag in ("claude", "gemini", "minimax", "qwen"):
+            self.assertEqual(by_tag[tag]["sampling"], {"temperature": 0.5, "top_p": 1.0})
+        for config in [registry["provider"], *by_tag.values()]:
+            self.assertTrue({"base_url", "endpoint", "api_key_env"}.isdisjoint(config))
+        self.assertTrue(by_tag["minimax"]["strict_json_schema"])
+        self.assertTrue(by_tag["minimax"]["bind_candidate_identity_schema"])
+        self.assertTrue(by_tag["minimax"]["append_candidate_id_whitelist"])
+
+    def test_routes_apply_endpoint_model_and_transport_without_changing_base_payload(self) -> None:
+        runner = load_runner_module()
+        smoke = load_smoke_module()
+        config_path = ROOT / "LLM_Virtual_Screening/configs/provider_routes.example.json"
+        routes = runner.load_routes(config_path)
+        routes["gemini"]["model_id"] = "account-model-id"
+        args = runner.argparse.Namespace(routes=routes, base_url="", endpoint="", api_key_env="", api_shape="", dry_run=True)
+        payload = {
+            "model": "gemini-3.1-pro-preview",
+            "temperature": 0.5,
+            "top_p": 1.0,
+            "messages": [{"role": "user", "content": "test"}],
+            "metadata": {"model_tag": "gemini", "provider_base_url": "https://obsolete.example.invalid"},
         }
+        config = runner.api_config_from_payload(payload, args)
+        self.assertEqual(config["url"], "https://gemini.example.invalid/v1beta/models/account-model-id:generateContent")
+        self.assertEqual(config["api_key_env"], "FLEX_GEMINI_API_KEY")
+        self.assertEqual(runner.payload_for_route(payload, config)["model"], "account-model-id")
 
-        for filename, spec in expected.items():
-            with self.subTest(filename=filename):
-                registry_path = ROOT / "LLM_Virtual_Screening/configs" / filename
-                registry = json.loads(registry_path.read_text(encoding="utf-8"))
-                provider = registry["provider"]
-                models = registry["models"]
-
-                self.assertEqual(provider["name"], spec["provider"])
-                if spec["base_url"] is not None:
-                    self.assertEqual(provider["base_url"], spec["base_url"])
-                    self.assertEqual(provider["endpoint"], spec["endpoint"])
-                    if spec["api_key_env"] is not None:
-                        self.assertEqual(provider["api_key_env"], spec["api_key_env"])
-                    self.assertEqual(provider["api_shape"], spec.get("api_shape", "openai_chat_completions"))
-                self.assertEqual([model["tag"] for model in models], spec["tags"])
-                self.assertEqual([model["model_id"] for model in models], spec["model_ids"])
-                if filename == "model_registry_multikey_split.json":
-                    self.assertTrue(all(model["verified"] is True for model in models))
-                    self.assertEqual([model["api_key_env"] for model in models], [
-                        "AICODEMIRROR_CLAUDE_API_KEY",
-                        "AICODEMIRROR_GPT_API_KEY",
-                        "GEMINI_API_KEY",
-                        "DASHSCOPE_QWEN_API_KEY",
-                        "MINIMAX_API_KEY",
-                    ])
-                    self.assertEqual(models[3]["api_key_env_aliases"], ["DASHSCOPE_API_KEY"])
-                    self.assertIs(models[3]["stream"], False)
-                    self.assertEqual(models[0]["api_shape"], "anthropic_messages")
-                    self.assertEqual(models[0]["base_url"], "https://api.aicodemirror.ai/api/claudecode")
-                    self.assertEqual(models[0]["endpoint"], "/v1/messages")
-                    self.assertTrue(models[1]["ignore_environment_proxy"])
-                    self.assertTrue(models[1]["stream"])
-                    self.assertEqual(models[1]["api_shape"], "openai_responses")
-                    self.assertEqual(models[1]["endpoint"], "/responses")
-                    self.assertEqual(models[1]["extra_request_headers"]["Originator"], "codex-tui")
-                    self.assertEqual(models[1]["extra_request_fields"]["reasoning"]["effort"], "none")
-                    self.assertIn("complete one valid JSON object", models[1]["final_output_guardrail"])
-                    self.assertEqual(models[2]["api_shape"], "gemini_generate_content")
-                    self.assertEqual(models[0]["anthropic_auth_style"], "authorization")
-                    self.assertIs(models[0]["stream"], True)
-                    self.assertFalse(models[2]["gemini_send_key_query"])
-                    self.assertEqual(models[2]["gemini_response_mime_type"], "application/json")
-                    self.assertEqual(models[2]["gemini_thinking_level"], "low")
-                    self.assertNotIn("DASHSCOPE_MINIMAX_API_KEY", [model["api_key_env"] for model in models])
-                    self.assertEqual(models[4]["base_url"], "https://token.ai-galaxy.com/v1")
-                    self.assertEqual(models[4]["endpoint"], "/chat/completions")
-                    self.assertEqual(models[4]["api_key_env"], "MINIMAX_API_KEY")
-                    self.assertEqual(models[4]["api_shape"], "openai_chat_completions")
-                    self.assertIs(models[4]["stream"], False)
-                    self.assertNotIn("anthropic_auth_style", models[4])
-                    self.assertIs(models[4]["strict_json_schema"], True)
-                    self.assertIs(models[4]["bind_candidate_identity_schema"], True)
-                    self.assertIs(models[4]["append_candidate_id_whitelist"], True)
-                    self.assertIn("current Candidate cards", models[4]["final_output_guardrail"])
-
-                else:
-                    self.assertTrue(all(model["verified"] is False for model in models))
-                if filename == "model_registry_micuapi_split.json":
-                    self.assertEqual(models[0]["api_shape"], "anthropic_messages")
-                    self.assertEqual(models[0]["base_url"], "https://www.micuapi.ai")
-                    self.assertEqual(models[0]["endpoint"], "/v1/messages")
-                if filename == "model_registry_dashscope.json":
-                    self.assertEqual([model["api_key_env"] for model in models], ["DASHSCOPE_QWEN_API_KEY"])
-                    self.assertEqual(models[0]["api_key_env_aliases"], ["DASHSCOPE_API_KEY"])
+        payload["metadata"]["model_tag"] = "claude"
+        config = runner.api_config_from_payload(payload, args)
+        request = smoke.build_api_request_preview(payload, config, stream=True)
+        self.assertNotIn("temperature", request)
+        self.assertNotIn("top_p", request)
+        self.assertEqual(payload["temperature"], 0.5)
+        self.assertEqual(payload["model"], "gemini-3.1-pro-preview")
+        args.dry_run = False
+        with self.assertRaisesRegex(ValueError, "Replace the example"):
+            runner.api_config_from_payload(payload, args)
 
     def test_model_payload_can_attach_provider_strict_json_schema(self) -> None:
         scripts_dir = str(SCRIPT.parent)
@@ -667,14 +602,12 @@ class MultiModelPayloadTests(TestCase):
         runner = load_runner_module()
 
         with self.assertRaisesRegex(RuntimeError, "non-ASCII"):
-            # Chinese by design: the literal placeholder MicuAPI ships in its own
-            # docs. It is the thing under test - a pasted placeholder must not be
-            # sent as a key - so translating it removes the test.
-            runner.clean_api_key_value("MICUAPI_MINIMAX_API_KEY", "你的MiniMax对应MicuAPI key")
+            # Non-ASCII placeholder text pasted in place of a key.
+            runner.clean_api_key_value("TEST_MINIMAX_API_KEY", "\u4f60\u7684 API key")
         with self.assertRaisesRegex(RuntimeError, "wrapping quote"):
-            runner.clean_api_key_value("MICUAPI_MINIMAX_API_KEY", '"sk-real-looking-token"')
+            runner.clean_api_key_value("TEST_MINIMAX_API_KEY", '"sk-real-looking-token"')
         with self.assertRaisesRegex(RuntimeError, "placeholder"):
-            runner.clean_api_key_value("MICUAPI_MINIMAX_API_KEY", "...")
+            runner.clean_api_key_value("TEST_MINIMAX_API_KEY", "...")
 
         self.assertEqual(runner.clean_api_key_value("TEST_KEY", "  sk-valid_test.123  "), "sk-valid_test.123")
         fingerprint = runner.api_key_public_fingerprint("  sk-valid_test.123  ")
@@ -696,9 +629,9 @@ class MultiModelPayloadTests(TestCase):
             runner.classify_provider_error("SSLError: UNEXPECTED_EOF_WHILE_READING"),
             "transport_error",
         )
-        # Chinese by design: guards the provider-supplied strings in
-        # run_prompt_sweep.classify_provider_error.
-        self.assertEqual(runner.classify_provider_error("账户余额不足"), "billing_or_quota")
+        # Chinese provider error strings for insufficient balance and overdue payment.
+        self.assertEqual(runner.classify_provider_error("\u8d26\u6237\u4f59\u989d\u4e0d\u8db3"), "billing_or_quota")
+        self.assertEqual(runner.classify_provider_error("\u6b20\u8d39"), "billing_or_quota")
         state = runner.new_provider_abort_state()
         self.assertIsNone(runner.provider_abort_reason(state))
         runner.trip_provider_abort(state, "billing_or_quota: test")
@@ -779,8 +712,8 @@ class MultiModelPayloadTests(TestCase):
 
     def test_api_key_resolver_uses_primary_before_alias(self) -> None:
         runner = load_runner_module()
-        primary = "TEST_DASHSCOPE_QWEN_API_KEY"
-        alias = "TEST_DASHSCOPE_API_KEY"
+        primary = "TEST_QWEN_API_KEY"
+        alias = "TEST_FALLBACK_API_KEY"
         old_primary = runner.os.environ.get(primary)
         old_alias = runner.os.environ.get(alias)
         config = {"api_key_env": primary, "api_key_env_aliases": [alias]}
@@ -1023,13 +956,13 @@ class MultiModelPayloadTests(TestCase):
         headers = runner.anthropic_messages_headers(
             "secret-test-key",
             "2023-06-01",
-            user_agent="claude-cli/2.0.76 (external, cli)",
+            user_agent="screening-fixture/1.0",
             auth_style="authorization",
         )
 
         self.assertEqual(headers["Authorization"], "Bearer secret-test-key")
         self.assertNotIn("x-api-key", headers)
-        self.assertEqual(headers["User-Agent"], "claude-cli/2.0.76 (external, cli)")
+        self.assertEqual(headers["User-Agent"], "screening-fixture/1.0")
 
     def test_builds_verified_model_payload_without_mutating_base(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -1051,17 +984,18 @@ class MultiModelPayloadTests(TestCase):
                 json.dumps(
                     {
                         "provider": {
-                            "name": "aihubmix",
-                            "base_url": "https://aihubmix.com/v1",
+                            "name": "test-provider",
+                            "base_url": "https://provider.example.com/v1",
                             "endpoint": "/chat/completions",
-                            "api_key_env": "AIHUBMIX_API_KEY",
-                            "api_key_env_aliases": ["AIHUBMIX_FALLBACK_API_KEY"],
+                            "api_key_env": "TEST_PROVIDER_API_KEY",
+                            "api_key_env_aliases": ["TEST_PROVIDER_FALLBACK_API_KEY"],
                         },
                         "models": [
                             {
                                 "tag": "gpt",
                                 "vendor": "OpenAI",
                                 "model_id": "gpt-test",
+                                "sampling": {},
                                 "verified": True,
                                 "stream": False,
                                 "extra_request_fields": {"reasoning_split": False},
@@ -1102,9 +1036,10 @@ class MultiModelPayloadTests(TestCase):
 
             self.assertEqual(original_payload["model"], "deepseek-v4-pro")
             self.assertEqual(model_payload["model"], "gpt-test")
+            self.assertNotIn("temperature", model_payload)
             self.assertEqual(model_payload["metadata"]["model_tag"], "gpt")
-            self.assertEqual(model_payload["metadata"]["provider"], "aihubmix")
-            self.assertEqual(model_payload["metadata"]["api_key_env_aliases"], ["AIHUBMIX_FALLBACK_API_KEY"])
+            self.assertEqual(model_payload["metadata"]["provider"], "test-provider")
+            self.assertEqual(model_payload["metadata"]["api_key_env_aliases"], ["TEST_PROVIDER_FALLBACK_API_KEY"])
             self.assertEqual(model_payload["metadata"]["base_request_json"], str(base_request))
             self.assertIs(model_payload["metadata"]["stream"], False)
             self.assertEqual(model_payload["metadata"]["extra_request_fields"], {"reasoning_split": False})
@@ -1243,16 +1178,16 @@ class MultiModelPayloadTests(TestCase):
                 json.dumps(
                     {
                         "provider": {
-                            "name": "aihubmix",
-                            "base_url": "https://aihubmix.com/v1",
+                            "name": "test-provider",
+                            "base_url": "https://provider.example.com/v1",
                             "endpoint": "/chat/completions",
-                            "api_key_env": "AIHUBMIX_API_KEY",
+                            "api_key_env": "TEST_PROVIDER_API_KEY",
                         },
                         "models": [
                             {
                                 "tag": "claude",
                                 "vendor": "Anthropic",
-                                "model_id": "replace-with-current-aihubmix-claude-id",
+                                "model_id": "replace-with-current-test-provider-claude-id",
                                 "verified": False,
                             }
                         ],
@@ -1289,7 +1224,7 @@ class MultiModelPayloadTests(TestCase):
             request.write_text(
                 json.dumps(
                     {
-                        "model": "replace-with-current-aihubmix-claude-id",
+                        "model": "replace-with-current-test-provider-claude-id",
                         "messages": [],
                         "metadata": {"model_tag": "claude", "model_verified": False},
                     }
@@ -1306,7 +1241,7 @@ class MultiModelPayloadTests(TestCase):
                     "--api-key-env",
                     "MISSING_TEST_API_KEY",
                     "--base-url",
-                    "https://aihubmix.com/v1",
+                    "https://provider.example.com/v1",
                     "--endpoint",
                     "/chat/completions",
                 ],
@@ -2114,6 +2049,8 @@ class MultiModelPayloadTests(TestCase):
             html = output.read_text(encoding="utf-8")
 
         self.assertEqual(summary["image_rows"], 1)
+        self.assertIn('<html lang="en">', html)
+        self.assertNotRegex(html, r"[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]")
         self.assertIn("B001", html)
         self.assertIn("data:image/png;base64,AA==", html)
         self.assertIn("111-11-1", html)
@@ -2139,57 +2076,6 @@ class MultiModelPayloadTests(TestCase):
         self.assertNotIn("VS_SECRET", html)
         self.assertNotIn("gpt", html)
         self.assertNotIn("candidate_id", html)
-
-    def test_review_builder_visual_html_can_render_chinese_version(self) -> None:
-        builder = load_review_builder_module()
-        with tempfile.TemporaryDirectory() as tmp:
-            output = Path(tmp) / "blind_packet_visual_zh.html"
-            builder.write_visual_html(
-                output,
-                [
-                    {
-                        "blind_id": "B001",
-                        "smiles": "COF",
-                        "formula": "CH3FO",
-                        "structural_family": "ether",
-                    }
-                ],
-                [{"blind_id": "B001", "candidate_id": "VS_SECRET"}],
-                {"VS_SECRET": {"pubchem_cid": "123"}},
-                "packet",
-                image_fetcher=lambda cid: "data:image/png;base64,AA==",
-                language="zh",
-                solvent_benchmarks=[
-                    {
-                        "label": "EC",
-                        "name": "ethylene carbonate",
-                        "smiles": "O=C1OCCO1",
-                        "formula": "C3H4O3",
-                        "HOMO_eV": "-8.474",
-                        "LUMO_eV": "0.051",
-                        "gap_eV": "8.525",
-                        "dipole_moment_debye": "7.642",
-                        "imag_freq_count": "0",
-                        "esp_status": "available",
-                        "esp_min_kcal_mol": "-50.485",
-                        "esp_max_kcal_mol": "51.923",
-                        "esp_variance_kcal2_mol2": "354.315",
-                        "volume_ang3": "98.151",
-                    }
-                ],
-            )
-            html = output.read_text(encoding="utf-8")
-
-        self.assertIn("盲审评分包", html)
-        self.assertIn("导出评分 CSV", html)
-        self.assertIn("导出已填写 HTML", html)
-        self.assertIn("未找到", html)
-        self.assertIn("1-5 分锚点", html)
-        self.assertIn("EC/DMC/EMC 溶剂基准", html)
-        self.assertIn("ESP 最小/最大", html)
-        self.assertIn("-50.485 / 51.923", html)
-        self.assertIn("很容易购买", html)
-        self.assertNotIn("VS_SECRET", html)
 
     def test_review_builder_visual_html_uses_cached_images_before_fetch(self) -> None:
         builder = load_review_builder_module()

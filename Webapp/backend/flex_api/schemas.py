@@ -147,9 +147,8 @@ class ConceptNodeOut(BaseModel):
 class ConceptGraphOut(BaseModel):
     """The whole graph in one response, so the client can lay it out as a cloud.
 
-    It is 106 nodes and 250 edges - small enough that paging it would cost more in
-    round trips than it saves, and a partial graph lays out differently every time
-    a slice changes.
+    The 106 nodes and 250 edges fit in one response. Paging requires additional
+    requests and changes the layout as each slice arrives.
     """
 
     nodes: list[ConceptNodeOut]

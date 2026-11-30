@@ -40,15 +40,7 @@ def parse_args() -> argparse.Namespace:
 
 def load_config(path: Path) -> ScanConfig:
     cfg = json.loads(path.read_text(encoding="utf-8-sig"))
-    llm_cfg = LLMConfig(
-        base_url=cfg["llm"]["base_url"],
-        model=cfg["llm"]["model"],
-        api_key_env=cfg["llm"].get("api_key_env", "OPENAI_API_KEY"),
-        temperature=float(cfg["llm"].get("temperature", 0.0)),
-        max_tokens=int(cfg["llm"].get("max_tokens", 1200)),
-        timeout_sec=int(cfg["llm"].get("timeout_sec", 120)),
-        enable_thinking=bool(cfg["llm"].get("enable_thinking", False)),
-    )
+    llm_cfg = LLMConfig.from_mapping(cfg["llm"])
     return ScanConfig(
         input_dir=Path(cfg["input_dir"]),
         output_dir=Path(cfg["output_dir"]),

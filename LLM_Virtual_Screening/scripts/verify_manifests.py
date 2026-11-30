@@ -1,18 +1,9 @@
-"""Check that recorded checksums still describe the files they name.
+"""Verify SHA-256 digests for files distributed in this repository.
 
-Written because they had stopped. A sweep of every manifest in the repository
-found 10 entries passing and 79 failing - not because anything was corrupt, but
-because nothing had ever re-read them. Sixty-five had been hashed on Windows and
-normalised to LF on the way into Git; the rest had simply been edited afterwards.
-A checksum nobody verifies is not provenance, it is decoration that costs
-maintenance and pays back false assurance.
-
-So this is the thing that reads them. `tests/test_manifest_integrity.py` runs it,
-which is what makes the guarantee real rather than documented.
-
-Run it directly for the full report:
-
-    python LLM_Virtual_Screening/scripts/verify_manifests.py
+The default checks the maintained manifests. Use ``--all`` to scan all JSON
+manifests in the public tree. For the separately distributed cycling traces, use
+``verify_paper_source_data.py`` to validate the external asset declarations and,
+when the trace files are available, their downloaded bytes.
 """
 
 from __future__ import annotations
@@ -28,25 +19,23 @@ from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[2]
 
-# Named one by one rather than discovered by glob: including a manifest here is a
-# promise to keep it true, and that promise should be made deliberately.
-#
-# LLM_Virtual_Screening/docs/reconstruction_manifest.json is deliberately absent.
-# Its own snapshot_status reads
-# "initial_reconstruction_snapshot_superseded_for_user_supplied_inputs" and it
-# points at the manifest that replaced it. Thirteen of its entries match no
-# version of their file in Git history, because they were hashed before those
-# files were first committed. Re-hashing it would turn a superseded record into
-# one that looks current.
+PAPER_SOURCE_DATA_MANIFEST = "LLM_Virtual_Screening/data/source_data/manifest.json"
+
 VERIFIED = (
     "LLM_Virtual_Screening/data/candidate_pool/candidate_pool_manifest.json",
     "LLM_Virtual_Screening/data/candidate_pool/candidate_pool_manifest_v004.json",
     "LLM_Virtual_Screening/data/dft_labels/processed/manifest.json",
+    PAPER_SOURCE_DATA_MANIFEST,
+    "LLM_Virtual_Screening/data/validation/curation_manifest.json",
+    "LLM_Virtual_Screening/data/validation/manifest.json",
+    "LLM_Virtual_Screening/prompts/committee/manifest.json",
     "LLM_Virtual_Screening/results/first_round/expert_review/manifest.json",
     "LLM_Virtual_Screening/results/second_round/manifest.json",
     "LLM_Virtual_Screening/results/second_round/figures/manifest.json",
     "LLM_Virtual_Screening/results/second_round/expert_review/manifest.json",
     "LLM_Virtual_Screening/results/comparisons/expert_review/manifest.json",
+    "LLM_Virtual_Screening/results/committee/manifest.json",
+    "LLM_Virtual_Screening/results/third_round/manifest.json",
 )
 
 HEX = re.compile(r"^[0-9a-f]{64}$", re.IGNORECASE)
@@ -68,16 +57,6 @@ class Result:
 
     @property
     def failed(self) -> bool:
-        """`absent` counts as a failure, which took a second pass to get right.
-
-        It was skipped at first, on the reasoning that a checksum for a file the
-        repository does not ship simply cannot be met. But that reasoning argues
-        against recording the checksum at all: an entry that can never be checked
-        is not provenance, and printing it beside real failures every run is how a
-        report teaches people to stop reading it. Those digests are gone now - the
-        entries keep their path and say why - so a declared manifest naming a file
-        that is not here means someone added an unverifiable digest, and that is
-        worth stopping."""
         return self.status in (MISMATCH, LINE_ENDINGS, ABSENT)
 
 
@@ -180,8 +159,11 @@ def _locate(entry: str, manifest_dir: Path) -> Path | None:
 
 
 def verify(manifest: Path) -> list[Result]:
-    name = str(manifest.relative_to(ROOT))
+    name = manifest.relative_to(ROOT).as_posix()
     payload = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    if name == PAPER_SOURCE_DATA_MANIFEST:
+        # The paper source-data verifier checks these declarations and trace files.
+        payload.pop("external_exports", None)
     pairs: list[tuple[str, str]] = []
     _pairs(payload, pairs)
 
@@ -257,18 +239,14 @@ def main() -> int:
     if failures:
         if any(r.status == ABSENT for r in failures):
             print(
-                "\nA declared manifest records a digest for a file that is not here. "
-                "If the repository is not meant to ship it, drop the digest and keep "
-                "the entry - an unverifiable checksum is noise in this report, not "
-                "provenance."
+                "\nA manifest names a missing repository file. Restore the file or "
+                "correct the manifest entry."
             )
         if any(r.status in (MISMATCH, LINE_ENDINGS) for r in failures):
             print(
-                "\nA recorded checksum no longer describes its file. Either the file "
-                "changed and the manifest needs recomputing, or the change was not "
-                "intended - decide which before rewriting the record. Note that "
-                "reconstruction_manifest.json records other manifests' digests, so "
-                "correcting one invalidates its entry there; re-run with --all."
+                "\nConfirm that the file changes are intended before updating their "
+                "digests. After updating a manifest, check any manifest that references "
+                "it by running this command with --all."
             )
     return 1 if failures else 0
 

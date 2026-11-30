@@ -115,7 +115,7 @@ def _render_rulebook_markdown(rulebook: Dict[str, Any]) -> str:
             lines.append(f"  size={cluster['cluster_size']}, dominant_families={cluster['dominant_families']}")
             lines.append(f"  dominant_roles={cluster['dominant_roles']}")
             rep_text = "; ".join(
-                f"{item['analysis_id']} {item['smiles_canonical']}"
+                f"{item['analysis_id']} `{item['smiles_canonical']}`"
                 for item in cluster["representative_examples"]
             ) or "No representatives available."
             lines.append(f"  representatives={rep_text}")

@@ -16,11 +16,15 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-from LLM_Virtual_Screening.scripts import build_model_payloads, run_prompt_sweep
+if __package__ or __name__ != "__main__":
+    from LLM_Virtual_Screening.scripts import build_model_payloads, run_prompt_sweep
+else:
+    import build_model_payloads
+    import run_prompt_sweep
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_REGISTRY = ROOT / "LLM_Virtual_Screening/configs/model_registry_multikey_split.json"
+DEFAULT_REGISTRY = build_model_payloads.DEFAULT_REGISTRY
 DEFAULT_REPORT_DIR = ROOT / "LLM_Virtual_Screening/reports/prompt_runs"
 
 
@@ -56,12 +60,15 @@ def smoke_model_config(model: dict[str, Any]) -> dict[str, Any]:
     result["bind_candidate_identity_schema"] = False
     result["append_candidate_id_whitelist"] = False
     result.pop("final_output_guardrail", None)
+    result.pop("final_output_guardrail_id", None)
     return result
 
 
-def fallback_args() -> SimpleNamespace:
+def fallback_args(args: argparse.Namespace) -> SimpleNamespace:
     return SimpleNamespace(
-        api_key_env="UNUSED_SPLIT_API_KEY",
+        routes=args.routes,
+        dry_run=args.dry_run,
+        api_key_env="",
         api_shape=run_prompt_sweep.DEFAULT_API_SHAPE,
         base_url=run_prompt_sweep.DEFAULT_BASE_URL,
         endpoint=run_prompt_sweep.DEFAULT_ENDPOINT,
@@ -84,6 +91,7 @@ def compact_target(config: dict[str, Any]) -> str:
 
 
 def build_api_request_preview(payload: dict[str, Any], config: dict[str, Any], stream: bool) -> dict[str, Any]:
+    payload = run_prompt_sweep.payload_for_route(payload, config)
     api_shape = config["api_shape"]
     if api_shape == "openai_chat_completions":
         return run_prompt_sweep.build_chat_completion_request_payload(
@@ -93,6 +101,10 @@ def build_api_request_preview(payload: dict[str, Any], config: dict[str, Any], s
             config.get("extra_request_fields"),
             bool(config.get("copy_max_tokens_to_max_completion_tokens")),
         )
+    if api_shape == "openai_responses":
+        request = run_prompt_sweep.build_openai_responses_payload(payload, stream)
+        request.update(config.get("extra_request_fields") or {})
+        return request
     if api_shape == "anthropic_messages":
         return run_prompt_sweep.build_anthropic_messages_payload(
             payload,
@@ -123,7 +135,7 @@ def run_smoke_for_model(
         smoke_model_config(model),
     )
     payload["max_tokens"] = args.max_tokens
-    config = run_prompt_sweep.api_config_from_payload(payload, fallback_args())
+    config = run_prompt_sweep.api_config_from_payload(payload, fallback_args(args))
     tag = str(model["tag"])
     model_dir = run_dir / tag
     model_dir.mkdir(parents=True, exist_ok=True)
@@ -134,7 +146,17 @@ def run_smoke_for_model(
     error_path = model_dir / "error.txt"
     success_path = model_dir / "success.json"
     stream = bool(config["stream"]) if config.get("stream") is not None else args.stream
-    request_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    config_hash = run_prompt_sweep.api_config_sha256(config, stream) if args.routes is not None else None
+    request_json = json.dumps(payload, indent=2, ensure_ascii=False)
+    if (
+        not args.dry_run
+        and not args.rerun_successful
+        and run_prompt_sweep.success_manifest_is_valid(success_path, allow_skipped=True, config_hash=config_hash)
+        and request_path.read_text(encoding="utf-8") == request_json
+    ):
+        return tag, True, f"skipped; success={success_path}"
+
+    request_path.write_text(request_json, encoding="utf-8")
     preview_path.write_text(
         json.dumps(build_api_request_preview(payload, config, stream), indent=2, ensure_ascii=False),
         encoding="utf-8",
@@ -142,9 +164,6 @@ def run_smoke_for_model(
 
     if args.dry_run:
         return tag, True, compact_target(config)
-
-    if not args.rerun_successful and run_prompt_sweep.success_manifest_is_valid(success_path, allow_skipped=True):
-        return tag, True, f"skipped; success={success_path}"
 
     key_info = "missing"
     try:
@@ -168,6 +187,7 @@ def run_smoke_for_model(
             raw_path,
             model_dir,
             "skipped",
+            config_hash=config_hash,
         )
         return tag, True, f"ok; selection={selection_path}"
     except Exception as exc:  # noqa: BLE001 - keep all model smoke tests independent.
@@ -179,6 +199,7 @@ def run_smoke_for_model(
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--registry-json", type=Path, default=DEFAULT_REGISTRY)
+    parser.add_argument("--routes-json", type=Path, help="Local endpoint configuration by model tag.")
     parser.add_argument("--models", nargs="*", default=None, help="Optional model tags; comma-separated is allowed.")
     parser.add_argument("--tag", default=None, help="Output tag. Defaults to timestamped provider_smoke_<UTC>.")
     parser.add_argument("--report-root", type=Path, default=DEFAULT_REPORT_DIR)
@@ -198,6 +219,7 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    args.routes = run_prompt_sweep.load_routes(args.routes_json) if args.routes_json else None
     provider, by_tag = build_model_payloads.load_registry(args.registry_json)
     models = build_model_payloads.select_models(by_tag, parse_models(args.models))
     unverified = [str(model["tag"]) for model in models if not bool(model.get("verified", False))]

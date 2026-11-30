@@ -174,9 +174,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", type=str, default=None)
     parser.add_argument(
         "--llm-provider",
-        choices=["siliconflow", "tencent", "scnet", "openai_compatible"],
         default=None,
-        help="OpenAI-compatible LLM provider. Defaults to siliconflow for backward compatibility.",
+        help="Provider label used to infer the API key environment variable.",
     )
     parser.add_argument("--llm-base-url", type=str, default=None)
     parser.add_argument("--llm-api-key-env", type=str, default=None)

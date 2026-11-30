@@ -231,10 +231,11 @@ Molecular_Space_Generation/outputs/staged_generation_20k_current822/**/run_logs/
 
 # Local API credentials
 /_archive/
-/AGENTS.md
-/task_plan.md
-/findings.md
-/progress.md
+AGENTS.md
+CLAUDE.md
+task_plan.md
+findings.md
+progress.md
 /old_unused.zip
 /docs/recovery/
 Literature_Mining/molecule_extraction/API.txt

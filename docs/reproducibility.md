@@ -9,13 +9,14 @@
 - Feedback comparison: FP-Positive case only, FP-Cases only, FP-No hypotheses,
   and Feedback prompt. The paired control is the Matched no-feedback prompt.
   The Pilot prompt is the historical baseline.
-- Common sampling: `temperature=0.5`, `top_p=1`
+- Common sampling where configurable: `temperature=0.5`, `top_p=1`
 - Acceptance authority: strict local candidate-ID, copied-SMILES, schema, and
   candidate-count validation
 
-Provider-specific thinking settings and exact model IDs are stored in
-`LLM_Virtual_Screening/configs/model_registry_multikey_split.json` and campaign
-manifests. Secrets are read from ignored local files or environment variables.
+The [model registry](../LLM_Virtual_Screening/configs/model_registry.json)
+records the published model identities and sampling settings. Campaign records
+preserve the settings used in each run. See the [screening guide](../LLM_Virtual_Screening/README.md)
+for separate endpoint configuration and endpoint-specific limits on replication.
 
 ## Offline checks
 
@@ -35,6 +36,6 @@ identifiers used in frozen manifests. The offline export command
 is `python LLM_Virtual_Screening/scripts/rebuild_public_analysis.py --help`.
 It does not call a model or launch a calculation.
 
-The HF list contains only accepted records and frozen batch inputs; it is a
-proposed publication inventory, not a completed data deposit. Review and commit
-of this branch are still pending. F5 remains a manuscript placeholder.
+The [remote archive inventory](hf_release_manifest.csv) identifies archived
+records and frozen inputs. The [Source Data index](source_data.md) includes the
+manuscript attachment for Fig. 5.

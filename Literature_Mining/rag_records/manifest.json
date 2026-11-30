@@ -46,8 +46,8 @@
     {
       "path": "coverage_summary.json",
       "records": null,
-      "bytes": 212,
-      "sha256": "42b6f28a6a7099054521aacc761d9c30c6471ee9c67378ffdb0d0b0aee0e2519"
+      "bytes": 203,
+      "sha256": "882e38266f405a5ef5612652f71212b6513ba8fdfff4e57cc17d8a4564090992"
     },
     {
       "path": "fulltext_failures.csv",
