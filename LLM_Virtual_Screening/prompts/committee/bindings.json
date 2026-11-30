@@ -1,0 +1,137 @@
+[
+  {
+    "template": "prompts/committee/A_independent.md",
+    "sha256": "3e1d5e4eadca2b443b6dcc7e7243019b0246700bb63545a88396ea05b20abc1d",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/A/independent_member_A/request.json",
+    "request_file_sha256": "d146ce9b9e3dc8fce02325868daf58f5e69bdf0783e1963639d69da3ca1e6300",
+    "request_sha256": "cfb2a14170a9dbe00bf23a0fde89bc069f81513e0a48c265ac898fe17988e112",
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/A/independent_member_A/result.json",
+    "accepted_result_sha256": "53bde0a26cc576dc4805895aedbb2f15ca24eb69f148a0552889ae2a79c38f4f",
+    "valid": true,
+    "requested_model": "openai/gpt-5.5-20260423",
+    "reported_model": "openai/gpt-5.5",
+    "parameters": {},
+    "candidate_config_source_sha256": "132b7e1e5ca7282b8f487c53c8e95acad9feb3996997517708bcff02561b7130"
+  },
+  {
+    "template": "prompts/committee/A_discussion.md",
+    "sha256": "0ffbe5df74bc7cd58c35e12a7fa3b85a6e20f8bcddd10cb227ba85b9b61321b0",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/A/discussion_member_A/request.json",
+    "request_file_sha256": "fab0ddef2200bf37125e86962a47762e4e80f496d505d08fc465a93a39cabc37",
+    "request_sha256": "4b3a322f1f91e3e63e479e65aebe9b4cb181e4eec1cedb56a43a3c90d8b7f019",
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/A/discussion_member_A/result.json",
+    "accepted_result_sha256": "36da3f16b1da44f9b657017831ddcd55fdb27e638daaa9ac05e4401b977a5721",
+    "valid": true,
+    "requested_model": "openai/gpt-5.5-20260423",
+    "reported_model": "openai/gpt-5.5",
+    "parameters": {},
+    "candidate_config_source_sha256": "8de195ec19e21d92a6ddfbb8b90014fc143db3fda202a5f283d80d010c69a619"
+  },
+  {
+    "template": "prompts/committee/A_moderator.md",
+    "sha256": "93d332014490c94eecadff2846d8d73c138e84f91a03d24d27acb8d1d3f6a40a",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/A/summary_chair/request.json",
+    "request_file_sha256": "3210d9c0723fe252743a20bda7f21266e6024134ccf346ece464388da2a26de1",
+    "request_sha256": "406f079961ab8fb1c644b9a3a57a32e3641f458d1a13c8e3dcae37d60260f386",
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/A/summary_chair/result.json",
+    "accepted_result_sha256": "5efb60ac3a3317b2b01438040afedef90adf9ca40e20201e02925c461c040b4d",
+    "valid": true,
+    "requested_model": "gpt-6-astra",
+    "reported_model": "gpt-6-astra",
+    "parameters": {
+      "temperature": 0.2,
+      "top_p": 1.0
+    },
+    "candidate_config_source_sha256": "76978a97e77abe638cd94de7162a6db8951825594a354b5d4fb15cec41f75d9b"
+  },
+  {
+    "template": "prompts/committee/B_evidence.md",
+    "sha256": "231cfc416ad8e99513f82321fd4f3cc161944f54e49af7c8499eef0d845d541c",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/B/independent_member_A/request.json",
+    "request_file_sha256": "4811bcb5ee899ba0fbc35befcfa1c4edde45b9ebc2f11ecf5445b849a0cdaae8",
+    "request_sha256": "bfeeb12d461bcbbe9242c597f848bbcbcbd2340d2708b0c704a05b56eb39b431",
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/B/independent_member_A/result.json",
+    "accepted_result_sha256": "a737a3e7fba501fa1c004a1ddc079bb43c0e540dde5d01186e9fd84300d762d9",
+    "valid": true,
+    "requested_model": "openai/gpt-5.5-20260423",
+    "reported_model": "openai/gpt-5.5",
+    "parameters": {},
+    "candidate_config_source_sha256": "8d33941deb9fdd0765cac9f5a68fb2e6a85cb9f56e7f240def2236c7954858b5"
+  },
+  {
+    "template": "prompts/committee/B_discussion.md",
+    "sha256": "7f941120a13bc16508cc579f84243fe458759e5d75cd85101a914cc40b79763f",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/B/discussion_member_A/request.json",
+    "request_file_sha256": "25f9b6d0cab69e2a83f2a9b23367f78af7610d1d1e860c169114187e470d13be",
+    "request_sha256": "57234cab95d969622d5b543c6ac1354c44fb556bc4442f4ad367c2bcf68301f1",
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/B/discussion_member_A/result.json",
+    "accepted_result_sha256": "2efe265b204a8ceecebcc362b681efa43bf1a126a10ab845d4de7f580d130efd",
+    "valid": true,
+    "requested_model": "openai/gpt-5.5-20260423",
+    "reported_model": "openai/gpt-5.5",
+    "parameters": {},
+    "candidate_config_source_sha256": "0eb2a20fec44f438c0f4c0b09b601c015b18bbc81f5beee8bd8b0aaa495d6826"
+  },
+  {
+    "template": "prompts/committee/B_moderator.md",
+    "sha256": "a75058caede719cdc1be5e2d5bbe4be8d57930f5f7520faccbfea8a3f3efa66e",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/B/summary_chair/request.json",
+    "request_file_sha256": "dd4b2382f5280612d54036956a31f16e82ee0113c18f3ba58dcfe3a7dc53b5af",
+    "request_sha256": "b8cbd014b2bc7c83af1a2e9f6bcd631ef6f237f41077e6415352d96177a3ff5a",
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/B/summary_chair/result.json",
+    "accepted_result_sha256": "db424b105c5d6260f3c2eb2a32ef89dc44e53e4c400931fa107d931981af0742",
+    "valid": true,
+    "requested_model": "gpt-6-astra",
+    "reported_model": "gpt-6-astra",
+    "parameters": {
+      "temperature": 0.2,
+      "top_p": 1.0
+    },
+    "candidate_config_source_sha256": "46f74049182dcf2e9d831892c8b63888ba0ee109227756f3e30473e8abb5d4e1"
+  },
+  {
+    "template": "prompts/committee/C1_draft_chair.md",
+    "sha256": "ee9781003bd2605ab2ce3a8e8764357df2c7747f737a6b342f437404927424b8",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/C1/draft_chair/request.json",
+    "request_file_sha256": "8ffe95cf40dd35927bb9591e1c1d4fadecda629e42fed363b98b2ce3e377fdd2",
+    "request_sha256": "cd9566d7f06a88c24a889d01086a789c34e28bfa51b23e630877c055be11ff41",
+    "accepted_result_sha256": "a596f19da69c6cdf46cd7f6cd3d03ade313755c4e52a20a79f7e9252382c1eaa",
+    "valid": true,
+    "requested_model": "gpt-6-astra",
+    "reported_model": "gpt-6-astra",
+    "parameters": {
+      "temperature": 0.2,
+      "top_p": 1.0
+    },
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/C1/draft_chair/result.json"
+  },
+  {
+    "template": "prompts/committee/C1_review_member_A.md",
+    "sha256": "18ae2162cbaab5e1ddffcfadf75c44be997e61d9a91d5fa0b5527491c0f72321",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/C1/review_member_A/request.json",
+    "request_file_sha256": "3206b21eb5f0040b32a3c68c20f6ffe751d8f9fbdc4a86d3341d58dab02097ce",
+    "request_sha256": "cf2e4bbee9c9a4812ad596a30d95f017b21fb1cc12bfef7ed379aba1eac15dca",
+    "accepted_result_sha256": "8d8c7d5522bfec64610cf35728910501179dbf315fef8c46160a0a3be95fdc4d",
+    "valid": true,
+    "requested_model": "openai/gpt-5.5-20260423",
+    "reported_model": "openai/gpt-5.5",
+    "parameters": {},
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/C1/review_member_A/result.json"
+  },
+  {
+    "template": "prompts/committee/C1_revise_chair.md",
+    "sha256": "e8537647b03aea54bc83f99c7c87f89214d15289c3d03df5ddafcd01764de7c3",
+    "request_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/C1/revise_chair/request.json",
+    "request_file_sha256": "9991f9fafb0bf14c4aab23dfac73697efc3acae5ae0cb02516edd9ae886a39dd",
+    "request_sha256": "9a08aca7a18fd8b1cbbea5ec701748480823218c7209b0483c0eb98295cfe57a",
+    "accepted_result_sha256": "ac2989b48c31b09d13263f43500543f51d335ec4086eb6c2f85db121ea4d4739",
+    "valid": true,
+    "requested_model": "gpt-6-astra",
+    "reported_model": "gpt-6-astra",
+    "parameters": {
+      "temperature": 0.2,
+      "top_p": 1.0
+    },
+    "accepted_result_source": "huggingface:AI4QC/FLEX-Literature:paper_evidence/2026-11-04/archives/committee.zip#committee/C1/revise_chair/result.json"
+  }
+]

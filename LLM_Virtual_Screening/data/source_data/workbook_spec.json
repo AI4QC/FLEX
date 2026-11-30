@@ -1,0 +1,1643 @@
+{
+  "naming_map": {
+    "path": "data/naming_map.csv",
+    "sha256": "1de96328d2329a069a5b1eab06d5e62e12e4ba2f472fede0d9cf1376c0d047db",
+    "bytes": 8568
+  },
+  "workbooks": {
+    "Figure2": [
+      {
+        "sheet": "Fig2a",
+        "title": "Definition and staged expansion workflow",
+        "note": "",
+        "sections": [
+          {
+            "name": "F2_a_schematic",
+            "csv": "panels/F2_a_schematic.csv",
+            "rows": 1,
+            "columns": [
+              "content_type",
+              "description",
+              "literature_molecule_count",
+              "expansion_stage_count",
+              "expanded_molecule_count"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d",
+              "author_retained:bd7a02daa0c524419d39dd2c02e5ba00795cbab582fdc9ce24ac0bbc56252dc5",
+              "author_retained:488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b",
+              "author_retained:5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe"
+            ],
+            "note": "The counts are printed labels in the workflow.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig2b",
+        "title": "Literature projections and representation scores",
+        "note": "",
+        "sections": [
+          {
+            "name": "F2_b_ecfp_projection",
+            "csv": "panels/F2_b_ecfp_projection.csv",
+            "rows": 822,
+            "columns": [
+              "analysis_id",
+              "SMILES",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label",
+              "cluster_confidence",
+              "marker_fill_hex"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "string"
+            ],
+            "sources": [
+              "author_retained:758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac",
+              "author_retained:5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe",
+              "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d"
+            ],
+            "note": "Plotted ECFP UMAP coordinates and HDBSCAN cluster labels for the 822 literature molecules. Cluster -1 denotes noise.",
+            "formulas": []
+          },
+          {
+            "name": "F2_b_grover_projection",
+            "csv": "panels/F2_b_grover_projection.csv",
+            "rows": 822,
+            "columns": [
+              "analysis_id",
+              "SMILES",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label",
+              "cluster_confidence",
+              "marker_fill_hex"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "string"
+            ],
+            "sources": [
+              "author_retained:890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d",
+              "author_retained:5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe",
+              "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d"
+            ],
+            "note": "Plotted GROVER UMAP coordinates and HDBSCAN cluster labels for the 822 literature molecules. Cluster -1 denotes noise.",
+            "formulas": []
+          },
+          {
+            "name": "F2_b_smiles_transformer_projection",
+            "csv": "panels/F2_b_smiles_transformer_projection.csv",
+            "rows": 822,
+            "columns": [
+              "analysis_id",
+              "SMILES",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label",
+              "cluster_confidence",
+              "marker_fill_hex"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "string"
+            ],
+            "sources": [
+              "author_retained:c96f17775a962ee198a011445a38ad50124752844018ae2b017fad66d82c5efb",
+              "author_retained:5fef8b8e6aa25708057c97572e3973b576e0b83150c84c0ccb282af67eca3b94",
+              "author_retained:292a43ae6dfc15d1cde87af64ae80226c2884e4430f3bd00575cfa9334af19f6",
+              "author_retained:7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd",
+              "author_retained:12a54b86631cdf6ceae2415b257be515c686cc1bfbe93021b4a60e862b50dd1c",
+              "author_retained:5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe",
+              "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d"
+            ],
+            "note": "Published 2D display coordinates for n_neighbors=10, min_dist=0.25, and seed=42. HDBSCAN cluster labels and confidence come from the frozen clustering. Cluster -1 denotes noise.",
+            "formulas": []
+          },
+          {
+            "name": "F2_b_direct_metrics",
+            "csv": "panels/F2_b_direct_metrics.csv",
+            "rows": 15,
+            "columns": [
+              "metric",
+              "representation",
+              "raw_value",
+              "benefit_direction",
+              "weight",
+              "normalized_value"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "string",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:a084fc7f0cf582b8d32c0190ac72d8c1d035731869cf5aeda95d3b41a0b2f2ad"
+            ],
+            "note": "Five full-precision metrics per representation. For the two-dimensional UMAP projections used for trustworthiness (Supplementary Table S1), values at k = 15 are averaged over three seeds. NMI and silhouette use clustered molecules. Silhouette uses the original representation space.",
+            "formulas": []
+          },
+          {
+            "name": "F2_b_representation_scores",
+            "csv": "panels/F2_b_representation_scores.csv",
+            "rows": 3,
+            "columns": [
+              "representation",
+              "overall_score",
+              "displayed_score"
+            ],
+            "types": [
+              "string",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:a084fc7f0cf582b8d32c0190ac72d8c1d035731869cf5aeda95d3b41a0b2f2ad",
+              "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d"
+            ],
+            "note": "The bars use the equally weighted mean of the five within-metric min–max desirability scores. Smaller largest-cluster fractions receive higher scores. The displayed score column gives the labels printed on the bars.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig2c",
+        "title": "Expanded molecular space and Stage 0 inset",
+        "note": "",
+        "sections": [
+          {
+            "name": "F2_c_expanded_space",
+            "csv": "panels/F2_c_expanded_space.csv",
+            "rows": 24327,
+            "columns": [
+              "analysis_id",
+              "SMILES",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label",
+              "molecule_stage",
+              "expansion_stage"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "string",
+              "number"
+            ],
+            "sources": [
+              "author_retained:3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472",
+              "author_retained:2ebaf4994d3e43d26d662427bc929e257ae9b7ee3d0ab0ca5f54701429bf3eef",
+              "author_retained:9cf15b6122c597ed71d716d10dbee6481f1e70416e26337003229263019e3610",
+              "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d"
+            ],
+            "note": "Fixed-reference UMAP coordinates for all 24,327 molecules. Stage 0 contains 822 literature molecules. Generated molecules are coloured by stages 1–10.",
+            "formulas": []
+          },
+          {
+            "name": "F2_c_stage0_inset",
+            "csv": "panels/F2_c_stage0_inset.csv",
+            "rows": 822,
+            "columns": [
+              "analysis_id",
+              "SMILES",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label",
+              "expansion_stage",
+              "marker_fill_hex"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "string"
+            ],
+            "sources": [
+              "author_retained:c96f17775a962ee198a011445a38ad50124752844018ae2b017fad66d82c5efb",
+              "author_retained:5fef8b8e6aa25708057c97572e3973b576e0b83150c84c0ccb282af67eca3b94",
+              "author_retained:292a43ae6dfc15d1cde87af64ae80226c2884e4430f3bd00575cfa9334af19f6",
+              "author_retained:5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe",
+              "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d"
+            ],
+            "note": "The 822 inset coordinates are identical to those of the SMILES Transformer projection in Fig. 2b. The inset uses one marker colour for literature molecules.",
+            "formulas": []
+          }
+        ]
+      }
+    ],
+    "Figure3": [
+      {
+        "sheet": "Fig3a",
+        "title": "Pilot and feedback screening",
+        "note": "",
+        "sections": [
+          {
+            "name": "F3_a_screening",
+            "csv": "panels/F3_a_screening.csv",
+            "rows": 2,
+            "columns": [
+              "prompt",
+              "original_prompt",
+              "review",
+              "original_review",
+              "formal_library_molecules",
+              "nominating_models",
+              "nominations_per_model",
+              "total_nominations",
+              "unique_candidates",
+              "reviewer_count",
+              "additives_tested_as_pilot_feedback"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86",
+              "author_retained:ce7ac69d12614f863c1b2ae311702954b79a1cff6ec68ad38d47a60e1532a6dc"
+            ],
+            "note": "Five models each nominated 20 molecules. Five experts reviewed the deduplicated pools.",
+            "formulas": []
+          },
+          {
+            "name": "F3_a_pilot_feedback",
+            "csv": "panels/F3_a_pilot_feedback.csv",
+            "rows": 3,
+            "columns": [
+              "additive",
+              "original_id",
+              "feedback_example"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string"
+            ],
+            "sources": [
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86",
+              "author_retained:c4c940b48c679c14abc703906dba501c1995bbb3fa6464594eacad60fe888b8b"
+            ],
+            "note": "Pilot test outcomes incorporated into the Feedback prompt.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig3b",
+        "title": "Pilot Coulombic efficiency",
+        "note": "",
+        "sections": [
+          {
+            "name": "F3_b_CE",
+            "csv": "panels/F3_b_CE.csv",
+            "rows": 9,
+            "columns": [
+              "candidate",
+              "original_id",
+              "concentration_wt_pct",
+              "absolute_ce_pct",
+              "BE_ce_pct",
+              "delta_ce_pp"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:fbf48db01693788ebc93635ad3c698f58eaab850bfd933e51a93ad602ce8e171",
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86"
+            ],
+            "note": "CE relative to 85.16% for BE is in percentage points. The plotted labels report absolute CE.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig3c",
+        "title": "Pilot full-cell capacity retention",
+        "note": "",
+        "sections": [
+          {
+            "name": "F3_c_retention",
+            "csv": "panels/F3_c_retention.csv",
+            "rows": 12,
+            "columns": [
+              "candidate",
+              "original_id",
+              "concentration_wt_pct",
+              "cycle",
+              "Q_mAh_g",
+              "Q3_mAh_g",
+              "retention_pct",
+              "source_row",
+              "reference_source_row"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:41fbe6178eef094ad776e8260f0ac14ac0cb3e4f954f2eae9ef1025f8cf54515",
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86"
+            ],
+            "note": "Retention at cycles 10, 25 and 50 relative to cycle 3. Cells cycled at 4.7 V, 1C and 28 °C.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig3d",
+        "title": "Expert testing priority",
+        "note": "",
+        "sections": [
+          {
+            "name": "F3_d_priority",
+            "csv": "panels/F3_d_priority.csv",
+            "rows": 149,
+            "columns": [
+              "review",
+              "original_review",
+              "candidate",
+              "original_id",
+              "candidate_id",
+              "mean_overall_priority"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "number"
+            ],
+            "sources": [
+              "author_retained:69eb4ba7482b5547229bbe2379ec105aee433440ba29bff5fb5ebcd34a84a85f",
+              "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4",
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86"
+            ],
+            "note": "Each point is the mean overall priority of five experts on the 1–5 scale.",
+            "formulas": []
+          },
+          {
+            "name": "F3_d_group_means",
+            "csv": "panels/F3_d_group_means.csv",
+            "rows": 2,
+            "columns": [
+              "review",
+              "original_review",
+              "candidates",
+              "group_mean_overall_priority"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:69eb4ba7482b5547229bbe2379ec105aee433440ba29bff5fb5ebcd34a84a85f",
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86"
+            ],
+            "note": "Each group mean weights the candidates in that review equally.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig3e",
+        "title": "Pilot review pool",
+        "note": "",
+        "sections": [
+          {
+            "name": "F3_e_review_pool",
+            "csv": "panels/F3_e_review_pool.csv",
+            "rows": 75,
+            "columns": [
+              "candidate",
+              "original_id",
+              "candidate_id",
+              "SMILES",
+              "UMAP_1",
+              "UMAP_2",
+              "rank",
+              "practical_score",
+              "top20_by_practical_score"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "boolean"
+            ],
+            "sources": [
+              "author_retained:69eb4ba7482b5547229bbe2379ec105aee433440ba29bff5fb5ebcd34a84a85f",
+              "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4",
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86"
+            ],
+            "note": "",
+            "formulas": []
+          },
+          {
+            "name": "F3_e_density_reference",
+            "csv": "panels/F3_e_density_reference.csv",
+            "rows": 24327,
+            "columns": [
+              "candidate_id",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label"
+            ],
+            "types": [
+              "string",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184"
+            ],
+            "note": "Shared reference space underlying the six contour bands.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig3f",
+        "title": "Feedback review pool",
+        "note": "",
+        "sections": [
+          {
+            "name": "F3_f_review_pool",
+            "csv": "panels/F3_f_review_pool.csv",
+            "rows": 74,
+            "columns": [
+              "candidate",
+              "original_id",
+              "candidate_id",
+              "SMILES",
+              "UMAP_1",
+              "UMAP_2",
+              "rank",
+              "practical_score",
+              "top20_by_practical_score"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "boolean"
+            ],
+            "sources": [
+              "author_retained:69eb4ba7482b5547229bbe2379ec105aee433440ba29bff5fb5ebcd34a84a85f",
+              "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4",
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
+              "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86"
+            ],
+            "note": "",
+            "formulas": []
+          },
+          {
+            "name": "F3_f_density_reference",
+            "csv": "panels/F3_f_density_reference.csv",
+            "rows": 24327,
+            "columns": [
+              "candidate_id",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label"
+            ],
+            "types": [
+              "string",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184"
+            ],
+            "note": "Shared reference space underlying the six contour bands.",
+            "formulas": []
+          }
+        ]
+      }
+    ],
+    "Figure4": [
+      {
+        "sheet": "Fig4a",
+        "title": "Additives and electrochemical assays",
+        "note": "",
+        "sections": [
+          {
+            "name": "F4_a_identities",
+            "csv": "panels/F4_a_identities.csv",
+            "rows": 9,
+            "columns": [
+              "additive_id",
+              "original_id",
+              "order",
+              "group",
+              "color_hex",
+              "candidate_id",
+              "SMILES",
+              "chemical_name"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "string",
+              "string",
+              "string",
+              "string",
+              "string"
+            ],
+            "sources": [
+              "author_retained:0eee238b114b044b03488646012094abef416df0a33b2f3cdfc4890d1531dc76",
+              "author_retained:ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3",
+              "author_retained:488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b"
+            ],
+            "note": "",
+            "formulas": []
+          },
+          {
+            "name": "F4_a_schematic",
+            "csv": "panels/F4_a_schematic.csv",
+            "rows": 4,
+            "columns": [
+              "assay",
+              "measurement",
+              "curve_type"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string"
+            ],
+            "sources": [
+              "author_retained:549e02945a3e920974d5b563c557ca5543ab21e0bb944b18c6bc9a3350f2695e",
+              "author_retained:488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b"
+            ],
+            "note": "The four curves illustrate the assays.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig4b",
+        "title": "Change in Li‖Cu Coulombic efficiency",
+        "note": "",
+        "sections": [
+          {
+            "name": "F4_b_CE",
+            "csv": "panels/F4_b_CE.csv",
+            "rows": 28,
+            "columns": [
+              "additive_id",
+              "original_id",
+              "group",
+              "concentration_wt_pct",
+              "ce_pct",
+              "delta_ce_pp",
+              "is_BE_reference",
+              "color_hex"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "boolean",
+              "string"
+            ],
+            "sources": [
+              "author_retained:f4c8b14d2301a89455a626067cae88f80ce4363dccf4341b1d2118162ce9c22b",
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+              "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559"
+            ],
+            "note": "The common BE has 85.16% CE. ΔCE is in percentage points. Each line spans its three concentration values.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig4c",
+        "title": "Li‖NCM811 discharge capacity over 150 cycles",
+        "note": "",
+        "sections": [
+          {
+            "name": "F4_c_cycling",
+            "csv": "panels/F4_c_cycling.csv",
+            "rows": 1522,
+            "columns": [
+              "phase",
+              "additive_id",
+              "original_id",
+              "concentration_wt_pct",
+              "cycle",
+              "capacity_mAh_g",
+              "is_BE_reference",
+              "source_worksheet_id",
+              "source_row"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "boolean",
+              "string",
+              "number"
+            ],
+            "sources": [
+              "author_retained:617b644bc15082a83f44a848c66d538c26a8b9a9f2e2c3349aed7285dddae548",
+              "author_retained:1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4",
+              "author_retained:488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b",
+              "author_retained:b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8"
+            ],
+            "note": "Every row is a plotted point. The same BE trace appears in the Pilot and Feedback facets, giving 1,522 plotted points from 1,372 unique measurements. Additive traces use 3 wt%. Cycling was at 28 °C between 3.0 and 4.7 V, with formation at 0.2C in cycle 1 and 1C thereafter.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig4d",
+        "title": "Capacity retention at cycle 80",
+        "note": "",
+        "sections": [
+          {
+            "name": "F4_d_R80",
+            "csv": "panels/F4_d_R80.csv",
+            "rows": 28,
+            "columns": [
+              "additive_id",
+              "original_id",
+              "group",
+              "concentration_wt_pct",
+              "retention80_pct",
+              "is_BE_reference",
+              "color_hex"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "boolean",
+              "string"
+            ],
+            "sources": [
+              "author_retained:f4c8b14d2301a89455a626067cae88f80ce4363dccf4341b1d2118162ce9c22b",
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+              "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
+              "author_retained:b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8"
+            ],
+            "note": "R80 is 100 times the median discharge capacity over available cycles 78–82 divided by cycle 3. The record must reach cycle 80. The dashed BE reference is displayed as 11.3%.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig4e",
+        "title": "Concentration endpoints and equal-weight scores",
+        "note": "",
+        "sections": [
+          {
+            "name": "F4_e_observations",
+            "csv": "panels/F4_e_observations.csv",
+            "rows": 108,
+            "columns": [
+              "additive_id",
+              "original_id",
+              "group",
+              "concentration_wt_pct",
+              "endpoint",
+              "unit",
+              "endpoint_value",
+              "normalised_value",
+              "outside_median_anchors",
+              "source_endpoint_csv_line"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "number",
+              "string",
+              "string",
+              "number",
+              "number",
+              "boolean",
+              "number"
+            ],
+            "sources": [
+              "author_retained:6782703f894bc33ba650b5ea6439b413b8671b21c2aa38705f8e022047bbc0fb",
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+              "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
+              "author_retained:3ac4c9ea4e80ca84c76717f36526ed10be20c9abe733a69ab3883cfc5af9db9f",
+              "author_retained:7f5a54805665074d8a284abc4a3a98f11a205d016e0bf47aeccbfa1d235c71dc"
+            ],
+            "note": "Each point is scaled with its endpoint's median anchors. Values outside 0–1 are retained. The Gaussian density uses a common bandwidth of 0.205 and spans the observed range for each additive.",
+            "formulas": []
+          },
+          {
+            "name": "F4_e_anchors",
+            "csv": "panels/F4_e_anchors.csv",
+            "rows": 4,
+            "columns": [
+              "endpoint",
+              "unit",
+              "minimum_concentration_median",
+              "maximum_concentration_median",
+              "better_direction",
+              "BE_value",
+              "normalised_BE_value"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "string",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:6782703f894bc33ba650b5ea6439b413b8671b21c2aa38705f8e022047bbc0fb",
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+              "author_retained:3ac4c9ea4e80ca84c76717f36526ed10be20c9abe733a69ab3883cfc5af9db9f",
+              "author_retained:b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8"
+            ],
+            "note": "The anchors are the range of concentration medians for nine additives and BE. Floating current is measured at 4.9 V. Li‖Li polarisation uses step 4 at 0.4 mA cm⁻² over [28.5, 30.0) h. Lower-is-better endpoints use (maximum − value) / (maximum − minimum).",
+            "formulas": []
+          },
+          {
+            "name": "F4_e_scores",
+            "csv": "panels/F4_e_scores.csv",
+            "rows": 9,
+            "columns": [
+              "additive_id",
+              "original_id",
+              "group",
+              "normalised_delta_ce",
+              "normalised_R80",
+              "normalised_floating_current",
+              "normalised_polarisation_step4",
+              "equal_weight_score"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+              "author_retained:63fe8bb8b2493f1376d33d3c6a82860d5e99d986b1e0a484ce1540fa400f32c7",
+              "author_retained:0865fcc1bbaf5bf68ff05b01544cace08317b547889013d08c95c0e4a4380c00"
+            ],
+            "note": "The four endpoint columns are normalised concentration medians. The plotted dash is their equal-weight mean for each additive.",
+            "formulas": []
+          },
+          {
+            "name": "F4_e_group_medians",
+            "csv": "panels/F4_e_group_medians.csv",
+            "rows": 2,
+            "columns": [
+              "group",
+              "additive_count",
+              "median_equal_weight_score"
+            ],
+            "types": [
+              "string",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:63fe8bb8b2493f1376d33d3c6a82860d5e99d986b1e0a484ce1540fa400f32c7",
+              "author_retained:0eee238b114b044b03488646012094abef416df0a33b2f3cdfc4890d1531dc76",
+              "author_retained:0865fcc1bbaf5bf68ff05b01544cace08317b547889013d08c95c0e4a4380c00"
+            ],
+            "note": "Medians of the three Pilot and six Feedback additive scores are displayed to two decimals.",
+            "formulas": []
+          }
+        ]
+      }
+    ],
+    "Figure6": [
+      {
+        "sheet": "Fig6a",
+        "title": "Mechanism analysis and rescreening",
+        "note": "",
+        "sections": [
+          {
+            "name": "F6_a_schematic",
+            "csv": "panels/F6_a_schematic.csv",
+            "rows": 1,
+            "columns": [
+              "content_type",
+              "description",
+              "input_prompt",
+              "original_input_prompt",
+              "rescreen_prompt",
+              "original_rescreen_prompt"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "string"
+            ],
+            "sources": [
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29",
+              "author_retained:d09bdbc5493c3ea9c6ee76c3d7de6d5e0b1268e1279c63556cf0a2d4f212275b",
+              "author_retained:488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b"
+            ],
+            "note": "Workflow schematic.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig6b",
+        "title": "Reduction, first-electron cleavage and Li⁺ shell population",
+        "note": "",
+        "sections": [
+          {
+            "name": "F6_b_DFT_reduction",
+            "csv": "panels/F6_b_DFT_reduction.csv",
+            "rows": 9,
+            "columns": [
+              "original_id",
+              "molecule",
+              "candidate_id",
+              "SMILES",
+              "order",
+              "group",
+              "E_red_free_V",
+              "E_red_Li_complex_V",
+              "complex_reduction_state",
+              "E_red_Li_coordination_shift_V",
+              "first_electron_cleavage"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "number",
+              "string",
+              "number",
+              "number",
+              "string",
+              "number",
+              "string"
+            ],
+            "sources": [
+              "author_retained:3f7784f26db0f3c10b00298f41cb5c9be0bd31ece89be08fe2c550b7cff1e49f",
+              "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+              "author_retained:0eee238b114b044b03488646012094abef416df0a33b2f3cdfc4890d1531dc76",
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29",
+              "author_retained:d09bdbc5493c3ea9c6ee76c3d7de6d5e0b1268e1279c63556cf0a2d4f212275b"
+            ],
+            "note": "Reduction potentials in V vs Li/Li⁺. The coordination shift is the Li⁺-coordinated potential minus the free potential. Cleavage describes the optimized one-electron-reduced Li⁺ complex.",
+            "formulas": []
+          },
+          {
+            "name": "F6_b_EC_reference",
+            "csv": "panels/F6_b_EC_reference.csv",
+            "rows": 1,
+            "columns": [
+              "reference_molecule",
+              "E_red_free_V",
+              "E_red_Li_complex_V"
+            ],
+            "types": [
+              "string",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:3f7784f26db0f3c10b00298f41cb5c9be0bd31ece89be08fe2c550b7cff1e49f",
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29"
+            ],
+            "note": "The dotted line uses the Li⁺-coordinated EC potential, rounded to 0.591 V in the figure.",
+            "formulas": []
+          },
+          {
+            "name": "F6_b_MD_shell_counts",
+            "csv": "panels/F6_b_MD_shell_counts.csv",
+            "rows": 9,
+            "columns": [
+              "original_id",
+              "molecule",
+              "candidate_id",
+              "target_wt_percent",
+              "original_system_id",
+              "additive_molecule_CN",
+              "system",
+              "additive_molecules_per_100_Li_shells"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "number",
+              "string",
+              "number",
+              "string",
+              "number"
+            ],
+            "sources": [
+              "author_retained:c2686656ff70faa92d4c7e4dcf3023d420df9d0f4b7a6abb0dd6942affec9a98",
+              "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+              "author_retained:0eee238b114b044b03488646012094abef416df0a33b2f3cdfc4890d1531dc76",
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29"
+            ],
+            "note": "Mean distinct additive molecules per 100 Li⁺ first solvation shells at nominal 3 wt%. The plotted value is 100 times the additive molecular coordination number.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig6c",
+        "title": "Spearman correlations with electrochemical endpoints",
+        "note": "",
+        "sections": [
+          {
+            "name": "F6_c_correlations",
+            "csv": "panels/F6_c_correlations.csv",
+            "rows": 28,
+            "columns": [
+              "row_order",
+              "column_order",
+              "descriptor",
+              "endpoint",
+              "rho",
+              "rho_as_displayed",
+              "n",
+              "descriptor_input_column",
+              "endpoint_input_column",
+              "Supplementary_Data_4_member",
+              "source_sha256"
+            ],
+            "types": [
+              "number",
+              "number",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "string",
+              "string",
+              "string",
+              "string"
+            ],
+            "sources": [
+              "author_retained:c933289decf8b406fccf7127e35dd74bd851ad93de47f33a23c25a47586bba57",
+              "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29"
+            ],
+            "note": "All 28 coefficients across nine additives. The plotted values are rounded to two decimal places. Polarisation is at the 0.4 mA cm⁻² fourth current step.",
+            "formulas": []
+          },
+          {
+            "name": "F6_c_paired_inputs",
+            "csv": "panels/F6_c_paired_inputs.csv",
+            "rows": 9,
+            "columns": [
+              "original_id",
+              "molecule",
+              "candidate_id",
+              "blind_id",
+              "mean_delta_ce_pp",
+              "median_R80_pct",
+              "negative_median_floating_current_uA",
+              "negative_median_polarisation_step4_mV",
+              "oriented_lumo_ev",
+              "oriented_homo_ev",
+              "oriented_delta_E_red_V",
+              "oriented_net_defluorination_V",
+              "oriented_delta_E_ox_V",
+              "oriented_MD_enrichment",
+              "blind_consensus_score_for_mean_delta_ce_pp",
+              "blind_consensus_score_for_median_R80_pct",
+              "blind_consensus_score_for_negative_median_floating_current_uA",
+              "blind_consensus_score_for_negative_median_polarisation_step4_mV"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:c933289decf8b406fccf7127e35dd74bd851ad93de47f33a23c25a47586bba57",
+              "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa"
+            ],
+            "note": "Inputs are oriented as in the figure. ΔCE is the mean across concentrations, and the other endpoints are concentration medians. Spearman uses average ranks for ties.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig6d",
+        "title": "Untested nominations in shared UMAP coordinates",
+        "note": "",
+        "sections": [
+          {
+            "name": "F6_d_nominations",
+            "csv": "panels/F6_d_nominations.csv",
+            "rows": 127,
+            "columns": [
+              "prompt",
+              "published_name",
+              "original_id",
+              "original_prompt",
+              "candidate_id",
+              "original_smiles",
+              "alpha_F_carbonyl",
+              "cyclic_anhydride",
+              "HOMO",
+              "supporting_member_count",
+              "UMAP_1",
+              "UMAP_2"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "boolean",
+              "boolean",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+              "author_retained:5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29"
+            ],
+            "note": "Union of the original per-model top 20 after removing tested identities and literal-SMILES aliases without replacement. Fill marks α-fluorocarbonyl structures and outlines mark cyclic anhydrides.",
+            "formulas": []
+          },
+          {
+            "name": "F6_d_motif_counts",
+            "csv": "panels/F6_d_motif_counts.csv",
+            "rows": 2,
+            "columns": [
+              "prompt",
+              "original_prompt",
+              "untested_nominations",
+              "alpha_F_carbonyl_count",
+              "cyclic_anhydride_count",
+              "alpha_F_carbonyl_share",
+              "cyclic_anhydride_share"
+            ],
+            "types": [
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+              "author_retained:5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e"
+            ],
+            "note": "Counts are per unique candidate. Each share uses the full untested pool for its prompt.",
+            "formulas": []
+          },
+          {
+            "name": "F6_d_density_reference",
+            "csv": "panels/F6_d_density_reference.csv",
+            "rows": 21131,
+            "columns": [
+              "candidate_id",
+              "UMAP_1",
+              "UMAP_2",
+              "cluster_label"
+            ],
+            "types": [
+              "string",
+              "number",
+              "number",
+              "number"
+            ],
+            "sources": [
+              "author_retained:fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f",
+              "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
+              "author_retained:23358b9cdd955abd3143d885c938925ea50138b8baca847fb5ae736f1cd16596"
+            ],
+            "note": "The shared density uses 21,131 library points. A 200-by-200 histogram over UMAP 1 [-8.10101198, 17.70294698] and UMAP 2 [-4.871341532, 23.052238932] is smoothed with a Gaussian kernel (σ = 2 bins, truncated at 8 bins in each direction). Contour levels are quantiles 0.25, 0.5, 0.7, 0.85, 0.94 and 0.985 of smoothed values above 0.015.",
+            "formulas": []
+          }
+        ]
+      },
+      {
+        "sheet": "Fig6e",
+        "title": "Redox design map and one-electron spin density",
+        "note": "",
+        "sections": [
+          {
+            "name": "F6_e_redox_map",
+            "csv": "panels/F6_e_redox_map.csv",
+            "rows": 9,
+            "columns": [
+              "original_id",
+              "molecule",
+              "candidate_id",
+              "delta_E_red_Li_vs_EC_V",
+              "delta_E_ox_free_vs_EC_V",
+              "delta_ce_1wt_pp",
+              "delta_ce_3wt_pp",
+              "delta_ce_5wt_pp",
+              "delta_ce_threshold_pp",
+              "concentrations_above_threshold",
+              "concentrations_tested",
+              "median_R80_pct",
+              "first_electron_cleavage",
+              "C_F_cleavage_ring",
+              "reduction_window_min_V",
+              "oxidation_window_min_V",
+              "in_design_window"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "number",
+              "string",
+              "boolean",
+              "number",
+              "number",
+              "boolean"
+            ],
+            "sources": [
+              "author_retained:c933289decf8b406fccf7127e35dd74bd851ad93de47f33a23c25a47586bba57",
+              "author_retained:3f7784f26db0f3c10b00298f41cb5c9be0bd31ece89be08fe2c550b7cff1e49f",
+              "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29",
+              "author_retained:d09bdbc5493c3ea9c6ee76c3d7de6d5e0b1268e1279c63556cf0a2d4f212275b"
+            ],
+            "note": "Both potentials are relative to EC in the corresponding state. Fill counts tested concentrations with ΔCE strictly greater than 0.5 percentage points. Marker area scales with median R80. The window uses inclusive lower limits.",
+            "formulas": []
+          },
+          {
+            "name": "F6_e_spin_density",
+            "csv": "panels/F6_e_spin_density.csv",
+            "rows": 2,
+            "columns": [
+              "molecule",
+              "original_id",
+              "candidate_id",
+              "route",
+              "state",
+              "C_F_length_before_A",
+              "C_F_length_after_A",
+              "C_F_cleaved",
+              "isosurface_abs_e_per_bohr3",
+              "grid_software",
+              "wavefunction_fchk_sha256",
+              "grid_filename",
+              "grid_gzip_sha256",
+              "grid_uncompressed_sha256",
+              "render_filename",
+              "render_sha256",
+              "crop_left_px",
+              "crop_top_px",
+              "crop_right_px",
+              "crop_bottom_px",
+              "cropped_render_sha256",
+              "renderer",
+              "availability"
+            ],
+            "types": [
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "boolean",
+              "number",
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "string",
+              "number",
+              "number",
+              "number",
+              "number",
+              "string",
+              "string",
+              "string"
+            ],
+            "sources": [
+              "author_retained:3f7784f26db0f3c10b00298f41cb5c9be0bd31ece89be08fe2c550b7cff1e49f",
+              "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29",
+              "author_retained:d09bdbc5493c3ea9c6ee76c3d7de6d5e0b1268e1279c63556cf0a2d4f212275b",
+              "author_retained:ff6e6509ec566ba24a6792492fb61df464f8b08da1ac2eea3c4abdcad14cd01f",
+              "author_retained:e000aa0eb94ac66f05345d8dab51c0b6eb9838cedd30a0764d796b3a49d0cdd2",
+              "author_retained:ce79a2f955c60ac16e170ad586e54968534af0febb20af91aee976e048906782",
+              "author_retained:4069ca68d739574be8f1b46e713e668d7c40c6b68ee9473f87b48dab326c8c92",
+              "author_retained:59c4b7d90a44edff03fc93aace6b38981802ff58bb4f733df4ae63d46844c10f",
+              "author_retained:784bdf3fbc3ada896be579f2719fe11c820e096897c16cc98493700e96c917a4",
+              "author_retained:0c4eb2d318182c5f240d63aef44f949d6b7527172baa9f4ca65bafacf66e1e8b"
+            ],
+            "note": "Positive and negative SCF spin densities are shown at ±0.003 electrons bohr⁻³. SHA-256 identifies the author-retained grids and renders, including the raster crops embedded in the figure artwork.",
+            "formulas": []
+          }
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d": {
+      "source_id": "author_retained:b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d",
+      "sha256": "b62680429e9777548ae2c4aa2fb96ddfa7482c33c93197fc7cee5e7105524f8d",
+      "bytes": 1623471
+    },
+    "author_retained:bd7a02daa0c524419d39dd2c02e5ba00795cbab582fdc9ce24ac0bbc56252dc5": {
+      "source_id": "author_retained:bd7a02daa0c524419d39dd2c02e5ba00795cbab582fdc9ce24ac0bbc56252dc5",
+      "sha256": "bd7a02daa0c524419d39dd2c02e5ba00795cbab582fdc9ce24ac0bbc56252dc5",
+      "bytes": 13560234
+    },
+    "author_retained:488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b": {
+      "source_id": "author_retained:488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b",
+      "sha256": "488e65c51cfbc6f8498ff369a5a286905feb402e369031f0a08528ab55fa1e1b",
+      "bytes": 22499
+    },
+    "author_retained:5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe": {
+      "source_id": "author_retained:5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe",
+      "sha256": "5dfb5b56cd6f452ef05f86f2e4ceb047008d02352be2f0e1ef807e5af42d8fbe",
+      "bytes": 3766
+    },
+    "author_retained:c96f17775a962ee198a011445a38ad50124752844018ae2b017fad66d82c5efb": {
+      "source_id": "author_retained:c96f17775a962ee198a011445a38ad50124752844018ae2b017fad66d82c5efb",
+      "sha256": "c96f17775a962ee198a011445a38ad50124752844018ae2b017fad66d82c5efb",
+      "bytes": 47712
+    },
+    "author_retained:5fef8b8e6aa25708057c97572e3973b576e0b83150c84c0ccb282af67eca3b94": {
+      "source_id": "author_retained:5fef8b8e6aa25708057c97572e3973b576e0b83150c84c0ccb282af67eca3b94",
+      "sha256": "5fef8b8e6aa25708057c97572e3973b576e0b83150c84c0ccb282af67eca3b94",
+      "bytes": 25858
+    },
+    "author_retained:758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac": {
+      "source_id": "author_retained:758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac",
+      "sha256": "758775b72bcba189aaf22831d71054da2bfa70c5d4a8ea8fcafa9f77ab18cdac",
+      "bytes": 216998
+    },
+    "author_retained:890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d": {
+      "source_id": "author_retained:890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d",
+      "sha256": "890306fa17656999b9277b9a55dd761412a909ae22fda9c310c48436de4a939d",
+      "bytes": 217165
+    },
+    "author_retained:7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd": {
+      "source_id": "author_retained:7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd",
+      "sha256": "7d6b7739f55c93dce7215f7e2c5f0a7655f67c388c29f74be5446f8cd3c4b2cd",
+      "bytes": 218325
+    },
+    "author_retained:292a43ae6dfc15d1cde87af64ae80226c2884e4430f3bd00575cfa9334af19f6": {
+      "source_id": "author_retained:292a43ae6dfc15d1cde87af64ae80226c2884e4430f3bd00575cfa9334af19f6",
+      "sha256": "292a43ae6dfc15d1cde87af64ae80226c2884e4430f3bd00575cfa9334af19f6",
+      "bytes": 1138
+    },
+    "author_retained:12a54b86631cdf6ceae2415b257be515c686cc1bfbe93021b4a60e862b50dd1c": {
+      "source_id": "author_retained:12a54b86631cdf6ceae2415b257be515c686cc1bfbe93021b4a60e862b50dd1c",
+      "sha256": "12a54b86631cdf6ceae2415b257be515c686cc1bfbe93021b4a60e862b50dd1c",
+      "bytes": 5335
+    },
+    "author_retained:a084fc7f0cf582b8d32c0190ac72d8c1d035731869cf5aeda95d3b41a0b2f2ad": {
+      "source_id": "author_retained:a084fc7f0cf582b8d32c0190ac72d8c1d035731869cf5aeda95d3b41a0b2f2ad",
+      "sha256": "a084fc7f0cf582b8d32c0190ac72d8c1d035731869cf5aeda95d3b41a0b2f2ad",
+      "bytes": 4739
+    },
+    "author_retained:3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472": {
+      "source_id": "author_retained:3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472",
+      "sha256": "3aa98a9959bf88d8b8b39039eb81edb7c7bccc2a3fe71a2c3b5969c4ec935472",
+      "bytes": 6663560
+    },
+    "author_retained:2ebaf4994d3e43d26d662427bc929e257ae9b7ee3d0ab0ca5f54701429bf3eef": {
+      "source_id": "author_retained:2ebaf4994d3e43d26d662427bc929e257ae9b7ee3d0ab0ca5f54701429bf3eef",
+      "sha256": "2ebaf4994d3e43d26d662427bc929e257ae9b7ee3d0ab0ca5f54701429bf3eef",
+      "bytes": 6431856
+    },
+    "author_retained:9cf15b6122c597ed71d716d10dbee6481f1e70416e26337003229263019e3610": {
+      "source_id": "author_retained:9cf15b6122c597ed71d716d10dbee6481f1e70416e26337003229263019e3610",
+      "sha256": "9cf15b6122c597ed71d716d10dbee6481f1e70416e26337003229263019e3610",
+      "bytes": 2341
+    },
+    "author_retained:69eb4ba7482b5547229bbe2379ec105aee433440ba29bff5fb5ebcd34a84a85f": {
+      "source_id": "author_retained:69eb4ba7482b5547229bbe2379ec105aee433440ba29bff5fb5ebcd34a84a85f",
+      "sha256": "69eb4ba7482b5547229bbe2379ec105aee433440ba29bff5fb5ebcd34a84a85f",
+      "bytes": 11015
+    },
+    "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86": {
+      "source_id": "author_retained:0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86",
+      "sha256": "0856400ca99994745e0b6bc8ba36d5c368d11445689d45990b948c23644f1d86",
+      "bytes": 3949556
+    },
+    "author_retained:ce7ac69d12614f863c1b2ae311702954b79a1cff6ec68ad38d47a60e1532a6dc": {
+      "source_id": "author_retained:ce7ac69d12614f863c1b2ae311702954b79a1cff6ec68ad38d47a60e1532a6dc",
+      "sha256": "ce7ac69d12614f863c1b2ae311702954b79a1cff6ec68ad38d47a60e1532a6dc",
+      "bytes": 12039
+    },
+    "author_retained:c4c940b48c679c14abc703906dba501c1995bbb3fa6464594eacad60fe888b8b": {
+      "source_id": "author_retained:c4c940b48c679c14abc703906dba501c1995bbb3fa6464594eacad60fe888b8b",
+      "sha256": "c4c940b48c679c14abc703906dba501c1995bbb3fa6464594eacad60fe888b8b",
+      "bytes": 4232
+    },
+    "author_retained:fbf48db01693788ebc93635ad3c698f58eaab850bfd933e51a93ad602ce8e171": {
+      "source_id": "author_retained:fbf48db01693788ebc93635ad3c698f58eaab850bfd933e51a93ad602ce8e171",
+      "sha256": "fbf48db01693788ebc93635ad3c698f58eaab850bfd933e51a93ad602ce8e171",
+      "bytes": 354
+    },
+    "author_retained:41fbe6178eef094ad776e8260f0ac14ac0cb3e4f954f2eae9ef1025f8cf54515": {
+      "source_id": "author_retained:41fbe6178eef094ad776e8260f0ac14ac0cb3e4f954f2eae9ef1025f8cf54515",
+      "sha256": "41fbe6178eef094ad776e8260f0ac14ac0cb3e4f954f2eae9ef1025f8cf54515",
+      "bytes": 995
+    },
+    "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4": {
+      "source_id": "author_retained:73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4",
+      "sha256": "73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4",
+      "bytes": 23904
+    },
+    "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184": {
+      "source_id": "author_retained:ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
+      "sha256": "ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184",
+      "bytes": 811119
+    },
+    "author_retained:8c64b6a160fdce6a83402cc769cdd2be424d21886d87dfe5104229bab447d372": {
+      "source_id": "author_retained:8c64b6a160fdce6a83402cc769cdd2be424d21886d87dfe5104229bab447d372",
+      "sha256": "8c64b6a160fdce6a83402cc769cdd2be424d21886d87dfe5104229bab447d372",
+      "bytes": 3865
+    },
+    "author_retained:0eee238b114b044b03488646012094abef416df0a33b2f3cdfc4890d1531dc76": {
+      "source_id": "author_retained:0eee238b114b044b03488646012094abef416df0a33b2f3cdfc4890d1531dc76",
+      "sha256": "0eee238b114b044b03488646012094abef416df0a33b2f3cdfc4890d1531dc76",
+      "bytes": 322
+    },
+    "author_retained:ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3": {
+      "source_id": "author_retained:ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3",
+      "sha256": "ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3",
+      "bytes": 9351
+    },
+    "author_retained:549e02945a3e920974d5b563c557ca5543ab21e0bb944b18c6bc9a3350f2695e": {
+      "source_id": "author_retained:549e02945a3e920974d5b563c557ca5543ab21e0bb944b18c6bc9a3350f2695e",
+      "sha256": "549e02945a3e920974d5b563c557ca5543ab21e0bb944b18c6bc9a3350f2695e",
+      "bytes": 186729
+    },
+    "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50": {
+      "source_id": "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+      "sha256": "dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+      "bytes": 2434
+    },
+    "author_retained:f4c8b14d2301a89455a626067cae88f80ce4363dccf4341b1d2118162ce9c22b": {
+      "source_id": "author_retained:f4c8b14d2301a89455a626067cae88f80ce4363dccf4341b1d2118162ce9c22b",
+      "sha256": "f4c8b14d2301a89455a626067cae88f80ce4363dccf4341b1d2118162ce9c22b",
+      "bytes": 2779
+    },
+    "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559": {
+      "source_id": "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
+      "sha256": "cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
+      "bytes": 21790
+    },
+    "author_retained:617b644bc15082a83f44a848c66d538c26a8b9a9f2e2c3349aed7285dddae548": {
+      "source_id": "author_retained:617b644bc15082a83f44a848c66d538c26a8b9a9f2e2c3349aed7285dddae548",
+      "sha256": "617b644bc15082a83f44a848c66d538c26a8b9a9f2e2c3349aed7285dddae548",
+      "bytes": 49878
+    },
+    "author_retained:1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4": {
+      "source_id": "author_retained:1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4",
+      "sha256": "1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4",
+      "bytes": 1026884
+    },
+    "author_retained:b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8": {
+      "source_id": "author_retained:b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8",
+      "sha256": "b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8",
+      "bytes": 26243
+    },
+    "author_retained:6782703f894bc33ba650b5ea6439b413b8671b21c2aa38705f8e022047bbc0fb": {
+      "source_id": "author_retained:6782703f894bc33ba650b5ea6439b413b8671b21c2aa38705f8e022047bbc0fb",
+      "sha256": "6782703f894bc33ba650b5ea6439b413b8671b21c2aa38705f8e022047bbc0fb",
+      "bytes": 18278
+    },
+    "author_retained:63fe8bb8b2493f1376d33d3c6a82860d5e99d986b1e0a484ce1540fa400f32c7": {
+      "source_id": "author_retained:63fe8bb8b2493f1376d33d3c6a82860d5e99d986b1e0a484ce1540fa400f32c7",
+      "sha256": "63fe8bb8b2493f1376d33d3c6a82860d5e99d986b1e0a484ce1540fa400f32c7",
+      "bytes": 1592
+    },
+    "author_retained:3ac4c9ea4e80ca84c76717f36526ed10be20c9abe733a69ab3883cfc5af9db9f": {
+      "source_id": "author_retained:3ac4c9ea4e80ca84c76717f36526ed10be20c9abe733a69ab3883cfc5af9db9f",
+      "sha256": "3ac4c9ea4e80ca84c76717f36526ed10be20c9abe733a69ab3883cfc5af9db9f",
+      "bytes": 36864
+    },
+    "author_retained:7f5a54805665074d8a284abc4a3a98f11a205d016e0bf47aeccbfa1d235c71dc": {
+      "source_id": "author_retained:7f5a54805665074d8a284abc4a3a98f11a205d016e0bf47aeccbfa1d235c71dc",
+      "sha256": "7f5a54805665074d8a284abc4a3a98f11a205d016e0bf47aeccbfa1d235c71dc",
+      "bytes": 15312
+    },
+    "author_retained:0865fcc1bbaf5bf68ff05b01544cace08317b547889013d08c95c0e4a4380c00": {
+      "source_id": "author_retained:0865fcc1bbaf5bf68ff05b01544cace08317b547889013d08c95c0e4a4380c00",
+      "sha256": "0865fcc1bbaf5bf68ff05b01544cace08317b547889013d08c95c0e4a4380c00",
+      "bytes": 2370
+    },
+    "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29": {
+      "source_id": "author_retained:46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29",
+      "sha256": "46fc1eb65438812d3081adee06f986d3047877d2c06cf970dd8e115e822d7f29",
+      "bytes": 726545
+    },
+    "author_retained:d09bdbc5493c3ea9c6ee76c3d7de6d5e0b1268e1279c63556cf0a2d4f212275b": {
+      "source_id": "author_retained:d09bdbc5493c3ea9c6ee76c3d7de6d5e0b1268e1279c63556cf0a2d4f212275b",
+      "sha256": "d09bdbc5493c3ea9c6ee76c3d7de6d5e0b1268e1279c63556cf0a2d4f212275b",
+      "bytes": 3678608
+    },
+    "author_retained:3f7784f26db0f3c10b00298f41cb5c9be0bd31ece89be08fe2c550b7cff1e49f": {
+      "source_id": "author_retained:3f7784f26db0f3c10b00298f41cb5c9be0bd31ece89be08fe2c550b7cff1e49f",
+      "sha256": "3f7784f26db0f3c10b00298f41cb5c9be0bd31ece89be08fe2c550b7cff1e49f",
+      "bytes": 48007
+    },
+    "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa": {
+      "source_id": "author_retained:11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+      "sha256": "11398a3b6dbdc4e6a9d1afe7590669b8361c9d72833b1732dda87750da71cbaa",
+      "bytes": 1161176
+    },
+    "author_retained:c2686656ff70faa92d4c7e4dcf3023d420df9d0f4b7a6abb0dd6942affec9a98": {
+      "source_id": "author_retained:c2686656ff70faa92d4c7e4dcf3023d420df9d0f4b7a6abb0dd6942affec9a98",
+      "sha256": "c2686656ff70faa92d4c7e4dcf3023d420df9d0f4b7a6abb0dd6942affec9a98",
+      "bytes": 405586
+    },
+    "author_retained:c933289decf8b406fccf7127e35dd74bd851ad93de47f33a23c25a47586bba57": {
+      "source_id": "author_retained:c933289decf8b406fccf7127e35dd74bd851ad93de47f33a23c25a47586bba57",
+      "sha256": "c933289decf8b406fccf7127e35dd74bd851ad93de47f33a23c25a47586bba57",
+      "bytes": 12539
+    },
+    "author_retained:fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f": {
+      "source_id": "author_retained:fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f",
+      "sha256": "fc083f5d79c36dd8566ef4b2a133fba6ae16a5ff8dd140c8317f237659847e8f",
+      "bytes": 232455
+    },
+    "author_retained:5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e": {
+      "source_id": "author_retained:5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
+      "sha256": "5f898369f1fad92c62499a841ba4ef6579b44b66bbbddac57d0e3490b4e91a9e",
+      "bytes": 20858,
+      "repository_path": "LLM_Virtual_Screening/results/third_round/molecule_checks.csv"
+    },
+    "author_retained:23358b9cdd955abd3143d885c938925ea50138b8baca847fb5ae736f1cd16596": {
+      "source_id": "author_retained:23358b9cdd955abd3143d885c938925ea50138b8baca847fb5ae736f1cd16596",
+      "sha256": "23358b9cdd955abd3143d885c938925ea50138b8baca847fb5ae736f1cd16596",
+      "bytes": 25758
+    },
+    "author_retained:e000aa0eb94ac66f05345d8dab51c0b6eb9838cedd30a0764d796b3a49d0cdd2": {
+      "source_id": "author_retained:e000aa0eb94ac66f05345d8dab51c0b6eb9838cedd30a0764d796b3a49d0cdd2",
+      "sha256": "e000aa0eb94ac66f05345d8dab51c0b6eb9838cedd30a0764d796b3a49d0cdd2",
+      "bytes": 29680
+    },
+    "author_retained:ff6e6509ec566ba24a6792492fb61df464f8b08da1ac2eea3c4abdcad14cd01f": {
+      "source_id": "author_retained:ff6e6509ec566ba24a6792492fb61df464f8b08da1ac2eea3c4abdcad14cd01f",
+      "sha256": "ff6e6509ec566ba24a6792492fb61df464f8b08da1ac2eea3c4abdcad14cd01f",
+      "bytes": 2551
+    },
+    "author_retained:ce79a2f955c60ac16e170ad586e54968534af0febb20af91aee976e048906782": {
+      "source_id": "author_retained:ce79a2f955c60ac16e170ad586e54968534af0febb20af91aee976e048906782",
+      "sha256": "ce79a2f955c60ac16e170ad586e54968534af0febb20af91aee976e048906782",
+      "bytes": 17436
+    },
+    "author_retained:4069ca68d739574be8f1b46e713e668d7c40c6b68ee9473f87b48dab326c8c92": {
+      "source_id": "author_retained:4069ca68d739574be8f1b46e713e668d7c40c6b68ee9473f87b48dab326c8c92",
+      "sha256": "4069ca68d739574be8f1b46e713e668d7c40c6b68ee9473f87b48dab326c8c92",
+      "bytes": 140991
+    },
+    "author_retained:59c4b7d90a44edff03fc93aace6b38981802ff58bb4f733df4ae63d46844c10f": {
+      "source_id": "author_retained:59c4b7d90a44edff03fc93aace6b38981802ff58bb4f733df4ae63d46844c10f",
+      "sha256": "59c4b7d90a44edff03fc93aace6b38981802ff58bb4f733df4ae63d46844c10f",
+      "bytes": 998277
+    },
+    "author_retained:784bdf3fbc3ada896be579f2719fe11c820e096897c16cc98493700e96c917a4": {
+      "source_id": "author_retained:784bdf3fbc3ada896be579f2719fe11c820e096897c16cc98493700e96c917a4",
+      "sha256": "784bdf3fbc3ada896be579f2719fe11c820e096897c16cc98493700e96c917a4",
+      "bytes": 270211
+    },
+    "author_retained:0c4eb2d318182c5f240d63aef44f949d6b7527172baa9f4ca65bafacf66e1e8b": {
+      "source_id": "author_retained:0c4eb2d318182c5f240d63aef44f949d6b7527172baa9f4ca65bafacf66e1e8b",
+      "sha256": "0c4eb2d318182c5f240d63aef44f949d6b7527172baa9f4ca65bafacf66e1e8b",
+      "bytes": 1005479
+    },
+    "author_retained:d31f7ba26fda18c53b3b5d12d7691bb89e5bc75451dcf8efa9ecf841c642a405": {
+      "source_id": "author_retained:d31f7ba26fda18c53b3b5d12d7691bb89e5bc75451dcf8efa9ecf841c642a405",
+      "sha256": "d31f7ba26fda18c53b3b5d12d7691bb89e5bc75451dcf8efa9ecf841c642a405",
+      "bytes": 9553,
+      "repository_path": "LLM_Virtual_Screening/data/experimental/protocol.csv"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+content_type,description,literature_molecule_count,expansion_stage_count,expanded_molecule_count
+Schematic,"Literature mining and structure curation, comparison of molecular representations, and LLM-guided expansion with RDKit checks and PubChem matching.",822,10,24327

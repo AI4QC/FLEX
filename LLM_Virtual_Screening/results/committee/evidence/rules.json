@@ -1,0 +1,486 @@
+{
+  "rules": [
+    {
+      "rule_id": "R1",
+      "endpoint": "anode_CE",
+      "threshold_rule": "Use reported Li/Cu CE. At each available concentration in {1,3,5} wt%, \u0394CE = CEcandidate - 85.16 percentage points: improved if \u0394CE > +0.5 pp, worse if \u0394CE < -0.5 pp, otherwise equivalent, including both boundaries. With all three measured, all three improved means improved; at least one but not all improved means mixed; none improved means not_improved. Missing concentrations remain null; do not equate all available with all three or fabricate a complete three-concentration verdict.",
+      "evidence_ids": [
+        "B034",
+        "B016",
+        "B031",
+        "R2-027",
+        "R2-026",
+        "R2-034",
+        "R2-062",
+        "R2-012",
+        "R2-064"
+      ],
+      "uncertainty": "All supplied CE concentrations are available. The classifier is an operational definition, not a mechanistic law or a significance test; replicate uncertainty is not supplied.",
+      "prospective_test": "Measure blinded CE at 1, 3, and 5 wt% with the matched Aurbach Li/Cu protocol: 0.5 mA cm\u22122, QT = 5 mAh cm\u22122, QC = 1 mAh cm\u22122. Apply the fixed thresholds and preserve missingness.",
+      "measurement_or_prediction_required": "Measured CE at each concentration; DFT, LUMO, cleavage, and MD cannot substitute."
+    },
+    {
+      "rule_id": "R2",
+      "endpoint": "anode_CE",
+      "threshold_rule": "Retain H1 only as a post hoc, prospective CE-only sufficiency hypothesis: an exact direct aliphatic alpha-C-F carbonyl motif AND an independently established first-electron C-F cleavage endpoint predicts \u0394CE > +0.5 pp at each of 1, 3, and 5 wt%. Failure to meet the antecedent makes H1 inapplicable, not a prediction of CE failure. Do not add fitted reduction or net-defluorination cutoffs.",
+      "evidence_ids": [
+        "B034",
+        "R2-012",
+        "B031",
+        "R2-027"
+      ],
+      "uncertainty": "Only two exact supporting conjunctions exist. This is neither necessary nor validated and does not identify SEI chemistry. Rule-26 votes were keep 3, modify 1, delete 1; member_B's objection that the hypothesis misses B031 remains recorded.",
+      "prospective_test": "Preregister the exact graph and cleavage conjunction before observing outcomes, establish cleavage independently, and test blinded 1/3/5 wt% CE in new candidates, including outside-conjunction controls.",
+      "measurement_or_prediction_required": "Exact molecular graph, independently established first-electron cleavage endpoint, and measured CE. Net potential or library LUMO cannot substitute for cleavage or CE."
+    },
+    {
+      "rule_id": "R3",
+      "endpoint": "anode_CE",
+      "threshold_rule": "Strong reduction priority or net defluorination at or above the accepted FEC reference of 2.5574842108488838 V is insufficient to assign CE improvement. Apply R1 independently; a below-FEC value also does not imply CE failure or no LiF.",
+      "evidence_ids": [
+        "B016",
+        "R2-062",
+        "R2-064",
+        "R2-026"
+      ],
+      "uncertainty": "Counterexamples establish insufficiency, not the cause of failure. Thermodynamic endpoints do not measure composition, barriers, rates, or productive passivation.",
+      "prospective_test": "Measure CE in preregistered strong-reduction and above-/below-FEC groups. Compare B016 and B031 using direct SEI composition and reduction-kinetics measurements to test, rather than assume, proposed pathway explanations.",
+      "measurement_or_prediction_required": "Direct CE is required for classification; composition measurements and kinetic analysis are additionally required for mechanistic claims."
+    },
+    {
+      "rule_id": "R4",
+      "endpoint": "full_cell_retention",
+      "threshold_rule": "Calculate retention80 = 100 \u00d7 median(Q78..Q82 available)/Q3 in Li/NCM811 at 4.7 V, 28 \u00b0C, 1C, with 1C = 1.63 mA cm\u22122. Compare the median of available 1/3/5 wt% retention values strictly with BE 11.255433134539572%; only greater values have favorable retention direction. Preserve concentration values, availability, C80, censoring, and last-observed cycles. Never transfer a CE label to retention.",
+      "evidence_ids": [
+        "B034",
+        "B016",
+        "B031",
+        "R2-027",
+        "R2-026",
+        "R2-034",
+        "R2-062",
+        "R2-012",
+        "R2-064"
+      ],
+      "uncertainty": "This is an operational point comparison, not an independently validated categorical gold standard. The low BE and median aggregation can obscure severe concentration dependence. Retention80 and C80 are distinct endpoints.",
+      "prospective_test": "Collect independent blinded full-cell traces at all three loadings; retain the Q3 baseline and 78\u201382 window. Compute C80 as the first trailing five-observation median/Q3 below 0.8, censoring future non-crossing traces at their last observation. Repeat and extend R2-062 concentration tests, including intermediate loadings.",
+      "measurement_or_prediction_required": "Measured capacity traces, retention-window observations, C80 and termination metadata. Without direct retention data, candidate-level retention is not_evaluable."
+    },
+    {
+      "rule_id": "R5",
+      "endpoint": "float49",
+      "threshold_rule": "Identify each trace's measured 4.9 V stage from its recorded program and trace-specific boundaries; take median current in its terminal 10%, then the median across available 1/3/5 wt% conditions. Improvement requires strictly <5 \u00b5A. Equality is not improvement. Missing concentrations or stage boundaries remain missing.",
+      "evidence_ids": [
+        "B034",
+        "B016",
+        "B031",
+        "R2-027",
+        "R2-026",
+        "R2-034",
+        "R2-062",
+        "R2-012",
+        "R2-064"
+      ],
+      "uncertainty": "Nominal resolution is 1 \u00b5A; reported zero does not establish literally zero parasitic reaction. Several rows supply endpoint values without all stage metadata, so those values can be summarized but missing boundaries cannot be reconstructed. Descriptor correlations remain disputed and unvalidated.",
+      "prospective_test": "Collect replicated floating traces with recorded voltage programs and explicit stage boundaries. Preregister oxidation/scaffold comparisons without fitting a HOMO cutoff to these nine candidates; optionally use gas analysis to investigate parasitic products.",
+      "measurement_or_prediction_required": "Measured current traces and stage metadata; oxidation or HOMO predictions cannot assign an unmeasured endpoint."
+    },
+    {
+      "rule_id": "R6",
+      "endpoint": "polar05",
+      "threshold_rule": "Measure median absolute voltage in the Li/Li 0.5 mA cm\u22122 rate-test step over [28.5,30.0) h, then take the median across available 1/3/5 wt% conditions. Improvement requires strictly <46.5 mV. Equality is not improvement; missing conditions remain null.",
+      "evidence_ids": [
+        "B034",
+        "B016",
+        "B031",
+        "R2-027",
+        "R2-026",
+        "R2-034",
+        "R2-062",
+        "R2-012",
+        "R2-064"
+      ],
+      "uncertainty": "Six supplied aggregates are below BE. Small differences, including B031's 47.4 mV, have no supplied replicate uncertainty. This endpoint does not identify transport, SEI, morphology, or full-cell impedance causes.",
+      "prospective_test": "Collect blinded replicated Li/Li traces with the fixed window and loadings. Test predefined scaffold hypotheses with independent polarization and EIS measurements rather than relaxing thresholds after observing B031.",
+      "measurement_or_prediction_required": "Measured voltage-time data in the specified step; thermodynamic and MD descriptors cannot substitute."
+    },
+    {
+      "rule_id": "R7",
+      "endpoint": "full_cell_retention",
+      "threshold_rule": "Retain MD enrichment only as a limitation on retention inference: enriched E \u22651.5, excluded E \u22640.5, neutral 0.5<E<1.5. Current bins do not assign retention outcomes or justify fine ranking. An enriched-conditioned claim has an empty antecedent here and is untestable, not confirmed.",
+      "evidence_ids": [
+        "B034",
+        "B016",
+        "B031",
+        "R2-027",
+        "R2-026",
+        "R2-034",
+        "R2-062",
+        "R2-012",
+        "R2-064"
+      ],
+      "uncertainty": "Single-seed approximately 3 wt% MD lacks independent uncertainty and concentration coverage. Rule-7 votes were keep 3, modify 1, delete 1; deletion dissent concerns carrying an unnecessary MD-only rule, not permission to infer retention from MD.",
+      "prospective_test": "Obtain independent-seed MD at relevant loadings and matched full-cell experiments; preregister broad-bin comparisons and assess whether bins add reproducible predictive information.",
+      "measurement_or_prediction_required": "Direct retention measurements remain required; replicated MD is additionally required for any prospective solvation-conditioned hypothesis."
+    },
+    {
+      "rule_id": "R8",
+      "endpoint": "polar05",
+      "threshold_rule": "MD enrichment bins must not replace or override R6, and continuous enrichment values must not be used for fine polar05 ranking. Use E \u22651.5 enriched, E \u22640.5 excluded, and 0.5<E<1.5 neutral only as broad coordination descriptors.",
+      "evidence_ids": [
+        "B034",
+        "B016",
+        "B031",
+        "R2-027",
+        "R2-026",
+        "R2-034",
+        "R2-062",
+        "R2-012",
+        "R2-064"
+      ],
+      "uncertainty": "Zero enriched, seven excluded, and two neutral cases cannot validate an enriched-conditioned benefit. Bulk MD does not establish interface localization or transport through an unmeasured SEI.",
+      "prospective_test": "Preregister bin-level comparisons, obtain replicate-adequate MD and independent polar05 measurements, and test incremental predictive value without overriding the measured endpoint.",
+      "measurement_or_prediction_required": "Direct polar05 data, plus actual replicated enrichment measurements or simulations for any bin-conditioned analysis."
+    }
+  ],
+  "hypotheses": {
+    "H1": "Revised and restricted to prospective anode_CE sufficiency only. The exact direct aliphatic alpha-C-F carbonyl plus first-electron C-F cleavage conjunction has two post hoc supporting cases, B034 and R2-012. It is not necessary, validated, causal, or transferable to retention, float49, polar05, or SEI composition. B031 and R2-027 demonstrate CE benefit outside the conjunction. Rule-26 tally: keep 3, modify 1, delete 1; member_B's deletion dissent is preserved. Candidates outside H1 are not predicted to fail.",
+    "H2": "withdrawn"
+  },
+  "unresolved": [
+    "The chair casts no vote. Every candidate-rule tally is preserved in its decision reason. Majority dispositions are distinguished from evidentiary validation; ties are explicitly unresolved and administratively consolidated rather than broken by a sixth vote.",
+    "Majority keep votes on Rules 9, 10, 20, 21, and 23 preserve disputed exploratory proposals, not validated deterministic predictions. Their limitations and counterexamples prevent inclusion as additional operational classifiers in the eight-rule forecast.",
+    "All five members withdraw H2. Zero E \u22651.5 cases neither confirm nor contradict its enriched antecedent.",
+    "Thermodynamic potentials and optimized connectivity do not establish SEI composition, causality, barriers, kinetics, LiF amount, or an additional electron count. The accepted FEC net endpoint is exactly 2.5574842108488838 V.",
+    "First-electron C-F cleavage, first-electron S-O cleavage, net one-electron defluorination, and intact-molecule reduction are distinct. Library LUMO/HOMO descriptors must not be treated as measured reduction potentials or substituted for independent oxidation and floating measurements.",
+    "Current uniform HF/6-31G* two-stage RESP MD uses one seed per candidate, fixed 2\u201310 ns and approximately 3 wt% loading. No independent replicate uncertainty, fine ranking, 1\u20135 wt% trend, interface localization, or causal endpoint inference follows.",
+    "The mechanism behind B031's high CE and retention remains unknown. Ring opening, polymerization, conjugated reduction, and later defluorination require direct tests rather than being inferred from success.",
+    "R2-062's 1 wt% retention failure versus high 3/5 wt% retention remains unexplained. Intermediate-loading tests, extended replicated cycling, film characterization, and electrode-specific measurements are needed; cathode selectivity and solubility thresholds are hypotheses.",
+    "B034's rising CE with loading but falling retention and elevated float current require independent tests of crosstalk, film growth, and parasitic reactions. Its favorable retention direction does not imply long C80 life.",
+    "SEI/cathode surface analysis, reduction-kinetics measurements, gas analysis during floating, and EIS can investigate member-proposed mechanisms. Bulk MD alone cannot verify transport through an SEI whose composition and structure are unknown.",
+    "All supplied 1/3/5 wt% experimental endpoint values are available. Future missing concentrations remain null, and missing float-stage boundaries must not be invented. Reported medians are point summaries, not replicate-based confidence estimates.",
+    "All supplied C80 records are right_censored=false. Preserve first threshold crossing and last-observed cycles separately; future non-crossing traces must be censored. R2-062 3/5 wt% ends at cycles 114/116 and R2-064 ends at 85/89/101, not 412."
+  ],
+  "rule_decisions": [
+    {
+      "rule_id": "Rule-1",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 4, modify 1, delete 0. Retain the endpoint definition, consolidated into R1 and the unanimously retained Rule-25. The latter resolves the candidate's 'all available' ambiguity: complete improved status requires all three concentrations, not silently omitted missing conditions."
+    },
+    {
+      "rule_id": "Rule-2",
+      "decision": "modify",
+      "member": "member_E",
+      "reason": "Votes: keep 1, modify 3, delete 1. Adopt the majority restriction in R2. B034 and R2-012 provide n=2 post hoc support; B031 and R2-027 show non-necessity. Preserve member_B's deletion dissent without treating an outside-antecedent success as a logical counterexample to sufficiency."
+    },
+    {
+      "rule_id": "Rule-3",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 5, modify 0, delete 0. Unanimous negative-sufficiency safeguard becomes R3. B016 is the decisive strong-reduction/above-FEC failure; R2-062 and R2-064 provide additional distinct limitations."
+    },
+    {
+      "rule_id": "Rule-4",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 4, modify 1, delete 0. Retain and consolidate with unanimous Rules 27\u201328 in R4. Use the specified retention80 formula and strict median comparison, preserving C80 and concentration dependence rather than claiming a validated mechanistic benefit."
+    },
+    {
+      "rule_id": "Rule-5",
+      "decision": "modify",
+      "member": "member_E",
+      "reason": "Votes: keep 2, modify 3, delete 0. Majority modification aligns the rule with unanimous Rule-29 and R5: <5 \u00b5A is improvement; 5 \u00b5A is equality. Preserve trace-specific boundaries and 1 \u00b5A nominal resolution."
+    },
+    {
+      "rule_id": "Rule-6",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 4, modify 1, delete 0. Retain and consolidate with unanimous Rule-30 in R6, explicitly using [28.5,30.0) h and strict <46.5 mV after concentration-median aggregation."
+    },
+    {
+      "rule_id": "Rule-7",
+      "decision": "keep",
+      "member": "member_B",
+      "reason": "Votes: keep 3, modify 1, delete 1. Retain only its stated limitation/untestability function in R7, not an MD-only predictor. Member_E's deletion dissent and member_A's limitation-only modification are preserved; zero enriched cases cannot validate an enriched-conditioned rule."
+    },
+    {
+      "rule_id": "Rule-8",
+      "decision": "delete",
+      "member": "member_E",
+      "reason": "Votes: keep 1, modify 1, delete 3. Delete by majority. B016 satisfies the actual antecedent and fails the conclusion. B031 and R2-027 remain observations of success without initial C-F cleavage, not proof of the generalized implication."
+    },
+    {
+      "rule_id": "Rule-9",
+      "decision": "keep",
+      "member": "member_B",
+      "reason": "Votes: keep 3, modify 1, delete 1. Record the majority keep as an exploratory association, not validated prediction. The quoted strength is disputed: B034 has more_stable oxidation but only 26.1409% retention, while less_stable R2-026 has 62.1472%. Member_A's qualification and member_E's deletion dissent remain unresolved; direct R4 governs labels."
+    },
+    {
+      "rule_id": "Rule-10",
+      "decision": "keep",
+      "member": "member_D",
+      "reason": "Votes: keep 3, modify 1, delete 1. Preserve the majority's exploratory correlation, not a deterministic or strict-improvement rule. B034's 15 \u00b5A defeats a categorical more-stable guarantee, and R2-027 equals rather than improves upon BE. Member_E's deletion and member_A's measurement qualification remain explicit; R5 governs endpoint assignment."
+    },
+    {
+      "rule_id": "Rule-11",
+      "decision": "modify",
+      "member": "member_D",
+      "reason": "Votes: keep 0, modify 3, delete 2. Majority modification removes causal 'leads to' language and separates measured scaffold associations from MD bins. Decomposition products and their resistance effects are not measured. Carry only a prospective hypothesis requiring polarization, EIS, and replicated MD; R6/R8 govern."
+    },
+    {
+      "rule_id": "Rule-12",
+      "decision": "keep",
+      "member": "member_C",
+      "reason": "Votes: keep 3, modify 2, delete 0. Retain the measured R2-062 observation and its concentration split. The two modification votes correctly limit interpretation: one molecule does not establish weak-reduction or neutral-solvation causality, cathode selectivity, or a predictive generalization."
+    },
+    {
+      "rule_id": "Rule-13",
+      "decision": "modify",
+      "member": "member_E",
+      "reason": "Votes: keep 1, modify 2, delete 2. No majority; modification and deletion tie. Administrative consolidation into the majority-supported restricted H1 avoids a sixth vote and preserves the unresolved disposition. Do not retain >1.5 V as a validated cutoff. B031 refutes necessity, not this antecedent-conclusion implication."
+    },
+    {
+      "rule_id": "Rule-14",
+      "decision": "modify",
+      "member": "member_C",
+      "reason": "Votes: keep 0, modify 3, delete 2. Record the majority request for modification, but the suggested relaxed threshold is not established: R2-012 has 9 \u00b5A, and R2-027 has exactly 5 \u00b5A rather than <5. Replace the deterministic cutoff with an unvalidated prospective descriptor hypothesis requiring direct float tests; do not fit a replacement cutoff to observed outcomes."
+    },
+    {
+      "rule_id": "Rule-15",
+      "decision": "delete",
+      "member": "member_B",
+      "reason": "Votes: keep 0, modify 1, delete 4. Delete by majority. Preserve B031's measured >80% retention and the prospective test of new class analogues, but not a validated class implication from n=1."
+    },
+    {
+      "rule_id": "Rule-16",
+      "decision": "delete",
+      "member": "member_E",
+      "reason": "Votes: keep 0, modify 2, delete 3. Delete by majority. Relaxing the threshold to 50 mV after observing B031 would neither validate a predictor nor establish improvement relative to the 46.5 mV BE."
+    },
+    {
+      "rule_id": "Rule-17",
+      "decision": "modify",
+      "member": "member_E",
+      "reason": "Votes: keep 1, modify 3, delete 1. Majority modification merges the proposal into R2. The two supporting cases do not validate additional reduction/net-potential cutoffs or a mechanistic conclusion."
+    },
+    {
+      "rule_id": "Rule-18",
+      "decision": "modify",
+      "member": "member_B",
+      "reason": "Votes: keep 1, modify 2, delete 2. No majority; modification and deletion tie. Administratively restrict to a counterexample-bearing exploratory observation, not an operative >70% predictor. B034's 26.1409% median invalidates the stated guarantee. The tie remains unresolved; R4 supplies the measurement rule."
+    },
+    {
+      "rule_id": "Rule-19",
+      "decision": "modify",
+      "member": "member_B",
+      "reason": "Votes: keep 2, modify 1, delete 2. No majority; keep and delete tie. Administrative modification marks the proposal disputed and non-operative, without a chair tie-break. The quoted oxidation label is incorrect: R2-012 is comparable and does not meet the full oxidation antecedent. B034 is the relevant more-stable/non-aromatic high-float counterexample; neither a HOMO cutoff nor a low-float guarantee is validated."
+    },
+    {
+      "rule_id": "Rule-20",
+      "decision": "keep",
+      "member": "member_D",
+      "reason": "Votes: keep 3, modify 1, delete 1. Preserve majority retention as a single-case exploratory negative hypothesis, not a validated classifier or causal account. Also correct the logical ambiguity: 'at least one worse' does not imply not_improved when another concentration improves; that can be mixed. R1 controls labels."
+    },
+    {
+      "rule_id": "Rule-21",
+      "decision": "keep",
+      "member": "member_B",
+      "reason": "Votes: keep 3, modify 1, delete 1. Preserve majority support for an exploratory elevated-leakage association. The stronger >10 \u00b5A candidate threshold is contradicted by R2-026 at 8 and R2-034 at 9 \u00b5A, although both exceed BE. This unresolved difference between qualitative support and the written quantitative rule prevents operational predictive use."
+    },
+    {
+      "rule_id": "Rule-22",
+      "decision": "modify",
+      "member": "member_A",
+      "reason": "Votes: keep 1, modify 2, delete 2. No majority; modification and deletion tie. Administratively preserve B031/R2-027 as measured outside-H1 successes, not a generalized predictor. B016 satisfies the actual broad antecedent and is a direct counterexample; R2-062 illustrates a separate thermodynamic limitation but does not satisfy the strong-reduction/excluded conjunction."
+    },
+    {
+      "rule_id": "Rule-23",
+      "decision": "keep",
+      "member": "member_B",
+      "reason": "Votes: keep 3, modify 1, delete 1. Preserve the majority's exploratory proposal, with its evidentiary limit explicit: only R2-064 clearly satisfies the exact antecedent. R2-034 has neither an ester nor sub-FEC net defluorination. 'Due to limited productive LiF formation' is unverified and is not adopted as a committee mechanism. Direct CE and prospective matched analogues are required."
+    },
+    {
+      "rule_id": "Rule-24",
+      "decision": "modify",
+      "member": "member_B",
+      "reason": "Votes: keep 1, modify 2, delete 2. No majority; modification and deletion tie. Administrative modification removes the operative \u226440 mV claim and preserves only a prospective scaffold question. B031 contradicts the conclusion; R2-012 is a linear diester outside the cyclic antecedent. R6 governs polarization classification."
+    },
+    {
+      "rule_id": "Rule-25",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 5, modify 0, delete 0. Unanimously retain as the authoritative CE operational definition in R1, including inclusive equivalence boundaries, all-three improved requirement, and no imputation."
+    },
+    {
+      "rule_id": "Rule-26",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 3, modify 1, delete 1. Majority retention supplies R2. Interpret 'only when' as the scope in which this hypothesis makes a positive forecast, not a necessary condition for all CE benefit. Preserve member_B's deletion and member_C's incompleteness qualification; n=2 remains unvalidated."
+    },
+    {
+      "rule_id": "Rule-27",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 5, modify 0, delete 0. Unanimously retain in R4. Preserve the retention window, Q3 baseline, strict comparison, concentration-level data, C80 and actual observation horizons."
+    },
+    {
+      "rule_id": "Rule-28",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 5, modify 0, delete 0. Unanimously retain and integrate into R4. B034's rank/loading conflict and R2-062's directional conflict demonstrate why CE cannot substitute for retention measurement."
+    },
+    {
+      "rule_id": "Rule-29",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 5, modify 0, delete 0. Unanimously retain in R5. It resolves Rule-5's equality issue and requires trace-specific terminal-10% aggregation without fabricated stage metadata."
+    },
+    {
+      "rule_id": "Rule-30",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 5, modify 0, delete 0. Unanimously retain in R6 with the exact half-open time window, absolute-voltage median, concentration median, strict BE comparison, and null missing conditions."
+    },
+    {
+      "rule_id": "Rule-31",
+      "decision": "keep",
+      "member": "member_E",
+      "reason": "Votes: keep 5, modify 0, delete 0. Unanimously retain in R8. Broad enrichment bins remain descriptive; no fine ranking or causal polarization inference is authorized, and H2 remains withdrawn rather than confirmed by an empty antecedent."
+    }
+  ],
+  "votes": {
+    "Rule-1": {
+      "modify": 1,
+      "keep": 4
+    },
+    "Rule-2": {
+      "modify": 3,
+      "delete": 1,
+      "keep": 1
+    },
+    "Rule-3": {
+      "keep": 5
+    },
+    "Rule-4": {
+      "modify": 1,
+      "keep": 4
+    },
+    "Rule-5": {
+      "modify": 3,
+      "keep": 2
+    },
+    "Rule-6": {
+      "modify": 1,
+      "keep": 4
+    },
+    "Rule-7": {
+      "modify": 1,
+      "keep": 3,
+      "delete": 1
+    },
+    "Rule-8": {
+      "delete": 3,
+      "modify": 1,
+      "keep": 1
+    },
+    "Rule-9": {
+      "modify": 1,
+      "keep": 3,
+      "delete": 1
+    },
+    "Rule-10": {
+      "modify": 1,
+      "keep": 3,
+      "delete": 1
+    },
+    "Rule-11": {
+      "delete": 2,
+      "modify": 3
+    },
+    "Rule-12": {
+      "modify": 2,
+      "keep": 3
+    },
+    "Rule-13": {
+      "modify": 2,
+      "delete": 2,
+      "keep": 1
+    },
+    "Rule-14": {
+      "delete": 2,
+      "modify": 3
+    },
+    "Rule-15": {
+      "delete": 4,
+      "modify": 1
+    },
+    "Rule-16": {
+      "delete": 3,
+      "modify": 2
+    },
+    "Rule-17": {
+      "modify": 3,
+      "delete": 1,
+      "keep": 1
+    },
+    "Rule-18": {
+      "delete": 2,
+      "modify": 2,
+      "keep": 1
+    },
+    "Rule-19": {
+      "delete": 2,
+      "modify": 1,
+      "keep": 2
+    },
+    "Rule-20": {
+      "modify": 1,
+      "keep": 3,
+      "delete": 1
+    },
+    "Rule-21": {
+      "modify": 1,
+      "keep": 3,
+      "delete": 1
+    },
+    "Rule-22": {
+      "modify": 2,
+      "delete": 2,
+      "keep": 1
+    },
+    "Rule-23": {
+      "modify": 1,
+      "keep": 3,
+      "delete": 1
+    },
+    "Rule-24": {
+      "delete": 2,
+      "modify": 2,
+      "keep": 1
+    },
+    "Rule-25": {
+      "keep": 5
+    },
+    "Rule-26": {
+      "keep": 3,
+      "delete": 1,
+      "modify": 1
+    },
+    "Rule-27": {
+      "keep": 5
+    },
+    "Rule-28": {
+      "keep": 5
+    },
+    "Rule-29": {
+      "keep": 5
+    },
+    "Rule-30": {
+      "keep": 5
+    },
+    "Rule-31": {
+      "keep": 5
+    }
+  }
+}

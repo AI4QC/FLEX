@@ -1,0 +1,10 @@
+additive_id,original_id,order,group,color_hex,candidate_id,SMILES,chemical_name
+P031,B031,1,Pilot,#2A8C82,VS_C12810,O=C1C=C(C(F)(F)F)C(=O)O1,"3-(Trifluoromethyl)furan-2,5-dione"
+P034,B034,2,Pilot,#B8902A,VS_C00882,CCOC(=O)C(F)(F)C(F)(F)C(=O)OCC,"Diethyl 2,2,3,3-tetrafluorosuccinate"
+P016,B016,3,Pilot,#8E5B4A,VS_C17346,Cc1ccc(S(=O)(=O)OCC(F)(F)C(F)(F)F)cc1,"2,2,3,3,3-Pentafluoropropyl 4-methylbenzenesulfonate"
+F027,R2-027,4,Feedback,#4779B5,VS_C04130,O=C1OC(=O)C(F)(F)C1(F)F,Tetrafluorosuccinic anhydride
+F012,R2-012,5,Feedback,#8B9E56,VS_C01019,COC(=O)C(F)(F)C(=O)OC,"Dimethyl 2,2-difluoromalonate"
+F026,R2-026,6,Feedback,#8573AA,VS_C01352,COC(=O)c1ccc(F)c(C(F)(F)F)c1,Methyl 4-fluoro-3-(trifluoromethyl)benzoate
+F062,R2-062,7,Feedback,#D47743,VS_C02589,O=C1OCC(CF)O1,"4-(Fluoromethyl)-1,3-dioxolan-2-one"
+F064,R2-064,8,Feedback,#49A9C5,VS_C07659,COC(=O)c1ccc(C#N)cc1F,Methyl 4-cyano-2-fluorobenzoate
+F034,R2-034,9,Feedback,#C57C94,VS_C03559,N#Cc1cccc(F)c1C(F)(F)F,3-Fluoro-2-(trifluoromethyl)benzonitrile

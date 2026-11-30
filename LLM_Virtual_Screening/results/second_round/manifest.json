@@ -1,0 +1,67 @@
+{
+  "schema_version": "second_round_analysis_v2",
+  "source": {
+    "candidate_cards_sha256": "878486caa503f113a81aef664823eb1cc71ec8c7cc41b52018ddc7fbe520efcb",
+    "accepted_composite_manifest_sha256": {
+      "claude": "bf8bc505a25968f2ad2545f1d1aec369b5de6c15a8fef043b816751e5681e0fd",
+      "gpt": "4fb6d2dba5aa1f1f99c3c6879e60c63ab88249e62e01ebbf761e1523cae901a9",
+      "gemini": "764cb9dd5a2d9c8bd317b09f9fd5e469d3aea07e0f4c928f536f189590ec2606",
+      "qwen": "166b5dd37445e6585f05a788ff9a53b5bd6bfcd7ccd8b64b9eac41d8ba0964af",
+      "minimax": "ecd569be2c5b284534fa1fd1bcaecd04b58a7998214afa5797ea0d88c6f6e658"
+    },
+    "first_round_consensus_sha256": "56673b1c12248e88db6535dff3af1ee6afd79c8df91a7a5002eb5feb8066f65a",
+    "availability_sha256": "230a6cc7fd78e7220cbfd4fb4078e0dc646d3f71f90f1c62e85cc9e92af3c540"
+  },
+  "artifacts": [
+    {
+      "path": "rankings/model_prompt_top20.csv",
+      "records": 400,
+      "sha256": "906f8a07649f29adabbf00ab8f8c972e898b83c26b97997ca623a06f0deaf735"
+    },
+    {
+      "path": "consensus/prompt_top20_union.csv",
+      "records": 303,
+      "sha256": "c6cb029280e66e9309f2078613862d450a110bcf3ff4470755ffd27db21cf151"
+    },
+    {
+      "path": "consensus/prompt_consensus_ge3.csv",
+      "records": 23,
+      "sha256": "598cdb95ac8d8f6fc13166a0f61c2f34b53004ad52433876652faa9e5f6fd342"
+    },
+    {
+      "path": "comparisons/prompt_consensus_membership.csv",
+      "records": 11,
+      "sha256": "2f577be4081d0ea615dde7a6054c84934e26c84ef68b32a0b82a64ec5cb957f6"
+    },
+    {
+      "path": "comparisons/cross_round_consensus.csv",
+      "records": 12,
+      "sha256": "cd813dee1b0d7b48090318aad8fcb75806f5e973fa4c9ac5643b6c4d40acf5f7"
+    },
+    {
+      "path": "expert_review/p4_review_pool_internal.csv",
+      "records": 74,
+      "sha256": "c8e7925bfb977045cf091a05b3974aa0e177343e28c950bb07f3fcc90cf744b6"
+    },
+    {
+      "path": "summary.json",
+      "records": null,
+      "sha256": "1aef65e132657bff11667edd9cb1fbe673a93e50098a3e2b28e99e4b47a47e44"
+    },
+    {
+      "path": "availability.csv",
+      "records": 1346,
+      "sha256": "230a6cc7fd78e7220cbfd4fb4078e0dc646d3f71f90f1c62e85cc9e92af3c540"
+    },
+    {
+      "path": "expert_review/manifest.json",
+      "records": null,
+      "sha256": "37d432c094a942e384e751e57d20d6b3ea30dd4d5d8e65469fe67c63a41bd38e"
+    },
+    {
+      "path": "figures/manifest.json",
+      "records": null,
+      "sha256": "4fadbf9cff2632c760fb1c23230a611a1cb6b45500541f06f1c64dbdaef5b2ca"
+    }
+  ]
+}

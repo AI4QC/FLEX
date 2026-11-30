@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "hash_basis": "SHA256 of current public file bytes; source hashes are separately recorded in the curation manifest.",
+  "files": [
+    {
+      "path": "blind/A2_categorical.csv",
+      "sha256": "9c9d8088a97abe348d99519e1e92d9cf9bf0183ed243682d2d808984265ec229",
+      "bytes": 2057
+    },
+    {
+      "path": "blind/A2_cells.csv",
+      "sha256": "f930ca4bf9e5b5962dc79372c49a154b1181f85dc6f761a0a18b0f26984a9f8b",
+      "bytes": 31335
+    },
+    {
+      "path": "blind/A2_descriptor_baselines.csv",
+      "sha256": "47d3f2e4c5d2bb475aa24a5f353216d84f1d6a92657d686e83fcf03ee50000c6",
+      "bytes": 2532
+    },
+    {
+      "path": "blind/A2_ordinal.csv",
+      "sha256": "6514820fca4802862b8636a708d9ce349f349d3c55c1923e3afd876564fef656",
+      "bytes": 2583
+    },
+    {
+      "path": "blind/A2_scores.json",
+      "sha256": "1286cb6e7acc07e4cea4b5149b8dc0faee71e6383ca63744cbba45c8a54fa656",
+      "bytes": 134492
+    },
+    {
+      "path": "evidence/feedback_records.json",
+      "sha256": "27be3335c0b22409737349cad699c479fcc3995a2c80b4748ba329b7ff7386d5",
+      "bytes": 48656
+    },
+    {
+      "path": "evidence/lessons_mapping.csv",
+      "sha256": "4228f9feeff335b9f03b9e49071965d41fc1d41c9630c830dddab835d8ea3511",
+      "bytes": 5414
+    },
+    {
+      "path": "evidence/P5.schema.json",
+      "sha256": "3e0415e999d076e4f091ac22bc489341ec05724d9560b583175760ec3f64e4c7",
+      "bytes": 6506
+    },
+    {
+      "path": "evidence/rules.json",
+      "sha256": "5a00bbc55b355bcbb0f8720ce7ee94f905442360af1408bad10f9e37a7424f41",
+      "bytes": 28250
+    },
+    {
+      "path": "README.md",
+      "sha256": "95c7c4fe29153c4184a12f91c0970e1ed43df30ee0cafc1c1743f5d280d6740f",
+      "bytes": 1117
+    }
+  ]
+}

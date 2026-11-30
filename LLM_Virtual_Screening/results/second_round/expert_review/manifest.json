@@ -1,0 +1,29 @@
+{
+  "schema_version": "second_round_expert_review_v1",
+  "seed": 20260826,
+  "p4_molecule_review_rows": 74,
+  "insight_pilot_blocks": 10,
+  "insight_pilot_cards": 40,
+  "artifacts": [
+    {
+      "path": "p4_molecule_review.csv",
+      "sha256": "4a61492856bfcfdfdeb7ad07b23e113faf3d4160d06f4cbba6ff12ef25fc1854"
+    },
+    {
+      "path": "insight_blind_pilot.csv",
+      "sha256": "75afda8fcf6e9bdc33798ca5a2626aa6a443ce1ac66b3709af499d23b1ecab7d"
+    },
+    {
+      "path": "p4_pubchem_identity.csv",
+      "sha256": "c234ac2826f791d47aa14ae9b9c5206e35aab43e8811a0719c77c0eeafe8c4d1"
+    },
+    {
+      "path": "README.md",
+      "sha256": "e0684e125aa25e10eb06d65d0b6198b3e270e5cb9cc4b658b1caec01ca180037"
+    },
+    {
+      "path": "second_round_review_sample.xlsx",
+      "sha256": "bee97c29130107a83d78f9a2559b448ae6bb42eb8574138a4b14e29e5e29d100"
+    }
+  ]
+}

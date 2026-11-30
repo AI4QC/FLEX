@@ -1,0 +1,3 @@
+prompt,original_prompt,review,original_review,formal_library_molecules,nominating_models,nominations_per_model,total_nominations,unique_candidates,reviewer_count,additives_tested_as_pilot_feedback
+Pilot prompt,v006,Pilot review,first-round-p0,21131,5,20,100,75,5,3
+Feedback prompt,P4,Feedback review,second-round-p4,21131,5,20,100,74,5,0

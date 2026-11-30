@@ -1,0 +1,45 @@
+{
+  "schema_version": "expert_review_results_v1",
+  "artifacts": [
+    {
+      "path": "README.md",
+      "records": null,
+      "sha256": "7b041d916a28b452ca64b3bdb66be8290c812b6e11f71da74d1350218bdf764b"
+    },
+    {
+      "path": "data/scores.csv",
+      "records": 149,
+      "sha256": "73a1160ba90fd20c00409dd15915fd96cacd36268d4842a33eaf3af61290f2e4"
+    },
+    {
+      "path": "data/top20.csv",
+      "records": 20,
+      "sha256": "fd195cd09774c1f74e9085814d4f1efb06f2e83d36b269424275ed0ca325ed12"
+    },
+    {
+      "path": "data/space.csv",
+      "records": 24327,
+      "sha256": "ca1c33d562589af36ccb81ede8941ec7ca7d93327912ce671679ccac7aeae184"
+    },
+    {
+      "path": "data/summary.json",
+      "records": null,
+      "sha256": "54f838e2fb798432f0a3e0928df467ddad2d622d90e5bdf5a37c9030cf2d019a"
+    },
+    {
+      "path": "figures/score_comparison.png",
+      "records": null,
+      "sha256": "3dac50931b2480c06cafa1300d0601c515310c195595915684111c209f6d52e8"
+    },
+    {
+      "path": "figures/chemical_space.png",
+      "records": null,
+      "sha256": "3414f39becb24bb40c24a312238884755f536018992078580c9b2df1ea2e82f9"
+    },
+    {
+      "path": "figures/top20.png",
+      "records": null,
+      "sha256": "a2ab4b873ca0ab3cdccf2d957ec9d327647ee0ef6ef330d3e0f9c8ec38d5eda7"
+    }
+  ]
+}

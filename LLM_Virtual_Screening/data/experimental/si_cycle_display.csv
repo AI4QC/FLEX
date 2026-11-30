@@ -1,0 +1,29 @@
+candidate,concentration,display_end_cycle,source_end_cycle,capacity_threshold_mAh_g,source_rows,shown_rows,omitted_rows,omitted_capacity_max,rule
+BE,0,134.0,412.0,10,824,268,556,8.43,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B034,1,412.0,412.0,10,824,824,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B034,3,412.0,412.0,10,824,824,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B034,5,412.0,412.0,10,824,824,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B016,3,83.0,243.0,10,484,164,320,9.46,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B016,5,95.0,95.0,10,188,188,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B031,1,304.0,304.0,10,608,608,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B031,3,304.0,304.0,10,608,608,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B031,5,304.0,304.0,10,608,608,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-027,1,304.0,304.0,10,608,608,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-027,3,290.0,290.0,10,580,580,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-027,5,307.0,307.0,10,614,614,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-026,1,105.0,105.0,10,210,210,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-026,3,412.0,412.0,10,824,824,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-026,5,412.0,412.0,10,824,824,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-034,1,412.0,412.0,10,824,824,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-034,3,409.0,409.0,10,818,818,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-034,5,185.0,412.0,10,824,370,454,9.65,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-064,1,85.0,85.0,10,170,170,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-064,3,89.0,89.0,10,178,178,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-064,5,101.0,101.0,10,202,202,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-012,1,129.0,129.0,10,258,258,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-012,3,120.0,120.0,10,240,240,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-012,5,132.0,132.0,10,264,264,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-062,1,57.0,412.0,10,824,114,710,8.98,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-062,3,114.0,114.0,10,228,228,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+R2-062,5,116.0,116.0,10,232,232,0,,End after last capacity >10 mAh/g; include first following observation; retain all rebounds
+B016,1,270.0,270.0,10,538,538,0,,Show full delivered B016 1 wt% continuation; no near-zero-tail omission

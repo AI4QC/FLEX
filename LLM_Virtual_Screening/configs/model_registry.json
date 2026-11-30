@@ -1,0 +1,86 @@
+{
+  "source": "Supplementary Table Models and sampling settings for feedback-guided screening",
+  "provider": {
+    "name": "User-configured endpoints"
+  },
+  "models": [
+    {
+      "tag": "claude",
+      "vendor": "Anthropic",
+      "display_name": "Claude Opus 4.8",
+      "model_id": "claude-opus-4-8",
+      "historical_request_ids": [
+        "claude-opus-4-8"
+      ],
+      "model_id_source": "https://platform.claude.com/docs/en/about-claude/models/model-ids-and-versions",
+      "verified": true,
+      "sampling": {
+        "temperature": 0.5,
+        "top_p": 1.0
+      }
+    },
+    {
+      "tag": "gemini",
+      "vendor": "Google",
+      "display_name": "Gemini 3.1 Pro (Preview)",
+      "model_id": "gemini-3.1-pro-preview",
+      "historical_request_ids": [
+        "gemini-3.1-pro-preview"
+      ],
+      "model_id_source": "https://aistudio.google.com/docs/models/gemini-3.1-pro-preview",
+      "verified": true,
+      "sampling": {
+        "temperature": 0.5,
+        "top_p": 1.0
+      }
+    },
+    {
+      "tag": "gpt",
+      "vendor": "OpenAI",
+      "display_name": "GPT-5.5",
+      "model_id": "gpt-5.5",
+      "historical_request_ids": [
+        "gpt-5.5"
+      ],
+      "model_id_source": "https://developers.openai.com/api/docs/models/gpt-5.5",
+      "verified": true,
+      "sampling": {},
+      "final_output_guardrail_id": "concise_json"
+    },
+    {
+      "tag": "minimax",
+      "vendor": "MiniMax",
+      "display_name": "MiniMax M3",
+      "model_id": "MiniMax-M3",
+      "historical_request_ids": [
+        "minimax-m3"
+      ],
+      "model_id_source": "https://platform.minimax.io/docs/api-reference/text-openai-api",
+      "verified": true,
+      "sampling": {
+        "temperature": 0.5,
+        "top_p": 1.0
+      },
+      "strict_json_schema": true,
+      "bind_candidate_identity_schema": true,
+      "append_candidate_id_whitelist": true,
+      "final_output_guardrail_id": "candidate_identity"
+    },
+    {
+      "tag": "qwen",
+      "vendor": "Alibaba",
+      "display_name": "Qwen3.7-Max",
+      "model_id": "qwen3.7-max",
+      "historical_request_ids": [
+        "qwen3.7-max-2026-05-20",
+        "qwen3.7-max"
+      ],
+      "model_id_source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/text-generation",
+      "verified": true,
+      "sampling": {
+        "temperature": 0.5,
+        "top_p": 1.0
+      }
+    }
+  ]
+}

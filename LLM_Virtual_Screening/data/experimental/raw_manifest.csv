@@ -1,0 +1,6 @@
+source_id,file_format,bytes,sha256,access,source_role
+raw_01,xlsx,7983917,5da748a524ab154ddb57d1ed893efe2933bdceb5ab5128b6e172834edf7fcb5e,retained by the authors and available on reasonable request,R2-026 and R2-034 floating-current source
+raw_02,opju,42572231,389846769b57ede7211e54f9ceab0b58d5bd7f3562c87c0b97bcb28b39ebb3d8,retained by the authors and available on reasonable request,Origin project
+raw_03,xlsx,60636629,4d4ad6e0c0f8407e104e0720bb3366793b0211c9859c75e8c336aa6f86f68030,retained by the authors and available on reasonable request,Measured traces and cycling source
+raw_04,pdf,2816001,c937069752d6cd9793ae80c0cbf2e98a3d1c4217fd1489b9cc49074a8c846006,retained by the authors and available on reasonable request,Reported Coulombic-efficiency source
+raw_05,xlsx,12603022,17ad6e709607e23d84f84258a4485edf8f88728365f63b28bbf41a71a21d7b22,retained by the authors and available on reasonable request,Supplementary B016 cycling and B016/R2-012 floating source

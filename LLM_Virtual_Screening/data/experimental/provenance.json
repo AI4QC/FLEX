@@ -1,0 +1,297 @@
+{
+  "source_files": [
+    {
+      "source_id": "author_retained:ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3",
+      "sha256": "ef67fc6d9951fb1e4fe7091d88ef761071104754fc0827f40494ffbd2ff94eb3",
+      "bytes": 9351
+    },
+    {
+      "source_id": "author_retained:dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+      "sha256": "dfeaabe22198d0e0ef3e3e7e4ba93374d4592523e43480ab4aac62813c733c50",
+      "bytes": 2434
+    },
+    {
+      "source_id": "author_retained:cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
+      "sha256": "cbf6552fec63ced729b1e9a4a9e4f38d5c8a766e1e9ed08becfff04ee2477559",
+      "bytes": 21790
+    },
+    {
+      "source_id": "author_retained:0ea25580e80c906e3dbf8f3caa3c0d168c9f745c21c08808612e9b47a1439772",
+      "sha256": "0ea25580e80c906e3dbf8f3caa3c0d168c9f745c21c08808612e9b47a1439772",
+      "bytes": 1592
+    },
+    {
+      "source_id": "author_retained:1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4",
+      "sha256": "1418a32633f58fc5f114dab7adc9c69ec63d6973767acc727291a6214ed0b3c4",
+      "bytes": 1026884
+    },
+    {
+      "source_id": "author_retained:b0ffd01c688b7640d3581b97e64ae7c59bd02ced9d4953778e82a309d8f30537",
+      "sha256": "b0ffd01c688b7640d3581b97e64ae7c59bd02ced9d4953778e82a309d8f30537",
+      "bytes": 1026
+    },
+    {
+      "source_id": "author_retained:9032af4afb4940d065e5e276434507be741a6a09aecf4329054faf48ca9af241",
+      "sha256": "9032af4afb4940d065e5e276434507be741a6a09aecf4329054faf48ca9af241",
+      "bytes": 3209
+    },
+    {
+      "source_id": "author_retained:d1cb1f9de748ee0e06da6a6b57bb3b090414d8a98179a2f1d66f959cf5ff156b",
+      "sha256": "d1cb1f9de748ee0e06da6a6b57bb3b090414d8a98179a2f1d66f959cf5ff156b",
+      "bytes": 4256324
+    },
+    {
+      "source_id": "author_retained:7bc4c97be9d336cefc5bf1262e0f2687ba818e6ad3321fe5001f528c02ce8e98",
+      "sha256": "7bc4c97be9d336cefc5bf1262e0f2687ba818e6ad3321fe5001f528c02ce8e98",
+      "bytes": 1609
+    },
+    {
+      "source_id": "author_retained:1ac66a6c95e6a065adf58340196b5662c0e570cf460485ba484bd1d435eddc8a",
+      "sha256": "1ac66a6c95e6a065adf58340196b5662c0e570cf460485ba484bd1d435eddc8a",
+      "bytes": 13318
+    },
+    {
+      "source_id": "author_retained:af4fb234f71468c8cf5bb9418c76ddbdbb4d862456d34fa6c0a1154e66aaf4ce",
+      "sha256": "af4fb234f71468c8cf5bb9418c76ddbdbb4d862456d34fa6c0a1154e66aaf4ce",
+      "bytes": 8963033
+    },
+    {
+      "source_id": "author_retained:c5cfd6e0814d46e19e11c67eea127c8e2c0c95435012a9f4cdfebad63054c013",
+      "sha256": "c5cfd6e0814d46e19e11c67eea127c8e2c0c95435012a9f4cdfebad63054c013",
+      "bytes": 13225
+    },
+    {
+      "source_id": "author_retained:4a5e929ee3b395967ca131447f711f84621eb2ba631677ddf110eacf59e34c73",
+      "sha256": "4a5e929ee3b395967ca131447f711f84621eb2ba631677ddf110eacf59e34c73",
+      "bytes": 16748545
+    },
+    {
+      "source_id": "author_retained:de5956da0444ac8dfac22c9b5b5f397371c6b2e03bd6b54cc21e5bbeeeb5f7dd",
+      "sha256": "de5956da0444ac8dfac22c9b5b5f397371c6b2e03bd6b54cc21e5bbeeeb5f7dd",
+      "bytes": 941410
+    },
+    {
+      "source_id": "author_retained:e07132f660b08b0f4e9c09edd50429f6b387c874fdc1d6080d0f0e91ba9bfdd8",
+      "sha256": "e07132f660b08b0f4e9c09edd50429f6b387c874fdc1d6080d0f0e91ba9bfdd8",
+      "bytes": 3708
+    },
+    {
+      "source_id": "author_retained:3b8cc0ede33b3da231134c7a2f0f3deda91eed44c77a54aee524b7c43ff360f6",
+      "sha256": "3b8cc0ede33b3da231134c7a2f0f3deda91eed44c77a54aee524b7c43ff360f6",
+      "bytes": 877
+    },
+    {
+      "source_id": "author_retained:05ebde24e06bdaf5f5e100dbc5abcdbe6d3adf5bf67a074f48f21475c9fbf8e1",
+      "sha256": "05ebde24e06bdaf5f5e100dbc5abcdbe6d3adf5bf67a074f48f21475c9fbf8e1",
+      "bytes": 37704
+    },
+    {
+      "source_id": "author_retained:3f36375095e529212aca35eb3ff4af9ac2624cd382b05fb39cc6ec3f3941d17b",
+      "sha256": "3f36375095e529212aca35eb3ff4af9ac2624cd382b05fb39cc6ec3f3941d17b",
+      "bytes": 1194046
+    },
+    {
+      "source_id": "author_retained:09413c3706a61dc906b6fe9dfa16b14bccc538d8c010c60c1a705d7091d7e275",
+      "sha256": "09413c3706a61dc906b6fe9dfa16b14bccc538d8c010c60c1a705d7091d7e275",
+      "bytes": 23865
+    },
+    {
+      "source_id": "author_retained:cf5ac7aa51b87e0d7d189677e26f8b70d4eba55e43935920fee3990a658fb1f6",
+      "sha256": "cf5ac7aa51b87e0d7d189677e26f8b70d4eba55e43935920fee3990a658fb1f6",
+      "bytes": 23774
+    },
+    {
+      "source_id": "author_retained:b093a9321f635af701bf85460b58a0ddba6b812b2140df4c3bba036bae6199de",
+      "sha256": "b093a9321f635af701bf85460b58a0ddba6b812b2140df4c3bba036bae6199de",
+      "bytes": 4162
+    },
+    {
+      "source_id": "author_retained:c986e4c5982e5720485a6cb7be7649282f5a5ede68d95d21b9c8e65c7d248fd0",
+      "sha256": "c986e4c5982e5720485a6cb7be7649282f5a5ede68d95d21b9c8e65c7d248fd0",
+      "bytes": 1740
+    },
+    {
+      "source_id": "author_retained:f275ed061be17783fc2d6c9c550ca9e2cec6d954e0292c199dd3c0209556deee",
+      "sha256": "f275ed061be17783fc2d6c9c550ca9e2cec6d954e0292c199dd3c0209556deee",
+      "bytes": 12449
+    },
+    {
+      "source_id": "author_retained:b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8",
+      "sha256": "b456eb8c5f17c15a9157c214548d56b393b66368b9b992acd5b697fddc5a19d8",
+      "bytes": 26243
+    }
+  ],
+  "exports": [
+    {
+      "path": "data/experimental/identities.csv",
+      "rows": 10,
+      "columns": 10,
+      "sha256": "5b36549fabe75ebce2a6615ad68c2b29886f964362c5506de760310f58124dce"
+    },
+    {
+      "path": "data/experimental/endpoints.csv",
+      "rows": 196,
+      "columns": 19,
+      "sha256": "99075c959397320a2f6ec767843835419ad790df1980a320a7858a1ff9627ef8"
+    },
+    {
+      "path": "data/experimental/conditions.csv",
+      "rows": 28,
+      "columns": 9,
+      "sha256": "0aab8037299636090d180e1e33c3e51b68e2554c433a2931bd3deb0607415889"
+    },
+    {
+      "path": "data/experimental/scores.csv",
+      "rows": 10,
+      "columns": 14,
+      "sha256": "ab61f6be96f315bd2358c6ddb5d7f3e2f1a39aa947ff6d40315bc61e2ace42c4"
+    },
+    {
+      "path": "data/experimental/normalized.csv",
+      "rows": 10,
+      "columns": 8,
+      "sha256": "79ef954261d7eefefa7b9e8e8a9ab756ada38a77947ecdea63538d9e82c0085d"
+    },
+    {
+      "path": "data/experimental/sensitivity.csv",
+      "rows": 60,
+      "columns": 6,
+      "sha256": "2ea64c06338ca6eca109d3b70233fbc2ad0290b7fb155d6935971e643a36da9b"
+    },
+    {
+      "path": "data/experimental/traces/cycling.csv",
+      "rows": 15052,
+      "columns": 8,
+      "sha256": "0c9bc7476bc9e6cea7e3043ccc21d60abca7314d881b06d76c932369f47df1c9"
+    },
+    {
+      "path": "data/experimental/representative_cells.csv",
+      "rows": 112,
+      "columns": 15,
+      "sha256": "98fb5705f1400f38605f4acfdd20317ef562a76050ef9ebe09c79eff168e15e7"
+    },
+    {
+      "path": "data/experimental/si_cycle_display.csv",
+      "rows": 28,
+      "columns": 10,
+      "sha256": "40b41446ff33e31db3ffdf3375ebf906945108ef8ea4f742548bee0ef02d00cf"
+    },
+    {
+      "path": "data/experimental/C80.csv",
+      "rows": 28,
+      "columns": 6,
+      "sha256": "eebc1a76a1cf53400fa9ed463c09c14da03141ab30155b95efa229464a437abe"
+    },
+    {
+      "path": "data/experimental/polarization_steps.csv",
+      "rows": 168,
+      "columns": 20,
+      "sha256": "487004f923c2b4641a740c60df869e708a646bda9681e37a4cdabb83d43212e2"
+    },
+    {
+      "path": "data/experimental/traces/floating_voltage_reference.csv",
+      "rows": 74640,
+      "columns": 2,
+      "sha256": "90749f0e14d94bf99c84c4a94520b784201ccdd9f9eb892797f88d7ba616b0d8"
+    },
+    {
+      "path": "data/experimental/protocol.csv",
+      "rows": 37,
+      "columns": 7,
+      "sha256": "d31f7ba26fda18c53b3b5d12d7691bb89e5bc75451dcf8efa9ecf841c642a405"
+    }
+  ],
+  "selection_authority": "Selected trace indices and endpoints.csv.",
+  "canonical_raw_storage": {
+    "manifest": "data/experimental/raw_manifest.csv",
+    "access": "retained by the authors and available on reasonable request"
+  },
+  "supplemental_workbook_provenance": {
+    "raw_source_id": "raw_05",
+    "source_sheet": "Sheet2",
+    "adopted_endpoints": [
+      {
+        "additive_id": "B016",
+        "concentration_wt_pct": 1,
+        "endpoint": "retention80_pct",
+        "endpoint_value": 69.4100399373136
+      },
+      {
+        "additive_id": "B016",
+        "concentration_wt_pct": 1,
+        "endpoint": "retention100_pct",
+        "endpoint_value": 49.4666599261918
+      },
+      {
+        "additive_id": "B016",
+        "concentration_wt_pct": 1,
+        "endpoint": "C80_cycle",
+        "endpoint_value": 73
+      },
+      {
+        "additive_id": "B016",
+        "concentration_wt_pct": 1,
+        "endpoint": "float49_uA",
+        "endpoint_value": 27
+      },
+      {
+        "additive_id": "R2-012",
+        "concentration_wt_pct": 1,
+        "endpoint": "float49_uA",
+        "endpoint_value": 10
+      }
+    ],
+    "source_observation_counts": {
+      "R2-012_1wt_floating": 74697,
+      "B016_1wt_floating": 78150,
+      "B016_1wt_capacity": 269,
+      "B016_1wt_coulombic_efficiency": 269
+    },
+    "source_assignments": [
+      "The source workbook has no explicit cycle column; source rows 4-272 correspond to cycles 2-270.",
+      "The source workbook records current without a measured voltage column. The terminal 4.9 V hold uses the common voltage program and per-trace current steps.",
+      "The R2-012 supplementary floating source columns are unlabelled for concentration; the 1 wt% assignment follows the recorded experimental condition."
+    ]
+  },
+  "external_exports": [
+    {
+      "path": "data/experimental/traces/li_cu.csv.gz",
+      "rows": 1520398,
+      "cells": 28,
+      "sha256": "e2d96ca7f3554e7b7d5b6bf96bfb8eb4dc5e0690df960713f122d6d6dd86dd58",
+      "bytes": 11556681,
+      "distribution_manifest": "data/experimental/hf_manifest.csv",
+      "hf_path": "paper_evidence/2026-11-04/experimental/traces/li_cu.csv.gz",
+      "publication_state": "private",
+      "hf_dataset_url": "https://huggingface.co/datasets/AI4QC/FLEX-Literature",
+      "hf_revision": "e611c7e62aa5ab25ff3724d9e8990e59972586c6",
+      "download_url": "https://huggingface.co/datasets/AI4QC/FLEX-Literature/resolve/e611c7e62aa5ab25ff3724d9e8990e59972586c6/paper_evidence/2026-11-04/experimental/traces/li_cu.csv.gz"
+    },
+    {
+      "path": "data/experimental/traces/li_li.csv.gz",
+      "rows": 689205,
+      "cells": 28,
+      "sha256": "9603e64930eefaa57fe911686711197618c035ef1469b1ad9ecaecc71b29af29",
+      "bytes": 4983538,
+      "distribution_manifest": "data/experimental/hf_manifest.csv",
+      "hf_path": "paper_evidence/2026-11-04/experimental/traces/li_li.csv.gz",
+      "publication_state": "private",
+      "hf_dataset_url": "https://huggingface.co/datasets/AI4QC/FLEX-Literature",
+      "hf_revision": "e611c7e62aa5ab25ff3724d9e8990e59972586c6",
+      "download_url": "https://huggingface.co/datasets/AI4QC/FLEX-Literature/resolve/e611c7e62aa5ab25ff3724d9e8990e59972586c6/paper_evidence/2026-11-04/experimental/traces/li_li.csv.gz"
+    },
+    {
+      "path": "data/experimental/traces/floating.csv.gz",
+      "rows": 2108162,
+      "cells": 28,
+      "sha256": "78d4908c2896b5f2855a41f8691ae98667a65fbf90bf971caae53a7e698ca0fd",
+      "bytes": 15658547,
+      "distribution_manifest": "data/experimental/hf_manifest.csv",
+      "hf_path": "paper_evidence/2026-11-04/experimental/traces/floating.csv.gz",
+      "publication_state": "private",
+      "hf_dataset_url": "https://huggingface.co/datasets/AI4QC/FLEX-Literature",
+      "hf_revision": "e611c7e62aa5ab25ff3724d9e8990e59972586c6",
+      "download_url": "https://huggingface.co/datasets/AI4QC/FLEX-Literature/resolve/e611c7e62aa5ab25ff3724d9e8990e59972586c6/paper_evidence/2026-11-04/experimental/traces/floating.csv.gz"
+    }
+  ]
+}

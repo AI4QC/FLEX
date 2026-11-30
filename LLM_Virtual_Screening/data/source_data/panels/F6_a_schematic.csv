@@ -1,0 +1,2 @@
+content_type,description,input_prompt,original_input_prompt,rescreen_prompt,original_rescreen_prompt
+Schematic,"Five voting models and a non-voting chair locked blind predictions for nine additives, reviewed electrochemical, DFT and MD evidence, then rescreened with retained rules.",Feedback prompt,P4,Mechanism-guided prompt,P5
