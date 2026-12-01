@@ -1,11 +1,11 @@
 {
-  "raw_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis_runs\\stage_04_expanded_10461_raw",
-  "output_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_04_expanded_10461",
+  "raw_space_dir": "Molecular_Space_Definition/outputs/space_analysis_runs/stage_04_expanded_10461_raw",
+  "output_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_04_expanded_10461",
   "layout": "generation_space_v1",
-  "data_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_04_expanded_10461\\data",
+  "data_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_04_expanded_10461/data",
   "method_dirs": {
-    "ecfp": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_04_expanded_10461\\data\\ecfp",
-    "smiles_transformer": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_04_expanded_10461\\data\\st",
-    "gnn": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_04_expanded_10461\\data\\gnn"
+    "ecfp": "Molecular_Space_Definition/outputs/space_analysis/stage_04_expanded_10461/data/ecfp",
+    "smiles_transformer": "Molecular_Space_Definition/outputs/space_analysis/stage_04_expanded_10461/data/st",
+    "gnn": "Molecular_Space_Definition/outputs/space_analysis/stage_04_expanded_10461/data/gnn"
   }
 }

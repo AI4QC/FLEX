@@ -3,7 +3,7 @@
   "steps": [
     {
       "stage_index": 7,
-      "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_07_target_2000",
+      "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_07_target_2000",
       "check": {
         "ok": true,
         "selected_count": 2212,
@@ -15,8 +15,8 @@
       "role": "starting_completed_stage",
       "post_stage_pending_recovery": [
         {
-          "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_07_target_2000",
-          "reference_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_06_expanded_15338",
+          "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_07_target_2000",
+          "reference_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_06_expanded_15338",
           "pending_before": 16,
           "attempted": true,
           "pending_after": 16
@@ -33,15 +33,15 @@
     },
     {
       "stage_index": 8,
-      "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_08_target_2000",
-      "generation_reference_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_07_expanded_17550",
-      "completed_expanded_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_08_expanded_19866",
-      "command_path": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\commands\\run_stage_08.ps1",
-      "plot_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\figures\\stage_08_fixed_reference_evolution",
+      "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_08_target_2000",
+      "generation_reference_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_07_expanded_17550",
+      "completed_expanded_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_08_expanded_19866",
+      "command_path": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/commands/run_stage_08.ps1",
+      "plot_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/figures/stage_08_fixed_reference_evolution",
       "post_stage_pending_recovery": [
         {
-          "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_08_target_2000",
-          "reference_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_07_expanded_17550",
+          "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_08_target_2000",
+          "reference_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_07_expanded_17550",
           "pending_before": 13,
           "attempted": true,
           "pending_after": 13
@@ -58,15 +58,15 @@
     },
     {
       "stage_index": 9,
-      "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_09_target_2000",
-      "generation_reference_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_08_expanded_19866",
-      "completed_expanded_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_09_expanded_22312",
-      "command_path": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\commands\\run_stage_09.ps1",
-      "plot_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\figures\\stage_09_fixed_reference_evolution",
+      "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_09_target_2000",
+      "generation_reference_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_08_expanded_19866",
+      "completed_expanded_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_09_expanded_22312",
+      "command_path": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/commands/run_stage_09.ps1",
+      "plot_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/figures/stage_09_fixed_reference_evolution",
       "post_stage_pending_recovery": [
         {
-          "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_09_target_2000",
-          "reference_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_08_expanded_19866",
+          "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_09_target_2000",
+          "reference_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_08_expanded_19866",
           "pending_before": 10,
           "attempted": true,
           "pending_after": 10
@@ -83,15 +83,15 @@
     },
     {
       "stage_index": 10,
-      "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_10_target_2000",
-      "generation_reference_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_09_expanded_22312",
-      "completed_expanded_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_10_expanded_24327",
-      "command_path": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\commands\\run_stage_10.ps1",
-      "plot_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\figures\\stage_10_fixed_reference_evolution",
+      "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_10_target_2000",
+      "generation_reference_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_09_expanded_22312",
+      "completed_expanded_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_10_expanded_24327",
+      "command_path": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/commands/run_stage_10.ps1",
+      "plot_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/figures/stage_10_fixed_reference_evolution",
       "post_stage_pending_recovery": [
         {
-          "stage_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_10_target_2000",
-          "reference_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_09_expanded_22312",
+          "stage_dir": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_10_target_2000",
+          "reference_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_09_expanded_22312",
           "pending_before": 11,
           "attempted": true,
           "pending_after": 11

@@ -1,5 +1,5 @@
 {
-  "seed_csv": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_08_expanded_19866\\data\\analysis_dataset.csv",
+  "seed_csv": "Molecular_Space_Definition/outputs/space_analysis/stage_08_expanded_19866/data/analysis_dataset.csv",
   "n_seed_molecules": 19866,
   "family_counts": {
     "acetal": 233,

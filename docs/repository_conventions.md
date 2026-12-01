@@ -166,6 +166,10 @@ Record SHA-256 digests from the bytes that readers will receive. For tracked
 CSVs, use `csv.writer(..., lineterminator="\n")` so the recorded bytes agree with
 Git's canonical line endings. Use repository-relative paths with forward
 slashes for in-tree files and source identifiers, versions and digests for
-external inputs. The generation pipeline provides `record_path` and
+external inputs. Recorded paths that once named the authors' workstations
+now use three forms: repository-relative for files in this tree,
+`corpus:raw/<publisher>/<format>/<file>` for publisher full text that is not
+redistributed, and `external:<project path>` for inputs from a sibling project
+outside this repository. The generation pipeline provides `record_path` and
 `recorded_path` in `Molecular_Space_Generation.src.io_utils` for portable internal
 paths and for reading legacy absolute paths.

@@ -1,9 +1,9 @@
 {
-  "raw_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis_runs\\stage_06_expanded_15338_raw",
-  "output_space_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_06_expanded_15338",
+  "raw_space_dir": "Molecular_Space_Definition/outputs/space_analysis_runs/stage_06_expanded_15338_raw",
+  "output_space_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_06_expanded_15338",
   "layout": "generation_space_v1",
-  "data_dir": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_06_expanded_15338\\data",
+  "data_dir": "Molecular_Space_Definition/outputs/space_analysis/stage_06_expanded_15338/data",
   "method_dirs": {
-    "smiles_transformer": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\stage_06_expanded_15338\\data\\st"
+    "smiles_transformer": "Molecular_Space_Definition/outputs/space_analysis/stage_06_expanded_15338/data/st"
   }
 }

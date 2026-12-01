@@ -1,13 +1,13 @@
 {
   "stage_label": "stage_04_expanded",
-  "original_jsonl": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Definition\\outputs\\space_analysis\\current_822\\data\\inputs\\final_library_822_space_input.jsonl",
+  "original_jsonl": "Molecular_Space_Definition/outputs/space_analysis/current_822/data/inputs/final_library_822_space_input.jsonl",
   "selected_csvs": [
-    "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_01_target_2000_clean\\final\\candidates_selected_20k.csv",
-    "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_02_target_4000\\final\\candidates_selected_20k.csv",
-    "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_03_target_2000\\final\\candidates_selected_20k.csv",
-    "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\stage_04_target_2000\\final\\candidates_selected_20k.csv"
+    "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_01_target_2000_clean/final/candidates_selected_20k.csv",
+    "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_02_target_4000/final/candidates_selected_20k.csv",
+    "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_03_target_2000/final/candidates_selected_20k.csv",
+    "Molecular_Space_Generation/outputs/staged_generation_20k_current822/stage_04_target_2000/final/candidates_selected_20k.csv"
   ],
-  "output_jsonl": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\space_inputs\\stage_04_expanded.jsonl",
-  "output_csv": "H:\\Work\\RA_Work\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Electrolyte_ML_Project-feature-chemical-space-expansion\\Molecular_Space_Generation\\outputs\\staged_generation_20k_current822\\space_inputs\\stage_04_expanded.csv",
+  "output_jsonl": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/space_inputs/stage_04_expanded.jsonl",
+  "output_csv": "Molecular_Space_Generation/outputs/staged_generation_20k_current822/space_inputs/stage_04_expanded.csv",
   "unique_records": 10461
 }
