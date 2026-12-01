@@ -1999,7 +1999,7 @@ class RecordedPathTests(unittest.TestCase):
     """Provenance records must not carry the writer's disk layout.
 
     The staged-generation records shipped with entries like
-    `H:\\Work\\RA_Work\\...`, which is wrong on every machine but one and tells a
+    `C:\\Users\\<name>\\...`, which is wrong on every machine but one and tells a
     later reader nothing they can act on. `docs/repository_conventions.md` asks for
     repo-relative paths; this pins that the recording helpers honour it.
     """

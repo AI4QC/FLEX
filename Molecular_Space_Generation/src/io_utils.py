@@ -17,7 +17,7 @@ def record_path(path: Path, root: Path = REPO_ROOT) -> str:
 
     A provenance record is read on machines other than the one that wrote it, so an
     absolute path records the author's disk rather than the input's identity. These
-    files carried entries like `H:\\Work\\RA_Work\\...`, which tells a later reader
+    files carried entries like `C:\\Users\\<name>\\...`, which tells a later reader
     nothing they can act on and is wrong everywhere except one workstation.
     `docs/repository_conventions.md` already asks for the opposite.
 
