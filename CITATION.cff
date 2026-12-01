@@ -16,6 +16,24 @@ repository-code: "https://github.com/AI4QC/FLEX"
 url: "https://flex.qcatlab.com/"
 license: MIT
 version: "0.1.0"
+preferred-citation:
+  type: article
+  title: "Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models"
+  authors:
+    - given-names: Haoxiang
+      family-names: Yin
+    - given-names: Liwen
+      family-names: Zhang
+    - given-names: Gang
+      family-names: Wu
+    - given-names: Lixue
+      family-names: Cheng
+  year: 2026
+  journal: "arXiv"
+  identifiers:
+    - type: other
+      value: "arXiv:2611.40689"
+  url: "https://arxiv.org/abs/2611.40689"
 keywords:
   - electrolyte design
   - fluorinated molecules

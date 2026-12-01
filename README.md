@@ -12,6 +12,8 @@
 
 FLEX links literature-grounded molecular screening by large language models, expert review and electrochemical experiments in a closed loop for fluorinated electrolyte additive discovery.
 
+**Paper:** Yin, H., Zhang, L., Wu, G.\*, Cheng, L.\* Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models. *arXiv*:2611.40689 (2026). [arxiv.org/abs/2611.40689](https://arxiv.org/abs/2611.40689)
+
 ## The web service
 
 <p align="center">
@@ -260,6 +262,21 @@ The example pipeline downloads publisher records and calls the configured model
 endpoint. See the [molecule extraction guide](Literature_Mining/molecule_extraction/README.md)
 for endpoint setup and the [virtual screening guide](LLM_Virtual_Screening/README.md)
 for offline payload generation and live screening.
+
+## Citation
+
+If you use FLEX, its code or its data, please cite the paper:
+
+```bibtex
+@misc{yin2026flex,
+  title         = {Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models},
+  author        = {Yin, Haoxiang and Zhang, Liwen and Wu, Gang and Cheng, Lixue},
+  year          = {2026},
+  eprint        = {2611.40689},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2611.40689}
+}
+```
 
 ## Licence
 

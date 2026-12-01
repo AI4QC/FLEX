@@ -4,6 +4,8 @@ lxml==5.3.0
 tqdm==4.66.5
 PyMuPDF==1.24.9
 openai==1.51.0
+# openai 1.51 passes `proxies=` to httpx.Client, which httpx 0.28 removed.
+httpx>=0.27,<0.28
 pandas==2.2.3
 pubchempy==1.0.4
 rdkit==2022.9.5
