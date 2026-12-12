@@ -11,7 +11,7 @@ linked in [naming_map.csv](../data/naming_map.csv).
 | Location | Contents |
 |---|---|
 | Git | Source Data workbooks and panel CSVs for Figs. 2, 3, 4 and 6, the Supplementary Fig. 9 CSV, experimental endpoints and cycling, DFT and MD summaries, screening and committee tables, prompts and scripts |
-| Manuscript attachments | Supplementary Data 1–4 and `SourceData_Figure5.zip` |
+| [Paper data archives](../data/paper/) | [Data1](../data/paper/Data1.zip) (electrochemistry), [Data2](../data/paper/Data2.zip) (DFT), [Data3](../data/paper/Data3.zip) (MD), [Data4](../data/paper/Data4.zip) (screening and model evidence), and [Fig. 5 source data](../data/paper/SourceData_Figure5.zip) |
 | [Hugging Face dataset](https://huggingface.co/datasets/AI4QC/FLEX-Literature) | Frozen prompt batches, accepted model replies and committee records, selected DFT structures/logs, MD inputs/analyses, and dense selected electrochemical traces |
 | Authors | Original electrochemical workbooks, Origin files, acquisition PDFs and figure artwork. Original electrochemical files and SEM images are available from the corresponding authors on reasonable request. |
 
@@ -49,7 +49,7 @@ The panel contents and build commands are listed in the [workbook index](source_
 | 2a–c · Molecular-space definition and expansion | Panel b includes the plotted UMAP coordinates, cluster labels and representation scores for ECFP, GROVER and SMILES Transformer. Panel c uses the final-space coordinates, with the stage-0 inset drawn from the SMILES Transformer projection in b. See `Molecular_Space_Definition/outputs/space_analysis/current_822/data/` and `Molecular_Space_Generation/src/plot_fixed_reference_stage_evolution.py`. [Figure 2 workbook](../LLM_Virtual_Screening/data/source_data/SourceData_Figure2.xlsx) |
 | 3a–f · Pilot and feedback-guided screening | Panel d shows expert testing priority. Panels e and f map the two review pools. Underlying records are in `V/results/first_round/`, `V/results/second_round/`, `V/results/comparisons/expert_review/` and `V/data/experimental/`. [Figure 3 workbook](../LLM_Virtual_Screening/data/source_data/SourceData_Figure3.xlsx) |
 | 4a–e · Four-endpoint experiments | Panel c shows BE and 3 wt% additive through cycle 150. Panel e summarises 108 concentration-specific observations, nine additive scores and two group medians. See `V/data/experimental/` for endpoints, cell selection and cycling. [Figure 4 workbook](../LLM_Virtual_Screening/data/source_data/SourceData_Figure4.xlsx) |
-| 5a–f · Lead-electrolyte characterisation | The manuscript attachment `SourceData_Figure5.zip` provides SEM source metadata, XPS spectra and atomic concentrations, XRD data and pouch-cell cycling and differential capacity. The attachment also includes additional SI spectra. SEM images are available from the corresponding authors on reasonable request. |
+| 5a–g · Lead-electrolyte characterisation | [SourceData_Figure5.zip](../data/paper/SourceData_Figure5.zip) contains SEM source metadata, XPS spectra and atomic concentrations, XRD profiles and peak positions, 1.5 Ah cycling and differential capacity (e,f), and 14 Ah charge and discharge curves (g). The archive README links each curve to the cycling records in Fig. S24. |
 | 6a–e · Mechanism evidence and design | Panels b–e cover reduction and solvation, evidence–endpoint correlations, untested nominations and the tested-additive redox map with spin-density source identifiers. The spin-density volumes are retained by the authors. See `V/results/committee/`, `V/results/third_round/`, `V/data/validation/` and the numerical analysis command below. [Figure 6 workbook](../LLM_Virtual_Screening/data/source_data/SourceData_Figure6.xlsx) |
 
 The Fig. 2b overall score is the equal-weight mean of five min–max-normalised
@@ -57,8 +57,7 @@ metrics. Largest-cluster fraction uses the reversed direction.
 
 ## Supplementary figures
 
-The numbering follows the final Supplementary Information (SI). The shorthand
-`Fig. 5 attachment` refers to the manuscript attachment `SourceData_Figure5.zip`.
+The numbering follows the final Supplementary Information (SI). The [Fig. 5 archive](../data/paper/SourceData_Figure5.zip) also contains the supplementary spectra and 14 Ah cycling data.
 
 | Figure | Inputs and processing |
 |---|---|
@@ -74,30 +73,32 @@ The numbering follows the final Supplementary Information (SI). The shorthand
 | S10a–f · Nominations under the four feedback conditions | `V/results/second_round/rankings/model_prompt_top20.csv`, `V/results/second_round/summary.json` and `V/results/comparisons/expert_review/data/space.csv` provide model-level nominations, counts and reference coordinates. Table S7 gives union and consensus counts. |
 | S11 · Feedback shortlist | `V/results/comparisons/expert_review/data/top20.csv` and `V/results/second_round/expert_review/p4_molecule_review.csv`. Structures use copied SMILES and library IDs. |
 | S12a–c · Full-cell lifetime, late retention and rank sensitivity | `V/data/experimental/endpoints.csv`, `C80.csv`, `traces/cycling.csv`, `scores.csv`, `normalized.csv` and `sensitivity.csv`. C80 retains censoring and unavailable R100 values remain empty. Endpoint omission retains the main scaling. Fixed- and best-concentration comparisons recalculate it. |
-| S13 · SEM after Li plating | Author-retained SEM images after 5 h and 10 h of deposition for BE, F027 and P031. The Fig. 5 attachment includes source metadata for the main-figure subset. |
-| S14 · SEM after Li stripping and cycling | Author-retained SEM images after the first strip and two complete cycles. The Fig. 5 attachment includes source metadata for the main-figure subset. |
+| S13 · SEM after Li plating | Author-retained SEM images after 5 h and 10 h of deposition for BE, F027 and P031. The Fig. 5 archive includes source metadata for the main-figure subset. |
+| S14 · SEM after Li stripping and cycling | Author-retained SEM images after the first strip and two complete cycles. The Fig. 5 archive includes source metadata for the main-figure subset. |
 | S15 · EDS maps of plated Li | Author-retained SEM images, elemental maps and atomic concentrations after 5 h and 10 h of deposition. |
 | S16 · EDS maps after Li stripping and cycling | Author-retained SEM images, elemental maps and atomic concentrations after the first strip and two complete cycles. |
-| S17 · Electrode XPS surveys | Author-retained Li and NCM811 survey spectra at 0, 40 and 80 s sputtering. The Fig. 5 attachment contains atomic concentrations and selected core-level spectra from these electrodes. |
+| S17 · Electrode XPS surveys | Author-retained Li and NCM811 survey spectra at 0, 40 and 80 s sputtering. The Fig. 5 archive contains atomic concentrations and selected core-level spectra from these electrodes. |
 | S18 · Electrode SEM after full-cell cycling | Author-retained Li and NCM811 SEM images after 20 cycles at 1C between 3.0 and 4.7 V. |
 | S19 · Electrode EDS after full-cell cycling | Author-retained elemental maps and atomic concentrations for Li and NCM811 electrodes after 20 cycles. |
-| S20 · NCM811 diffraction after cycling | `xrd_full_spectra.csv` and `xrd_window_positions.csv` in the Fig. 5 attachment. Patterns include fresh NCM811 and electrodes recovered after 20 cycles. |
-| S21 · NCM811 F 1s spectra | `f1s_NCM811_curves.csv` and `F1s_components.csv` in the Fig. 5 attachment. |
-| S22 · Electrode O 1s spectra | `O1s_curves.csv` and `O1s_components.csv` in the Fig. 5 attachment. |
-| S23 · Electrode C 1s spectra | `C1s_curves.csv` and `C1s_components.csv` in the Fig. 5 attachment. |
-| S24a–f · Blind categorical calls and endpoint ordering | `V/results/committee/blind/A2_cells.csv`, `A2_categorical.csv`, `A2_descriptor_baselines.csv`, `A2_scores.json` and `A2_ordinal.csv`. Measured endpoint comparisons are in `V/results/third_round/F6_evidence_pairs.csv`. Rank 1 indicates the greatest benefit, and ties use average ranks. |
-| S25 · Free-molecule and Li⁺-complex frontier orbitals | `V/data/validation/dft_summary_tested.csv`, `dft/orbitals.csv` and `dft/actual_method_routes.csv`. The orbital structures/logs are in HF and Supplementary Data 2. The plotted isosurfaces use ±0.04 atomic units. |
-| S26 · Li⁺ coordination and association | `V/data/validation/dft_summary_tested.csv`, `dft/cp_binding.csv` and `dft/coordinate_index.csv`. Counterpoise association energies include fragment deformation. |
-| S27 · First-electron structure and defluorination | `V/data/validation/dft/first_electron_bonds.csv` and `dft/net_defluorination.csv`. Supplementary Data 2 and HF hold the associated DFT records. |
-| S28 · Final-frame solvation snapshots | `V/data/validation/md_summary.csv`, `md/systems.csv`, `md/forcefield_sources.csv` and `md/ion_parameters.csv`. MD inputs and analyses are in HF. |
-| S29 · Solvent oxygen RDFs | `V/data/validation/md/rdf_curves.csv`. Li⁺ pairs with carbonyl O of EC, EMC and DMC. Left panels show `g(r)` and right panels show cumulative selected-atom counts `n(r)`. Convert data distances from nm to Å by multiplying by 10. |
-| S30 · Additive coordination-atom RDFs | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv`. The donor sites are carbonyl O for seven additives, all O for P016 and N for F034. |
-| S31 · PF₆⁻ atom RDFs | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv`. Separate Li⁺–F and Li⁺–P pairs supply `g(r)` and `n(r)`. |
-| S32 · Additive enrichment and time blocks | `V/data/validation/md_summary.csv`, `md/time_blocks.csv`, `md/enrichment.csv`, `md/first_shell.csv` and `md/systems.csv`. Time blocks describe variation within the one trajectory per composition. |
-| S33 · Evidence–endpoint associations | `V/results/third_round/F6_evidence_pairs.csv` and `F6_heatmap.csv`, with `V/data/experimental/endpoints.csv`. Spearman correlations use nine measured additives and specified benefit directions. See Table S26. |
-| S34a–g · Nomination composition, HOMO distributions and model support | `V/results/third_round/composition/composition.csv`, `molecule_checks.csv` and `rankings/rankings.csv` for a–f. `V/results/third_round/rankings/model_support.csv` and `V/data/validation/paper_source/S32_source.csv` give g, with open circles for the Feedback prompt and filled diamonds for the Mechanism-guided prompt. `score_heatmap_source.csv` and Supplementary Data 4 provide raw model scores. |
-| S35 · Library frontier orbital energies of tested additives | `V/results/third_round/F6_evidence_pairs.csv` contains the library HOMO and LUMO energies. Fig. S25 gives the separate validation DFT energies. |
-| S36a–c · Untested priority structures and redox map | `V/results/third_round/anhydride_signature_candidates.csv` and `rankings/rankings.csv` identify the a–b structures. `V/data/validation/dft_summary_prospective.csv`, `paper_source/S35_source.csv` and `paper_source/S35_membership_source.csv` provide the c data. `V/results/third_round/F6_evidence_pairs.csv` supplies tested-additive CE class and median R80. Table S29 gives candidate DFT values and Table S30 lists the structures in a–b. |
+| S20 · NCM811 diffraction after cycling | `xrd_full_spectra.csv` and `xrd_window_positions.csv` in the Fig. 5 archive. Patterns include fresh NCM811 and electrodes recovered after 20 cycles. |
+| S21 · NCM811 F 1s spectra | `f1s_NCM811_curves.csv` and `F1s_components.csv` in the Fig. 5 archive. |
+| S22 · Electrode O 1s spectra | `O1s_curves.csv` and `O1s_components.csv` in the Fig. 5 archive. |
+| S23 · Electrode C 1s spectra | `C1s_curves.csv` and `C1s_components.csv` in the Fig. 5 archive. |
+| S24 · 14 Ah Li‖Ni95 pouch-cell cycling | `si_large_pouch_cycles.csv` in the Fig. 5 archive gives discharge capacities and Coulombic efficiencies for P031 and F027. See Table S12 for cell specifications. |
+| S25a–f · Blind categorical calls and endpoint ordering | `V/results/committee/blind/A2_cells.csv`, `A2_categorical.csv`, `A2_descriptor_baselines.csv`, `A2_scores.json` and `A2_ordinal.csv`. Measured endpoint comparisons are in `V/results/third_round/F6_evidence_pairs.csv`. Rank 1 indicates the greatest benefit, and ties use average ranks. |
+| S26 · Free-molecule and Li⁺-complex frontier orbitals | `V/data/validation/dft_summary_tested.csv`, `dft/orbitals.csv` and `dft/actual_method_routes.csv`. Data2 contains optimised coordinates. Selected calculation logs are in HF. The plotted isosurfaces use ±0.04 atomic units. |
+| S27 · Li⁺ coordination and association | `V/data/validation/dft_summary_tested.csv`, `dft/cp_binding.csv` and `dft/coordinate_index.csv`. Counterpoise association energies include fragment deformation. |
+| S28 · First-electron structure and defluorination | `V/data/validation/dft/first_electron_bonds.csv` and `dft/net_defluorination.csv`. Data2 contains bond lengths and defluorination energies. |
+| S29 · Final-frame solvation snapshots | `V/data/validation/md_summary.csv`, `md/systems.csv`, `md/forcefield_sources.csv` and `md/ion_parameters.csv`. MD inputs and analyses are in HF. |
+| S30 · Solvent oxygen RDFs | `V/data/validation/md/rdf_curves.csv`. Li⁺ pairs with carbonyl O of EC, EMC and DMC. Left panels show `g(r)` and right panels show cumulative selected-atom counts `n(r)`. Convert data distances from nm to Å by multiplying by 10. |
+| S31 · Additive coordination-atom RDFs | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv`. The donor sites are carbonyl O for seven additives, all O for P016 and N for F034. |
+| S32 · PF₆⁻ atom RDFs | `V/data/validation/md/rdf_curves.csv` and `md/site_definitions.csv`. Separate Li⁺–F and Li⁺–P pairs supply `g(r)` and `n(r)`. |
+| S33 · Additive enrichment and time blocks | `V/data/validation/md_summary.csv`, `md/time_blocks.csv`, `md/enrichment.csv`, `md/first_shell.csv` and `md/systems.csv`. Time blocks describe variation within the one trajectory per composition. |
+| S34 · Evidence–endpoint associations | `V/results/third_round/F6_evidence_pairs.csv` and `F6_heatmap.csv`, with `V/data/experimental/endpoints.csv`. Spearman correlations use nine measured additives and specified benefit directions. See Table S27. |
+| S35a–g · Nomination composition, HOMO distributions and model support | `V/results/third_round/composition/composition.csv`, `molecule_checks.csv` and `rankings/rankings.csv` for a–f. `V/results/third_round/rankings/model_support.csv` and `V/data/validation/paper_source/S32_source.csv` give g, with open circles for the Feedback prompt and filled diamonds for the Mechanism-guided prompt. `score_heatmap_source.csv` and Data4 provide raw model scores. |
+| S36 · Library frontier orbital energies of tested additives | `V/results/third_round/F6_evidence_pairs.csv` contains the library HOMO and LUMO energies. Fig. S26 gives the separate validation DFT energies. |
+| S37a–c · Untested priority structures and redox map | `V/results/third_round/anhydride_signature_candidates.csv` and `rankings/rankings.csv` identify the a–b structures. `V/data/validation/dft_summary_prospective.csv`, `paper_source/S35_source.csv` and `paper_source/S35_membership_source.csv` provide the c data. `V/results/third_round/F6_evidence_pairs.csv` supplies tested-additive CE class and median R80. Table S30 gives candidate DFT values and Table S31 lists the structures in a–b. |
+| S38a–c · Randomness test of stage-1 expansion | Supplementary Note 13 and Table S33 compare the reported run with two tests on the fixed literature reference. The authors retain the test-run records. |
 
 ## Supplementary tables
 
@@ -114,23 +115,26 @@ The numbering follows the final Supplementary Information (SI). The shorthand
 | S9 | Concentration-median endpoints and composite scores in `V/data/experimental/scores.csv` and `normalized.csv` |
 | S10 | Test conditions in `V/data/experimental/protocol.csv` |
 | S11 | Sensitivity ranks in `V/data/experimental/sensitivity.csv` |
-| S12 | Motif and literature similarity summaries in the SI, with nomination composition in `V/results/third_round/composition/composition.csv` |
+| S12 | Specifications of the 1.5 Ah and 14 Ah cells in the SI. The Fig. 5 archive README gives the 14 Ah cell masses and discharge energies for panel g. |
 | S13 | Tested-additive computed descriptors in `V/results/third_round/F6_evidence_pairs.csv` |
-| S14 | Redox potentials and association energies in `V/data/validation/dft_summary_tested.csv`, `dft/cp_binding.csv` and Supplementary Data 2 |
-| S15 | MD system compositions in `V/data/validation/md/systems.csv` and Supplementary Data 3 |
-| S16 | First-shell molecule statistics in `V/data/validation/md/first_shell.csv` and Supplementary Data 3 |
+| S14 | Redox potentials and association energies in `V/data/validation/dft_summary_tested.csv`, `dft/cp_binding.csv` and Data2 |
+| S15 | MD system compositions in `V/data/validation/md/systems.csv` and Data3 |
+| S16 | First-shell molecule statistics in `V/data/validation/md/first_shell.csv` and Data3 |
 | S17 | Categorical blind accuracy and baseline classes in `V/results/committee/blind/A2_scores.json` and `A2_categorical.csv` |
-| S18 | Experimental feedback in `V/results/committee/evidence/feedback_records.json` and Supplementary Data 4 |
-| S19–S20 | Decisions on 31 proposals in the SI, Supplementary Data 4 and committee records |
-| S21 | Consolidated rules in `V/results/committee/evidence/rules.json` and Supplementary Data 4 |
-| S22 | Exploratory associations in the SI and Supplementary Data 4, with `V/results/committee/evidence/lessons_mapping.csv` |
-| S23 | Model-matched scores in `V/results/third_round/tested_scores.csv` and Supplementary Data 4 |
-| S24–S25 | Primary and availability-independent top-20 composition in `V/results/third_round/composition/composition.csv` and Supplementary Data 4 |
-| S26 | Evidence–endpoint Spearman correlations and rule references in `V/results/third_round/F6_heatmap.csv` and Supplementary Data 4 |
-| S27–S28 | Primary and availability-independent rationale references in `V/results/third_round/rationale_references.csv` and Supplementary Data 4 |
-| S29 | Prospective DFT results in `V/data/validation/dft_summary_prospective.csv` and Supplementary Data 2 |
-| S30 | Untested consensus and orbital-reference anhydrides in `V/results/third_round/anhydride_signature_candidates.csv` and `rankings/rankings.csv` |
-| S31 | Experimentally anchored design routes in the SI, with related rules in `V/results/committee/evidence/rules.json` |
+| S18 | Motif and literature similarity summaries in the SI, with nomination composition in `V/results/third_round/composition/composition.csv` |
+| S19 | Experimental feedback in `V/results/committee/evidence/feedback_records.json` and Data4 |
+| S20–S21 | Decisions on 31 proposals in the SI, Data4 and committee records |
+| S22 | Consolidated rules in `V/results/committee/evidence/rules.json` and Data4 |
+| S23 | Exploratory associations in the SI and Data4, with `V/results/committee/evidence/lessons_mapping.csv` |
+| S24 | Model-matched scores in `V/results/third_round/tested_scores.csv` and Data4 |
+| S25–S26 | Primary and availability-independent top-20 composition in `V/results/third_round/composition/composition.csv` and Data4 |
+| S27 | Evidence–endpoint Spearman correlations and rule references in `V/results/third_round/F6_heatmap.csv` and Data4 |
+| S28–S29 | Primary and availability-independent rationale references in `V/results/third_round/rationale_references.csv` and Data4 |
+| S30 | Prospective DFT results in `V/data/validation/dft_summary_prospective.csv` and Data2 |
+| S31 | Untested consensus and orbital-reference anhydrides in `V/results/third_round/anhydride_signature_candidates.csv` and `rankings/rankings.csv` |
+| S32 | Experimentally anchored design routes in the SI, with related rules in `V/results/committee/evidence/rules.json` |
+| S33 | Stage-1 expansion on the fixed reference, with the reported run and two tests in Note 13 and Fig. S38. |
+| S34 | Blind predictions and evidence review across the reported run and both tests in Note 13. The randomness tests end at prompt editing. |
 
 ## Rebuild numerical analysis
 
@@ -143,9 +147,9 @@ python LLM_Virtual_Screening/scripts/rebuild_public_analysis.py --out analysis-o
 The script uses the Python standard library, checks input hashes and writes
 seven tables. They include 1,535 model-support records, nine tested DFT rows,
 28 MD systems and four plot-data tables. `S32_source.csv` supplies the nine
-tested-additive rows for Fig. S34g. `S35_source.csv` and
+tested-additive rows for Fig. S35g. `S35_source.csv` and
 `S35_membership_source.csv` supply 22 points and 14 prospective set memberships
-for Fig. S36c. `score_heatmap_source.csv` contains 45 paired-score rows. The
+for Fig. S37c. `score_heatmap_source.csv` contains 45 paired-score rows. The
 script compares the four plot-data tables with their references at an absolute
 numeric tolerance of 1e-12. Use an output directory separate from the published
 inputs.

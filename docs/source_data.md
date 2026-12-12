@@ -1,6 +1,6 @@
 # Publication Source Data
 
-This repository provides source data for the figures produced by the FLEX workflow (Figs. 2, 3, 4 and 6, and Supplementary Fig. 9). Source data for the interfacial characterisation and pouch-cell tests (Fig. 5) are provided with the paper.
+This repository provides source data for the figures produced by the FLEX workflow (Figs. 2, 3, 4 and 6, and Supplementary Fig. 9). Source data for the interfacial characterisation and pouch-cell tests (Fig. 5a–g) are available in [SourceData_Figure5.zip](../data/paper/SourceData_Figure5.zip).
 
 The four workbooks in `LLM_Virtual_Screening/data/source_data/` contain 19
 worksheets, one per panel in Figs. 2, 3, 4 and 6. Where a panel uses several
@@ -99,25 +99,22 @@ record does not reach cycle 100, remain empty. C80 censoring is retained.
 See [protocol.csv](../LLM_Virtual_Screening/data/experimental/protocol.csv) and
 [experimental records](../LLM_Virtual_Screening/data/experimental/README.md).
 
-## Manuscript attachments
+## Paper data archives
 
-| Attachment | Contents |
-|---|---|
-| `SourceData_Figure5.zip` | Figure 5 SEM source metadata, XPS spectra and compositions, XRD spectra and peak positions, and pouch-cell cycling and differential capacity. SEM images are available from the corresponding authors on reasonable request. |
-| Supplementary Data 1 · `Data1.zip` | Electrochemical endpoints, scores, normalisation, sensitivity, polarisation and protocol |
-| Supplementary Data 2 · `Data2.zip` | DFT settings, numerical results and optimised structures |
-| Supplementary Data 3 · `Data3.zip` | MD system and simulation settings, shell/contact statistics, RDFs, enrichment and time blocks |
-| Supplementary Data 4 · `Data4.zip` | Mechanism evidence, predictions and decisions, prompts, model scores, rankings, composition and candidate structures |
+The [data index](../data/paper/) links five ZIP files with internal manifests.
+The [Fig. 5 archive](../data/paper/SourceData_Figure5.zip) includes SEM metadata,
+XPS and XRD data, 1.5 Ah pouch-cell cycling and differential capacity, and the
+14 Ah curves and cycling records for Fig. 5g and Fig. S24.
 
 The [reproduction map](paper_reproduction.md#supplementary-figures) covers
-Figs. S1–S36 and Tables S1–S31. Under
+Figs. S1–S38 and Tables S1–S34. Under
 `LLM_Virtual_Screening/data/validation/paper_source/`, the archived
-`S32_source.csv` supplies model-support counts for Fig. S34g.
+`S32_source.csv` supplies model-support counts for Fig. S35g.
 `S35_source.csv` and `S35_membership_source.csv` supply coordinates and
-set membership for Fig. S36c. The corresponding DFT results are in
+set membership for Fig. S37c. The corresponding DFT results are in
 `LLM_Virtual_Screening/data/validation/dft_summary_prospective.csv`
-and Table S29. `score_heatmap_source.csv` contains model scores supplied
-in Supplementary Data 4.
+and Table S30. `score_heatmap_source.csv` contains model scores supplied
+in [Data4.zip](../data/paper/Data4.zip).
 
 ## Rebuild the workbooks
 
