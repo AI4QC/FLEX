@@ -124,8 +124,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "6298af0b418407ee3b63138320d21d7992ebb99bb84315fad0ffbbb6ca5bc483",
-      "bytes": 2033
+      "sha256": "d877b906f512c3604d8124cd3d1479433cca0df5d35a4a761b75231f3f86b788",
+      "bytes": 2057
     },
     {
       "path": "../../scripts/rebuild_public_analysis.py",

@@ -292,4 +292,6 @@ licence. Read the manifests next to an artifact before redistributing it.
 
 ## Paper data and reproduction
 
+[Download the five paper data archives](data/paper/) for electrochemical measurements, DFT, molecular dynamics, model decisions and Fig. 5 source data.
+
 See the [paper reproduction guide](docs/paper_reproduction.md) for figure-to-data mapping and the [Source Data index](docs/source_data.md) for panel worksheets and tables.
