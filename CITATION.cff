@@ -32,8 +32,8 @@ preferred-citation:
   journal: "arXiv"
   identifiers:
     - type: other
-      value: "arXiv:2611.40689"
-  url: "https://arxiv.org/abs/2611.40689"
+      value: "arXiv:2611.40689v1"
+  url: "https://arxiv.org/abs/2611.40689v1"
 keywords:
   - electrolyte design
   - fluorinated molecules

@@ -17,7 +17,6 @@ import {
   SpaceSummary,
   listFamilies,
   listPoints,
-  listSpaces,
   spaceSummary,
 } from "../api";
 
@@ -77,15 +76,18 @@ function Scatter({
         (cssHeight - 2 * pad) / (maxY - minY || 1),
       );
 
+      const offsetX = (cssWidth - (maxX - minX) * scale) / 2;
+      const offsetY = (cssHeight - (maxY - minY) * scale) / 2;
+
       // Two passes so selected families are not buried under dimmed points.
       for (const pass of ["dim", "highlight"] as const) {
         for (const point of points) {
           const colour = colorFor(point);
           const isDim = colour === null;
           if ((pass === "dim") !== isDim) continue;
-          const px = pad + (point.x - minX) * scale;
+          const px = offsetX + (point.x - minX) * scale;
           // Flip y so the plot reads the same way round as the published figures.
-          const py = cssHeight - pad - (point.y - minY) * scale;
+          const py = cssHeight - offsetY - (point.y - minY) * scale;
           context.globalAlpha = isDim ? 0.18 : 0.7;
           context.fillStyle = isDim ? dimColour : colour;
           context.beginPath();
@@ -144,7 +146,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-export default function PublicLanding() {
+export default function PublicLanding({ spaceName }: { spaceName: string }) {
   const [space, setSpace] = useState<SpaceSummary | null>(null);
   const [families, setFamilies] = useState<FamilyCount[]>([]);
   const [points, setPoints] = useState<ProjectionPoint[]>([]);
@@ -155,16 +157,8 @@ export default function PublicLanding() {
 
   useEffect(() => {
     let live = true;
-    listSpaces()
-      .then(async (spaces) => {
-        if (!live) return;
-        const first = spaces[0];
-        if (!first) return;
-        const [summary, nextFamilies, nextPoints] = await Promise.all([
-          spaceSummary(first.name),
-          listFamilies(first.name),
-          listPoints(first.name),
-        ]);
+    Promise.all([spaceSummary(spaceName), listFamilies(spaceName), listPoints(spaceName)])
+      .then(([summary, nextFamilies, nextPoints]) => {
         if (!live) return;
         setSpace(summary);
         setFamilies(nextFamilies);
@@ -177,7 +171,7 @@ export default function PublicLanding() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [spaceName]);
 
   const colourByFamily = useMemo(() => {
     const map = new Map<string, string>();
@@ -211,7 +205,7 @@ export default function PublicLanding() {
   if (!space) {
     return (
       <p style={{ color: "var(--text-muted)" }}>
-        No space ingested yet. Run <code>python Webapp/backend/scripts/ingest.py</code>.
+        No molecular library is available yet.
       </p>
     );
   }
@@ -234,7 +228,8 @@ export default function PublicLanding() {
           Molecular space
         </h2>
         <p style={{ color: "var(--text-muted)", margin: "0 0 var(--space-3)", fontSize: 14 }}>
-          {space.name} · {space.method} · {points.length.toLocaleString()} projected positions.
+          {space.method === "smiles_transformer" ? "SMILES Transformer" : space.method} ·{" "}
+          {points.length.toLocaleString()} projected molecules.
           {selected.size
             ? ` Showing ${[...selected].join(", ")}.`
             : " Click a family below to isolate it."}

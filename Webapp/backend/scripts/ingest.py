@@ -15,9 +15,9 @@ Usage (from repository root):
     python Webapp/backend/scripts/ingest.py --create-admin admin
     python Webapp/backend/scripts/ingest.py --skip-projection --create-reviewer reviewer1
 
-There is no self-service registration, and adding one is not an oversight: this
-service holds unpublished research data, so an account is something a maintainer
-grants rather than something a visitor takes. These flags are that grant.
+Visitors can read public results without an account. These flags let maintainers
+create accounts directly. When account requests are enabled, an administrator
+must approve a request before the applicant can sign in.
 """
 
 from __future__ import annotations
