@@ -1,7 +1,7 @@
 {
   "created_at": "20260613_050711",
-  "input_root": "/sh3/ysuanbase/home/yeesuan14134/YHX/future_dft_stage_inputs_02_10_20260530",
-  "dft_root": "/sh3/ysuanbase/home/yeesuan14134/YHX/AutoDFT_stage_expansion",
+  "input_root": "future_dft_stage_inputs_02_10_20260530",
+  "dft_root": "AutoDFT_stage_expansion",
   "included_batches": [
     {
       "stage": "stage_02",

@@ -1,7 +1,7 @@
 # Literature Insight Mining
 
-This module uses LLM-assisted literature mining to extract method-level and
-electrolyte-design insights. The sibling `../molecule_extraction/` workflow
+This module uses large language models to extract research methods and
+electrolyte design principles from the literature. The sibling `../molecule_extraction/` workflow
 focuses on molecule extraction and seed-set construction.
 
 ## Scope

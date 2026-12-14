@@ -32,7 +32,7 @@
   ],
   "superseded_artifact_cleanup": {
     "status": "quarantined_outside_workspace",
-    "path": "H:/temp/Electrolyte_GPT_cleanup_20260820",
+    "path": "temp/Electrolyte_GPT_cleanup_20260820",
     "file_count": 1877,
     "approx_bytes": 199262445,
     "recoverable": true

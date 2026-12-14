@@ -950,7 +950,7 @@ class MultiModelPayloadTests(TestCase):
 
         self.assertEqual(parts, ['{"ok":', "true}"])
 
-    def test_anthropic_headers_can_use_bearer_only_for_micu(self) -> None:
+    def test_anthropic_headers_support_bearer_only(self) -> None:
         runner = load_runner_module()
 
         headers = runner.anthropic_messages_headers(

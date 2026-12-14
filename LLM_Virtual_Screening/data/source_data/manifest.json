@@ -801,26 +801,26 @@
   "workbooks": [
     {
       "path": "data/source_data/SourceData_Figure2.xlsx",
-      "sha256": "8e2fe3c63930de4d4e8f91a16feab003f275295664be50471e433cb5d126329c",
-      "bytes": 1355396,
+      "sha256": "d70d59f9096acee360cc8a3139c832b923feacc72b9a1912d5722ef6a2c425ad",
+      "bytes": 1395654,
       "worksheets": 3
     },
     {
       "path": "data/source_data/SourceData_Figure3.xlsx",
-      "sha256": "e5b499dc8a9a0d596dbd6d2d9a5867f4591fc157703c5abdd569c1a896044966",
-      "bytes": 1540309,
+      "sha256": "75ef03164e7b8a42e84ecec4d5accab293106fef889469bbbbf71c532e05134c",
+      "bytes": 1604088,
       "worksheets": 6
     },
     {
       "path": "data/source_data/SourceData_Figure4.xlsx",
-      "sha256": "409cc545fe2c3d06b3ee25a610e6d06ed103e305377b2ff60021d2520ac61843",
-      "bytes": 80120,
+      "sha256": "73edd78eaeba032a3c1a8745b152b47b3d7c0a4a28ef5008521d4e6b0fb61ac9",
+      "bytes": 81191,
       "worksheets": 5
     },
     {
       "path": "data/source_data/SourceData_Figure6.xlsx",
-      "sha256": "2ee6bc2a6a6207c18f990cc952502b1dc24470aaebd01d1554fbbc8930b0c867",
-      "bytes": 688776,
+      "sha256": "6ea1212634cf72ee041d636c12253c5881d097f839fc24fc4eb47cad121bc0f0",
+      "bytes": 718225,
       "worksheets": 5
     }
   ],
