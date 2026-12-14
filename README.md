@@ -12,7 +12,9 @@
 
 FLEX links literature-grounded molecular screening by large language models, expert review and electrochemical experiments in a closed loop for fluorinated electrolyte additive discovery.
 
-**Paper:** Yin, H., Zhang, L., Wu, G.\*, Cheng, L.\* Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models. *arXiv*:2611.40689 (2026). [arxiv.org/abs/2611.40689](https://arxiv.org/abs/2611.40689)
+**Paper** · Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models
+
+[Preprint (arXiv v1)](https://arxiv.org/abs/2611.40689v1) · [Paper data](data/paper/) · [Figure and table guide](docs/paper_reproduction.md)
 
 ## The web service
 
@@ -37,7 +39,7 @@ molecule's means and decision counts are published once at least two distinct
 reviewers have scored that molecule, even while scoring remains open. Individual
 reviews and the blind-to-molecule mapping remain restricted.
 
-The walkthrough uses synthetic review scores from a local demonstration. On the [FLEX platform](https://flex.qcatlab.com/), readers can browse the molecular space, literature knowledge and aggregate expert scores for the Pilot review and Feedback review without signing in. The Supplementary Data and Source Data accompany the paper. Raw electrochemical files are available from the corresponding authors on reasonable request.
+The walkthrough uses synthetic review scores from a local demonstration. On the [FLEX platform](https://flex.qcatlab.com/), readers can browse the molecular space, literature knowledge and aggregate expert scores for the Pilot review and Feedback review without signing in. The [molecular library](LLM_Virtual_Screening/data/source_data/panels/F2_c_expanded_space.csv) lists the 24,327 structures and their projection coordinates. The [paper archives](data/paper/) provide screening prompts, experimental endpoints and computational summaries. The corresponding authors can provide underlying electrochemical and characterisation data, optimised structures, simulation outputs and detailed model responses on reasonable request.
 
 ### Getting an account
 
@@ -202,7 +204,7 @@ pip install Pillow
 
 ## Current status
 
-The Pilot review covered 75 candidates and the Feedback review covered 74. The [paper reproduction guide](docs/paper_reproduction.md) links those reviews, the multi-endpoint experiments, the mechanism analysis and the subsequent rescreen to their numerical inputs.
+Of the 24,327 molecules in the expanded library, 21,131 generated structures had the DFT descriptors required for screening. Five experts reviewed 75 Pilot and 74 Feedback candidates, with 24 molecules common to both pools. The [paper reproduction guide](docs/paper_reproduction.md) links those reviews, the multi-endpoint experiments, the mechanism analysis and the subsequent rescreen to their numerical inputs.
 
 Runtime payloads, raw responses, retry logs, API credentials, local model assets,
 and large external computation tables are intentionally excluded from ordinary
@@ -265,16 +267,16 @@ for offline payload generation and live screening.
 
 ## Citation
 
-If you use FLEX, its code or its data, please cite the paper:
+To cite the public preprint, use the author list for [arXiv v1](https://arxiv.org/abs/2611.40689v1). The data guide follows the current manuscript.
 
 ```bibtex
 @misc{yin2026flex,
   title         = {Closed-loop discovery of fluorinated electrolyte additives for high-voltage lithium-metal batteries with expert-guided large language models},
   author        = {Yin, Haoxiang and Zhang, Liwen and Wu, Gang and Cheng, Lixue},
   year          = {2026},
-  eprint        = {2611.40689},
+  eprint        = {2611.40689v1},
   archivePrefix = {arXiv},
-  url           = {https://arxiv.org/abs/2611.40689}
+  url           = {https://arxiv.org/abs/2611.40689v1}
 }
 ```
 

@@ -5,9 +5,9 @@ discovery workflow:
 
 - `molecule_extraction/`: literature discovery, full-text extraction, molecule
   normalization, and the final fluorinated-electrolyte seed library.
-- `insight_mining/`: LLM-assisted extraction of electrolyte design insights and
-  machine-learning method summaries used to inform downstream analysis and
-  screening Prompts.
+- `insight_mining/`: Language models extract electrolyte design insights and
+  summarise machine-learning methods to inform downstream analysis and
+  screening prompts.
 
 Both subdirectories follow the FLEX repository conventions: `src/` holds
 importable library code, `scripts/` holds CLI entry points, and all imports are

@@ -1,7 +1,7 @@
 # Repository Conventions
 
-**FLEX** - an LLM-assisted pipeline for traceable fluorinated liquid-electrolyte
-discovery.
+**FLEX** uses large language models and experimental feedback to discover
+fluorinated additives for liquid electrolytes.
 
 `FLEX` is the project name. There is deliberately no `flex.*` Python package
 namespace: modules are imported by their directory names

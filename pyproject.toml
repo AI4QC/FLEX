@@ -17,7 +17,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "flex"
 version = "0.1.0"
-description = "An LLM-assisted pipeline for traceable fluorinated liquid-electrolyte discovery"
+description = "Discovery of fluorinated electrolyte additives using large language models and experimental feedback"
 requires-python = ">=3.11"
 # Dependencies stay in the per-module requirements files. Naming them here too
 # would give two answers to the same question, and they would drift.

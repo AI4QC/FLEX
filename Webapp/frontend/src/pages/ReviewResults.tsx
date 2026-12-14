@@ -21,6 +21,24 @@ import {
   reviewResults,
 } from "../api";
 
+export function publishedPriority(
+  results: Pick<ReviewResults, "blinded" | "is_open" | "n_items" | "n_reviewers_submitted"> & {
+    items: Pick<ItemAggregate, "withheld" | "mean_overall_priority" | "n_reviewers">[];
+  },
+): number | null {
+  if (results.blinded || results.is_open || !results.n_items || !results.n_reviewers_submitted ||
+      results.items.length !== results.n_items) {
+    return null;
+  }
+  let total = 0;
+  for (const { withheld, mean_overall_priority: priority, n_reviewers } of results.items) {
+    if (n_reviewers !== results.n_reviewers_submitted) return null;
+    if (withheld || priority === null || !Number.isFinite(priority)) return null;
+    total += priority;
+  }
+  return total / results.n_items;
+}
+
 const SCORE_COLUMNS: { key: keyof ItemAggregate; label: string }[] = [
   // Labels follow the review form, not the column names - see FIELD_LABELS in
   // ReviewScoring.tsx for why the two differ and why the columns stay put.
@@ -134,9 +152,9 @@ export default function ReviewResultsPage({
 }: {
   onOpenMolecule: (analysisId: string) => void;
 }) {
-  const [rounds, setRounds] = useState<ReviewRound[]>([]);
+  const [rounds, setRounds] = useState<ReviewRound[] | null>(null);
   const [selected, setSelected] = useState<string>("");
-  const [results, setResults] = useState<ReviewResults | null>(null);
+  const [response, setResults] = useState<ReviewResults | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [byReviewer, setByReviewer] = useState<ReviewByReviewer | null>(null);
   const [byReviewerNote, setByReviewerNote] = useState<string | null>(null);
@@ -156,6 +174,7 @@ export default function ReviewResultsPage({
     if (!selected) return;
     let live = true;
     setResults(null);
+    setError(null);
     reviewResults(selected)
       .then((next) => live && setResults(next))
       .catch((cause) =>
@@ -186,19 +205,27 @@ export default function ReviewResultsPage({
     };
   }, [selected]);
 
-  if (error) return <p style={{ color: "var(--flex-danger)" }}>{error}</p>;
+  if (!rounds && error) return <p role="alert" style={{ color: "var(--flex-danger)" }}>{error}</p>;
+  if (!rounds) return <p role="status">Loading reviews…</p>;
   if (!rounds.length) return <p style={{ color: "var(--text-muted)" }}>No review rounds yet.</p>;
 
+  const results = response?.round === selected ? response : null;
+  const meanPriority = results ? publishedPriority(results) : null;
   const withheldCount = results?.items.filter((item) => item.withheld).length ?? 0;
 
   return (
     <div style={{ display: "grid", gap: "var(--space-4)" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)", flexWrap: "wrap" }}>
         <label style={{ display: "grid", gap: "var(--space-1)", fontSize: 14 }}>
           Round
           <select
             value={selected}
-            onChange={(event) => setSelected(event.target.value)}
+            onChange={(event) => {
+              setError(null);
+              setByReviewer(null);
+              setByReviewerNote(null);
+              setSelected(event.target.value);
+            }}
             style={{
               padding: "var(--space-2)",
               border: "1px solid var(--border)",
@@ -217,8 +244,9 @@ export default function ReviewResultsPage({
         </label>
         {results ? (
           <p style={{ margin: 0, fontSize: 14, color: "var(--text-muted)" }}>
-            {results.n_reviewers_submitted} reviewer
-            {results.n_reviewers_submitted === 1 ? "" : "s"} submitted ·{" "}
+            {results.n_items} candidates · {results.n_reviewers_submitted} reviewer
+            {results.n_reviewers_submitted === 1 ? "" : "s"} ·{" "}
+            {meanPriority !== null && <>Mean testing priority {meanPriority.toFixed(2)} · </>}
             {results.blinded ? "blinded" : "unblinded"} · {results.is_open ? "open" : "closed"}
           </p>
         ) : null}
@@ -232,7 +260,9 @@ export default function ReviewResultsPage({
         </p>
       ) : null}
 
-      {!results ? (
+      {error ? (
+        <p role="alert" style={{ color: "var(--flex-danger)" }}>{error}</p>
+      ) : !results ? (
         <p style={{ color: "var(--text-muted)" }}>Loading results…</p>
       ) : (
         <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 13 }}>

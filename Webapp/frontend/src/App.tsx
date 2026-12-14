@@ -1,10 +1,3 @@
-/*
- * Skeleton shell: log in, then confirm the API is serving the real space.
- *
- * Deliberately thin. The three real surfaces - space explorer, screening
- * dashboard, blinded review - build on this once the data model settles.
- */
-
 import { useCallback, useEffect, useState } from "react";
 import type { CSSProperties, FormEvent } from "react";
 
@@ -141,7 +134,7 @@ function LoginForm({
       <div style={{ textAlign: "center", marginBottom: "var(--space-2)" }}>
         <Lockup width={220} dark={dark} />
         <p style={{ margin: "var(--space-2) 0 0", color: "var(--text-muted)", fontSize: 14 }}>
-          Traceable fluorinated liquid-electrolyte discovery
+          Fluorinated electrolyte additives for lithium-metal batteries
         </p>
       </div>
       <label style={{ display: "grid", gap: "var(--space-1)" }}>
@@ -193,7 +186,8 @@ const buttonStyle: CSSProperties = {
 
 export default function App() {
   const [session, setSession] = useState<Session | null>(null);
-  const [spaces, setSpaces] = useState<SpaceVersion[]>([]);
+  const [spaces, setSpaces] = useState<SpaceVersion[] | null>(null);
+  const [spaceError, setSpaceError] = useState(false);
   const [tab, setTab] = useState<Tab>("overview");
   const [showLogin, setShowLogin] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
@@ -212,7 +206,7 @@ export default function App() {
   }
 
   useEffect(() => {
-    listSpaces().then(setSpaces).catch(() => setSpaces([]));
+    listSpaces().then(setSpaces).catch(() => setSpaceError(true));
     registrationStatus().then(({ enabled }) => setRegistrationEnabled(enabled)).catch(() => setRegistrationEnabled(false));
   }, []);
 
@@ -239,7 +233,7 @@ export default function App() {
             <Lockup width={168} dark={dark} />
           </h1>
           <p style={{ margin: "var(--space-1) 0 0", color: "var(--text-muted)", fontSize: 14 }}>
-            Traceable fluorinated liquid-electrolyte discovery
+            Fluorinated electrolyte additives for lithium-metal batteries
           </p>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: "var(--space-3)" }}>
@@ -308,6 +302,7 @@ export default function App() {
           <nav
             style={{
               display: "flex",
+              flexWrap: "wrap",
               gap: "var(--space-1)",
               borderBottom: "1px solid var(--border)",
               marginBottom: "var(--space-5)",
@@ -343,14 +338,34 @@ export default function App() {
 
           {focused ? (
             <MoleculePage analysisId={focused} onBack={() => setFocused(null)} />
-          ) : !spaces.length ? (
-            <p style={{ color: "var(--text-muted)" }}>
-              No space ingested yet. Run <code>python Webapp/backend/scripts/ingest.py</code>.
-            </p>
-          ) : tab === "overview" ? (
-            <PublicLanding />
-          ) : tab === "space" ? (
-            <SpaceExplorer space={spaces[0].name} onOpenMolecule={setFocused} />
+          ) : tab === "overview" || tab === "space" ? (
+            <>
+              {tab === "overview" && (
+                <section aria-label="Study" style={{ marginBottom: "var(--space-4)" }}>
+                  <p style={{ margin: "0 0 var(--space-2)", lineHeight: 1.5 }}>
+                    FLEX combines language model screening, expert review and experimental feedback
+                    to discover electrolyte additives. Five models screened 21,131 generated
+                    molecules with complete DFT descriptors.
+                  </p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-4)", fontSize: 14 }}>
+                    <a style={{ color: "var(--brand)" }} href="https://arxiv.org/abs/2611.40689">Preprint</a>
+                    <a style={{ color: "var(--brand)" }} href="https://github.com/AI4QC/FLEX">Code</a>
+                    <a style={{ color: "var(--brand)" }} href="https://github.com/AI4QC/FLEX/tree/main/data/paper">Paper data</a>
+                  </div>
+                </section>
+              )}
+              {spaceError ? (
+                <p role="alert">Could not load the molecular library. Please reload the page.</p>
+              ) : !spaces ? (
+                <p role="status">Loading molecular library…</p>
+              ) : !spaces.length ? (
+                <p role="status">No molecular library is available yet.</p>
+              ) : tab === "overview" ? (
+                <PublicLanding spaceName={spaces[0].name} />
+              ) : (
+                <SpaceExplorer space={spaces[0].name} onOpenMolecule={setFocused} />
+              )}
+            </>
           ) : tab === "knowledge" ? (
             <KnowledgePage />
           ) : tab === "results" ? (

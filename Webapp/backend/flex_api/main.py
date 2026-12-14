@@ -32,9 +32,8 @@ app = FastAPI(
     title="FLEX API",
     version="0.1.0",
     description=(
-        "Read access to the FLEX molecular space and screening data, plus the "
-        "blinded expert-review workflow. Serves unpublished research data: see "
-        "docs/workflow_claim_boundaries.md before exposing this beyond localhost."
+        "Browse the FLEX molecular library, literature knowledge graph and aggregate "
+        "expert ratings. Submitting reviews requires an authorised account."
     ),
 )
 

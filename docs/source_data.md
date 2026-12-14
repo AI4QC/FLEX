@@ -66,7 +66,7 @@ individual ratings. The 24 plotted means are also available as a
 [CSV](../LLM_Virtual_Screening/data/source_data/supplementary/S09_explanation_ratings.csv).
 
 Fig. 6e includes file identifiers and crop metadata for the two spin-density
-examples. The numerical volume files are retained by the authors.
+examples. The Supplementary Data include the corresponding volumes under `06_DFT/grids/`.
 
 ## Experimental records and distribution
 
@@ -88,8 +88,7 @@ acquisition PDFs are retained by the authors and available on reasonable
 request. Their integrity identifiers are in the
 [raw-file inventory](../LLM_Virtual_Screening/data/experimental/raw_manifest.csv).
 
-The protocol reports three independent cells tested per condition and the
-released traces represent the selected cells. The Li‖Cu Aurbach protocol used
+The traces identify the cells used for the reported endpoints. The Li‖Cu Aurbach protocol used
 0.30 mA cm⁻² (0.573 mA), with `Q_T` = 3.0 mAh cm⁻² (5.73 mAh) and
 `Q_C` = 0.60 mAh cm⁻² (1.146 mAh). Li‖Li polarisation uses the [28.5, 30.0) h
 interval of the 0.4 mA cm⁻² (0.764 mA) step. Floating-current traces retain
@@ -104,16 +103,18 @@ See [protocol.csv](../LLM_Virtual_Screening/data/experimental/protocol.csv) and
 The [data index](../data/paper/) links five ZIP files with internal manifests.
 The [Fig. 5 archive](../data/paper/SourceData_Figure5.zip) includes SEM metadata,
 XPS and XRD data, 1.5 Ah pouch-cell cycling and differential capacity, and the
-14 Ah curves and cycling records for Fig. 5g and Fig. S24.
+14 Ah curves and cycling records for Fig. 5g and Fig. S24. The same archive
+contains `pouch_specs.csv` (Table S12), `pouch_benchmark.csv` (Fig. S25 and
+Table S13) and the XPS acquisition settings (Supplementary Note 8).
 
 The [reproduction map](paper_reproduction.md#supplementary-figures) covers
-Figs. S1–S38 and Tables S1–S34. Under
+Figs. S1–S39 and Tables S1–S35. Under
 `LLM_Virtual_Screening/data/validation/paper_source/`, the archived
-`S32_source.csv` supplies model-support counts for Fig. S35g.
+`S32_source.csv` supplies model-support counts for Fig. S36g.
 `S35_source.csv` and `S35_membership_source.csv` supply coordinates and
-set membership for Fig. S37c. The corresponding DFT results are in
+set membership for Fig. S38c. The corresponding DFT results are in
 `LLM_Virtual_Screening/data/validation/dft_summary_prospective.csv`
-and Table S30. `score_heatmap_source.csv` contains model scores supplied
+and Table S31. `score_heatmap_source.csv` contains model scores supplied
 in [Data4.zip](../data/paper/Data4.zip).
 
 ## Rebuild the workbooks

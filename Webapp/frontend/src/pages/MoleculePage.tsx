@@ -182,8 +182,7 @@ export default function MoleculePage({
           <Section title="DFT descriptors">
             {!dft ? (
               <p style={{ margin: 0, fontSize: 14, color: "var(--text-muted)" }}>
-                No DFT label. AutoDFT is maintained outside this repository, so its export has
-                to be imported before descriptors appear here.
+                No DFT descriptors are available for this molecule.
               </p>
             ) : (
               <Rows

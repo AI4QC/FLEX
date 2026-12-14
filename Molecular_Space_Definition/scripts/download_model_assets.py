@@ -12,7 +12,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_DIR = PROJECT_ROOT / "Molecular_Space_Definition"
 MODEL_DIR = PROJECT_DIR / "models"
 THIRD_PARTY_DIR = PROJECT_DIR / "third_party"
-DEFAULT_ENDPOINT = "https://hf-mirror.com"
+DEFAULT_ENDPOINT = "https://huggingface.co"
 
 
 ASSET_SPECS: Dict[str, Dict[str, object]] = {

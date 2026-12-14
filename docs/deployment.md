@@ -68,7 +68,7 @@ uvicorn Webapp.backend.flex_api.main:app --host 0.0.0.0 --port 8000
 
 `FLEX_CORS_ORIGINS` must name the Pages origin **exactly** - scheme, host, no
 trailing slash, no wildcard. Several origins are comma-separated. A wildcard is not
-supported and should not be added: this service holds unpublished research data, and
+supported and should not be added: individual review records are private, and
 `*` would let any page on the internet make authenticated requests on a signed-in
 reviewer's behalf.
 

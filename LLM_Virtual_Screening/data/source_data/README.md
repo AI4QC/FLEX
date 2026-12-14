@@ -26,7 +26,7 @@ with exact means and individual ratings in Table S6. Fig. 4e contains the
 108 normalised concentration-specific observations, their scaling anchors
 and the composite scores. Source data for the interfacial characterisation
 and pouch-cell tests (Fig. 5) are available in
-[SourceData_Figure5.zip](../../../data/paper/SourceData_Figure5.zip), including the 14 Ah curves in Fig. 5g and cycling data in Fig. S24.
+[SourceData_Figure5.zip](../../../data/paper/SourceData_Figure5.zip), including the 14 Ah curves (Fig. 5g), cycling data (Fig. S24) and literature comparison (Fig. S25 and Table S13).
 
 Source identifiers of the form `author_retained:<SHA256>` link to file
 records in `manifest.json` and `workbook_spec.json`. These identify

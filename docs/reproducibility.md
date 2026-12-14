@@ -38,4 +38,4 @@ It does not call a model or launch a calculation.
 
 The [remote archive inventory](hf_release_manifest.csv) identifies archived
 records and frozen inputs. The [Source Data index](source_data.md) includes the
-[Fig. 5 archive](../data/paper/SourceData_Figure5.zip) and the four [supporting datasets](../data/paper/).
+[Fig. 5 archive](../data/paper/SourceData_Figure5.zip) and the four [supporting datasets](../data/paper/). The [SI map](paper_reproduction.md#supplementary-figures) covers Figs. S1–S39 and Tables S1–S35.

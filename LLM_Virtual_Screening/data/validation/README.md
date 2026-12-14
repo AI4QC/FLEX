@@ -14,10 +14,10 @@ enrichment and time-block summaries. `md_summary.csv` joins all 28 systems:
 BE and nine additive systems at target loadings of 1/3/5 wt%. Actual loading
 and analysis windows are explicit. BE enrichment is not applicable and is blank.
 
-`paper_source/S32_source.csv` contains model-support counts for Fig. S35g.
+`paper_source/S32_source.csv` contains model-support counts for Fig. S36g.
 `paper_source/S35_source.csv` and `paper_source/S35_membership_source.csv`
-contain the redox coordinates and A/B/C memberships for Fig. S37c.
-`dft_summary_prospective.csv` supplies the candidate values in Table S30.
+contain the redox coordinates and A/B/C memberships for Fig. S38c.
+`dft_summary_prospective.csv` supplies the candidate values in Table S31.
 `paper_source/score_heatmap_source.csv` contains the raw-score table provided
 in [Data4.zip](../../../data/paper/Data4.zip).
 Rebuild these four tables, tested DFT and MD summaries, and model-support counts

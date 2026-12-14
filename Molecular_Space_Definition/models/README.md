@@ -24,4 +24,4 @@ Reconstruct the supported assets locally with:
 python Molecular_Space_Definition/scripts/download_model_assets.py --assets all
 ```
 
-The downloader uses `https://hf-mirror.com` by default because direct access to `huggingface.co` may be unreliable in the current environment.
+The downloader uses `https://huggingface.co` by default. To use a local mirror, pass its URL with `--endpoint`.

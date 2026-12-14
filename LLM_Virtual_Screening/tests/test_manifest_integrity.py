@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
+import zipfile
 import tempfile
 import unittest
 from pathlib import Path
@@ -25,6 +28,32 @@ from LLM_Virtual_Screening.scripts.verify_manifests import (
 
 
 class ManifestIntegrityTests(unittest.TestCase):
+    def test_paper_archives_and_figure5_index(self) -> None:
+        paper = Path(__file__).resolve().parents[2] / "data" / "paper"
+        sums = (paper / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
+        expected = {name: digest for digest, name in (line.split() for line in sums)}
+        self.assertEqual(set(expected), {p.name for p in paper.glob("*.zip")})
+        self.assertIn("SourceData_Figure5.zip", expected)
+        for name, digest in expected.items():
+            with self.subTest(archive=name):
+                path = paper / name
+                self.assertEqual(_digest(path.read_bytes()), digest)
+                with zipfile.ZipFile(path) as archive:
+                    manifest = json.loads(archive.read("manifest.json"))
+                    self.assertCountEqual(archive.namelist(), [*manifest, "manifest.json"])
+                    for member, meta in manifest.items():
+                        data = archive.read(member)
+                        self.assertEqual(len(data), meta["bytes"], member)
+                        self.assertEqual(_digest(data), meta["sha256"], member)
+                    if name == "SourceData_Figure5.zip":
+                        index = archive.read("index.csv").decode("utf-8-sig")
+                        rows = list(csv.DictReader(io.StringIO(index)))
+                        tables = set(manifest) - {"index.csv", "README.md", "naming_map.csv"}
+                        self.assertCountEqual([row["file"] for row in rows], tables)
+                        for row in rows:
+                            filename = row["file"]
+                            self.assertEqual(row["sha256"], manifest[filename]["sha256"], filename)
+
     def test_every_declared_checksum_still_describes_its_file(self) -> None:
         failures = [result for result in verify_all() if result.failed]
         self.assertEqual(
